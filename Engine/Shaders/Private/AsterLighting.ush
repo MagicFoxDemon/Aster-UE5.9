@@ -1,4 +1,4 @@
-// Aster 0.2 | PC deferred, classic GBuffer | UE 5.9.0
+// Aster 0.3 | PC deferred, classic GBuffer | UE 5.9.0
 // Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
 // R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
 // Other shading models and all non-directional lights keep their standard paths.
@@ -7,6 +7,31 @@ void AsterSun(inout FDirectLighting Result, FGBufferData G, float3 N, float3 V, 
 {
     float3 bytes = round(saturate(G.CustomData.rgb) * 255.0);
     float part = round((bytes.g - 19.0) / 31.0);
+    // 185 is reserved for portrait materials. Keep 173 available for A/B and body.
+    if(bytes.r == 185.0 && G.CustomData.a < 0.001 && (bytes.g == 19.0 || bytes.g == 143.0))
+    {
+        float k = saturate(G.CustomData.b);
+        float edge = saturate(1.0 - abs(dot(N,V)));
+        bool features = bytes.g == 143.0;
+        float3 value;
+        if (features)
+        {
+            // Iris and eyelash values come from the atlas, not a plastic eye BRDF.
+            value = lerp(float3(.43,.34,.41),float3(.73,.70,.73),k);
+        }
+        else
+        {
+            float border = 4.0 * k * (1.0-k);
+            float3 halfTone = float3(.535,.260,.295);
+            float3 shadowTint = lerp(float3(.366,.180,.245),halfTone,smoothstep(0.0,.38,k));
+            value = lerp(shadowTint,float3(.755,.694,.675),smoothstep(.12,.96,k));
+            value *= 1.0+float3(.08,-.16,-.14)*border;
+            value += float3(.17,.075,.045)*smoothstep(.63,.98,edge)*saturate(dot(N,L));
+        }
+        Result.Diffuse = Diffuse_Lambert(G.DiffuseColor) * value;
+        Result.Specular *= features ? .045 : .032;
+        return;
+    }
     if (bytes.r != 173.0 || G.CustomData.a > 0.001 ||
         bytes.g != 19.0 + 31.0 * part || part < 0.0 || part > 6.0) return;
 
