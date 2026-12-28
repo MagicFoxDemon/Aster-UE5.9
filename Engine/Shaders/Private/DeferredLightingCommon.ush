@@ -356,12 +356,20 @@ FLightAccumulator AccumulateDynamicLighting(
 			LightData, TranslatedWorldPosition, L, LightAttenuation, Dither, Shadow);
 		SurfaceShadow = Shadow.SurfaceShadow;
 
+        // Test before the zero-visibility fast path. Aster needs its shadow
+        // endpoint even when both surface and transmission are fully blocked.
+        bool bAsterUnion = false;
+        float DirectVisibility = Shadow.SurfaceShadow;
+#if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED && !NON_DIRECTIONAL_DIRECT_LIGHTING
+        bAsterUnion = !LightData.bRadialLight && ((View.PostVolumeUserFlags & (1<<20))==0) && AsterAcceptsUnion(GBuffer);
+#endif
+
 		LightAccumulator.EstimatedCost += 0.3f;		// add the cost of getting the shadow terms
 
 	#if !COMPILER_FXC // Work around "error X3524: duplicate attribute branch" in cases where this branch is constant
 		BRANCH
 	#endif
-		if( Shadow.SurfaceShadow + Shadow.TransmissionShadow > 0 )
+		if( Shadow.SurfaceShadow + Shadow.TransmissionShadow > 0 || bAsterUnion )
 		{
 			const bool bNeedsSeparateSubsurfaceLightAccumulation = UseSubsurfaceProfile(GBuffer.ShadingModelID);
 
@@ -411,7 +419,14 @@ FLightAccumulator AccumulateDynamicLighting(
 #if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED
 			BRANCH if (!LightData.bRadialLight && GBuffer.ShadingModelID == SHADINGMODELID_CLOTH)
 			{
-				AsterSun(Lighting, GBuffer, N, V, L);
+				if (bAsterUnion)
+                {
+                    float CastVisibility = (LightData.ShadowedBits != 0 && (View.PostVolumeUserFlags & (1<<21)) == 0) ? Shadow.SurfaceShadow : 1.;
+                    AsterJoinedSun(Lighting, GBuffer, N, V, L, CastVisibility);
+                    DirectVisibility = 1.;
+                }
+                else
+                    AsterSun(Lighting, GBuffer, N, V, L);
 			}
 #endif
 			Lighting.Specular *= LightData.SpecularScale;
@@ -422,7 +437,7 @@ FLightAccumulator AccumulateDynamicLighting(
 			MaskedLightColor *= GetLocalLightFunctionCommon(TranslatedWorldPosition, LightData.LightFunctionAtlasLightIndex);
 		#endif
 
-			LightAccumulator_AddSplit( LightAccumulator, Lighting.Diffuse, Lighting.Specular, Lighting.Diffuse, MaskedLightColor * Shadow.SurfaceShadow, bNeedsSeparateSubsurfaceLightAccumulation );
+			LightAccumulator_AddSplit( LightAccumulator, Lighting.Diffuse, Lighting.Specular, Lighting.Diffuse, MaskedLightColor * DirectVisibility, bNeedsSeparateSubsurfaceLightAccumulation );
 			LightAccumulator_AddSplit( LightAccumulator, Lighting.Transmission, 0.0f, Lighting.Transmission, MaskedLightColor * Shadow.TransmissionShadow, bNeedsSeparateSubsurfaceLightAccumulation );
 
 			LightAccumulator.EstimatedCost += 0.4f;		// add the cost of the lighting computations (should sum up to 1 form one light)
