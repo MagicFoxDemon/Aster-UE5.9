@@ -351,6 +351,7 @@ void GeneratePageFlagsFromPixels(
 
 	half3  WorldNormal				= half3(0, 0, 0);
 	bool   bBackfaceCull			= bCullBackfacingPixels != 0;
+    bool bAsterExitReceiver=false;
 	float  DeviceZ					= 0;
 	float  DeviceZWater				= 0;
 	float  DeviceZTranslucency		= 0;
@@ -382,6 +383,10 @@ void GeneratePageFlagsFromPixels(
 		bIsValid = GBufferData.ShadingModelID != SHADINGMODELID_UNLIT;
 		bBackfaceCull = bBackfaceCull && !IsSubsurfaceModel(GBufferData.ShadingModelID);
 		bIsFirstPersonPixel = IsFirstPerson(GBufferData);
+        float3 drake=round(saturate(GBufferData.CustomData.rgb)*255.);
+        bAsterExitReceiver = GBufferData.ShadingModelID==SHADINGMODELID_CLOTH && GBufferData.CustomData.a<.001 &&
+            (drake.x==238.||drake.x==239.) && drake.z>0. &&
+            ((drake.y>=10.&&drake.y<=70.)||(drake.y>=90.&&drake.y<=160.));
 	#endif // SUBSTRATE_GBUFFER_FORMAT==1
 
 	#if PERMUTATION_WATER_DEPTH
@@ -512,7 +517,7 @@ void GeneratePageFlagsFromPixels(
 			bool bMarkPrimary = true;
 			#if PERMUTATION_INPUT_TYPE != INPUT_TYPE_HAIRSTRANDS
 			// Backface test if requested
-			if (bBackfaceCull && IsBackfaceToDirectionalLight(WorldNormal, ProjectionData.LightDirection, ProjectionData.LightSourceRadius))
+			if (bBackfaceCull && !bAsterExitReceiver && IsBackfaceToDirectionalLight(WorldNormal, ProjectionData.LightDirection, ProjectionData.LightSourceRadius))
 			{
 				bMarkPrimary = false;
 			}
