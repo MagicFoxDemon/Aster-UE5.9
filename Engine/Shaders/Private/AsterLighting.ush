@@ -1,0 +1,55 @@
+// Aster 0.2 | PC deferred, classic GBuffer | UE 5.9.0
+// Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
+// R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
+// Other shading models and all non-directional lights keep their standard paths.
+#pragma once
+void AsterSun(inout FDirectLighting Result, FGBufferData G, float3 N, float3 V, float3 L)
+{
+    float3 bytes = round(saturate(G.CustomData.rgb) * 255.0);
+    float part = round((bytes.g - 19.0) / 31.0);
+    if (bytes.r != 173.0 || G.CustomData.a > 0.001 ||
+        bytes.g != 19.0 + 31.0 * part || part < 0.0 || part > 6.0) return;
+
+    bool face = part == 0.0;
+    bool skin = part == 1.0;
+    bool hair = part == 2.0;
+    bool alloy = part == 3.0;
+    bool eye = part == 4.0;
+    bool scale = part == 6.0;
+    float mixK = face ? 1.0 : saturate(G.CustomData.b);
+    float nl = dot(N,L);
+    float nv = saturate(dot(N,V));
+    float terminator = (skin || hair) ? 0.12 : 0.22;
+    float soft = hair ? 0.048 : (alloy ? 0.165 : 0.09);
+    float band = smoothstep(terminator - soft, terminator + soft, nl);
+    float lit = face ? G.CustomData.b : (eye ? 1.0 : band);
+    float3 shade = (face || skin) ? float3(0.71,0.38,0.43) :
+                   (hair ? float3(0.56,0.35,0.52) : float3(0.30,0.34,0.49));
+    float fill = (face || eye) ? 0.64 : (skin ? 0.41 : 0.26);
+    float facing = (face || eye) ? 0.79 : (0.51 + 0.32 * saturate(nl));
+    float3 d = lerp(shade * fill, facing.xxx, lit);
+    float3 spec = Result.Specular;
+    // Thin, light-facing edge within the visible surface. No outline shell.
+    float edge = smoothstep(0.58, 0.96, 1.0 - nv) * smoothstep(0.03,0.52,nl);
+    float3 softEdge = edge * (hair ? 0.23 : (alloy ? 0.12 : 0.06)) * float3(0.88,0.91,1.0);
+    float3 diffuse = Diffuse_Lambert(G.DiffuseColor) * d;
+    if (alloy || scale)
+    {
+        // Retain BRDF and environment response on polished surfaces.
+        diffuse = lerp(diffuse, Result.Diffuse, alloy ? 0.67 : 0.30);
+        spec *= alloy ? 0.94 : 0.81;
+    }
+    else if (hair)
+    {
+        float3 h0 = V + L;
+        float nh = saturate(dot(N,h0) * rsqrt(max(dot(h0,h0),0.0001)));
+        float sheen = smoothstep(0.900,0.937,nh) * smoothstep(0.06,0.40,nl);
+        spec = spec*0.34 + sheen * (0.035 + 0.058 * G.DiffuseColor);
+    }
+    else
+    {
+        spec *= face ? 0.07 : (skin ? 0.28 : (eye ? 0.58 : 0.60));
+    }
+    Result.Diffuse = lerp(Result.Diffuse, diffuse, mixK);
+    Result.Specular = lerp(Result.Specular, spec + softEdge * 0.31831, mixK);
+}
