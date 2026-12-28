@@ -136,7 +136,7 @@ FProjectionShadingInfo GetProjectionShadingInfo(uint2 PixelPos)
     // Only back-lit receivers on the new closed sheets and keratin.
     float3 drake = round(saturate(GBufferData.CustomData.rgb) * 255.);
     if (GBufferData.ShadingModelID == SHADINGMODELID_CLOTH && GBufferData.CustomData.a<.001 &&
-        (drake.x==238. || drake.x==239.) && drake.z>0.)
+        (drake.x==238. || drake.x==239. || ((drake.x==245. || drake.x==246.) && drake.y>=90. && drake.y<=160.)) && drake.z>0.)
     {
         // Body scale 1.5. Positive lengths are sheets; negative lengths encode horn chords.
         if (drake.y>=10. && drake.y<=70.) Out.AsterExitCm=(drake.y-10.)*.0075;

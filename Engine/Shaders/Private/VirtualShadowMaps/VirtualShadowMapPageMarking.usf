@@ -385,7 +385,7 @@ void GeneratePageFlagsFromPixels(
 		bIsFirstPersonPixel = IsFirstPerson(GBufferData);
         float3 drake=round(saturate(GBufferData.CustomData.rgb)*255.);
         bAsterExitReceiver = GBufferData.ShadingModelID==SHADINGMODELID_CLOTH && GBufferData.CustomData.a<.001 &&
-            (drake.x==238.||drake.x==239.) && drake.z>0. &&
+            (drake.x==238.||drake.x==239. || ((drake.x==245. || drake.x==246.) && drake.y>=90. && drake.y<=160.)) && drake.z>0. &&
             ((drake.y>=10.&&drake.y<=70.)||(drake.y>=90.&&drake.y<=160.));
 	#endif // SUBSTRATE_GBUFFER_FORMAT==1
 

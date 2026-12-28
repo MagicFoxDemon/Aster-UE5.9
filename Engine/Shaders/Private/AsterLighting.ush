@@ -1,4 +1,4 @@
-// Aster 0.7 | PC deferred, classic GBuffer | UE 5.9.0
+// Aster 0.8 | PC deferred, classic GBuffer | UE 5.9.0
 // Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
 // R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
 // Other shading models and all non-directional lights keep their standard paths.
@@ -99,7 +99,9 @@ bool AsterAcceptsUnion(FGBufferData G)
     float equip=round((id.y-14.)/27.);
     bool drake=(id.x==238.||id.x==239.) &&
         ((id.y>=10.&&id.y<=70.) || (id.y>=90.&&id.y<=160.) || id.y==172. || id.y==191.);
-    return drake || (id.x==226. && equip>=1. && equip<=7. && id.y==14.+27.*equip) ||
+    bool tail=(id.x==244. && (id.y==11.||id.y==22.||id.y==33.||id.y==44.||id.y==55.)) ||
+        ((id.x==245.||id.x==246.) && id.y>=90. && id.y<=160.);
+    return tail || drake || (id.x==226. && equip>=1. && equip<=7. && id.y==14.+27.*equip) ||
            ((id.x==209. || id.x==210.) && id.y>=32. && id.y<=223.) ||
            (id.x==197. && id.y>=32. && id.y<=223.) ||
            (id.x==185. && (id.y==19. || id.y==143.)) ||
@@ -118,6 +120,83 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
     float3 base=Diffuse_Lambert(G.DiffuseColor);
     Result.Transmission=0.;
 
+    if(tag.r==244. || tag.r==245. || tag.r==246.)
+    {
+        // 0.8 | skinned scales, belly plates, keratin, brass and inset ruby.
+        // Scales use the deformed tangent frame supplied by the base pass.
+        bool keratin=tag.r!=244.;
+        bool blade=tag.r==246.;
+        bool plate=!keratin && tag.g==22.;
+        bool shell=!keratin && tag.g==11.;
+        bool ruby=!keratin && tag.g==44.;
+        bool metal=!keratin && tag.g>=33. && !ruby;
+        float occ=keratin?0.:1.-tag.b/255.;
+        float bias=.139+.155*occ;
+        float width=plate?.133:(metal?.178:.108);
+        float lit=min(sun,smoothstep(bias-width,bias+width,nl));
+        float3 ink=Diffuse_Lambert(G.BaseColor);
+        float3 H=L+V;
+        float nh=saturate(dot(N,H)*rsqrt(max(1.e-5,dot(H,H))));
+        float facing=smoothstep(.10,.92,nl);
+        float rim=smoothstep(.48,.95,edge);
+        float3 refl=reflect(-V,N);
+        float3 ggx=max(Result.Specular,0.);
+        float limit=plate?.085:(shell?.254:(ruby?.83:.55));
+        ggx/=1.+max(ggx.r,max(ggx.g,ggx.b))/limit;
+        float3 cold=float3(.399,.213,.297);
+        float3 bright=float3(.849,.713,.693);
+        float3 spec=0.,passLight=0.;
+        BRANCH if(shell)
+        {
+            // Let the scale crown catch a broad glaze then a small broken peak.
+            float polish=saturate((.53-G.Roughness)*4.);
+            float glaze=smoothstep(.884,.962,nh);
+            float hot=smoothstep(.986-.016*polish,.998,nh);
+            spec=ggx*.64+float3(.112,.039,.062)*glaze*(.38+.74*polish);
+            spec+=float3(.202,.126,.104)*hot*(.24+.93*polish);
+            spec+=float3(.13,.041,.067)*rim*saturate(nl);
+            bright=float3(.86,.707,.782);
+            cold=float3(.358,.158,.294);
+        }
+        else if(plate)
+        {
+            cold=float3(.462,.273,.235);
+            bright=float3(.891,.801,.729);
+            spec=.38*ggx+float3(.037,.025,.012)*smoothstep(.835,.968,nh);
+        }
+        else if(keratin)
+        {
+            float back=smoothstep(.055,.89,-nl)*(.35+.65*pow(saturate(dot(-V,L)),3.));
+            passLight=sun*back*(tag.b/255.)*float3(.596,.231,.021)*(.64+.36*rim);
+            spec=.78*ggx+float3(.124,.069,.017)*smoothstep(.85,.974,nh);
+            spec+=float3(.241,.176,.083)*smoothstep(.972,.996,nh)*(blade?1.:.71);
+            spec+=float3(.173,.080,.029)*rim*saturate(nl);
+            bright=float3(.903,.789,.621);
+            cold=float3(.423,.208,.155);
+        }
+        else if(metal)
+        {
+            float z=refl.z+.14*dot(refl.xy,L.xy);
+            float sky=smoothstep(-.15,.23,z);
+            float stripe=1.-smoothstep(.032,.16,abs(z-.27));
+            spec=.93*ggx+float3(.159,.076,.014)*sky+float3(.32,.211,.095)*stripe;
+            spec+=float3(.32,.164,.043)*smoothstep(.954,.991,nh);
+            cold=float3(.251,.144,.126);
+            bright=float3(.598,.438,.296);
+        }
+        else
+        {
+            float core=smoothstep(.13,.89,-refl.z)*(1.-rim);
+            spec=ggx+float3(.30,.014,.029)*core+float3(.51,.388,.31)*smoothstep(.966,.994,nh);
+            spec+=float3(.17,.025,.033)*rim;
+            cold=float3(.41,.13,.24);
+        }
+        float3 tint=lerp(cold,bright*(.748+.252*facing),lit);
+        tint*=lerp(1.xxx,float3(1.065,.869,.807),4.*lit*(1.-lit));
+        Result.Diffuse=ink*tint+passLight;
+        Result.Specular=spec*lit*(1.-.77*occ);
+        return;
+    }
     if(tag.r==238. || tag.r==239.)
     {
         // 0.7 | Opaque membranes and keratin: G encodes the sampling advance,
