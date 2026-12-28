@@ -15,6 +15,9 @@
 #include "ScreenSpaceShadowRayCast.ush"
 #include "Substrate/Substrate.ush"
 #include "LightData.ush"
+#if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED
+#include "AsterLighting.ush"
+#endif
 
 #if USE_LIGHT_FUNCTION_ATLAS
 #include "LightFunctionAtlas/LightFunctionAtlasCommon.usf"
@@ -405,6 +408,12 @@ FLightAccumulator AccumulateDynamicLighting(
 				#endif
 			}
 
+#if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED
+			BRANCH if (!LightData.bRadialLight && GBuffer.ShadingModelID == SHADINGMODELID_CLOTH)
+			{
+				AsterSun(Lighting, GBuffer, N, V, L);
+			}
+#endif
 			Lighting.Specular *= LightData.SpecularScale;
 			Lighting.Diffuse  *= LightData.DiffuseScale;
 			Lighting.Transmission *= LightData.DiffuseScale;
