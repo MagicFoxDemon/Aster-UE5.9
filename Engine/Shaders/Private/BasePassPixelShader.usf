@@ -2413,6 +2413,19 @@ void FPixelShaderInOut_MainPS(
 				GBuffer.GenericAO = GBuffer.GBufferAO;	// Movable sky light path
 			#endif
 
+
+            // Aster 0.9 | ink. Negative custom data leaves the Cloth BRDF and
+            // indirect diffuse unchanged. Only the final MRT carries line width.
+#if MATERIAL_SHADINGMODEL_CLOTH && !SUBSTRATE_ENABLED && !SHADING_PATH_MOBILE
+            if (GBuffer.ShadingModelID == SHADINGMODELID_CLOTH)
+            {
+                float asterInput = GetMaterialCustomData0(PixelMaterialInputs);
+                if(asterInput <= -1.0 && GBuffer.CustomData.r > .65)
+                {
+                    GBuffer.CustomData.a = (160. + round(31. * saturate(-asterInput - 1.))) / 255.;
+                }
+            }
+#endif
 			EncodeGBufferToMRT(Out, GBuffer, QuantizationBias);
 
 			if (GBuffer.ShadingModelID == SHADINGMODELID_UNLIT && (!SUBSTRATE_ENABLED || SUBSTRATE_GBUFFER_FORMAT==0)) // Do not touch what Substrate outputs with Format=1
