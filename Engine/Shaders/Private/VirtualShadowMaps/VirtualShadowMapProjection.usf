@@ -88,6 +88,7 @@ StructuredBuffer< FPhysicalPageMetaData > PhysicalPageMetaData;
 
 struct FProjectionShadingInfo
 {
+    float AsterExitCm;
 	bool bIsValid;
 	bool bIsHair;
 	bool bIsSubsurface;
@@ -100,6 +101,7 @@ struct FProjectionShadingInfo
 FProjectionShadingInfo GetProjectionShadingInfo(uint2 PixelPos)
 {
 	FProjectionShadingInfo Out;
+    Out.AsterExitCm = 0.0f;
 	Out.bDisableBackFaceCulling = false;
 
 #if SUBSTRATE_GBUFFER_FORMAT==1
@@ -130,6 +132,18 @@ FProjectionShadingInfo GetProjectionShadingInfo(uint2 PixelPos)
 	Out.bIsSubsurface = IsSubsurfaceModel(GBufferData.ShadingModelID);
 	Out.bDisableBackFaceCulling = GBufferData.ShadingModelID == SHADINGMODELID_CLEAR_COAT;
 	Out.WorldNormal = GBufferData.WorldNormal;
+#if DIRECTIONAL_LIGHT
+    // Only back-lit receivers on the new closed sheets and keratin.
+    float3 drake = round(saturate(GBufferData.CustomData.rgb) * 255.);
+    if (GBufferData.ShadingModelID == SHADINGMODELID_CLOTH && GBufferData.CustomData.a<.001 &&
+        (drake.x==238. || drake.x==239.) && drake.z>0.)
+    {
+        // Body scale 1.5. Positive lengths are sheets; negative lengths encode horn chords.
+        if (drake.y>=10. && drake.y<=70.) Out.AsterExitCm=(drake.y-10.)*.0075;
+        else if (drake.y>=90. && drake.y<=160.) Out.AsterExitCm=-(drake.y-90.)*.10;
+        Out.bDisableBackFaceCulling = Out.bDisableBackFaceCulling || Out.AsterExitCm!=0.;
+    }
+#endif
 	Out.bIsFirstPerson = IsFirstPerson(GBufferData);
 #endif
 
@@ -384,9 +398,23 @@ FVirtualShadowMapSampleResult ProjectLight(
 	BRANCH
 	if (bInLightRegion && bValidPixel)
 	{
-		const float3 WorldNormal = (bIsHairInput || ShadingInfo.bIsHair) ? L : ShadingInfo.WorldNormal;
+		float3 WorldNormal = (bIsHairInput || ShadingInfo.bIsHair) ? L : ShadingInfo.WorldNormal;
+        bool bAsterExit=false;
+#if DIRECTIONAL_LIGHT
+        // Move only the shadow lookup, along the actual light ray. The VSM
+        // caster, scene depth and normal buffer stay in their original locations.
+        float backFacing = -dot(WorldNormal,L);
+        bAsterExit = !bIsHairInput && ShadingInfo.AsterExitCm!=0. && backFacing>.025;
+        if(bAsterExit)
+        {
+            const float T=ShadingInfo.AsterExitCm;
+            float advance=T>0.?min(T/max(backFacing,.27)+.055,1.42):min(.08-T*1.11,4.8);
+            TranslatedWorldPosition += L*advance;
+            WorldNormal=-WorldNormal;
+        }
+#endif
 
-		if (!ShadingInfo.bIsSubsurface)
+		if (!ShadingInfo.bIsSubsurface && !bAsterExit)
 		{
 			TranslatedWorldPosition += WorldNormal * VirtualShadowMapGetNormalBiasLength(TranslatedWorldPosition);
 		}
@@ -402,8 +430,8 @@ FVirtualShadowMapSampleResult ProjectLight(
 		// Do not run contact shadow when computing the hair shadow mask (i.e. shadow mask applied on hair, has the scene 
 		// depth buffer contains fully opaque depth, which create false positive intersection resulting in wrong self shadowing)
 		// PCSS uses a simple depth bias and doesn't cast screen rays
-		float SMRTRayOffset = ScreenRayLengthWorld;
-		if (!bPCSSEnabled && !bIsHairInput && !ShadingInfo.bIsSubsurface)
+		float SMRTRayOffset = bAsterExit ? 0.0 : ScreenRayLengthWorld;
+		if (!bPCSSEnabled && !bIsHairInput && !ShadingInfo.bIsSubsurface && !bAsterExit)
 		{
 			if (ScreenRayLengthWorld > 0.0f)
 			{
