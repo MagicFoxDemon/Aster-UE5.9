@@ -8,6 +8,8 @@ Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装�
 
 ## Aster 0.12 · 海岸余晖
 
+**当前默认版本**　角色与场景统一使用 0.12 后期，沿用 0.11.1 的实际环境受光、合并阴影及彩色描边。[40 组实机画面索引](Aster/PostReview.md) · [项目检出与运行](Aster/README.md)
+
 [运行与操作](Aster/Aster12/README.md) · [后期参数与测量](Aster/Aster12/Docs/PostSpec.md) · [20 秒同步实拍](Aster/Aster12/Review/Laseta-Afterlight12.mp4) · [40 组对照](Aster/Aster12/Review/index.html)
 
 | 0.11.1 · 落日近景 | 0.12 · 落日近景 |
