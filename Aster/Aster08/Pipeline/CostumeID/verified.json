@@ -1,0 +1,102 @@
+{
+  "chart_count": 133,
+  "triangle_count": 124856,
+  "objects": {
+    "LS_Lining": {
+      "texture": "LS_Lining",
+      "triangle_count": 3200,
+      "by_id": {
+        "4": 3200
+      }
+    },
+    "LL_Palm.R": {
+      "texture": "LL_Gauntlet_Boot",
+      "triangle_count": 2274,
+      "by_id": {
+        "3": 2274
+      }
+    },
+    "LL_Palm.L": {
+      "texture": "LL_Gauntlet_Boot",
+      "triangle_count": 2274,
+      "by_id": {
+        "3": 2274
+      }
+    },
+    "LL_Gaunt.R": {
+      "texture": "LL_Gauntlet_Boot",
+      "triangle_count": 8526,
+      "by_id": {
+        "1": 3840,
+        "3": 2638,
+        "2": 2048
+      }
+    },
+    "LL_Gaunt.L": {
+      "texture": "LL_Gauntlet_Boot",
+      "triangle_count": 8526,
+      "by_id": {
+        "1": 3840,
+        "3": 2638,
+        "2": 2048
+      }
+    },
+    "LL_Boot.R": {
+      "texture": "LL_Gauntlet_Boot",
+      "triangle_count": 19338,
+      "by_id": {
+        "3": 11754,
+        "7": 1720,
+        "2": 4240,
+        "1": 1624
+      }
+    },
+    "LL_Boot.L": {
+      "texture": "LL_Gauntlet_Boot",
+      "triangle_count": 19338,
+      "by_id": {
+        "3": 11754,
+        "7": 1720,
+        "2": 4240,
+        "1": 1624
+      }
+    },
+    "LA_Trim": {
+      "texture": "LA_Trim",
+      "triangle_count": 7556,
+      "by_id": {
+        "2": 1616,
+        "5": 960,
+        "3": 4548,
+        "6": 192,
+        "7": 240
+      }
+    },
+    "LA_Pleats": {
+      "texture": "LA_Pleats",
+      "triangle_count": 24248,
+      "by_id": {
+        "4": 13056,
+        "3": 5848,
+        "2": 1504,
+        "1": 3840
+      }
+    },
+    "LA_Pauldron": {
+      "texture": "LA_Pauldron",
+      "triangle_count": 11848,
+      "by_id": {
+        "1": 7904,
+        "2": 3944
+      }
+    },
+    "LA_Breastplate": {
+      "texture": "LA_Breastplate",
+      "triangle_count": 17728,
+      "by_id": {
+        "1": 16320,
+        "2": 1408
+      }
+    }
+  }
+}

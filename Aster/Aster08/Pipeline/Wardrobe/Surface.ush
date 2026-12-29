@@ -1,0 +1,128 @@
+// Atlas UV0. Original linework remains the source of seams and heraldry.
+// Micro = two relief slopes, signed texture noise, and weave visibility.
+float i=round(Surface);
+float3 albedo=Paint.rgb;
+float lum=sqrt(max(.0001,dot(albedo,float3(.27,.56,.17))));
+float detail=Mode==3.?0.:saturate(Detail);
+float grain=Micro.b*detail;
+float2 fp=fwidth(UV0);
+float width=max(fp.x,fp.y);
+float3 color=albedo;
+float rough=.51;
+float localR=0.;
+float edgeLight=1.-saturate(dot(CameraRay,NormalWS));
+float collar=(Atlas<.5 && UV0.y>.423 && UV0.y<.754)?1.:0.;
+BRANCH if(i==1. || i==2. || i==6.)
+{
+    // Restrict old blazing whites. Keep local stamped shapes and dark inking.
+    bool silver=i==2.;
+    bool gold=i==6.;
+    float grade=smoothstep(.129,.907,lum);
+    float contour=smoothstep(.138,.269,lum);
+    float3 low=float3(.077,.079,.151);
+    float3 high=float3(.594,.641,.761);
+    float3 steel=lerp(low,high,grade)*lerp(.575,1.,contour);
+    steel=lerp(steel,albedo,.435);
+    steel*=silver?1.12:1.;
+    float glint=smoothstep(.848,.967,lum);
+    float scratches=grain*(1.-collar*.67);
+    color=(gold?lerp(float3(.29,.081,.021),float3(.97,.59,.12),grade):steel);
+    color*=1.+.097*scratches+.085*glint;
+    // Two hairline inlays border the existing silver collars and belt clasp.
+    if(Atlas==0. && i==1.)
+    {
+        float y=UV0.y;
+        float dist=min(abs(y-.054),abs(y-.369));
+        dist=min(dist,abs(y-.6445));
+        float pin=(1.-smoothstep(.00043,.00115+.32*fp.y,dist))*(1.-smoothstep(.0018,.0042,fp.y));
+        color=lerp(color,float3(.955,.646,.32),.54*detail*pin);
+    }
+    rough=lerp((silver?.282:.39),(silver?.174:.234),grade)+.055*collar;
+    rough+=.064*scratches+.092*Cover;
+    localR=AlloyRough;
+}
+else if(i==3. || i==7.)
+{
+    // Walnut hide, aubergine in the pores, naturally lighter saddle seams.
+    float caramel=smoothstep(.116,.54,lum);
+    float3 grainTint=lerp(float3(.041,.012,.023),float3(.267,.104,.068),caramel);
+    float thread=smoothstep(.46,.696,lum);
+    color=lerp(albedo,grainTint,.36);
+    color=lerp(color,lerp(albedo,float3(.819,.485,.205),.41),thread);
+    color*=1.+grain*.201;
+    rough=.548-.14*caramel+.14*thread+.103*grain+.055*Cover;
+    if(i==7.){color=lerp(albedo,float3(.03,.012,.019),.41);rough=.712+grain*.086;}
+    localR=HideRough;
+}
+else if(i==4.)
+{
+    // Slight lavender fold ink, warm broad planes; do not re-use the old
+    // painted plate shadow as a second light mask.
+    float fold=smoothstep(.31,.92,lum);
+    float3 ivory=lerp(float3(.172,.088,.119),float3(.948,.837,.733),fold);
+    float green=smoothstep(.012,.090,albedo.g-albedo.r);
+    color=lerp(lerp(ivory,albedo,.68),albedo*float3(.84,.953,.88),green);
+    float weave=Micro.a*detail;
+    color*=1.+grain*.110;
+    rough=.774+.059*grain;
+    if(Atlas==3.)
+    {
+        // The outer skirt has sixteen panels. Gold couching, broken green
+        // lozenges and an ivory thread follow the existing green hem.
+        float2 skirt=(UV0*4096.-10.)/float2(4076.,1134.);
+        float y=skirt.y;
+        float fx=min(.20,fp.x*48.);
+        float fy=min(.02,fp.y*3.62);
+        float periodic=skirt.x*48.;
+        float d=abs(frac(periodic)-.5);
+        float trace=min(abs(y-.856),abs(y-.966));
+        float edging=1.-smoothstep(.0013,.0025+fy*.5,trace);
+        float dash=1.-smoothstep(.30,.38+fx,abs(frac(periodic*4.)-.5));
+        float fine=(1.-smoothstep(.0013,.0022+fy*.5,abs(y-.975)))*dash;
+        float rhombus=abs(d*1.93+abs(y-.913)*20.-.63);
+        float knot=1.-smoothstep(.062,.108+fx*.9,rhombus);
+        float bead=(1.-smoothstep(.0027,.006+fy*.5,abs(y-.913)))*(1.-smoothstep(.047,.11+fx,d));
+        float fade=(1.-smoothstep(.004,.014,fy))*detail;
+        color=lerp(color,float3(.56,.32,.092),edging*.85*fade);
+        color=lerp(color,float3(.32,.196,.09),fine*fade*.72);
+        color=lerp(color,float3(.98,.871,.55),saturate(knot*.67+bead)*fade);
+        rough-=.178*fade*(edging+knot);
+    }
+    localR=FabricRough;
+}
+else if(i==5.)
+{
+    // Ellipsoid UV with q.x = .25 at its front; move the secondary caustic
+    // in the opposite direction to its reflected catch light.
+    float2 q=(UV0*1024.-float2(4.,306.))/float2(358.,344.);
+    float y=(q.y-.5)*2.;
+    float x=sin(6.2831853*(q.x-.25))*sqrt(saturate(1.-y*y));
+    float2 P=float2(x,y);
+    float3 v=normalize(CameraRay);
+    float3 l=normalize(SunDir+.00001);
+    float2 view=float2(v.y,v.z);
+    float2 key=float2(l.y,l.z);
+    float2 U=P+.18*view-.085*key;
+    float r=length(U);
+    float a=atan2(U.y,U.x+1e-5);
+    float edgeDist=saturate(1.-abs(dot(v,NormalWS)));
+    float cut=cos(10.*a+2.4*r+.94*v.y);
+    float facet=smoothstep(-.13,.13,cut)*smoothstep(.19,.75,r);
+    float fire=exp2(-5.2*dot(U+float2(.04,.42),U+float2(.04,.42)));
+    float arc=1.-smoothstep(.025,.066,abs(r-.747-.047*cut));
+    float core=exp2(-9.5*dot(U,U));
+    color=lerp(float3(.132,.012,.003),float3(.847,.188,.008),smoothstep(-.4,.63,-U.y+.31*U.x));
+    color+=detail*float3(.158,.044,.003)*facet+float3(.318,.072,.004)*core;
+    color=lerp(color,float3(1.0,.58,.071),saturate(.80*fire+.28*detail*arc*smoothstep(.05,.7,-U.y)));
+    color*=lerp(1.,.19,smoothstep(.165,.74,edgeDist));
+    color*=lerp(1.,float3(.52,.28,.49),smoothstep(.64,.974,length(P)));
+    float innerArc=1.-smoothstep(.007,.024,abs(r-.814));
+    color+=detail*float3(.39,.14,.011)*innerArc*smoothstep(.23,.87,-U.y);
+    float2 g=(P-(float2(.27,.331)+.136*key+.123*view))/float2(.117,.147);
+    float2 g2=(P-(float2(.032,.513)+.136*key+.123*view))/float2(.039,.044);
+    float flash=1.-smoothstep(.42,1.2,dot(g,g));
+    flash+=.83*(1.-smoothstep(.15,1.17,dot(g2,g2)));
+    color=lerp(color,float3(1.,.978,.81),saturate(flash)*detail);
+    rough=.225+.018*facet+GemRough;
+}
+return float4(clamp(color,.001,.999),clamp(rough+localR,.135,.91));
