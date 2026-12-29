@@ -1,0 +1,75 @@
+From 4bcba58e56bd9f3a99f4edd0171d4bb8f05c6adc Mon Sep 17 00:00:00 2001
+From: Aster Local <aster@localhost>
+Date: Mon, 28 Dec 2026 23:17:49 +0900
+Subject: [PATCH] Light Aster 0.5 skin with live normals and merged directional
+ shadows
+
+---
+ Engine/Shaders/Private/AsterLighting.ush | 43 ++++++++++++++++++++++--
+ 1 file changed, 41 insertions(+), 2 deletions(-)
+
+diff --git a/Engine/Shaders/Private/AsterLighting.ush b/Engine/Shaders/Private/AsterLighting.ush
+index e4e785164..777f4442e 100644
+--- a/Engine/Shaders/Private/AsterLighting.ush
++++ b/Engine/Shaders/Private/AsterLighting.ush
+@@ -1,4 +1,4 @@
+-// Aster 0.4.1 | PC deferred, classic GBuffer | UE 5.9.0
++// Aster 0.5 | PC deferred, classic GBuffer | UE 5.9.0
+ // Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
+ // R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
+ // Other shading models and all non-directional lights keep their standard paths.
+@@ -96,7 +96,8 @@ bool AsterAcceptsUnion(FGBufferData G)
+     if (G.ShadingModelID != SHADINGMODELID_CLOTH || G.CustomData.a > .001) return false;
+     float2 id=round(saturate(G.CustomData.rg)*255.);
+     float part=round((id.g-19.)/31.);
+-    return (id.x==197. && id.y>=32. && id.y<=223.) ||
++    return (id.x==209. && id.y>=32. && id.y<=223.) ||
++           (id.x==197. && id.y>=32. && id.y<=223.) ||
+            (id.x==185. && (id.y==19. || id.y==143.)) ||
+            (id.x==173. && part>=0. && part<=6. && id.y==19.+31.*part);
+ }
+@@ -113,6 +114,44 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+     float3 base=Diffuse_Lambert(G.DiffuseColor);
+     Result.Transmission=0.;
+ 
++    if(tag.r==209.)
++    {
++        // Skin05 | A skinned normal, not an atlas, drives the sun terminator.
++        // G: 12 bias settings x 16 widths. B: sheen amount. No baked visibility.
++        float biasCode=floor((tag.g-32.)/16.);
++        float bias=.02*biasCode;
++        float width=.055+.010*(tag.g-32.-16.*biasCode);
++        float shape=smoothstep(bias-width,bias+width,nl);
++        float light=min(shape,sun);
++        float sheen=tag.b/255.;
++        float blendBody=saturate(biasCode*.20);
++        float transition=4.*light*(1.-light);
++        float3 pale=float3(.755,.688,.653);
++        float3 rose=float3(.327,.099,.194);
++        // Match the unmasked neck of Petal at the seam. Shift the full shadow
++        // slightly toward rosewood and retain a shallow graduation in the light.
++        rose=lerp(rose,float3(.336,.116,.161),blendBody);
++        float lift=smoothstep(.17,.96,nl);
++        pale*=lerp(1.xxx,lerp(float3(.841,.626,.638),float3(1.056,1.014,.996),lift),blendBody);
++        // Peach near silhouettes and a low-contrast, live half tone in the light.
++        float3 wash=lerp(rose,pale,light);
++        float contour=smoothstep(.42,.96,edge)*blendBody;
++        wash*=lerp(1.xxx,float3(1.018,.787,.806),contour);
++        float3 edgeColor=lerp(float3(1.105,.695,.705),float3(1.241,.757,.670),blendBody);
++        wash*=lerp(1.xxx,edgeColor,transition);
++        wash+=float3(.17,.075,.045)*smoothstep(.63,.98,edge)*saturate(nl)*light;
++        Result.Diffuse=base*wash;
++        float3 sumLV=V+L;
++        float nh=saturate(dot(N,sumLV)*rsqrt(max(dot(sumLV,sumLV),.0001)));
++        float velvet=exp2(25.*(nh-1.));
++        float gloss=smoothstep(.968,.996,nh);
++        float bead=smoothstep(.9952,.9997,nh);
++        float peach=smoothstep(.57,.99,edge)*smoothstep(.07,.43,nl);
++        float3 porcelain=float3(1.,.865,.795)*(.058*velvet+.079*gloss+.242*bead);
++        float3 scatter=float3(.198,.084,.052)*peach;
++        Result.Specular=(Result.Specular*.032+(porcelain+scatter)*sheen)*light;
++        return;
++    }
+     if(tag.r==197.)
+     {
+         // Silk encodes the previous secondary shade in [0,.26]. Collapse it so
