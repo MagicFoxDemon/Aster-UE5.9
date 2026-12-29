@@ -1,0 +1,129 @@
+{
+  "files": {
+    "Petal": "7e2f0549b08c69b2b44b6d113cf19d2da5b9e6b8aefc4153a52b3a3ad755b8ad",
+    "Veil": "c93c3bb1e939b148347ca1c451212a0b36b9c1562032b928b2dc5b8066ca570c",
+    "Solid": "dc946f6b0c40d245603028b7ee52bd7002e36c1cdfc7f099924d4c82423b3741",
+    "Day": "6878b6b80d2fc9a66fd771735620f9b4992c32e254692f59e9362e9831a4b095",
+    "Backlit": "c362e32ca48f56e7029b7c2d767c7351bc043e5a9b18768b7120187b98c317af",
+    "Traces": "9b93b785640e2a7356f4df54e44a7046e5010804c674a46e20ece5efd35c64af",
+    "West": "c82d6c8ecfdb089f0ed28818242abc15b0a016b436e6d1b6c578a3da874057a2",
+    "Wind": "f6c2723241db4f413f354034ccffd8c71610d19a97ce46da45ab77e6d991a67e",
+    "Profile": "7de566c8f8723fdb186d6710dc2717cd716978e730ec4dbd31292bb800560a04",
+    "Crown": "fcc1664ceb01af0597f6d204b111a5aedefda726c92f5eb4eec4fd5cee40ea88",
+    "Zenith": "d0de84cefc0e2fc0e58fa5055a960d0f837b159259b3f10dab09368472f3b955",
+    "Cool": "9778b370b72ee7da1705b71b0745b26924ca1c9747f121fa429dd9ee73d114de",
+    "Side": "2fed82c9f9ae3740d205e1ff7a20e04450c1cd0fd5d54af8b4816402b223b5c8",
+    "Coral": "8e3974a270e9a1fcdd14b410e869b98787f2e791e5adadd8af76eb74a6bded80",
+    "Smile": "8a107512da0f5c80627fc2aa810d9caf7a8b452eab9f87a481b540220ad547a2",
+    "Night": "bb5f41771fc90642656ad555042d625eb47c92295d93560e5118e975823a8ed5",
+    "Ribbon": "391ff0f1f2bb04a72fb084c3ba2d987137f6e49faa759526ab97b1008ccc1991",
+    "Shadow": "d78013925d2c2e81358270845acbeaa60f4006cff83e76abe7ca8ed5d07e3b76",
+    "Eyes": "0e5f5fe229b750294d0dd3a25e4d9a8550415e605cfd6782b5eff6cb7200f64c",
+    "OldPetal": "86e52ff85134827268b9feeb417f9fb248da76e30ff109db0dd1191a3ddf253a",
+    "OldVeil": "acde3f8984b9d3a05241fb7ac53b2f4b8dad29eba37d98897f9a215bae6a4ec1",
+    "OldDay": "ecdae5bece2aabddf3da2cc0589c5cd893ffcb497d98a5f93eb476034b0116c2",
+    "OldCrown": "b9f6f64b1b421cab47374dddc331cec1f0359adf2a3171b70e16aee3319f33b3",
+    "OldSide": "dfa0183097eafbdae273d2f90db77b6f8f22b16e3418042f7b18fa1c8c7ae838",
+    "OldBacklit": "223b54e88668cb9d3bee20feca7a070431c88e95ccea8e2c413893482442a8b1",
+    "OldZenith": "cdd29135408a05c7676b3a22f995d35918382846f4a6cd3237029b9f657d8a6d",
+    "OldWest": "0ebc3c2b85f1dd7b9184d883a2f3a5e337458fa4c0decf48381f806936a9f7fa",
+    "OldRibbon": "8bf6fe48075b32a35b2345d1920b3fb70a1ca3a38bb820d28b7bb451bcf84753",
+    "DryWest": "e95996cd1e832548805388c6a03c81073bc3d6326419d7f4c7b0d2eb22bf93b2",
+    "DryTraces": "3f58f602cc12a7b62ef3ef2a74c1a2b254c982b5d615dc7b27d0b9cc4233974e",
+    "DryEyes": "fa6fa4a5989260c638a00466ca3305f09902d33c93e1b4ec8a3fc7d9f751a8f7",
+    "DryProfile": "b96a352eafbf6b58a4a4335fe8e07d4ba8b6da999c59ebec603300b99211bb30",
+    "DryCrown": "bebbcbc20198c9240b7be4e70fbe75c416eb457f1871f50cfc50f31cddfaa688",
+    "Flat": "3dfe612401b2b3318fb4b2fe53d0a0f55eb4a3d627acbaef4234969e7cc559b2",
+    "FlatDay": "5420680e8a48034d6386d8af37593b37d827390100814112720c2e2590eba281",
+    "Blink": "f0e12b0b7d4fb13931bac692f8e62b35e8df8f5fac4ceb28e44705feb677ae50",
+    "DryBlink": "f97208c0e3d16d2278d700cc7f456dd01b5cc50147d61e3cdbf2f1ad8a2f19c7",
+    "OldShadow": "e777ed5219794d33e2ea1471e28b6666757e6a45b184658ac3ca9bd53c843822",
+    "Half": "74ffbb5b98a5bf36cd8136d65266817a1e79f4fb3ed23ffaf45fcbafa93f3eed",
+    "SweepL": "4916fd4feabae97a5cdc609d62508fb7044c44e6607ea7d63fc8c916d9c081e9",
+    "SweepR": "340dfed6592e471fcc5c282ced2f45042c936dc87cdb354fd63824c54ef35c1f",
+    "DryDay": "6547cdb4d2d97bba5bb67958197f218d4f923d9723290818b7cff355a4d2e3f9",
+    "DryShadow": "6424b4238938afc972bbe7f45e196daa54072c295bba429976f402ac39200838",
+    "Close": "cffe310214f573b0704c5dfc31c1abad41576e9d401e33f78a1defda04ac6789",
+    "DryClose": "2de6fecb63d8f248e8b5e614c90f34faede06819f301bc0e8059644166c70e01"
+  },
+  "diffs": {
+    "Petal-OldPetal": {
+      "n24": 147173,
+      "n24outside": 10963,
+      "peak": 162,
+      "middle": 136210
+    },
+    "Day-OldDay": {
+      "n24": 292521,
+      "n24outside": 74138,
+      "peak": 165,
+      "middle": 218383
+    },
+    "Crown-OldCrown": {
+      "n24": 121018,
+      "n24outside": 18956,
+      "peak": 130,
+      "middle": 102062
+    },
+    "Petal-Flat": {
+      "n24": 15555,
+      "n24outside": 103,
+      "peak": 89,
+      "middle": 15452
+    },
+    "Day-FlatDay": {
+      "n24": 27776,
+      "n24outside": 22961,
+      "peak": 102,
+      "middle": 4815
+    },
+    "Veil-Solid": {
+      "n24": 4932,
+      "n24outside": 53,
+      "peak": 103,
+      "middle": 4879
+    },
+    "Traces-DryTraces": {
+      "n24": 4915,
+      "n24outside": 51,
+      "peak": 104,
+      "middle": 4864
+    },
+    "Close-DryClose": {
+      "n24": 7914,
+      "n24outside": 28,
+      "peak": 119,
+      "middle": 7886
+    },
+    "Day-DryDay": {
+      "n24": 1341,
+      "n24outside": 230,
+      "peak": 76,
+      "middle": 1111
+    },
+    "Shadow-DryShadow": {
+      "n24": 5142,
+      "n24outside": 32,
+      "peak": 130,
+      "middle": 5110
+    },
+    "Profile-DryProfile": {
+      "n24": 93,
+      "n24outside": 44,
+      "peak": 68,
+      "middle": 49
+    },
+    "Crown-DryCrown": {
+      "n24": 71,
+      "n24outside": 36,
+      "peak": 53,
+      "middle": 35
+    },
+    "Blink-DryBlink": {
+      "n24": 845,
+      "n24outside": 57,
+      "peak": 53,
+      "middle": 788
+    }
+  }
+}

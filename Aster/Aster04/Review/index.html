@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拉塞塔 · 发间光影 | Aster 0.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf7f4;color:#312335;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}main{width:min(94%,1300px,155vh);margin:auto;padding:17px 0 32px}header,nav,.bar,.row,footer,.meta,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.bar,footer,.row{justify-content:space-between}
+header{padding:4px 0 14px;border-bottom:1px solid #dfd5d4}header strong{font:bold 17px Arial;letter-spacing:.22em}small,.meta,footer{font:12px/1.6 Consolas,monospace;color:#745e6c}header strong:before{content:"✦";color:#c25f70;font-size:22px;margin-right:9px}h1{margin:0;font:700 clamp(22px,2.3vw,34px)/1.35 "Noto Serif SC",serif;letter-spacing:.04em}h1 em{font-style:normal;color:#b15267}.row{margin:15px 0}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{background:none;border:0;padding:6px 13px;border-radius:6px;font-size:14px}button:hover,a:hover{color:#bb3d65;background:#f8e6e6}button.on{background:#432d42;color:white}button:focus-visible,a:focus-visible{outline:3px solid #cb7b8f}
+a{font-size:13px;padding:5px 9px;border:1px solid #d7c6c8;border-radius:7px}nav{gap:3px}
+figure{margin:0;position:relative;background:#f5e4e4;aspect-ratio:16/9;isolation:isolate;overflow:hidden;border-radius:12px;--split:41%}figure img,video{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:contain}figure img{pointer-events:none;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}#line{position:absolute;left:var(--split);width:2px;height:100%;background:white;box-shadow:0 0 4px #0003;pointer-events:none}#line:before{content:"↔";font-size:20px;position:absolute;top:71%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 15px #0003;display:grid;place-items:center}
+#drag{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.label{position:absolute;top:13px;font-size:13px;background:#251827bd;color:white;padding:5px 11px;border-radius:5px;pointer-events:none}
+#lhs{left:15px}#rhs{right:15px}figure:not(.dual) .op,body:not(.film) video,.film .review,.film #strip,.film .tools button,.film .tools a#full,[hidden]{display:none!important}figure:focus-within{outline:2px solid #e8a3b4}
+.bar{padding:11px 0 15px}.bar b{display:inline-block;font-size:17px;margin-right:9px}#caption{font-size:13px;color:#695061}.tools button{border:1px solid #d7c6c8;font-size:13px;padding:5px 9px}#strip{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}#strip button{position:relative;border:2px solid transparent;padding:2px;overflow:hidden;text-align:left;border-radius:8px}#strip .on{border-color:#c0526b;color:#8b3552;background:#fff}#strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}#strip span{font-size:13px;padding:6px 4px 4px;display:block}
+footer{border-top:1px solid #dfd5d4;margin-top:15px;padding-top:14px;font:13px/1.7 "Microsoft YaHei",sans-serif}
+@media(max-width:750px){main{width:95%;padding-top:10px}.meta{font-size:10px}header strong{font-size:13px}nav button{padding:6px 8px;font-size:13px}#strip{grid-template-columns:repeat(3,1fr);gap:4px}.label{font-size:10px;top:6px;padding:3px 6px}#lhs{left:6px}#rhs{right:6px}#line:before{width:30px;height:30px}.tools,.bar{gap:6px}.row{margin:10px 0}}
+figure img{transform-origin:50% 43%}figure.enlarge img{transform:scale(1.92)}#old{clip-path:none}#clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}main{width:min(94%,1370px,136vh)}#strip{grid-template-columns:repeat(auto-fit,minmax(min(15%,154px),1fr))}#strip button{max-width:240px}button:disabled{opacity:.45}body.film figure{background:#251827}
+@media(max-width:810px){#strip{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main><header><strong>ASTER <small>0.4</small></strong><div class="meta">UE 5.9.0　/　DX12 · SM6　/　LUMEN</div></header>
+<div class="row"><h1>拉塞塔 <em>·</em> 发间光影</h1><nav id="tabs"></nav></div>
+<figure id="scene"><div class="review"><img id="photo" alt="当前机位"><div class="op" id="clip"><img id="old" alt="同机位对照"></div><div class="op" id="line"></div><span class="label op" id="lhs"></span><span class="label op" id="rhs">Aster 0.4</span><input type="range" min="0" max="100" value="41" aria-label="左右拖动分界线" class="op" id="drag"></div><video controls playsinline preload="metadata" poster="Images/Petal.png" src="Laseta-Hair04.mp4"></video></figure>
+<div class="bar"><div><b id="title"></b><span id="caption"></span></div><div class="tools"><button id="zoom">局部放大</button><button id="toggle"></button><a id="full" target="_blank" rel="noopener">打开原图 ↗</a><a href="Laseta-Hair04.mp4" target="_blank">12 秒实机 ↗</a></div></div>
+<div id="strip"></div><footer><span>方向键切换机位 · 选择对比后可拖动分界线。全部画面来自 UE。静帧 2560 × 1440，视频 1080p / 30 fps。</span><div><a href="Images/">45 张原图 ↗</a>　<a href="../Docs/FaceSpec.html">面部规范 ↗</a>　<a href="../README.md">项目说明 ↗</a></div></footer></main>
+<script>
+const $=id=>document.getElementById(id),data={
+'发型':[
+ ['Petal','晨风','发顶的弧形高光随分束打断。','OldPetal'],
+ ['Day','正面','观察发顶到脸侧的颜色过渡。','OldDay'],
+ ['Wind','右转','从偏转 33° 的机位看发梢的亮边。'],
+ ['West','左转','另一侧的脸颊、鬓发与双辫。','OldWest'],
+ ['Profile','侧面','检查前发边缘与远侧眼。'],
+ ['Ribbon','编发','侧后方的辫子和鬓角。','OldRibbon'],
+ ['Crown','后脑','俯视后发和发绳。','OldCrown'],
+ ['Smile','闭眼笑','在表情变化时检查眼神光。']],
+'透眉眼':[
+ ['Veil','右侧俯视','43° 侧转，15° 俯拍。观察被发尖挡住的眉毛和上眼线。','Solid','关闭透显'],
+ ['Traces','左侧俯视','反向观察。发片始终写入场景深度。','DryTraces','关闭透显'],
+ ['Close','近看发尖','观察发根到发尖的渐变，点击放大后拖动对照。','DryClose','关闭透显'],
+ ['Shadow','俯视','高机位查看发尖和眉眼交界。','DryShadow','关闭透显'],
+ ['Blink','完全闭眼','闭眼时只保留眉毛和睫毛线条。','DryBlink','关闭透显'],
+ ['Half','眨眼途中','Blink 权重 0.48。'],
+ ['Eyes','平视特写','平视时眉眼自然露出，变化范围较小。','DryEyes','关闭透显'],
+ ['West','偏侧','偏轴时强度渐弱。','DryWest','关闭透显'],
+ ['Profile','侧面遮挡','大角度侧面淡出，检查远侧眉眼。','DryProfile','关闭透显'],
+ ['Crown','后脑遮挡','转到背面，检查后发。','DryCrown','关闭透显'],
+ ['Day','正面','对照眉尾和刘海边缘。','DryDay','关闭透显']],
+'光照':[
+ ['Backlit','黄昏逆光','低角度暖光。','OldBacklit'],
+ ['Zenith','顶光','高光带随太阳高度上移。','OldZenith'],
+ ['Side','强侧光','检查明暗分界与侧发。','OldSide'],
+ ['Cool','冷色主光','低机位看冷光下的底色。'],
+ ['Night','晚霞','低角度的轮廓光。'],
+ ['Coral','珊瑚色','暖光下的发梢与面颊。'],
+ ['SweepL','左侧主光','点击拖动对比，固定相机，只变更主光方位。','SweepR','另一侧主光','当前主光'],
+ ['SweepR','右侧主光','同一机位，比较受光侧的变化。']],
+'高光':[
+ ['Petal','斜侧','只切换新增的发丝反光，保留底图和边缘光。','Flat','关闭发丝高光'],
+ ['Day','正面','注意发束里的弧形亮带和细碎的次级亮点。','FlatDay','关闭发丝高光']],
+'版本对照':[
+ ['Petal','晨光','','OldPetal'],['Day','正面','','OldDay'],['Veil','俯视','','OldVeil'],['West','偏转','','OldWest'],['Side','侧光','','OldSide'],['Zenith','顶光','','OldZenith'],['Backlit','逆光','','OldBacklit'],['Shadow','刘海','','OldShadow'],['Ribbon','侧后','','OldRibbon'],['Crown','后脑','','OldCrown']],
+'动态预览':[]};
+let group=0,shot=0;
+function url(k){return 'Images/'+k+'.png'}
+function pos(n){$('scene').style.setProperty('--split',n+'%');$('drag').value=n;$('lhs').style.visibility=n<17?'hidden':'visible';$('rhs').style.visibility=n>85?'hidden':'visible'}
+function toggle(v){$('scene').classList.toggle('dual',v);$('toggle').textContent=v?'单张查看':'拖动对比';pos(43)}
+function zoom(y){$('scene').classList.toggle('enlarge',y);$('zoom').textContent=y?'恢复全图':'局部放大'}
+$('zoom').onclick=()=>zoom(!$('scene').classList.contains('enlarge'));
+function show(s){
+ const items=Object.values(data)[group],v=items[s],movie=!v;shot=s;
+ document.body.classList.toggle('film',movie);$('scene').classList.remove('dual');
+ if(movie){$('title').textContent='动态预览';$('caption').textContent='0–4 秒 环绕与眨眼　/　4–8 秒 固定机位扫光　/　8–12 秒 从背面转向夕阳';return}
+ const [n,t,c,b,l]=v;
+ $('title').textContent=t;$('caption').textContent=c;$('photo').src=url(n);$('full').href=url(n);
+ $('toggle').hidden=!b;if(b){$('old').src=url(b);$('lhs').textContent=l||'Aster 0.3';$('rhs').textContent=v[5]||'Aster 0.4';toggle(group===4||group===3||group===1)}
+ Array.from($('strip').children).forEach((el,i)=>{el.classList.toggle('on',i===s);el.setAttribute('aria-pressed',String(i===s))})
+}
+function go(g){
+ group=g;zoom(false);document.querySelector('video').pause();Array.from($('tabs').children).forEach((el,i)=>{el.classList.toggle('on',i===g);el.setAttribute('aria-pressed',String(i===g))});
+ $('strip').replaceChildren();
+ Object.values(data)[group].forEach(([n,t],s)=>{let el=document.createElement('button');el.innerHTML='<img alt="" src="'+url(n)+'"><span>'+t+'</span>';el.onclick=()=>show(s);$('strip').append(el)});show(0)
+}
+$('toggle').onclick=()=>toggle(!$('scene').classList.contains('dual'));
+$('drag').oninput=e=>pos(+e.target.value);
+Object.keys(data).forEach((t,i)=>{let el=document.createElement('button');el.textContent=t;el.onclick=()=>go(i);$('tabs').append(el)});
+addEventListener('keydown',e=>{let n=Object.values(data)[group].length;if(!n||e.target.tagName==='INPUT')return;if(['ArrowRight','ArrowLeft'].includes(e.key))show((shot+n+(e.key==='ArrowRight'?1:-1))%n)});
+function readLink(){
+  const key=location.hash.slice(1),route={ink:1,light:2,gloss:3,compare:4,movie:5};
+  go(route[key]||0);if(key==='ink'){zoom(true);pos(36)}
+}
+addEventListener('hashchange',readLink);
+readLink();
+</script></body></html>
