@@ -1,0 +1,228 @@
+{
+  "tail": {
+    "LD_Scales": {
+      "maps": [
+        "ScaleField",
+        "LD_Scales",
+        "ScalesAO"
+      ],
+      "parent": "M_LacquerScale",
+      "inst": "MI_LacquerScale",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "verifiedInputs": [
+        "BASE_COLOR",
+        "ROUGHNESS",
+        "METALLIC",
+        "SPECULAR",
+        "AMBIENT_OCCLUSION",
+        "EMISSIVE_COLOR",
+        "SUBSURFACE_COLOR",
+        "NORMAL"
+      ]
+    },
+    "LD_Ridge": {
+      "maps": [
+        "LD_Ridge",
+        "RidgeField"
+      ],
+      "parent": "M_HoneyRidge",
+      "inst": "MI_HoneyRidge",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "verifiedInputs": [
+        "BASE_COLOR",
+        "ROUGHNESS",
+        "METALLIC",
+        "SPECULAR",
+        "AMBIENT_OCCLUSION",
+        "EMISSIVE_COLOR",
+        "SUBSURFACE_COLOR"
+      ]
+    },
+    "LD_Gold": {
+      "maps": [
+        "LD_Gold",
+        "GoldField"
+      ],
+      "parent": "M_GildedBlade",
+      "inst": "MI_GildedBlade",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "verifiedInputs": [
+        "BASE_COLOR",
+        "ROUGHNESS",
+        "METALLIC",
+        "SPECULAR",
+        "AMBIENT_OCCLUSION",
+        "EMISSIVE_COLOR",
+        "SUBSURFACE_COLOR"
+      ]
+    }
+  },
+  "drake": {
+    "LD_Wings": {
+      "maps": [
+        "LD_Wings",
+        "WingField"
+      ],
+      "parent": "M_SunsetWing",
+      "inst": "MI_SunsetWing",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>"
+    },
+    "LH_Hair": {
+      "maps": [
+        "LH_Hair",
+        "HairAO",
+        "HairFlow",
+        "HornField",
+        "BangCaster"
+      ],
+      "parent": "M_EmberHorn",
+      "inst": "MI_EmberHorn",
+      "mode": "<BlendMode.BLEND_MASKED: 1>"
+    }
+  },
+  "wardrobeMaps": {
+    "LA_Breastplate": {
+      "Paint": "LA_Breastplate",
+      "Regions": "LA_BreastplateID",
+      "SelfAO": "LA_BreastplateAO"
+    },
+    "LA_Pauldron": {
+      "Paint": "LA_Pauldron",
+      "Regions": "LA_PauldronID",
+      "SelfAO": "LA_PauldronAO"
+    },
+    "LA_Trim": {
+      "Paint": "LA_Trim",
+      "Regions": "LA_TrimID",
+      "SelfAO": "LA_TrimAO"
+    },
+    "LA_Pleats": {
+      "Paint": "LA_Pleats",
+      "Regions": "LA_PleatsID",
+      "SelfAO": "LA_PleatsAO"
+    },
+    "LL_Gauntlet_Boot": {
+      "Paint": "LL_Gauntlet_Boot",
+      "Regions": "LL_Gauntlet_BootID",
+      "SelfAO": "LL_Gauntlet_BootAO"
+    },
+    "LS_Lining": {
+      "Paint": "LS_Lining",
+      "Regions": "LS_LiningID",
+      "SelfAO": "LS_LiningAO"
+    }
+  },
+  "wardrobeInputs": {
+    "BASE_COLOR": "MaterialExpressionComponentMask_2",
+    "ROUGHNESS": "MaterialExpressionComponentMask_3",
+    "METALLIC": "MaterialExpressionCustom_16",
+    "SPECULAR": "MaterialExpressionCustom_17",
+    "NORMAL": "MaterialExpressionCustom_14",
+    "AMBIENT_OCCLUSION": "MaterialExpressionCustom_12",
+    "EMISSIVE_COLOR": "MaterialExpressionCustom_18",
+    "SUBSURFACE_COLOR": "MaterialExpressionCustom_19"
+  },
+  "aoSources": {
+    "M_AO_BlossomSkin": [
+      "BodyAO"
+    ],
+    "M_AO_Silk": [
+      "LH_Hair",
+      "HairAO",
+      "HairFlow",
+      "BangCaster"
+    ],
+    "M_AO_Petal": [
+      "FaceAO",
+      "LS_Face",
+      "LS_FaceMask",
+      "LS_FaceSDF_16bit",
+      "LS_Bangs03_SDF"
+    ]
+  },
+  "skin": "M_AO_BlossomSkin",
+  "skinTextures": [
+    "BodyAO"
+  ],
+  "hair": "M_EmberHorn",
+  "ink": "M_BrowInk",
+  "ink_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
+  "flow": "<TextureCompressionSettings.TC_BC7: 11>",
+  "engine": "C:/Drives/UE/UE_5.9/Engine/",
+  "version": "5.9.0-61469031+++UE5+Release-5.9",
+  "skinnedActors": 1,
+  "bones": 126,
+  "mesh": "Laseta_A",
+  "cameras": [
+    "View0",
+    "View1",
+    "View2"
+  ],
+  "sections": {
+    "LS_Face": false,
+    "LS_Nose": false,
+    "LS_Skin": true,
+    "LS_Features": false,
+    "LL_Gauntlet_Boot": true,
+    "LA_Breastplate": true,
+    "LH_Hair": true,
+    "LS_Lining": true,
+    "LA_Pauldron": true,
+    "LA_Pleats": true,
+    "LD_Scales": true,
+    "LD_Gold": true,
+    "LD_Ridge": true,
+    "LA_Trim": true,
+    "LD_Wings": true
+  },
+  "materials": [
+    "MI_AO_Petal",
+    "MI_F03_LS_Nose",
+    "MI_AO_BlossomSkin",
+    "MI_F03_LS_Features",
+    "MI_W06_LL_Gauntlet_Boot",
+    "MI_W06_LA_Breastplate",
+    "MI_EmberHorn",
+    "MI_W06_LS_Lining",
+    "MI_W06_LA_Pauldron",
+    "MI_W06_LA_Pleats",
+    "MI_LacquerScale",
+    "MI_GildedBlade",
+    "MI_HoneyRidge",
+    "MI_W06_LA_Trim",
+    "MI_SunsetWing"
+  ],
+  "morphs": [
+    "Blink",
+    "Blink_L",
+    "Blink_R",
+    "Smile",
+    "SmileEye",
+    "SmileEye_L",
+    "SmileEye_R",
+    "SmileMouth",
+    "Brow_Smile",
+    "Brow_Up",
+    "Brow_Down",
+    "Brow_Angry",
+    "Brow_Sad",
+    "Brow_Trouble",
+    "Brow_Straight",
+    "A",
+    "I",
+    "U",
+    "E",
+    "O",
+    "Gaze_Left",
+    "Gaze_Right",
+    "Gaze_Up",
+    "Gaze_Down"
+  ],
+  "r.DynamicGlobalIlluminationMethod": 1,
+  "r.ReflectionMethod": 1,
+  "r.Substrate": 0,
+  "r.Shadow.Virtual.Enable": 1,
+  "r.RayTracing": 0,
+  "r.GenerateMeshDistanceFields": 1,
+  "r.ForwardShading": 0
+}
