@@ -6688,6 +6688,9 @@ void FEngineLoop::AppInitLoggingOnly()
 bool FEngineLoop::AppInit()
 {
 	AppInitUpToSetupOutputDevices();
+#if WITH_EDITOR || IS_PROGRAM || UE_SERVER
+	UE_LOG(LogInit, Display, TEXT("Aster | Independently maintained Unreal Engine fork. Source licensed under the Unreal Engine EULA (LICENSE.txt)."));
+#endif
 
 	{
 		SCOPED_BOOT_TIMING("FConfigCacheIni::InitializeConfigSystem");

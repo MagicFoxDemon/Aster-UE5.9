@@ -1,3 +1,24 @@
+# Aster · UE 5.9.0
+
+**Independently maintained modified fork of Unreal Engine.** This is the Aster rendering project, independently maintained by the repository owner. Epic does not maintain this fork. Unreal Engine source and its modifications are licensed to recipients only as Licensed Technology under the [Unreal Engine EULA](LICENSE.txt). Downloading or using the engine constitutes acceptance of that agreement. Royalties or seat fees may apply.
+
+**本仓库是独立维护的 Unreal Engine 修改分支。** 引擎及其修改适用随库附带的 [Epic 最终用户许可协议](LICENSE.txt)。保留上游版权、许可与第三方声明。此处提供源码、项目资产与实拍资料。
+
+Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装材质与 Lumen 环境光放进同一套经典延迟渲染流程。引擎基线为 [5.9.0-release](https://github.com/UnrealEngine/UnrealEngine/commit/3eff67728f3af055923319b71972e86b39cc77bd)。
+
+- [角色与海岸测试工程](Aster/Aster111/README.md) · [运行与版本索引](Aster/README.md)
+- [默认环境光规范](Aster/Aster111/Docs/LightSpec.md) · [主光与自身 AO](Aster/Aster111/Docs/ShadowStandard.md) · [制作手册](Aster/Aster111/Docs/index.md)
+- [风格与管线调研 PDF](Aster/Aster59/ArtDirection/Aster-Study.pdf) · [来源表](Aster/Aster59/ArtDirection/Sources.csv) · [第一版管线选型](Aster/Aster57/Pipeline/Design.md)
+- [Aster 核心着色](Engine/Shaders/Private/AsterLighting.ush) · [局部灯与投影](Engine/Shaders/Private/DeferredLightingCommon.ush) · [Lumen 漫反射合成](Engine/Shaders/Private/DiffuseIndirectComposite.usf)
+- [前后对比视频](Aster/Aster111/Review/Laseta-Light111.mp4) · [下载后用浏览器打开交互对照](Aster/Aster111/Review/index.html)
+
+| 0.11 · 原版 | 0.11.1 · 环境光与单层受影 |
+|---|---|
+| ![旧版屋檐](Aster/Aster111/Review/Images/Old_Eaves_Close.png) | ![新版屋檐](Aster/Aster111/Review/Images/New_Eaves_Close.png) |
+| ![旧版霓虹](Aster/Aster111/Review/Images/Old_Neon_Close.png) | ![新版霓虹](Aster/Aster111/Review/Images/New_Neon_Close.png) |
+
+## Epic 上游说明
+
 Unreal Engine
 =============
 
