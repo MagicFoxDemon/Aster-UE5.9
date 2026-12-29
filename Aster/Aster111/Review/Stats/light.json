@@ -1,0 +1,558 @@
+{
+  "views": {
+    "Sunny_Wide": {
+      "setup": [
+        "xyz=X=-22456.612 Y=-486.652 Z=-1401.309 rot=P=-2.000000 Y=165.000000 R=0.000000 fov=58.000 ev=0.39500 hero=X=-22780.000 Y=-400.000 Z=-1500.000",
+        "15.50000 elevation=42.6892 azimuth=294.0418 key=4.8500 moon=0 cloud=0.0000 drift=-0.00593"
+      ],
+      "changedPixelsOver5": 363947,
+      "meanDelta": 3.543
+    },
+    "Sunny_Close": {
+      "setup": [
+        "xyz=X=-22656.367 Y=-432.591 Z=-1364.397 rot=P=2.000000 Y=165.000000 R=-0.000000 fov=41.000 ev=0.39500 hero=X=-22780.000 Y=-400.000 Z=-1500.000",
+        "15.50000 elevation=42.6892 azimuth=294.0418 key=4.8500 moon=0 cloud=0.0000 drift=-0.00593"
+      ],
+      "changedPixelsOver5": 940892,
+      "meanDelta": 9.2611
+    },
+    "Shade_Wide": {
+      "setup": [
+        "xyz=X=-22456.612 Y=-86.652 Z=-1401.309 rot=P=-2.000000 Y=165.000000 R=0.000000 fov=58.000 ev=0.39500 hero=X=-22780.000 Y=0.000 Z=-1500.000",
+        "15.50000 elevation=42.6892 azimuth=294.0418 key=4.8500 moon=0 cloud=0.0000 drift=-0.00593"
+      ],
+      "changedPixelsOver5": 514227,
+      "meanDelta": 5.8868
+    },
+    "Shade_Close": {
+      "setup": [
+        "xyz=X=-22656.367 Y=-32.591 Z=-1364.397 rot=P=2.000000 Y=165.000000 R=-0.000000 fov=41.000 ev=0.39500 hero=X=-22780.000 Y=0.000 Z=-1500.000",
+        "15.50000 elevation=42.6892 azimuth=294.0418 key=4.8500 moon=0 cloud=0.0000 drift=-0.00593"
+      ],
+      "changedPixelsOver5": 1080731,
+      "meanDelta": 15.7432
+    },
+    "Eaves_Wide": {
+      "setup": [
+        "xyz=X=32323.388 Y=-86.652 Z=1298.691 rot=P=-2.000000 Y=165.000000 R=0.000000 fov=58.000 ev=0.39500 hero=X=32000.000 Y=0.000 Z=1200.000",
+        "12.00000 elevation=34.0000 azimuth=145.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 147260,
+      "meanDelta": 1.9746
+    },
+    "Eaves_Close": {
+      "setup": [
+        "xyz=X=32123.633 Y=-32.591 Z=1335.603 rot=P=2.000000 Y=165.000000 R=-0.000000 fov=41.000 ev=0.39500 hero=X=32000.000 Y=0.000 Z=1200.000",
+        "12.00000 elevation=34.0000 azimuth=145.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 602480,
+      "meanDelta": 6.6658
+    },
+    "Red_Wide": {
+      "setup": [
+        "xyz=X=32324.851 Y=4380.994 Z=1298.691 rot=P=-2.000000 Y=-166.000000 R=-0.000000 fov=58.000 ev=0.39500 hero=X=32000.000 Y=4300.000 Z=1200.000",
+        "12.00000 elevation=38.0000 azimuth=243.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 148851,
+      "meanDelta": 1.4587
+    },
+    "Red_Close": {
+      "setup": [
+        "xyz=X=32121.063 Y=4259.003 Z=1335.603 rot=P=2.000000 Y=161.000000 R=-0.000000 fov=41.000 ev=0.39500 hero=X=32000.000 Y=4300.000 Z=1200.000",
+        "12.00000 elevation=38.0000 azimuth=243.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 544729,
+      "meanDelta": 3.493
+    },
+    "Blue_Wide": {
+      "setup": [
+        "xyz=X=32324.851 Y=8680.994 Z=1298.691 rot=P=-2.000000 Y=-166.000000 R=-0.000000 fov=58.000 ev=0.39500 hero=X=32000.000 Y=8600.000 Z=1200.000",
+        "12.00000 elevation=38.0000 azimuth=243.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 155877,
+      "meanDelta": 1.6754
+    },
+    "Blue_Close": {
+      "setup": [
+        "xyz=X=32121.063 Y=8559.003 Z=1335.603 rot=P=2.000000 Y=161.000000 R=-0.000000 fov=41.000 ev=0.39500 hero=X=32000.000 Y=8600.000 Z=1200.000",
+        "12.00000 elevation=38.0000 azimuth=243.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 559256,
+      "meanDelta": 4.89
+    },
+    "Green_Wide": {
+      "setup": [
+        "xyz=X=32324.851 Y=12980.994 Z=1298.691 rot=P=-2.000000 Y=-166.000000 R=-0.000000 fov=58.000 ev=0.39500 hero=X=32000.000 Y=12900.000 Z=1200.000",
+        "12.00000 elevation=38.0000 azimuth=243.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 178440,
+      "meanDelta": 1.9255
+    },
+    "Green_Close": {
+      "setup": [
+        "xyz=X=32121.063 Y=12859.003 Z=1335.603 rot=P=2.000000 Y=161.000000 R=-0.000000 fov=41.000 ev=0.39500 hero=X=32000.000 Y=12900.000 Z=1200.000",
+        "12.00000 elevation=38.0000 azimuth=243.0000 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 546453,
+      "meanDelta": 5.1476
+    },
+    "Window_Wide": {
+      "setup": [
+        "xyz=X=32329.710 Y=17258.137 Z=1298.691 rot=P=-2.000000 Y=-170.000000 R=0.000000 fov=58.000 ev=0.39500 hero=X=32000.000 Y=17200.000 Z=1200.000",
+        "12.00000 elevation=20.5000 azimuth=114.0000 key=4.7883 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 254967,
+      "meanDelta": 2.6732
+    },
+    "Window_Close": {
+      "setup": [
+        "xyz=X=32126.010 Y=17221.866 Z=1335.603 rot=P=2.000000 Y=-170.000000 R=-0.000000 fov=41.000 ev=0.39500 hero=X=32000.000 Y=17200.000 Z=1200.000",
+        "12.00000 elevation=20.5000 azimuth=114.0000 key=4.7883 moon=0 cloud=0.0000 drift=-0.00844"
+      ],
+      "changedPixelsOver5": 911495,
+      "meanDelta": 7.4898
+    },
+    "Neon_Wide": {
+      "setup": [
+        "xyz=X=32330.674 Y=21447.626 Z=1298.691 rot=P=-2.000000 Y=171.000000 R=-0.000000 fov=58.000 ev=0.84300 hero=X=32000.000 Y=21500.000 Z=1200.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 316210,
+      "meanDelta": 4.4574
+    },
+    "Neon_Close": {
+      "setup": [
+        "xyz=X=32126.373 Y=21480.301 Z=1335.603 rot=P=2.000000 Y=171.000000 R=-0.000000 fov=41.000 ev=0.84300 hero=X=32000.000 Y=21500.000 Z=1200.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 1116811,
+      "meanDelta": 13.9283
+    },
+    "Cross_Wide": {
+      "setup": [
+        "xyz=X=-22571.244 Y=-334.080 Z=-1393.876 rot=P=1.000000 Y=122.000000 R=-0.000000 fov=65.000 ev=0.84300 hero=X=-22780.000 Y=0.000 Z=-1500.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 155851,
+      "meanDelta": 1.8588
+    },
+    "Cross_Close": {
+      "setup": [
+        "xyz=X=-22662.087 Y=-49.202 Z=-1364.397 rot=P=2.000000 Y=157.000000 R=-0.000000 fov=41.000 ev=0.84300 hero=X=-22780.000 Y=0.000 Z=-1500.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 1038500,
+      "meanDelta": 11.897
+    },
+    "Black_Wide": {
+      "setup": [
+        "xyz=X=32323.388 Y=25713.348 Z=1298.691 rot=P=-2.000000 Y=165.000000 R=0.000000 fov=58.000 ev=0.84300 hero=X=32000.000 Y=25800.000 Z=1200.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 316032,
+      "meanDelta": 7.6397
+    },
+    "Black_Close": {
+      "setup": [
+        "xyz=X=32123.633 Y=25767.409 Z=1335.603 rot=P=2.000000 Y=165.000000 R=-0.000000 fov=41.000 ev=0.84300 hero=X=32000.000 Y=25800.000 Z=1200.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 1098704,
+      "meanDelta": 30.8008
+    },
+    "Torch_Wide": {
+      "setup": [
+        "xyz=X=32323.388 Y=30013.348 Z=1298.691 rot=P=-2.000000 Y=165.000000 R=0.000000 fov=58.000 ev=0.84300 hero=X=32000.000 Y=30100.000 Z=1200.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 489971,
+      "meanDelta": 4.9026
+    },
+    "Torch_Close": {
+      "setup": [
+        "xyz=X=32123.633 Y=30067.409 Z=1335.603 rot=P=2.000000 Y=165.000000 R=-0.000000 fov=41.000 ev=0.84300 hero=X=32000.000 Y=30100.000 Z=1200.000",
+        "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609"
+      ],
+      "changedPixelsOver5": 1316216,
+      "meanDelta": 14.7475
+    }
+  },
+  "files": {
+    "Old_Sunny_Wide": {
+      "sha256": "c4ce87bc833e40d02e180c37c4bf076c2dbf3bdd1339c964b0fc142a29780893",
+      "peak": 255,
+      "mean": 154.889601
+    },
+    "New_Sunny_Wide": {
+      "sha256": "5e1dfbd519be444d9995d943a826b8ec66f8352b221ce32951fb299761945372",
+      "peak": 255,
+      "mean": 152.988786
+    },
+    "Old_Sunny_Close": {
+      "sha256": "ea4411782725ed6048753a0929df1b370d8e4bff63730b52fc61dbcdb11a282d",
+      "peak": 255,
+      "mean": 165.703448
+    },
+    "New_Sunny_Close": {
+      "sha256": "7ec68f5b8ac6d98544b83dcf9a69f86dcc177d518ca36d94981a1df6f1d9c1bb",
+      "peak": 255,
+      "mean": 159.421548
+    },
+    "Old_Shade_Wide": {
+      "sha256": "e467772e9860d1679ff231aacffc3fd1fe82ca864f4aa6b31c483fc4e945c809",
+      "peak": 252,
+      "mean": 133.145595
+    },
+    "New_Shade_Wide": {
+      "sha256": "0a9b2dc7be13ee2dbd1050836686a56285e2c686febc324d22dca26d318d7011",
+      "peak": 252,
+      "mean": 129.547977
+    },
+    "Old_Shade_Close": {
+      "sha256": "ff3258dd4f8f7455e4189af6fe93623a6a431eeef01132b67b0a117e1af7ec3d",
+      "peak": 255,
+      "mean": 161.74043
+    },
+    "New_Shade_Close": {
+      "sha256": "a51699caadc587c42187126d74d8458a9e6de5fd5841c995d044cae22ac55345",
+      "peak": 254,
+      "mean": 150.88058
+    },
+    "Old_Eaves_Wide": {
+      "sha256": "bc5e923d3de72398115543b45c84342867bc32c6bd9fe8cf0c42ebc756fdd584",
+      "peak": 255,
+      "mean": 147.87355
+    },
+    "New_Eaves_Wide": {
+      "sha256": "8a9b6a211c165bc117912e5cb91a89526c60bb34b5f61fef7a3871af30cb3c85",
+      "peak": 255,
+      "mean": 146.986417
+    },
+    "NoCast_Eaves_Wide": {
+      "sha256": "72acbb3a967a670777a343f0f2a208da2793f053215ab619971821347dba0b7b",
+      "peak": 255,
+      "mean": 148.366367
+    },
+    "Old_Eaves_Close": {
+      "sha256": "0d5fe6223094367471081885b6fb682ae1aba43fbcd8d33904ac5777599ead3a",
+      "peak": 255,
+      "mean": 175.19704
+    },
+    "New_Eaves_Close": {
+      "sha256": "dbbc868d5e1246cbd2a28c4cbc1c4d50584b00067703e56de18ae6bef556a398",
+      "peak": 255,
+      "mean": 171.165682
+    },
+    "NoCast_Eaves_Close": {
+      "sha256": "32b43fe86c34dcca5b43f443c2e78e132a998b11b92741473f83872e1f67ca15",
+      "peak": 255,
+      "mean": 178.190419
+    },
+    "Old_Red_Wide": {
+      "sha256": "423c32a3207328339c40c72c45b8b4a9ccc24bc0f10060b86f589c7f4dab514e",
+      "peak": 255,
+      "mean": 178.577297
+    },
+    "New_Red_Wide": {
+      "sha256": "27dd11fd80fff8d6ff6379c2f400ee39ee6470488e93f0cd4f49cafa41053756",
+      "peak": 255,
+      "mean": 177.95215
+    },
+    "Old_Red_Close": {
+      "sha256": "9aed27ad7f73cbe912217ac3f41b20cf6e41e50a2f0be278f269d6a769c5c32c",
+      "peak": 255,
+      "mean": 194.004572
+    },
+    "New_Red_Close": {
+      "sha256": "1cba1f95a51e9d361a2793e918946b55bcd1ad3714a164e9ba9816d9849bbaf6",
+      "peak": 255,
+      "mean": 191.946153
+    },
+    "Old_Blue_Wide": {
+      "sha256": "a42f6e3cf315d5d633d1b40e1b351d7ce24e8f45b4e8fd655bcbb2e08c8c271f",
+      "peak": 255,
+      "mean": 186.802877
+    },
+    "New_Blue_Wide": {
+      "sha256": "728c0af78baef3437df5a556bc2265620104c7614fdef3835a65a82a076f144f",
+      "peak": 255,
+      "mean": 186.125314
+    },
+    "Old_Blue_Close": {
+      "sha256": "ca1ca21599479c31dd2dc60a4be2660c3000196ebcd194cf9e57bae7bc1fb44e",
+      "peak": 255,
+      "mean": 194.836588
+    },
+    "New_Blue_Close": {
+      "sha256": "c775af519075f9c6b8909d1221ec7ad56a5fa3891c52b4f3b2440215b56d534c",
+      "peak": 255,
+      "mean": 192.3395
+    },
+    "Old_Green_Wide": {
+      "sha256": "1ebbdb8ccdecc70d0b0e5bb2a0eca36057418f45b7b1f323c7869d22b250774c",
+      "peak": 255,
+      "mean": 165.754865
+    },
+    "New_Green_Wide": {
+      "sha256": "4a22f3863a7c5d1e32646605ae3434c8e3bf673706ac1695f79cf5dd013fdf0d",
+      "peak": 255,
+      "mean": 165.002058
+    },
+    "Old_Green_Close": {
+      "sha256": "b0339b19e39ab2904d8ef0cca59f524ed819e6ff5cd38dd0d602b9512878b9b1",
+      "peak": 255,
+      "mean": 192.66887
+    },
+    "New_Green_Close": {
+      "sha256": "c499f17ab5611f78db7b1e7278c03a09474baa19bae954f93daf4c504874e113",
+      "peak": 255,
+      "mean": 189.956221
+    },
+    "Old_Window_Wide": {
+      "sha256": "eb37107e1554accde46c3e5e84c4dfeedd28ac744b38b7d49304ffbf9ef0bf39",
+      "peak": 255,
+      "mean": 82.76589
+    },
+    "New_Window_Wide": {
+      "sha256": "d68c2a358c881524ed3fa5bdd27cd36a12e2f56746eb01c5135acf30dd9d58c0",
+      "peak": 255,
+      "mean": 81.143156
+    },
+    "Old_Window_Close": {
+      "sha256": "94aad1b49e3f9b95953a7b3d70b5760d152161f5bb52620f3756119117548c0f",
+      "peak": 255,
+      "mean": 83.288162
+    },
+    "New_Window_Close": {
+      "sha256": "ea373ad2107bb5bdf96402fac246923039cdf00b099ef1f7bdfe23f644af07e6",
+      "peak": 255,
+      "mean": 77.93495
+    },
+    "Old_Neon_Wide": {
+      "sha256": "317861727a447b6d9f598a490e65076ad29ed5582ea2fdefa1021beb4251c644",
+      "peak": 255,
+      "mean": 40.048094
+    },
+    "New_Neon_Wide": {
+      "sha256": "e9c8fad380b73e16ab75d4bf7f629be104acf83b14f0e7ede2c8b2f1d089bb5f",
+      "peak": 255,
+      "mean": 38.178861
+    },
+    "Old_Neon_Close": {
+      "sha256": "c2081d1d9957dc428b193e4df79f4dc7f021fb10245e5dddbc6178c82f831ec0",
+      "peak": 255,
+      "mean": 63.942463
+    },
+    "New_Neon_Close": {
+      "sha256": "c45cbee104cef89e431e5b47ac14db736306f8a2005b84f9d1612f9a0ff4a46e",
+      "peak": 255,
+      "mean": 59.038387
+    },
+    "Old_Cross_Wide": {
+      "sha256": "e62817d2127bcc7703bdff25cfb42adc4e4dd390de3c9f42ac68a9af76253900",
+      "peak": 255,
+      "mean": 60.496334
+    },
+    "New_Cross_Wide": {
+      "sha256": "64288cfcef290631092cb9098f2776159126850f3890b298f91eb30b83351781",
+      "peak": 255,
+      "mean": 60.567337
+    },
+    "Old_Cross_Close": {
+      "sha256": "02032c7418d1a61062a9a6a9ed98b1693618f6947fc60262493b556c8f062d9a",
+      "peak": 254,
+      "mean": 77.221875
+    },
+    "New_Cross_Close": {
+      "sha256": "0beaf82fff562e1775fba11785a0acadcc976108bbd6f0fa1cd21cc25edab3c5",
+      "peak": 252,
+      "mean": 79.273946
+    },
+    "Old_Black_Wide": {
+      "sha256": "5277bc01b983a63a03178d42201ff7ba393414557f9ada11b431dc994b497cdf",
+      "peak": 241,
+      "mean": 6.142615
+    },
+    "New_Black_Wide": {
+      "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+      "peak": 0,
+      "mean": 0.0
+    },
+    "Old_Black_Close": {
+      "sha256": "8c5dca9b025953f9677a832c56c4a1c59645f7347a9a92f14d2b013fb3ac3f9a",
+      "peak": 241,
+      "mean": 24.722241
+    },
+    "New_Black_Close": {
+      "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+      "peak": 0,
+      "mean": 0.0
+    },
+    "Old_Torch_Wide": {
+      "sha256": "d9e57c19ffb672c12fbcd0aa2cf12df7b8c70026622859c77f35037ac64fe480",
+      "peak": 255,
+      "mean": 21.103569
+    },
+    "New_Torch_Wide": {
+      "sha256": "11be4ebed26b6b4bbc94e9ae04b0c19ee4a300f924da19bcea6e963e82bb88d7",
+      "peak": 255,
+      "mean": 18.532385
+    },
+    "Old_Torch_Close": {
+      "sha256": "327598a5799e396ec3b4b21a6600e3b376b68870a4cb412a42cc371d65192c88",
+      "peak": 255,
+      "mean": 79.705472
+    },
+    "New_Torch_Close": {
+      "sha256": "b2620d2ed30067eb801915ffa1d8943ae8eb1e1dcdb9ebb1b5d3c0c394609840",
+      "peak": 255,
+      "mean": 70.360532
+    }
+  },
+  "shadowTest": {
+    "Eaves_Wide": {
+      "changedPixelsOver20": 79069
+    },
+    "Eaves_Close": {
+      "changedPixelsOver20": 404524
+    },
+    "shadowedHair": {
+      "rect": [
+        920,
+        660,
+        24,
+        24
+      ],
+      "averageDisplayRGBChange": -0.003
+    },
+    "unshadedBangs": {
+      "rect": [
+        1160,
+        480,
+        24,
+        24
+      ],
+      "averageDisplayRGBChange": 58.765
+    },
+    "leftCheek": {
+      "rect": [
+        1154,
+        849,
+        24,
+        24
+      ],
+      "averageDisplayRGBChange": 40.642
+    },
+    "checkedUNorm8Pairs": 65536
+  },
+  "colorTest": {
+    "Old_sideLock": {
+      "rect": [
+        1485,
+        630,
+        82,
+        120
+      ],
+      "red": [
+        240.433,
+        113.509,
+        141.788
+      ],
+      "blue": [
+        215.966,
+        122.572,
+        176.004
+      ]
+    },
+    "Old_cheek": {
+      "rect": [
+        1314,
+        821,
+        66,
+        58
+      ],
+      "red": [
+        250.235,
+        206.206,
+        200.041
+      ],
+      "blue": [
+        241.579,
+        209.452,
+        212.027
+      ]
+    },
+    "Old_forehead": {
+      "rect": [
+        1170,
+        760,
+        42,
+        48
+      ],
+      "red": [
+        245.619,
+        231.533,
+        224.685
+      ],
+      "blue": [
+        243.674,
+        232.035,
+        227.095
+      ]
+    },
+    "New_sideLock": {
+      "rect": [
+        1485,
+        630,
+        82,
+        120
+      ],
+      "red": [
+        223.469,
+        101.494,
+        125.765
+      ],
+      "blue": [
+        181.23,
+        110.566,
+        164.619
+      ]
+    },
+    "New_cheek": {
+      "rect": [
+        1314,
+        821,
+        66,
+        58
+      ],
+      "red": [
+        243.611,
+        208.507,
+        201.745
+      ],
+      "blue": [
+        239.14,
+        210.059,
+        207.874
+      ]
+    },
+    "New_forehead": {
+      "rect": [
+        1170,
+        760,
+        42,
+        48
+      ],
+      "red": [
+        244.989,
+        233.421,
+        227.178
+      ],
+      "blue": [
+        244.21,
+        233.623,
+        228.102
+      ]
+    }
+  }
+}
