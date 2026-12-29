@@ -124,6 +124,7 @@ def petal():
     sliders=dict(FringeDepth=.80,FringeHeight=.0045,FringeSoftness=.081,LiftBaked=.82,Rose=.89,Highlights=1.,Strokes=.93,Waterline=.75,UseSDF=1.,LightBias=-.004,Feather=.014)
     code='AO/PetalAO.ush'
     for i,(k,f) in enumerate(sliders.items()):inp[k]=val(k,f,-1790+(i//8)*314,-690+(i%8)*182)
+    inp['FringeShadowDepth']=val('FringeShadowDepth',1.15,-1476,1900,slider_min=1.,slider_max=1.25)
     pack=m.hlsl("Petal | skin and AO",(base/code).read_text(encoding='utf-8'),inp,-1340,-545,4)
     paint=swizzle(pack,False,-873,-595)
     alpha=swizzle(pack,True,-889,127)

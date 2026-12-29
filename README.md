@@ -22,6 +22,8 @@ Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装�
 
 **基础画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
 
+刘海影深度默认 **1.15**。逆光时，额头暗面仍能看清发梢的投影。见[拉塞塔九组实拍](Aster/Aster12/Review/Fringe/README.md)与[面部规范](Aster/Aster12/Docs/FaceSpec.md)。
+
 [Chroma 规范](Aster/Aster12/Docs/Chroma.md) · [Silk 珍珠规范](Aster/Aster12/Docs/Silk.md) · [11 组光影实拍](Aster/Aster12/Review/Chroma/README.md) · [14 组发丝实拍](Aster/Aster12/Review/Silk/README.md) · [移动投影](Aster/Aster12/Review/Chroma/LightSweep.mp4) · [发丝动态演示](Aster/Aster12/Review/Silk/Silk.mp4)
 
 | 叶隙暖阳 · 珍珠 | 暮蓝 · 珍珠 | 正午 · 侧面 |

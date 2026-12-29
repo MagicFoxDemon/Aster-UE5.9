@@ -58,7 +58,7 @@
 
 ## 4　拉塞塔特例与迁移步骤
 
-1. **先复制目标资源和脚本。** [AOLab.py](../Pipeline/AOLab.py) 的 petal 函数创建现行脸部材质，运行整份脚本同时写回脸、发和身体槽。[FaceLab.py](../Pipeline/FaceLab.py) 仍包含五官与鼻尖构建逻辑，会把脸和发材质切回早期版本。[materials.py](../Pipeline/materials.py) 从 `/Game/Laseta/Textures` 取图。为新角色改路径和分区，先另存手调版本。已有同名投影图需明确重导入。
+1. **先复制目标资源和脚本。** 仅更新现行面部父材质时运行 `38-FringeLab.cmd`。追加 `-VerifyFringe` 可只读检查 `LS_Face` 的材质、参数与贴图绑定。[AOLab.py](../Pipeline/AOLab.py) 的 petal 函数创建现行脸部材质，运行整份脚本同时写回脸、发和身体槽。[FaceLab.py](../Pipeline/FaceLab.py) 仍包含五官与鼻尖构建逻辑，会把脸和发材质切回早期版本。[materials.py](../Pipeline/materials.py) 从 `/Game/Laseta/Textures` 取图。为新角色改路径和分区，先另存手调版本。已有同名投影图需明确重导入。
 2. **对齐材质槽。** 当前槽位 `LS_Face → M_AO_Petal`、`LS_Features → M_AsterEye`、`LS_Nose → M_AsterSurface`。这三槽在样本 LOD0 关闭 Cast Shadow，保留受影。逐个 LOD 检查。面部与五官沿用经典延迟渲染路径和 Cloth 自定义数据，Cloth 强度为零。使用 Aster 的着色器挂载，保留原有标记编码。
 3. **重新定位五官。** [PetalAO.ush](../Pipeline/AO/PetalAO.ush) 的鼻梁中心约为 (0.500, 0.644)，脸颊中心为 (0.500 ± 0.179, 0.613)，唇区为 (0.500, 0.720)。同时校准顶光、眼周、鼻翼、腮红短线和亮点。[PrismEye.ush](../Pipeline/PrismEye.ush) 在 U = 0.088、0.912 和 V = 0.108 处绘制虹膜，半径为 (0.0757762, 0.0965)。瞳孔、眼白、高光、睫毛与口腔按固定 UV 范围分流，V > 0.817 在样本中判为口腔。折叠横坐标为 `min(U,1−U)`，另校准鼻尖亮点 (0.004, 0.6202)、唇光 (0.011, 0.732) 和颊光 (0.188, 0.5975)。换图集必须更新这些条件。蓝青虹膜配色也是样本值，换瞳色需同步调整着色代码。
 4. **重烘刘海。** 按 [烘焙说明](../Pipeline/Fringe/README.md) 导出静止网格、划分投影组、烘焙并生成距离场。`export_data.py` 使用 `Head`、`LS Face SDF`、`LH_` 等名称。`caster.py` 假设各组 UV 包围框外扩 4 像素后仍隔离。若包围框交叉，改用逐三角形覆盖。`bake.py` 以 Blender −Y 朝前、米转毫米，并用 867、909、1004 mm 等世界高度判断额头区域，须按角色头部位置和尺寸重标。脸型、UV、前发摆放或发型变化均应重查。
@@ -72,7 +72,11 @@
 
 **0.4 的接口补充。** [头发数据图](../Pipeline/Flow/README.md) 需要独立标记允许透眉眼的前发。五官形状仍用现有网格和形态键，新增 [Ink.ush](../Pipeline/Ink.ush) 按五官图集的位置限制覆盖范围。调整五官 UV 时同步更新它和 PrismEye。角色的 CPD 0–2 存头心，29 关闭发丝反光，30、31 存双眼闭合量，拉塞塔右键写入 30、左键写入 31。如使用单眼闭眼笑、动画蓝图曲线或骨骼眨眼，要把实际闭合量接入 30、31。当前预览由 Blink、SmileEye、Blink_L、Blink_R 驱动。
 
-**调色入口。** 默认主光合并时，用 `FringeDepth` 0.80 和 `FringeSoftness` 0.081 调投影强度和影缘，用 `LightBias` −0.004 和 `Feather` 0.014 调脸部形体影。CastTint 和 Waterline 只影响旧叠乘路径。AO 由 CPD 5 控制，参数见[自身 AO 默认表](ShadowStandard.html)。
+**调色入口。** 在 `MI_AO_Petal` 中，`FringeShadowDepth` 控制刘海影的暗端深度，默认 `1.15`，范围 1.00–1.25。调至 `1.00` 可恢复原来的合并效果，亮面仍保留刘海影。若要完全关闭，设置 CPD 26 为 1。
+
+正光下应接近原版。转入暗面后，在眉毛上方和两眼之间仍可辨认发尖的轮廓。对照[九组实拍](../Review/Fringe/README.md)，先只改 `FringeShadowDepth`，保持光照、曝光和相机一致。
+
+用 `FringeDepth` 0.80 和 `FringeSoftness` 0.081 调投影强度和影缘，用 `LightBias` −0.004 和 `Feather` 0.014 调脸部形体影。CastTint 和 Waterline 只影响旧叠乘路径。AO 由 CPD 5 控制，参数见[自身 AO 默认表](ShadowStandard.html)。
 
 ## 5　形态键与验收
 

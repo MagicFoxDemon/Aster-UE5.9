@@ -6,6 +6,8 @@
 
 **基础画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
 
+面部材质的 `FringeShadowDepth` 默认 **1.15**。对照[刘海影实拍](Aster12/Review/Fringe/README.md)，检查暗面上的发影和[主光合并规则](Aster12/Docs/ShadowStandard.md)。
+
 [Chroma 规范](Aster12/Docs/Chroma.md) · [Silk 珍珠规范](Aster12/Docs/Silk.md) · [11 组光影实拍](Aster12/Review/Chroma/README.md) · [14 组发丝实拍](Aster12/Review/Silk/README.md) · [移动投影](Aster12/Review/Chroma/LightSweep.mp4) · [发丝动态演示](Aster12/Review/Silk/Silk.mp4)
 
 **Aster Eye 已默认启用。** 拉塞塔使用四通道眼部分区。按 E 切换眼睛新旧效果。 [制作与验收规范](Aster12/Docs/EyeSpec.md) · [12 秒实机](Aster12/Review/Eye/Laseta-Eyes.mp4) · [新旧同轨对照](Aster12/Review/Eye/Compare.mp4)
@@ -28,7 +30,7 @@ git rev-parse HEAD
 git merge-base --is-ancestor 3eff67728f3af055923319b71972e86b39cc77bd HEAD
 ```
 
-运行示例使用官方 Windows 版 UE 5.9.0、Windows SDK、UE 支持的 Visual Studio C++ 工具链和 Python 3.12。只看最新实拍时，用浏览器打开 `Aster/Aster12/Review/Nocturne/index.html`。另有[发丝](Aster12/Review/Silk/index.html)与[插画光影](Aster12/Review/Chroma/index.html)专项对照。为避免工具版本冲突，请使用单独的 Python 环境。
+运行示例使用官方 Windows 版 UE 5.9.0、Windows SDK、UE 支持的 Visual Studio C++ 工具链和 Python 3.12。下载示例后，用浏览器打开[刘海影](Aster12/Review/Fringe/index.html)、[夜景与自动测光](Aster12/Review/Nocturne/index.html)、[发丝](Aster12/Review/Silk/index.html)与[插画光影](Aster12/Review/Chroma/index.html)专项对照。为避免工具版本冲突，请使用单独的 Python 环境。
 
 ```powershell
 Set-Location Aster/Aster12
