@@ -1,0 +1,31 @@
+// Isolate only the two UV rectangles belonging to horns. All 86 other
+// components retain the output and parameters of SilkAO.
+float3 c=SilkColor;
+if(Horn<.5)return float4(c,BaseRough);
+float2 q=(UV0*4096.-float2(UV0.x<.1538?325.:640.,2058.))/float2(295.,662.);
+float t=saturate(Field.b);
+float3 N=normalize(NormalWS),V=normalize(CameraRay),L=normalize(SunDir+.0001);
+float3 H=normalize(V+L+.0001);
+float fine=Mode==5.?0.:Detail;
+float ao=1.-Cavity;
+float phase=6.283185*q.x;
+float band=min(min(abs(t-.0959),abs(t-.2075)),min(abs(t-.3234),abs(t-.4492)));
+band=min(band,min(min(abs(t-.5796),abs(t-.6980)),min(abs(t-.8078),abs(t-.9083))));
+float edgeWidth=min(.012,.5*fwidth(t));
+float ring=1.-smoothstep(.0012,.006+edgeWidth,band);
+float lip=1.-smoothstep(.0006,.0025+edgeWidth,abs(band-.0065));
+float fade=1.-smoothstep(.006,.026,fwidth(t));
+float grain=sin(26.*phase+.92*sin(16.*t+phase))*.60+.40*sin(43.*phase+11.*t);
+float fineFade=(1.-smoothstep(.23,.67,fwidth(q.x)*32.))*fine;
+float3 root=lerp(float3(.245,.006,.039),float3(.831,.046,.040),smoothstep(.05,.64,t));
+float3 amber=lerp(float3(.879,.181,.018),float3(.947,.527,.086),smoothstep(.566,.976,t));
+float3 dye=lerp(root,amber,smoothstep(.466,.812,t));
+float glint=smoothstep(.76,.96,dot(N,H));
+float broad=saturate(dot(N,L)*.61+.40);
+float3 tone=lerp(c,dye,.64);
+tone*=1.+.097*grain*fineFade;
+tone*=1.-fine*ring*fade*float3(.32,.46,.43);
+tone+=float3(.217,.117,.044)*lip*fade*fine*(.38+.62*broad)*ao;
+tone+=float3(.071,.036,.009)*broad*glint;
+float rough=lerp(.41,.252,smoothstep(.01,.94,t))+.054*grain*fineFade+.092*ring*fine+.04*Cavity;
+return float4(clamp(tone,.00001,.999),clamp(rough,.18,.65));
