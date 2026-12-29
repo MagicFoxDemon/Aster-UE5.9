@@ -1,0 +1,37 @@
+// Body05 | UV controls pigmentation only. Every projected shadow is resolved
+// later by AsterJoinedSun from the deformed normal and hardware visibility.
+// UE coordinates for Laseta. Use a separate map of non-directional pigment
+// or refit these fields when UVs change. No AO, fill ramp or painted glints.
+float x=abs(UV0.x-.5);
+float v=UV0.y;
+float limb=step(.26,x);
+float arm=limb*step(v,.40);
+float leg=limb-arm;
+float body=1.-limb;
+float clean=1.-saturate(DetailOff);
+float joinT=lerp(smoothstep(.010,.056,v),1.,limb);
+float a=(x-.378)/.115;
+float elbow=arm*exp2(-pow(abs(v-.219)/.038,2.));
+float knee=leg*exp2(-pow(abs(v-.686)/.040,2.));
+float shoulder=arm*smoothstep(.011,.045,v)*(1.-smoothstep(.052,.142,v));
+float collar=body*exp2(-pow(abs(v-.092)/.036,2.))*exp2(-pow(x/.095,2.))*(1.-smoothstep(.072,.116,x))*joinT;
+float reach=lerp(.76,1.,saturate(1.-abs(a)));
+float heat=reach*(1.00*elbow+1.00*knee+.80*shoulder)+.31*collar;
+// Match the neutral base on both sides of the shoulder UV split.
+float3 color=lerp(float3(.9911,.7913,.7084),Tint.rgb,joinT);
+color*=lerp(1.xxx,float3(1.025,.651,.689),saturate(heat*Rose*clean));
+float2 mark=float2((UV0.x-.4999)/.0028,(UV0.y-.3906)/.0080);
+float ink=exp2(-dot(mark,mark)*1.25);
+float2 creaseUV=float2((UV0.x-.5000)/.00125,(UV0.y-.391)/.0041);
+float groove=exp2(-dot(creaseUV,creaseUV))*saturate(2.-fwidth(UV0.x)*530.);
+color*=1.-Details*body*(float3(.293,.488,.419)*ink+float3(.246,.327,.302)*groove);
+// Very short muted strokes above each elbow/knee.
+float h=arm*(v-.218)+leg*(v-.681);
+float local=(x-.369)*201.+h*38.;
+float thin=saturate(1.-fwidth(local)*2.);
+float strokes=(1.-smoothstep(.026,.137,abs(frac(local+.5)-.5)))*thin;
+float strokeMask=limb*exp2(-pow(abs(h)/.008,2.)-pow(abs(x-.369)/.018,2.));
+color*=1.-float3(.015,.113,.108)*strokeMask*strokes*Lines*clean;
+// Same border placement at the seam as the face outside its SDF mask.
+float coat=lerp(.43,1.,saturate(.88*shoulder+.8*elbow+.7*knee+.67*heat));
+return float4(max(.0001,color),saturate(coat*Sheen*joinT*clean));
