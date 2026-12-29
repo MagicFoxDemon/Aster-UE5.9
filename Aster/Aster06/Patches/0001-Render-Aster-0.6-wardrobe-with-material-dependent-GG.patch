@@ -1,0 +1,114 @@
+From 4a8b935bbb920fd2564eaf7b279d1463bbc7e107 Mon Sep 17 00:00:00 2001
+From: Aster Local <aster@localhost>
+Date: Tue, 29 Dec 2026 00:10:18 +0900
+Subject: [PATCH] Render Aster 0.6 wardrobe with material-dependent GGX and
+ unified character shadows
+
+---
+ Engine/Shaders/Private/AsterLighting.ush | 82 +++++++++++++++++++++++-
+ 1 file changed, 80 insertions(+), 2 deletions(-)
+
+diff --git a/Engine/Shaders/Private/AsterLighting.ush b/Engine/Shaders/Private/AsterLighting.ush
+index 968429860..cbd4b04b7 100644
+--- a/Engine/Shaders/Private/AsterLighting.ush
++++ b/Engine/Shaders/Private/AsterLighting.ush
+@@ -1,4 +1,4 @@
+-// Aster 0.5.1 | PC deferred, classic GBuffer | UE 5.9.0
++// Aster 0.6 | PC deferred, classic GBuffer | UE 5.9.0
+ // Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
+ // R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
+ // Other shading models and all non-directional lights keep their standard paths.
+@@ -96,7 +96,9 @@ bool AsterAcceptsUnion(FGBufferData G)
+     if (G.ShadingModelID != SHADINGMODELID_CLOTH || G.CustomData.a > .001) return false;
+     float2 id=round(saturate(G.CustomData.rg)*255.);
+     float part=round((id.g-19.)/31.);
+-    return ((id.x==209. || id.x==210.) && id.y>=32. && id.y<=223.) ||
++    float equip=round((id.y-14.)/27.);
++    return (id.x==226. && equip>=1. && equip<=7. && id.y==14.+27.*equip) ||
++           ((id.x==209. || id.x==210.) && id.y>=32. && id.y<=223.) ||
+            (id.x==197. && id.y>=32. && id.y<=223.) ||
+            (id.x==185. && (id.y==19. || id.y==143.)) ||
+            (id.x==173. && part>=0. && part<=6. && id.y==19.+31.*part);
+@@ -114,6 +116,82 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+     float3 base=Diffuse_Lambert(G.DiffuseColor);
+     Result.Transmission=0.;
+ 
++    if(tag.r==226.)
++    {
++        // Aster 0.6 wardrobe. Real material-dependent GGX and indirect response
++        // plus a stylized broad highlight. Keep a single direct shadow endpoint.
++        float surface=round((tag.g-14.)/27.);
++        bool steel=surface==1., silver=surface==2., hide=surface==3.;
++        bool weave=surface==4., amber=surface==5., gold=surface==6.;
++        bool metal=(steel || silver || gold);
++        float cavity=1.-saturate(G.CustomData.b);
++        float bias=(metal?.105:(weave?.175:.135))+.165*cavity;
++        float width=metal?.185:(weave?.078:.123);
++        float shape=smoothstep(bias-width,bias+width,nl);
++        float light=min(shape,sun);
++        float3 pigment=Diffuse_Lambert(G.BaseColor);
++        float nv=saturate(abs(dot(V,N)));
++        float3 hv=V+L;
++        float nh=saturate(dot(hv,N)*rsqrt(max(.0001,dot(hv,hv))));
++        float facing=smoothstep(.09,.88,nl);
++        float r=saturate(G.Roughness);
++        float3 refl=reflect(-V,N);
++        float edgeBand=smoothstep(.54,.965,1.-nv);
++        float3 ggx=max(Result.Specular,0.);
++        float intensity=max(ggx.r,max(ggx.g,ggx.b));
++        float3 adj=ggx/(1.+intensity/(metal?.72:(amber?1.12:.26)));
++        float3 shadow,bright,gloss;
++        BRANCH if(metal)
++        {
++            // A cool horizon, broad sky and a broken warm lower bounce.
++            // These lobes use the world-space reflection and surface roughness.
++            float roll=.19*dot(refl.xy,L.xy);
++            float z=refl.z+roll;
++            float sky=smoothstep(.01-.42*r,.24+.40*r,z);
++            float lobe=1.-smoothstep(.045,.10+.44*r,abs(z-.29));
++            float lower=1.-smoothstep(.006,.057+.24*r,abs(z+.57));
++            float stroke=1.-smoothstep(.005,.013+.072*r,abs(z-.142));
++            float soft=exp2(-max(.0,1.-nh)*lerp(32.,7.,r));
++            float3 tint=gold?float3(1.,.61,.18):float3(.89,.942,1.);
++            float3 wash=lerp(float3(.20,.152,.239),float3(.71,.837,1.),sky);
++            wash+=float3(.061,.036,.049)*smoothstep(.62,.97,-z);
++            shadow=pigment*float3(.100,.078,.161);
++            bright=pigment*wash*(.135+.265*facing)+Result.Diffuse*.77;
++            float gate=lerp(.13,1.,smoothstep(.28,.95,dot(refl,L)));
++            float strip=(.072*lobe+.079*stroke)*gate;
++            float3 bounce=float3(.032,.016,.018)*lower;
++            float3 edgeLight=float3(.081,.089,.132)*edgeBand*smoothstep(.02,.58,nl);
++            gloss=adj*.95+tint*(strip+.026*soft+bounce+edgeLight)*(silver?1.22:1.)*smoothstep(.10,.54,dot(G.BaseColor,float3(.24,.59,.17)));
++            gloss*=lerp(1.13,.55,r);
++        }
++        else if(amber)
++        {
++            shadow=pigment*float3(.278,.134,.092);
++            bright=pigment*float3(.745,.657,.575)*(.66+.25*facing);
++            gloss=adj*.41+float3(.079,.047,.018)*smoothstep(.975,.999,nh)+float3(.47,.43,.31)*smoothstep(.998,.9998,nh);
++            gloss+=float3(.051,.017,.005)*edgeBand;
++        }
++        else if(weave)
++        {
++            // Keep the ivory panels and cool folds readable at a distance.
++            shadow=pigment*float3(.311,.224,.35);
++            bright=lerp(pigment*float3(.82,.772,.715),Result.Diffuse,.465);
++            float nap=pow(saturate(1.-nv),2.6)*smoothstep(-.05,.62,nl);
++            gloss=adj*.39+float3(.073,.046,.041)*nap;
++        }
++        else
++        {
++            shadow=pigment*float3(.301,.205,.30);
++            bright=lerp(pigment*float3(.77,.666,.64),Result.Diffuse,.53);
++            float wax=exp2(-max(.0,1.-nh)*lerp(86.,26.,r));
++            float sheen=smoothstep(.57,.98,1.-nv);
++            gloss=adj*(hide?.83:.37)+(float3(.034,.017,.012)*wax+float3(.030,.015,.014)*sheen)*(hide?1.:.40);
++        }
++        float border=4.*light*(1.-light);
++        Result.Diffuse=lerp(shadow,bright,light)*lerp(1.xxx,float3(1.067,.910,.865),border);
++        Result.Specular=gloss*light*(1.-.77*cavity);
++        return;
++    }
+     if(tag.r==209. || tag.r==210.)
+     {
+         // Skin05 | A skinned normal, not an atlas, drives the sun terminator.
