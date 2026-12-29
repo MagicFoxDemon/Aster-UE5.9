@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aster · 海风与日光 | 场景与后期对照</title>
+<style>
+:root{
+ color-scheme:light;
+ --ink:#123650;--quiet:#577385;--blue:#086ba9;--sky:#cce8f6;--line:#d4e4ed;--gold:#e3992b;--rust:#955607;
+ --paper:#f3f9fd;--sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --radius:13px
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(148deg,#e8f6ff 0%,#f7fcff 34%,#fff 71%,#fff9ee 105%) fixed;color:var(--ink);font:14px/1.5 var(--sans)}
+main{width:min(calc(100% - 60px),1760px,max(1080px,calc(145vh + 68px)));margin:auto;padding:18px 0 14px}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;font:inherit;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer;padding:8px 11px;border:0;border-radius:7px;background:none}
+button:hover,a:hover{color:var(--blue);background:#e9f6ff}
+button:focus-visible,a:focus-visible{outline:3px solid #eea026;outline-offset:2px}
+[hidden],.sprites{display:none!important}
+svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,header nav,.brand,.lockup,.bar,.label,.tools,.toggle,.ctrls,.links,.caption,footer,.navtitle{display:flex;align-items:center}
+header{justify-content:space-between;gap:20px;margin-bottom:15px}
+.brand{gap:11px;font:600 22px/1 Georgia,"Times New Roman",serif;letter-spacing:.18em;color:#154164}
+.brand svg{width:43px;height:43px;stroke:none}
+h1{font:600 clamp(22px,1.85vw,30px)/1.3 "Songti SC","SimSun",serif;letter-spacing:.085em;margin:0 0 0 20px;border-left:1px solid #bcd5e5;padding-left:22px}
+.edition{display:inline-flex;align-items:center;gap:6px;margin-left:16px;padding:4px 10px;border:1px solid #c5e1f0;background:#ffffff96;font-size:12px;border-radius:20px;color:#3f6b85;letter-spacing:.035em}
+.edition::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+header nav{gap:8px}
+header nav a{font-size:13px;padding:8px 13px;color:#365c73}
+header nav .primary{border:1px solid #cbdfe9;background:#fff;box-shadow:0 2px 4px #12365005}
+header nav .primary:hover{color:var(--blue);border-color:#86b4d0}
+header nav svg{width:15px;height:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(261px,20.4vw,315px);gap:clamp(14px,1.3vw,21px);align-items:stretch}
+.stage{min-width:0;align-self:start}
+figure{
+ --split:50%;--tx:0%;--ty:0%;--z:1;
+ background:#dbeef8;position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:var(--radius);
+ overflow:hidden;margin:0;box-shadow:0 8px 28px -10px #26476636;user-select:none;touch-action:pan-y
+}
+figure img,#leftFrame,#drag,#status{position:absolute;inset:0;width:100%;height:100%}
+figure img{pointer-events:none;object-fit:contain;transform-origin:top left;transform:translate(var(--tx),var(--ty)) scale(var(--z))}
+#leftFrame{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure[data-view="A"] #leftFrame{clip-path:none}
+figure[data-view="A"] #rightImage,figure[data-view="A"] #tagB,figure[data-view="B"] #leftFrame,figure[data-view="B"] #tagA,
+figure:not([data-view="AB"]) .divider{display:none}
+.tag{display:flex;gap:7px;align-items:center;position:absolute;top:14px;background:#08283edb;border:1px solid #fff4;border-radius:7px;padding:5px 10px 5px 6px;font-size:13px;color:#fff;pointer-events:none}
+#tagA{left:14px}#tagB{right:14px}
+.tag b,.pick{font:600 14px/1 var(--mono)}
+.tag b{display:grid;place-items:center;width:21px;height:21px;background:#a7e3ff;color:#073e64;border-radius:4px}
+#tagB b{background:#ffd079;color:#613706}
+#line{position:absolute;left:var(--split);inset-block:0;width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 5px #062d505e;pointer-events:none}
+#line span{position:absolute;top:77%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:white;box-shadow:0 2px 14px #0a385557}
+#line svg{width:24px;height:24px;stroke-width:1.85}
+#drag{margin:0;padding:0;border:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}
+#scene:has(#drag:focus-visible) #line span{box-shadow:0 0 0 4px #ffc358}
+figure.zoomed{cursor:grab;touch-action:none}figure.panning{cursor:grabbing}
+figure.zoomed #drag{width:46px;left:clamp(0px,calc(var(--split) - 23px),calc(100% - 46px));touch-action:none}
+#status{z-index:5;display:grid;place-items:center;background:#ecf6f9;pointer-events:none;color:#486981;text-align:center}
+.bar{min-height:59px;justify-content:space-between;gap:16px;padding:10px 0 7px 2px}
+.caption{gap:14px;min-width:0;flex-wrap:wrap;row-gap:2px}
+.label{gap:11px}
+#num,.label small,footer small,.ordinal,.panelTitle span{font:12px/1.4 var(--mono);letter-spacing:.06em}
+#num{color:#2d6d92}
+#shotTitle{white-space:nowrap;font-size:17px;letter-spacing:.035em}
+#hint{font-size:13px;color:var(--quiet)}
+.tools,.ctrls,.links{gap:6px}
+.tools button,.ctrls button,.links a{border:1px solid var(--line);background:#ffffffcc;padding:7px 9px;font-size:13px}
+.tools button:hover,.ctrls button:hover,.links a:hover,.pick:hover{border-color:#8ebbd6;background:#f2faff;color:#055c99}
+.tools button svg{width:16px;height:16px}
+.panel{display:flex;flex-direction:column;background:#ffffffea;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,1.28vw,22px);gap:clamp(10px,1.75vh,21px);box-shadow:0 7px 22px -19px #00375538}
+.panelTitle,.navtitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panelTitle h2{font-weight:600;font-size:17px;letter-spacing:.05em;margin:0}
+.panelTitle span{color:#688699;font-size:11px}
+.toggle{border-radius:9px;padding:4px;gap:3px;background:#eaf3f9}
+.toggle button{font-size:13px;flex:1;padding:8px 5px}
+.toggle button[aria-pressed=true]{background:#174a6a;color:white;box-shadow:0 2px 5px #12365018}
+.toggle button svg{width:15px;height:15px}
+.choice{display:grid;grid-template-columns:minmax(0,1fr) 43px 43px;align-items:center;gap:6px}
+.choice>span:first-child{padding-left:2px}
+.legend{font-size:12px;color:var(--quiet);padding-bottom:8px}
+.legend span:not(:first-child){text-align:center}
+.entry{padding:clamp(6px,1.1vh,13px) 0;border-top:1px solid #e0edf4}
+.entry small{display:block;color:var(--quiet);font-size:11px;line-height:1.5;margin-top:2px}
+.entry:last-child{padding-bottom:0}
+.pick{height:34px;border:1px solid #d4e3eb;color:#637f92;background:#fbfdff}
+.pick[data-side="A"][aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.pick[data-side="B"][aria-pressed=true]{background:#ffc265;color:#613707;border-color:#eaa940}
+.ctrls button,.links a{flex:1;font-size:13px;padding:8px 6px}
+.ctrls button svg,.links a svg{width:15px;height:15px}
+.note{color:var(--quiet);background:linear-gradient(110deg,#f0f8fd,#f7fbfd);padding:11px 13px;border-radius:8px;font-size:13px;line-height:1.7}
+.note strong{color:#19567d;font-size:13px;font-weight:600}
+.note p{margin:3px 0 0;min-height:3.35em}
+.links{margin-top:auto}
+.links a{justify-content:space-between;padding:8px 10px;color:var(--blue)}.links a:last-child{color:var(--rust)}
+#strip{margin:14px 0 17px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,.78vw,15px)}
+#strip button{display:block;padding:0;min-width:0;white-space:normal;text-align:left;color:#3e5d72;position:relative}
+#strip button span{font-size:13px;line-height:1.5;display:block;padding:7px 3px 4px}
+#strip img{display:block;width:100%;background:#daeaf5;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.ordinal{position:absolute;top:6px;left:6px;border-radius:4px;padding:1px 5px;background:#0d304abb;color:#fff;font-size:11px;font-style:normal}
+#strip button[aria-pressed=true] img{box-shadow:0 0 0 2px white,0 0 0 4px #dd941b}
+#strip button[aria-pressed=true] .ordinal{background:#ffcc76;color:#563300}
+#strip button[aria-pressed=true] span{color:#935606;font-weight:600}
+#strip button:hover img{outline:2px solid #4595c3;outline-offset:1px}
+footer{border-top:1px solid var(--line);padding-top:10px;color:var(--quiet);justify-content:space-between;font-size:12px;gap:10px;flex-wrap:wrap}
+footer a{font-size:12px;padding:4px 6px}
+footer small{font-size:11px;letter-spacing:.07em}
+@media(min-width:1001px) and (max-height:940px){
+ main{padding-top:12px}header{margin-bottom:12px}.brand svg{width:39px;height:39px}
+ .panel{padding:14px;gap:12px}.entry{padding:8px 0}.bar{min-height:51px;padding-block:8px}.note{padding:9px 11px}
+ #strip{margin:9px 0 13px}#strip button span{padding:6px 2px 3px;font-size:12px}
+}
+@media(min-width:1001px) and (max-height:820px),(min-width:1001px) and (max-width:1190px){
+ main{padding-block:10px}header{margin-bottom:10px}.brand svg{height:36px;width:36px}
+ .panel{gap:8px;padding:12px}.panelTitle h2{font-size:15px}.entry{padding:5px 0}.pick{height:30px}.legend{padding-bottom:6px}
+ .note{font-size:12px;line-height:1.55;padding:8px 10px}.note p{min-height:3.1em}
+ .bar{padding-block:6px;min-height:47px}.caption{gap:8px;row-gap:0}#hint{font-size:12px}
+ .ctrls button,.toggle button,.links a{padding:6px}.links a{padding-inline:9px}
+ #strip{margin:7px 0 10px}#strip button span{font-size:12px;padding:5px 2px 2px}footer{padding-top:6px}
+}
+@media(max-width:1150px){
+ main{width:96%}h1{margin-left:16px;padding-left:16px}.edition{margin-left:10px;font-size:11px}.panel{gap:8px}.caption{flex-wrap:wrap;gap:3px}#hint{flex-basis:100%}.tools{gap:4px}
+}
+@media(max-width:1000px){
+ main{width:min(96%,870px);padding-top:11px}.layout{grid-template-columns:minmax(0,1fr);gap:5px}.panel{min-width:0}
+ .panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 20px;padding:14px}
+ #modes{grid-row:1/5;grid-column:1}.panelTitle{display:none}.toggle,.ctrls,.links,.note{grid-column:2}.links{margin:0}
+ .entry{padding:5px 0}.pick{height:31px}.legend{padding-bottom:5px}
+ .note{font-size:12px;line-height:1.55;padding:7px 11px}.note p{min-height:0}.ctrls button,.links a,.toggle button{padding:7px}
+ #strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#strip button span{font-size:13px;padding-top:6px}
+ .brand svg{width:35px;height:35px}.brand{font-size:19px}.bar{min-height:49px;padding-block:9px}header{margin-bottom:11px}
+ header nav{gap:4px}header nav a{font-size:12px;padding:7px 9px}.edition{display:none}
+}
+@media(max-width:660px){
+ main{width:94%}header{gap:7px;margin-bottom:10px}.brand{font-size:15px;gap:6px;letter-spacing:.12em}
+ .brand svg{width:32px;height:32px}h1{font-size:19px;letter-spacing:.03em;margin-left:9px;padding-left:10px}
+ header nav a:not(.primary){display:none}header nav .primary{padding:5px 7px;font-size:12px}
+ .bar{min-height:44px;padding:9px 0;gap:4px}.label{gap:6px}.label strong,#shotTitle{font-size:14px}#num{font-size:11px}
+ #hint{display:none}.tools{gap:4px}.tools button{font-size:12px;padding:6px 7px}.tools svg{width:14px;height:14px}
+ figure{border-radius:9px}.tag{font-size:11px;padding:3px 6px 3px 4px;top:7px;gap:4px}.tag b{width:16px;height:16px;font-size:11px}#tagA{left:7px}#tagB{right:7px}#line span{width:29px;height:29px}#line svg{width:19px}
+ .panel{display:flex;gap:9px;padding:10px}.entry{padding:4px 0;font-size:13px}.entry small{display:inline;margin-left:8px;font-size:11px}
+ .choice{grid-template-columns:minmax(0,1fr) 18% 18%;gap:8px}.legend{padding-bottom:5px}.note{padding:7px 10px}.note strong{display:none}.note p{margin:0}
+ .pick{height:33px}.links a{padding-inline:10px}.ctrls button,.links a,.toggle button{padding-block:6px}.toggle svg{display:none}
+ #strip{gap:10px 7px}#strip button span{font-size:11px;padding:5px 1px 1px}.ordinal{font-size:10px;top:4px;left:4px;padding:1px 4px}
+ footer{justify-content:center;gap:5px}footer>span{display:none}footer small{font-size:10px}
+}
+@media(max-width:465px){
+ #num{display:none}.tools #zoom svg{display:none}.tools button{font-size:11px;padding:5px 6px}.entry small{display:none}.brand svg{width:28px;height:28px}header nav .primary svg{display:none}
+ #strip img{border-radius:5px;aspect-ratio:1.53}.choice{grid-template-columns:minmax(0,1fr) 24% 24%}
+}
+@media(max-width:360px){
+ header nav{display:none}#shotTitle{font-size:13px}.tools{gap:3px}.tools button{padding:5px}.label{gap:0}
+}
+</style>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="ic-out" viewBox="0 0 24 24"><path d="M7 17 18 6M7 6h11v11"/></symbol>
+ <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+ <symbol id="ic-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="ic-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="ic-compare" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></symbol>
+ <symbol id="ic-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5m-14-11h7m-3.5-3.5v7"/></symbol>
+ <symbol id="ic-focus" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="4"/></symbol>
+ <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8 8 0 1 1 1 7"/></symbol>
+ <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+ <symbol id="ic-handle" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="lockup">
+  <div class="brand">
+   <svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="26" cy="17.5" r="12.5" fill="#f6b340"/>
+    <path d="M2 23c9 4 17-4 26-2 7 2 12 5 18 2-8 9-17 3-22 3-9-1-14 5-22-3Z" fill="#70c7ed"/>
+    <path d="M4 30c6 3 14-3 22-2 8 1 10 5 18 2-7 10-17 3-23 3-6 0-13 4-17-3Z" fill="#1987be"/>
+    <path d="M10 37c11 1 11-5 27 1-7 8-21 7-27-1Z" fill="#14517d"/>
+   </svg>
+   ASTER
+  </div>
+  <h1>海风与日光</h1>
+  <span class="edition">场景与后期试验</span>
+ </div>
+ <nav aria-label="文档">
+  <a href="../../Aster09/Docs/index.html"><svg><use href="#ic-book"/></svg>角色制作手册</a>
+  <a class="primary" href="../README.md">试验说明<svg><use href="#ic-out"/></svg></a>
+ </nav>
+</header>
+<div class="layout">
+ <section class="stage" aria-label="实机图像">
+  <figure id="scene" data-view="AB" aria-label="同机位画面对照">
+   <img id="rightImage" alt="B 画面" draggable="false" fetchpriority="high">
+   <div id="leftFrame"><img id="leftImage" alt="A 画面" draggable="false" fetchpriority="high"></div>
+   <div class="tag" id="tagA"><b>A</b><span id="leftName"></span></div>
+   <div class="tag" id="tagB"><b>B</b><span id="rightName"></span></div>
+   <div id="line" class="divider"><span><svg><use href="#ic-handle"/></svg></span></div>
+   <input id="drag" class="divider" type="range" step="0.1" min="0" max="100" value="50" aria-label="拖动白线比较两张原图" aria-describedby="moveHint">
+   <div id="status" role="status" hidden></div>
+  </figure>
+  <div class="bar">
+   <div class="caption">
+    <div class="label"><span id="num"></span><strong id="shotTitle" aria-live="polite"></strong></div>
+    <span id="hint"></span>
+   </div>
+   <div class="tools">
+    <button id="zoom" title="按顺序查看 2 倍、3 倍和全图"><svg><use href="#ic-zoom"/></svg><span id="zoomText">看细节</span></button>
+    <button id="prev" title="上一个机位" aria-label="上一个机位"><svg><use href="#ic-left"/></svg></button>
+    <button id="next" title="下一个机位" aria-label="下一个机位"><svg><use href="#ic-right"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <aside class="panel" aria-label="对照选项">
+  <div class="panelTitle"><h2>画面对照</h2><span>ASTER　/　0.9</span></div>
+  <div class="toggle" role="group" aria-label="显示方式">
+   <button id="showA">仅左侧</button>
+   <button id="compare"><svg><use href="#ic-compare"/></svg>对照</button>
+   <button id="showB">仅右侧</button>
+  </div>
+  <div id="modes">
+   <div class="choice legend"><span>选择方案</span><span>左侧</span><span>右侧</span></div>
+   <div id="picker"></div>
+  </div>
+  <div class="ctrls">
+   <button id="swap"><svg><use href="#ic-swap"/></svg>交换左右</button>
+   <button id="reset"><svg><use href="#ic-reset"/></svg>还原</button>
+  </div>
+  <div class="note">
+   <strong id="insight">观察重点</strong>
+   <p id="explain" aria-live="polite"></p>
+  </div>
+  <div class="links">
+   <a id="leftFile" target="_blank" rel="noopener">A 原图<svg><use href="#ic-out"/></svg></a>
+   <a id="rightFile" target="_blank" rel="noopener">B 原图<svg><use href="#ic-out"/></svg></a>
+  </div>
+ </aside>
+</div>
+<nav id="strip" aria-label="选择机位"></nav>
+<footer>
+ <small>ASTER　/　UE 5.9　·　08 VIEWS</small>
+ <span id="moveHint">拖动白线对照　·　← → 切换机位　·　空格轮看 A 与 B</span>
+ <div><a href="../README.md">试验说明 ↗</a><a href="../../Aster09/Docs/index.html">角色制作手册 ↗</a></div>
+</footer>
+</main>
+<script>
+'use strict';
+const modes={
+ Base:['0.9 原版','保留原场景与原后期'],
+ Grade:['仅后期','在原场景上更换后期'],
+ Scene:['仅调整场景','保留原后期'],
+ Together:['场景与后期','同时应用两项调整']
+};
+const shots=[
+ ['Portrait','人物近景','比较肤色、眼神光和头发暗面的层次。'],
+ ['Day','晴日全身','看人物与天空的亮度关系，再看地面投影。'],
+ ['Rim','逆光半身','留意发梢与肩甲边缘的亮光，也看看脸部暗面。'],
+ ['Roof','天台与街景','从近处栏杆看到远处街景，比较色彩和纵深。'],
+ ['Cloud','仰望云层','看云层亮部的细节，再看蓝天与云底的过渡。'],
+ ['Gold','低太阳','观察太阳附近的光晕、天空渐变和亮部细节。'],
+ ['Sunset','落日全身','对照角色背光面的色彩和夕阳下的轮廓。'],
+ ['Wide','环境远景','比较远景层次，看看近处与天际线的对比。']
+];
+// Normalized point to centre when zooming from the full frame.
+const centers={
+ Portrait:[.488,.562], Day:[.478,.308], Rim:[.506,.253], Roof:[.685,.401],
+ Cloud:[.366,.42], Gold:[.361,.368], Sunset:[.518,.357], Wide:[.615,.434]
+};
+const $=id=>document.getElementById(id);
+const scene=$('scene'),drag=$('drag');
+const state={i:1,A:'Base',B:'Together',view:'AB',scale:1,x:0,y:0};
+const shot=()=>shots[state.i][0];
+const imgPath=mode=>'Images/'+mode+shot()+'.png';
+const num=i=>String(i).padStart(2,'0');
+const pressed=(el,v)=>el.setAttribute('aria-pressed',String(v));
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+function setSplit(n){
+ const p=clamp(+n,0,100);
+ scene.style.setProperty('--split',p+'%');
+ drag.value=p;
+ drag.setAttribute('aria-valuetext','A 占 '+Math.round(p)+'%，B 占 '+Math.round(100-p)+'%');
+ for(const s of ['A','B']){
+   const tag=$('tag'+s),space=(s==='A'?p:100-p)*scene.clientWidth/100;
+   tag.style.visibility=state.view==='AB'&&space<tag.offsetWidth+18?'hidden':'visible'
+ }
+}
+function transform(){
+ state.x=clamp(state.x,1-state.scale,0);state.y=clamp(state.y,1-state.scale,0);
+ scene.style.setProperty('--z',state.scale);
+ scene.style.setProperty('--tx',state.x*100+'%');
+ scene.style.setProperty('--ty',state.y*100+'%');
+ scene.classList.toggle('zoomed',state.scale>1);
+ $('zoomText').textContent=['看细节','放大至 3×','恢复全图'][state.scale-1];
+ $('moveHint').textContent=state.scale===1?'拖动白线对照　·　← → 切换机位　·　空格轮看 A 与 B':'拖动画面平移　·　拖动白线对照　·　双击恢复全图';
+ $('hint').textContent=state.scale===1?shots[state.i][2]:state.scale+'×　拖动画面平移，双击恢复全图。'
+}
+function center(){
+ const [x,y]=centers[shot()]||[.5,.5];
+ state.x=.5-x*state.scale;state.y=.5-y*state.scale
+}
+function zoomTo(scale){
+ const was=state.scale;
+ state.scale=scale;
+ if(was===1||scale===1)center();
+ else{state.x=.5-(.5-state.x)*scale/was;state.y=.5-(.5-state.y)*scale/was}
+ transform();writeHash()
+}
+function writeHash(){
+ const key='#'+[shot(),state.A,state.B].join('/')+
+   (state.scale===3?'/detail':state.scale===2?'/zoom':'')+(state.view==='AB'?'':'/'+state.view);
+ if(location.hash===key)return;
+ try{history.replaceState(null,'',key)}catch{location.replace(key)}
+}
+function fromHash(){
+ const [name,a,b,...options]=location.hash.slice(1).split('/');
+ const i=shots.findIndex(([id])=>id===name);
+ const valid=i>=0&&Object.hasOwn(modes,a)&&Object.hasOwn(modes,b);
+ state.i=i<0?1:i;state.A=valid?a:'Base';state.B=valid?b:'Together';
+ state.view=valid&&options.includes('A')?'A':valid&&options.includes('B')?'B':'AB';
+ state.scale=valid&&options.includes('detail')?3:valid&&options.includes('zoom')?2:1;
+ center();setSplit(50);render()
+}
+function checkImages(){
+ const visible=state.view==='AB'?[$('leftImage'),$('rightImage')]:[state.view==='A'?$('leftImage'):$('rightImage')];
+ const bad=visible.find(x=>x.complete&&!x.naturalWidth),wait=$('status');
+ wait.hidden=!bad&&visible.every(x=>x.complete);
+ wait.textContent=bad?'未能载入 '+bad.getAttribute('src'):'正在载入实机原图…'
+}
+for(const image of [$('leftImage'),$('rightImage')])image.onload=image.onerror=checkImages;
+function explain(){
+ const pair=[state.A,state.B],has=m=>pair.includes(m);
+ let heading='观察重点',copy=shots[state.i][2];
+ if(state.view==='AB'){
+  if(state.A===state.B){
+   heading='两侧方案相同';copy='在左侧或右侧选择另一种方案，即可比较两张画面。'
+  }else if(has('Base')&&has('Together')){
+   heading='整体变化';copy='拖动白线比较原版和完整调整。换成「仅后期」或「仅调整场景」可分别查看两项影响。'
+  }else if(has('Grade')&&has('Scene')){
+   heading='两种单项调整';copy='一张只改变后期，一张只改变场景。选择「0.9 原版」可单独比较其中一项。'
+  }else if(has('Base')&&has('Grade')||has('Scene')&&has('Together')){
+   heading='只比较后期';copy=(has('Base')?'两侧都用原场景。':'两侧都用调整后的场景。')+'注意明暗过渡、色调和高光范围。'
+  }else{
+   heading='只比较场景';copy=(has('Base')?'两侧都用原后期。':'两侧都用调整后的后期。')+'留意光照、天空和远近景的层次。'
+  }
+ }else heading=(state.view==='A'?'左侧 · ':'右侧 · ')+modes[state[state.view]][0];
+ $('insight').textContent=heading;$('explain').textContent=copy
+}
+function show(v){
+ state.view=v;scene.dataset.view=v;
+ pressed($('showA'),v==='A');pressed($('showB'),v==='B');pressed($('compare'),v==='AB');
+ setSplit(drag.value);transform();explain();checkImages();writeHash()
+}
+function render(){
+ const title=shots[state.i][1];
+ $('shotTitle').textContent=title;$('num').textContent=num(state.i+1)+' / '+num(shots.length);
+ for(const [s,id] of [['A','left'],['B','right']]){
+  const mode=state[s],label=modes[mode][0],img=$(id+'Image'),path=imgPath(mode);
+  img.alt=title+' · '+label;
+  if(img.getAttribute('src')!==path)img.src=path;
+  $(id+'Name').textContent=label;
+  $(id+'File').href=path;
+  $(id+'File').title='查看原图 · '+title+' · '+label
+ }
+ for(const b of $('picker').querySelectorAll('button'))pressed(b,state[b.dataset.side]===b.dataset.mode);
+ for(const b of $('strip').children)pressed(b,b.dataset.key===shot());
+ show(state.view)
+}
+function selectShot(i){
+ state.i=(i+shots.length)%shots.length;
+ state.scale=1;state.x=state.y=0;render()
+}
+for(const [key,[name,desc]] of Object.entries(modes)){
+ const row=document.createElement('div');row.className='choice entry';
+ const title=document.createElement('span');title.textContent=name;
+ const note=document.createElement('small');note.textContent=desc;
+ title.append(note);row.append(title);
+ for(const side of ['A','B']){
+  const b=document.createElement('button');b.className='pick';b.dataset.mode=key;b.dataset.side=side;b.textContent=side;
+  b.setAttribute('aria-label',(side==='A'?'左侧':'右侧')+'选择'+name);
+  b.onclick=()=>{state[side]=key;if(state.view!=='AB')state.view=side;render()};
+  row.append(b)
+ }
+ $('picker').append(row)
+}
+shots.forEach(([key,name],i)=>{
+ const b=document.createElement('button');b.dataset.key=key;b.title='查看'+name;
+ b.innerHTML='<img src="Thumbs/'+key+'.png" alt="" draggable="false"><i class="ordinal">'+num(i+1)+'</i><span>'+name+'</span>';
+ b.onclick=()=>selectShot(i);$('strip').append(b)
+});
+$('showA').onclick=()=>show('A');$('showB').onclick=()=>show('B');
+$('compare').onclick=()=>{if(+drag.value<2||+drag.value>98)setSplit(50);show('AB')};
+$('swap').onclick=()=>{[state.A,state.B]=[state.B,state.A];render()};
+$('reset').onclick=()=>{
+ state.A='Base';state.B='Together';state.view='AB';state.scale=1;state.x=state.y=0;setSplit(50);render()
+};
+$('prev').onclick=()=>selectShot(state.i-1);$('next').onclick=()=>selectShot(state.i+1);
+$('zoom').onclick=()=>zoomTo(state.scale===3?1:state.scale+1);
+scene.ondblclick=()=>zoomTo(1);drag.oninput=()=>setSplit(drag.value);
+let action=null;
+scene.addEventListener('pointerdown',e=>{
+ if(e.button!==0||action)return;
+ const box=scene.getBoundingClientRect(),f=(e.clientX-box.left)/box.width;
+ const slide=state.view==='AB'&&(state.scale===1||e.target===drag||Math.abs(f-drag.value/100)*box.width<23);
+ if(!slide&&state.scale===1)return;
+ e.preventDefault();scene.setPointerCapture(e.pointerId);
+ action={id:e.pointerId,box,slide,x:state.x,y:state.y,px:e.clientX,py:e.clientY};
+ if(slide)setSplit(f*100);else scene.classList.add('panning')
+});
+scene.addEventListener('pointermove',e=>{
+ if(!action||e.pointerId!==action.id)return;
+ const {box,slide,x,y,px,py}=action;
+ if(slide)setSplit((e.clientX-box.left)/box.width*100);
+ else{state.x=x+(e.clientX-px)/box.width;state.y=y+(e.clientY-py)/box.height;transform()}
+});
+scene.addEventListener('lostpointercapture',e=>{
+ if(action&&e.pointerId===action.id){action=null;scene.classList.remove('panning')}
+});
+addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented)return;
+ if(e.key==='Escape'){zoomTo(1);return}
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectShot(state.i+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!['A','BUTTON'].includes(e.target.tagName)){e.preventDefault();show(state.view==='A'?'B':'A')}
+});
+addEventListener('resize',()=>setSplit(drag.value));
+addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body>
+</html>
