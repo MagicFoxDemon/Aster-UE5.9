@@ -1,0 +1,29 @@
+{
+  "Pearl": {
+    "RingLevel": 0.565,
+    "RingWidth": 0.053,
+    "Gloss": 1.26,
+    "Rim": 0.82,
+    "Lines": 1.18,
+    "PaintLift": 0.46,
+    "Tips": 0.88
+  },
+  "Amber": {
+    "RingLevel": 0.582,
+    "RingWidth": 0.072,
+    "Gloss": 0.87,
+    "Rim": 1.09,
+    "Lines": 1.26,
+    "PaintLift": 0.58,
+    "Tips": 0.94
+  },
+  "Violet": {
+    "RingLevel": 0.535,
+    "RingWidth": 0.064,
+    "Gloss": 1.35,
+    "Rim": 1.1,
+    "Lines": 1.03,
+    "PaintLift": 0.28,
+    "Tips": 0.68
+  }
+}

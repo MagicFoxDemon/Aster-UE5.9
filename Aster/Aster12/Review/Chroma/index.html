@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Aster · Chroma</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f4ee;--dark:#202f3d;--ink:#23343f;--quiet:#596770;--line:#dcdcd4;--gold:#b77b35;--white:#fffefb;--focus:#306897}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif}
+svg{display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
+[hidden]{display:none!important}
+button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none;border:0;background:transparent;padding:0;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;border-radius:7px;white-space:nowrap;transition:background .12s,color .12s}
+button:disabled{cursor:default;opacity:.38}
+button:hover:enabled{background:#172a3c0b}
+a:hover{color:#855113}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main{width:min(calc(100% - 64px),1780px,max(820px,calc(162vh - 351px)));margin:0 auto;padding-bottom:14px}
+header,.brand,.step,.index,.title,.bar,.actions,.modes,.zoom,.foot,.links,.links a{display:flex;align-items:center}
+header{height:62px;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}
+.brand{gap:11px}
+.flower{width:29px;height:29px;stroke:none;fill:#d2984e}
+h1{font:500 25px/1.1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:.015em;color:var(--dark);white-space:nowrap}
+h1 span{color:var(--gold)}
+.title{gap:14px}
+h2{margin:0;font-size:17px;letter-spacing:.065em;font-weight:600;white-space:nowrap}
+.index{gap:8px;font:13px/1.25 Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--quiet)}
+#current{color:var(--dark);font-weight:600}
+.index i{height:13px;border-left:1px solid #b8bcb9;transform:rotate(18deg)}
+.step{gap:5px}
+.step button,.help-btn{width:32px;border:1px solid #d3d6d0;background:var(--white);border-radius:50%}
+.meta{display:flex;gap:16px;align-items:center;color:var(--quiet);font-size:12px}
+.meta small{font-size:12px}.help-btn{font-size:15px}
+.bar{margin:12px 0;justify-content:space-between;gap:9px}
+.actions{gap:12px}
+.modes{gap:2px;padding:3px;border-radius:10px;background:#e8e7e0}
+.modes button{gap:6px;min-width:76px;font-size:13px;font-weight:500;padding:0 13px}
+.modes button[aria-pressed=true]{background:var(--dark);color:white;box-shadow:0 1px 3px #192b3c27}
+#edge{font-size:13px;border:1px solid #d6d7d0;min-height:36px;padding:0 12px;color:#46545c}
+#edge[aria-pressed=true]{background:#f9e8cc;color:#854613;border-color:#cc9860}
+.swatch{display:block;width:16px;height:16px;border-radius:50%;background:linear-gradient(120deg,#be8a9b 41%,#f18458 43%,#ffd987 55%,#ffedcb 58%);box-shadow:inset 0 0 0 1px #9f4b252b}
+.zoom{gap:2px}
+.zoom button{width:32px;min-height:34px}
+.zoom #reset{min-width:56px;font:13px/1 Consolas,monospace}
+.zoom #focus{margin-left:10px;position:relative}
+.zoom #focus:before{content:"";position:absolute;left:-6px;height:17px;border-left:1px solid #d0d2ca}
+figure{position:relative;margin:0;isolation:isolate;user-select:none;touch-action:pan-y;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.pane{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#e1e2df;pointer-events:none}
+.pane img{display:block;position:absolute;inset:0;width:100%;height:100%;transform:translate(var(--dx),var(--dy)) scale(var(--z));transform-origin:center}
+#stage{--z:1;--dx:0%;--dy:0%;--position:50%}
+#stage[data-layout=new] #base,#stage[data-layout=old] #fresh{display:none}
+#stage[data-layout=pair]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#stage[data-layout=split] #base{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+#stage[data-layout=split]{cursor:ew-resize;overflow:hidden;border-radius:12px}
+#stage.close{cursor:grab;touch-action:none}
+#stage.moving{cursor:grabbing}
+#stage.sliding{cursor:ew-resize}
+.badge{display:none;position:absolute;top:15px;background:#172637df;color:#fff;letter-spacing:.06em;padding:5px 13px;font-size:12px;line-height:1.55;border-radius:20px;box-shadow:0 1px 7px #1824341c}
+#stage[data-layout=split] .badge,#stage[data-layout=pair] .badge{display:block}
+#oldBadge{left:15px}
+#newBadge{right:15px}
+#rail{display:none;position:absolute;z-index:2;inset:0 auto 0 var(--position);width:44px;transform:translateX(-50%);cursor:ew-resize;touch-action:none}
+#stage[data-layout=split] #rail{display:block}
+#rail:before{content:"";position:absolute;left:21px;top:0;width:2px;height:100%;background:#fffefa;box-shadow:0 0 3px #15233255}
+#grip{display:grid;place-items:center;position:absolute;left:50%;top:81%;transform:translate(-50%,-50%);width:38px;height:38px;background:var(--white);box-shadow:0 2px 9px #20242f50;border-radius:50%}
+#grip svg{width:25px;height:25px}
+#splitter{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+#splitter:focus-visible+#grip{outline:3px solid var(--focus);outline-offset:2px}
+#problem{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--dark);color:white;padding:12px 18px;border-radius:7px;max-width:80%;overflow-wrap:anywhere}
+.foot{min-height:42px;justify-content:space-between;flex-wrap:wrap;color:var(--quiet);font-size:12px;gap:7px 12px}
+.links{gap:18px;flex-wrap:wrap}
+.links a{gap:4px}
+.links svg{width:14px;height:14px}
+#newLink{font-weight:600;color:var(--dark)}
+#strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding:15px 3px 0}
+#strip a{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;color:var(--quiet);font-size:12px;border-radius:6px}
+#strip img{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#dde2df;object-fit:cover;opacity:.78}
+#strip a:hover img,#strip a[aria-current=true] img{opacity:1}
+#strip a[aria-current=true] img{outline:2px solid var(--dark);outline-offset:2px}
+#strip a[aria-current=true] span{font-weight:600;color:var(--dark)}
+#strip a:hover span{color:var(--dark)}
+dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px 24px;background:var(--white);width:min(380px,90%);box-shadow:0 15px 46px #0002}
+dialog::backdrop{background:#16233170}
+dialog form{display:flex;align-items:center;justify-content:space-between}
+dialog button{width:32px}
+dl{display:grid;grid-template-columns:1fr auto;gap:12px;margin:20px 0 6px;font-size:13px}
+dd{margin:0;color:var(--quiet);text-align:right}
+kbd{font:13px Consolas,monospace;background:var(--paper);padding:2px 5px;border:1px solid var(--line);border-radius:4px}
+@media(min-width:841px){main[data-mode=pair]{width:min(calc(100% - 64px),1950px,max(820px,calc(287vh - 603px)))}}
+@media(max-height:745px) and (min-width:841px){header{height:46px}.bar{margin:8px 0}.foot{min-height:34px}#strip{padding-top:10px}main{width:min(calc(100% - 52px),max(770px,calc(162vh - 289px)))}}
+@media(max-width:1020px){main,main[data-mode=pair]{max-width:calc(100% - 36px)}#strip{gap:8px}.meta{gap:11px}.modes button{padding:0 10px;min-width:64px}}
+@media(max-width:840px){
+ header{height:55px;gap:10px}.meta small{display:none}.brand{gap:7px}.flower{width:24px;height:24px}h1{font-size:22px}
+ main,main[data-mode=pair]{width:calc(100% - 36px)}.bar{gap:7px;margin:9px 0}.actions{gap:6px}.modes button{min-width:49px;padding:0 8px}.modes svg{display:none}
+ #strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#edge{padding:0 9px}.zoom #focus{margin-left:8px}
+ .foot{font-size:11px;min-height:34px}.links{gap:12px}
+}
+@media(max-width:690px){
+ main,main[data-mode=pair]{width:calc(100% - 24px)}
+ header{height:49px}.meta{display:none}h1{font-size:19px}.flower{width:21px;height:21px}.title{gap:8px}h2{font-size:15px}.index{font-size:11px;gap:5px}
+ .step{gap:4px}.step button{min-height:29px;width:29px}
+ .bar{display:grid;grid-template-columns:1fr auto}.actions{display:contents}.modes{grid-column:1/-1}.modes button{flex:1;font-size:12px;min-width:0;padding:0 4px}
+ .modes svg{display:block;width:16px;height:16px}#edge{justify-self:start;min-height:32px;font-size:12px}.zoom{grid-column:2}
+ .pane,#stage[data-layout=split]{border-radius:8px}#stage[data-layout=pair]{grid-template-columns:1fr;gap:8px}
+ .meta small{display:none}.foot{padding:9px 0}.foot #hint{display:none}.links{justify-content:space-between;width:100%;line-height:1.9}
+ #strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 9px;padding-top:12px}
+ #strip a{font-size:11px;gap:5px}.badge{font-size:11px;top:8px;padding:3px 9px}#newBadge{right:8px}#oldBadge{left:8px}
+ #grip{width:29px;height:29px}#grip svg{width:21px;height:21px}
+}
+@media(max-width:460px){.index{display:none}.modes svg{display:none}.title{gap:6px}.flower{width:19px;height:19px}.brand{gap:5px}h1{font-size:18px}}
+@media(max-width:375px){.flower{display:none}.links{gap:4px}#strip a{font-size:10px}.zoom #focus{margin-left:4px}.step button{width:27px;min-height:27px}}
+@media(pointer:coarse){.modes button,#edge,.zoom button,.step button{min-height:40px}.zoom button,.step button{width:38px}}
+</style>
+</head>
+<body>
+<main id="app" data-mode="new">
+<header>
+  <div class="brand">
+    <svg class="flower" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0c1.7 11.9 4.1 14.3 16 16-11.9 1.7-14.3 4.1-16 16C14.3 20.1 11.9 17.7 0 16 11.9 14.3 14.3 11.9 16 0Z"/><path fill="#40645d" d="M5 5q8.5 4 9 9Q9 13.5 5 5m22 22q-8.5-4-9-9 5 .5 9 9M5 27q4-8.5 9-9-.5 5-9 9M27 5q-4 8.5-9 9 .5-5 9-9Z"/></svg>
+    <h1>Aster <span>·</span> Chroma</h1>
+  </div>
+  <div class="title">
+    <div class="index"><span id="current">01</span><i></i><span id="total">11</span></div>
+    <h2 id="scene" aria-live="polite">叶隙暖阳</h2>
+    <div class="step">
+      <button type="button" id="prev" title="上一机位（←）" aria-label="上一机位"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" id="next" title="下一机位（→）" aria-label="下一机位"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="meta">
+    <small>UE 5.9 实拍　·　2560 × 1440</small>
+    <button type="button" class="help-btn" id="help" aria-label="查看快捷键" title="快捷键（?）">?</button>
+  </div>
+</header>
+<section class="bar" aria-label="对照工具">
+  <div class="actions">
+    <div class="modes" role="group" aria-label="查看版本">
+      <button type="button" data-mode="old" aria-pressed="false" title="查看基准（1）"><span id="baseName">原版</span></button>
+      <button type="button" data-mode="new" aria-pressed="true" title="查看新版（2）">新版</button>
+      <button type="button" data-mode="split" aria-pressed="false" title="拖动对比（3）"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h5m6-16h5v16h-5M12 2v20M8 10l-2 2 2 2m8-4 2 2-2 2"/></svg>拖动对比</button>
+      <button type="button" data-mode="pair" aria-pressed="false" title="并排对比（4）"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="8" height="15" rx="1"/><rect x="13.5" y="4.5" width="8" height="15" rx="1"/></svg>并排</button>
+    </div>
+    <button type="button" id="edge" aria-pressed="false" title="将基准切换为同一新版关闭交界藏色的实拍（B）"><span class="swatch"></span>藏色对照</button>
+  </div>
+  <div class="zoom" role="group" aria-label="画面缩放">
+    <button type="button" id="out" title="缩小（−）" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button type="button" id="reset" title="恢复全幅（0）" aria-label="恢复全幅">100%</button>
+    <button type="button" id="in" title="放大（+）" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" id="focus" title="全屏（F）" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6m0 6v6h-6M3 15v6h6"/></svg></button>
+  </div>
+</section>
+<figure id="stage" data-layout="new" aria-label="叶隙暖阳，新版">
+  <div class="pane" id="base"><img id="old" alt="原版" draggable="false"><span class="badge" id="oldBadge">原版</span></div>
+  <div class="pane" id="fresh"><img id="after" alt="新版" draggable="false"><span class="badge" id="newBadge">新版</span></div>
+  <div id="rail"><input id="splitter" type="range" min="0" max="100" step="1" value="50" aria-label="基准画面占比"><span id="grip"><svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></svg></span></div>
+  <div id="problem" role="alert" hidden></div>
+</figure>
+<div class="foot">
+  <span id="hint">双击或滚轮缩放　·　放大后拖动查看</span>
+  <div class="links">
+    <a href="LightSweep.mp4" target="_blank" rel="noopener">动态实拍 ↗</a>
+    <a id="oldLink" target="_blank" rel="noopener">原版原图 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <a id="cleanLink" target="_blank" rel="noopener">无藏色原图 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <a id="newLink" target="_blank" rel="noopener">新版原图 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </div>
+</div>
+<nav id="strip" aria-label="切换机位"></nav>
+<dialog id="keys" aria-labelledby="keyTitle">
+  <form method="dialog"><h2 id="keyTitle">查看快捷键</h2><button aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <dl>
+    <dt>切换机位</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd>
+    <dt>基准 / 新版</dt><dd><kbd>1</kbd> <kbd>2</kbd></dd>
+    <dt>拖动对比 / 并排</dt><dd><kbd>3</kbd> <kbd>4</kbd></dd>
+    <dt>藏色对照（指定机位）</dt><dd><kbd>B</kbd></dd>
+    <dt>放大 / 缩小 / 全幅</dt><dd><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dd>
+    <dt>全屏 / 退出全屏</dt><dd><kbd>F</kbd></dd>
+  </dl>
+</dialog>
+</main>
+<script>
+'use strict';
+const scenes=[['Canopy','叶隙暖阳',true],['Veranda','廊下斜光',true],['Mint','林荫青光'],['Lapis','暮蓝'],['Halo','逆光'],['Noon','正午',true],['Window','窗边'],['Neon','双灯'],['Wide','半身'],['Black','暗室'],['Torch','单灯']];
+const byId=id=>document.getElementById(id);
+const app=byId('app'),stage=byId('stage'),old=byId('old'),after=byId('after'),edge=byId('edge');
+const splitter=byId('splitter'),modes=Array.from(document.querySelectorAll('.modes button'));
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const pad=n=>String(n).padStart(2,'0');
+let ix=0,mode='new',clean=false,z=1,dx=0,dy=0,drag=null,percent=50;
+const links=scenes.map(([slug,label])=>{
+  const a=document.createElement('a');
+  a.href='#'+slug;
+  a.innerHTML='<img src="Thumbs/'+slug+'.jpg" alt="" draggable="false"><span>'+label+'</span>';
+  byId('strip').append(a);
+  return a;
+});
+byId('total').textContent=pad(scenes.length);
+function split(v){
+  percent=clamp(v,0,100);
+  stage.style.setProperty('--position',percent+'%');
+  splitter.value=Math.round(percent);
+}
+function view(){
+  const base=clean?'无藏色':'原版';
+  const [slug,name,canCompare]=scenes[ix];
+  app.dataset.mode=mode;
+  stage.dataset.layout=mode;
+  for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  edge.hidden=!canCompare;
+  edge.setAttribute('aria-pressed',String(clean));
+  byId('oldBadge').textContent=byId('baseName').textContent=base;
+  byId('base').setAttribute('aria-hidden',String(mode==='new'));
+  byId('fresh').setAttribute('aria-hidden',String(mode==='old'));
+  old.alt=name+' · '+base;
+  after.alt=name+' · 新版';
+  stage.setAttribute('aria-label',name+'，'+({old:base,new:'新版',split:base+'与新版拖动对照',pair:base+'与新版并排对照'})[mode]);
+  byId('hint').textContent=(clean?'无藏色与新版　·　':'')+(mode==='split'?'拖动分界线　·　':'')+'双击或滚轮缩放　·　放大后拖动查看';
+  const baseline=(clean?'NoEdge/':'Before/')+slug+'.png';
+  if(old.getAttribute('src')!==baseline)old.src=baseline;
+  check();
+}
+function check(){
+  const list=mode==='new'?[after]:mode==='old'?[old]:[old,after];
+  const missing=list.filter(img=>img.complete&&!img.naturalWidth);
+  byId('problem').hidden=!missing.length;
+  byId('problem').textContent=missing.length?'未能载入 '+missing.map(img=>img.getAttribute('src')).join('、'):'';
+}
+old.onload=after.onload=old.onerror=after.onerror=check;
+function renderZoom(){
+  const limit=(z-1)*.5;
+  dx=clamp(dx,-limit,limit);dy=clamp(dy,-limit,limit);
+  stage.style.setProperty('--z',String(z));
+  stage.style.setProperty('--dx',dx*100+'%');
+  stage.style.setProperty('--dy',dy*100+'%');
+  stage.classList.toggle('close',z>1);
+  byId('reset').textContent=Math.round(z*100)+'%';
+  byId('in').disabled=z>=7;
+  byId('out').disabled=z<=1;
+}
+function rect(event){
+  if(mode==='old')return byId('base').getBoundingClientRect();
+  const b=byId('fresh').getBoundingClientRect();
+  if(mode==='pair'&&event&&(event.clientX<b.left||event.clientY<b.top))return byId('base').getBoundingClientRect();
+  return b;
+}
+function zoom(amount,event){
+  const b=rect(event), k=clamp(amount,1,7)/z;
+  const x=event?(event.clientX-b.left)/b.width-.5:0,y=event?(event.clientY-b.top)/b.height-.5:0;
+  dx=x+(dx-x)*k;dy=y+(dy-y)*k;z=clamp(amount,1,7);
+  renderZoom();
+}
+function reset(){z=1;dx=dy=0;renderZoom();}
+function select(next){
+  mode=next;
+  if(mode==='split'&&(percent<3||percent>97))split(50);
+  view();
+}
+function toggleEdge(){
+  if(!scenes[ix][2])return;
+  clean=!clean;
+  select(mode==='new'?'split':mode);
+}
+function load(){
+  const index=scenes.findIndex(s=>s[0]===location.hash.slice(1));
+  ix=index===-1?0:index;
+  const [slug,name,canCompare]=scenes[ix];
+  if(!canCompare)clean=false;
+  links.forEach((a,n)=>a.setAttribute('aria-current',String(n===ix)));
+  byId('scene').textContent=name;
+  byId('current').textContent=pad(ix+1);
+  byId('oldLink').href='Before/'+slug+'.png';
+  byId('newLink').href=after.src='After/'+slug+'.png';
+  byId('cleanLink').hidden=!canCompare;
+  if(canCompare)byId('cleanLink').href='NoEdge/'+slug+'.png';
+  else byId('cleanLink').removeAttribute('href');
+  reset();split(50);view();
+}
+function step(offset){location.hash=scenes[(ix+offset+scenes.length)%scenes.length][0];}
+function track(ev){
+  const r=stage.getBoundingClientRect();
+  split(100*(ev.clientX-r.left)/r.width);
+}
+stage.onpointerdown=e=>{
+  if(drag||e.button!==0)return;
+  const isBar=mode==='split'&&(z===1||byId('rail').contains(e.target));
+  if(!isBar&&z===1)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx,dy,bar:isBar,b:rect(e)};
+  stage.setPointerCapture(e.pointerId);
+  stage.classList.add(isBar?'sliding':'moving');
+  if(isBar)track(e);
+};
+stage.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(drag.bar){track(e);return;}
+  dx=drag.dx+(e.clientX-drag.x)/drag.b.width;
+  dy=drag.dy+(e.clientY-drag.y)/drag.b.height;
+  renderZoom();
+};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{
+  if(drag&&drag.id===e.pointerId){drag=null;stage.classList.remove('sliding','moving');}
+};
+stage.ondblclick=e=>{if(byId('rail').contains(e.target))split(50);else zoom(z===1?2.7:1,e);};
+stage.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey||drag)return;
+  e.preventDefault();
+  zoom(z*Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-150,150)*.0026),e);
+},{passive:false});
+splitter.oninput=()=>split(Number(splitter.value));
+byId('prev').onclick=()=>step(-1);
+byId('next').onclick=()=>step(1);
+byId('reset').onclick=reset;
+byId('in').onclick=()=>zoom(z*1.5);
+byId('out').onclick=()=>zoom(z/1.5);
+modes.forEach(button=>button.onclick=()=>select(button.dataset.mode));
+edge.onclick=toggleEdge;
+const focusButton=byId('focus'),help=byId('keys');
+focusButton.hidden=!document.fullscreenEnabled;
+focusButton.onclick=()=>{
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  else if(document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});
+};
+document.addEventListener('fullscreenchange',()=>{
+  const title=document.fullscreenElement?'退出全屏':'全屏';
+  focusButton.title=title+'（F）';focusButton.setAttribute('aria-label',title);
+});
+byId('help').onclick=()=>help.showModal();
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||help.open||drag)return;
+  if(e.target===splitter&&e.key.startsWith('Arrow'))return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='arrowright')step(k==='arrowleft'?-1:1);
+  else if(['1','2','3','4'].includes(k))select(['old','new','split','pair'][Number(k)-1]);
+  else if(k==='b')toggleEdge();
+  else if(k==='0')reset();
+  else if(k==='+'||k==='=')zoom(z*1.5);
+  else if(k==='-')zoom(z/1.5);
+  else if(k==='f')focusButton.click();
+  else if(k==='?')help.showModal();
+  else return;
+  e.preventDefault();
+});
+window.addEventListener('hashchange',load);
+load();
+</script>
+</body>
+</html>

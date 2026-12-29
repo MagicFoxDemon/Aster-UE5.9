@@ -18,7 +18,7 @@ mats=[o.get_name() for o in comp.get_materials()]
 portrait={'LS_Face','LS_Nose','LH_Hair','LS_Features'}
 prior=json.loads((Path(__file__).resolve().parents[1]/'Logs/before09.json').read_text(encoding='utf-8'))
 wardrobe=["LA_Breastplate","LA_Pauldron","LA_Trim","LA_Pleats","LL_Gauntlet_Boot","LS_Lining"]
-expected={'LS_Features':'MI_AsterEye_Laseta','LH_Hair':'MI_EmberHorn','LD_Wings':'MI_SunsetWing','LD_Ridge':'MI_HoneyRidge','LD_Scales':'MI_LacquerScale','LD_Gold':'MI_GildedBlade'}
+expected={'LS_Features':'MI_AsterEye_Laseta','LH_Hair':'MI_Ribbon_Pearl','LD_Wings':'MI_SunsetWing','LD_Ridge':'MI_HoneyRidge','LD_Scales':'MI_LacquerScale','LD_Gold':'MI_GildedBlade'}
 assert len(mats)==15 and set(slots)==set(prior['sections'])
 assert [expected.get(name,prior['materials'][i]) for i,name in enumerate(slots)]==mats,mats
 for id in ('BangCaster','LS_Bangs03_SDF'):
@@ -44,11 +44,11 @@ for key,channel in [('M_AO_BlossomSkin','BodyAO'),('M_AO_Silk','HairAO'),('M_AO_
 assert prior['morphs']==[m.get_name() for m in mesh.get_editor_property('morph_targets')]
 assert prior['bones']==comp.get_num_bones()
 ink=A.load_asset('/Game/Hair04/M_BrowInk')
-silk=A.load_asset('/Game/Drake07/M_EmberHorn')
+silk=A.load_asset('/Game/Silk/M_SilkLocks')
 drake={}
-for slot,parent,field,mat in [('LD_Wings','M_SunsetWing','WingField','LD_Wings'),('LH_Hair','M_EmberHorn','HornField','LH_Hair')]:
+for slot,parent,field,mat in [('LD_Wings','M_SunsetWing','WingField','LD_Wings'),('LH_Hair','M_SilkLocks','HornField','LH_Hair')]:
     obj=comp.get_material(slots.index(slot))
-    p=A.load_asset('/Game/Drake07/'+parent)
+    p=A.load_asset(('/Game/Silk/' if slot=='LH_Hair' else '/Game/Drake07/')+parent)
     assert obj.get_editor_property('parent')==p
     t=A.load_asset('/Game/Drake07/'+field)
     assert not t.get_editor_property('srgb') and t.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_BC7
@@ -110,7 +110,7 @@ for slot,name,tex in [('LD_Scales','LacquerScale','ScaleField'),('LD_Ridge','Hon
     for plug in plugs:
         assert u.MaterialEditingLibrary.get_material_property_input_node(p,getattr(u.MaterialProperty,'MP_'+plug)),plug
     tail[slot]=dict(maps=maps,parent=p.get_name(),inst=obj.get_name(),mode=str(p.get_editor_property('blend_mode')),verifiedInputs=plugs)
-assert [v if key!='LS_Features' else 'MI_AsterEye_Laseta' for key,v in zip(slots,prior['materials'])]==mats
+assert [expected.get(key,v) for key,v in zip(slots,prior['materials'])]==mats
 eye=comp.get_material(slots.index('LS_Features'))
 eyeparent=eye.get_editor_property('parent')
 assert eyeparent.get_path_name()=='/Game/AsterEye/M_AsterEye.M_AsterEye'
@@ -132,13 +132,22 @@ assert pp.get_editor_property('unbound')
 blend=pp.get_editor_property('settings').get_editor_property('weighted_blendables').get_editor_property('array')
 assert len(blend)==1 and blend[0].get_editor_property('weight')==1
 post=blend[0].get_editor_property('object')
-assert post.get_name()=='MI_Ink'
+assert post.get_name()=='MI_SilkInk'
+assert post.get_editor_property('parent').get_name()=='M_SilkInk'
+settings=pp.get_editor_property('settings')
+bits=settings.get_editor_property('user_flags')
+assert settings.get_editor_property('override_user_flags') and bits & (1<<29) and not bits & (1<<30)
+pearl=comp.get_material(slots.index('LH_Hair'))
+for config in ('Presets','Finish'):
+    expected_values=json.loads((source/'Silk'/(config+'.json')).read_text('utf-8'))['Pearl']
+    for key,value in expected_values.items():
+        assert abs(u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(pearl,key)-value)<.0001,key
 parent=post.get_editor_property('parent')
 assert parent.get_editor_property('material_domain')==u.MaterialDomain.MD_POST_PROCESS
 where=str(parent.get_editor_property('blendable_location'))
 assert 'BEFOREDOF' in where.upper().replace('_','')
 assert u.MaterialEditingLibrary.get_material_property_input_node(parent,u.MaterialProperty.MP_EMISSIVE_COLOR)
-lens={k:u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(post,k) for k in ('WorldGrade','ArtistGrade','AirColor','Diffusion','SolarVeil','EyeBalance','EyeGlint')}
+lens={k:u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(post,k) for k in ('WorldGrade','ArtistGrade','AirColor','Diffusion','SolarVeil','EyeBalance','EyeGlint','ChromaStrength','AirPigment','ColorBody','HoneyRim','HoneyScatter','ReflectedHue')}
 assert all(v>0 for v in lens.values()),lens
 assert (source/'Coast/Afterlight.ush').exists()
 widths={}
@@ -226,7 +235,7 @@ for rel,digest in json.loads((shaders/'manifest.json').read_text())['files'].ite
 text=(shaders/'Private/AsterLighting.ush').read_text()
 assert text.count('min(shape,sun)')>=4 and 'min(saturate(G.CustomData.b),sun)' in text
 assert 'DirectVisibility = 1.;' in (shaders/'Private/DeferredLightingCommon.ush').read_text(encoding='utf-8')
-report=dict(eyes=dict(instance=eye.get_name(),mask=eyeMap.get_name(),parent=eyeparent.get_name()),grade=lens,lightRooms=rooms,coast=coast,heroLocation=[pos.x,pos.y,pos.z],environment=environment,outline=outline,tail=tail,drake=drake,wardrobeMaps=wardrobeMaps,wardrobeInputs=shaderInputs,aoSources=sources,skin=skin.get_name(),skinTextures=textures,hair=silk.get_name(),ink=ink.get_name(),ink_pass=str(ink.get_editor_property('translucency_pass')),flow=str(flow.get_editor_property('compression_settings')),engine=u.Paths.convert_relative_path_to_full(u.Paths.engine_dir()),version=u.SystemLibrary.get_engine_version(),
+report=dict(defaults=dict(chroma=True,pigment=True,flags=bits,hair=pearl.get_name(),post=post.get_name()),eyes=dict(instance=eye.get_name(),mask=eyeMap.get_name(),parent=eyeparent.get_name()),grade=lens,lightRooms=rooms,coast=coast,heroLocation=[pos.x,pos.y,pos.z],environment=environment,outline=outline,tail=tail,drake=drake,wardrobeMaps=wardrobeMaps,wardrobeInputs=shaderInputs,aoSources=sources,skin=skin.get_name(),skinTextures=textures,hair=silk.get_name(),ink=ink.get_name(),ink_pass=str(ink.get_editor_property('translucency_pass')),flow=str(flow.get_editor_property('compression_settings')),engine=u.Paths.convert_relative_path_to_full(u.Paths.engine_dir()),version=u.SystemLibrary.get_engine_version(),
     skinnedActors=len(meshes),bones=comp.get_num_bones(),mesh=mesh.get_name(),cameras=cams,sections=flags,materials=mats,
     morphs=[m.get_name() for m in mesh.get_editor_property('morph_targets')])
 for k,v in {'r.DynamicGlobalIlluminationMethod':1,'r.ReflectionMethod':1,'r.Substrate':0,'r.Shadow.Virtual.Enable':1,'r.RayTracing':0,'r.GenerateMeshDistanceFields':1,'r.ForwardShading':0}.items():

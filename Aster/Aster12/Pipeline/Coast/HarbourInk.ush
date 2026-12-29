@@ -138,6 +138,14 @@ else if(drake || ribbon || tail)dye=ScaleInk;
 float3 pigment=base*float3(.117,.074,.084);
 float3 pen=lerp(dye,pigment,AlbedoMix)*lerp(.59,1.04,shade);
 pen=min(pen,scene*.69);
+if((flags&(1u<<29))!=0u && !uniformInk)
+{
+    // Bright planes carry a thinner and more chromatic stroke than the shaded contour.
+    float direct13=smoothstep(.41,1.28,luma);
+    float3 foil13=hair?float3(.392,.074,.052):float3(.38,.139,.052);
+    if(face||skin||hair)pen=lerp(pen,min(scene*.68,foil13),direct13*.69);
+    gain*=lerp(1.,.84,direct13);
+}
 if(mode==2u)pen=.002.xxx;
 float coverage=1.-pow(saturate(1.-gain),1.38);
 float opacity=coverage*LineOpacity*(uniformInk?1.:lerp(1.,.936,shade*LightTaper));

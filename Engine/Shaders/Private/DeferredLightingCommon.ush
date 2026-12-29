@@ -422,7 +422,8 @@ FLightAccumulator AccumulateDynamicLighting(
 				if (bAsterUnion)
                 {
                     float CastVisibility = (LightData.ShadowedBits != 0 && (View.PostVolumeUserFlags & (1<<21)) == 0) ? Shadow.SurfaceShadow : 1.;
-                    AsterJoinedSun(Lighting, GBuffer, N, V, L, CastVisibility);
+                    AsterJoinedSun(Lighting, GBuffer, N, V, L, CastVisibility, SVPos,
+                        LightData.ShadowedBits!=0 && (View.PostVolumeUserFlags & (1<<21))==0);
                     DirectVisibility = 1.;
                 }
                 else

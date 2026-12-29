@@ -1,0 +1,54 @@
+    // Thin ivory core and a second, wider scatter lobe restricted to the hair.
+    // Use incoming HDR/albedo rather than searching the illustration for white.
+    BRANCH if(hair && visibility13>.012)
+    {
+        float3 airy=lerp(float3(1.118,.878,.975),float3(.898,1.04,1.13),ocean13);
+        float3 bounce=lerp(float3(.48,.236,.909),float3(.176,.519,1.134),ocean13);
+        float upper13=smoothstep(.16,.84,sky13);
+        float glaze13=(1.-lit13)*(.174+.826*(1.-upper13));
+        float value13=dot(q13,weights);
+        q13*=lerp(1.xxx,airy,.64*glaze13*ReflectedHue);
+        q13+=bounce*glaze13*value13*.185*ReflectedHue;
+        // Smaller changes in shaded colour should survive the filmic shoulder.
+        float recovery=smoothstep(.41,1.36,ev13)*(1.-sunPower13);
+        q13*=lerp(1.xxx,float3(.946,.793,.88),recovery);
+        // Permit the warm highlights to turn gold in the lit strand, not milky grey.
+        float pale14=smoothstep(.357,.732,base13.g)*smoothstep(.011,.25,value13);
+        float warm14=(1.-ocean13)*pale14*ReflectedHue;
+        q13*=lerp(1.xxx,float3(1.265,1.049,.813),saturate(warm14));
+        float thread14=smoothstep(.01,.29,base13.g-base13.b)*smoothstep(.21,.64,base13.g);
+        q13+=thread14*float3(.87,.463,.14)*min(.61,ev13)*warm14;
+        float flip14=smoothstep(.035,.157,base13.b-base13.r)*smoothstep(.20,.48,base13.b);
+        q13+=float3(.082,.118,.186)*(1.-lit13)*value13*flip14;
+        BRANCH if(sunWash13>.025 && HoneyScatter>.001)
+        {
+            float footprint=.5*abs(View.ViewToClip[1][1])*View.ViewSizeAndInvSize.y/max(1.,DepthPort.r);
+            float distPx=clamp(.359*footprint,1.4,16.);
+            float energy=0.,nearPeak=0.;
+            [unroll]for(int s=0;s<12;++s)
+            {
+                float az=6.2831853*(s<4?(float(s)+.17)/4.:(float(s)-4.)/8.);
+                float2 delta=float2(cos(az),sin(az))*distPx*(s<4?.43:1.);
+                int2 neighbor=clamp(p+int2(round(delta)),lo,hi);
+                float4 other=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(neighbor,0)))*255.);
+                float2 ss=(float2(neighbor)+.5)*View.BufferSizeAndInvSize.zw;
+                float3 inc=max(.0.xxx,SceneTextureLookup(Parameters,ss,PPI_PostProcessInput0,false).rgb);
+                float3 dye=SceneTexturesStruct.GBufferCTexture.Load(int3(neighbor,0)).rgb;
+                float incident=dot(inc,weights)/max(.045,dot(dye,weights));
+                float keep=(other.r==197. && other.a>=160. && other.a<=191.)?1.-smoothstep(.32,1.38,abs(DepthPort.r-CalcSceneDepth(ss))):0.;
+                float hit=keep*smoothstep(1.02,1.94,incident);
+                energy+=hit*(s<4?.143:.0535);
+                nearPeak=max(nearPeak,hit);
+            }
+            float factor=saturate(HoneyScatter)*sunWash13;
+            float spill=saturate(energy*2.31)*(1.-smoothstep(.82,1.87,ev13));
+            float highlight=smoothstep(.84,1.92,ev13);
+            float3 detail=clamp(base13/max(.055,ref13),.31,1.76);
+            // Retain lock-to-lock differences in the bright region, let the narrow
+            // shadow line cut through it. No additive white term in dark areas.
+            float shadowLine=1.-smoothstep(.24,.615,ref13);
+            q13*=lerp(1.xxx,float3(1.018,1.051,.958)*lerp(1.xxx,detail,.15),factor*highlight);
+            q13*=1.-factor*highlight*shadowLine*.218;
+            q13+=float3(1.575,.978,.227)*factor*spill*max(.0,ev13)*(.67+.33*nearPeak);
+        }
+    }

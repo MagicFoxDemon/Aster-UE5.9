@@ -1,5 +1,7 @@
 # Aster 0.12　角色材质与场景制作手册
 
+**默认采用 Chroma、Silk 珍珠与 Aster Eye。常规启动按 P 切换整体画风，K 对照藏色，R 复位。**　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+
 **Aster Eye 默认规范**　新角色按眼白、虹膜、瞳孔、高光分区交付 EyeID，沿用单层受影和面部环境光保护。拉塞塔已接入，E 键对照旧版。 [眼部材质与验收](EyeSpec.md)　[12 秒实拍与逐帧对照](../Review/Eye/index.html)
 
 **0.12 默认后期规范**　新建角色、服装与关卡默认使用 0.12 后期。沿用 0.11.1 的 Lumen 受光、面部颜色保护、单层受影、短距自身 AO 和前景描边。常规模式关闭旧版旁路，开启光晕与描边。场景和角色分别调色，最后共用一套镜头。 [后期参数与验收](PostSpec.md)
@@ -14,7 +16,7 @@
 
 [后期处理和参数](PostSpec.md)　[40 组前后对照](../Review/index.html#Sunset/Wide)　[20 秒实机视频](../Review/Laseta-Afterlight12.mp4)
 
-以 0.11.1 受光规则为基础。重建完角色与环境后执行 20-PostLab.cmd 恢复当前后期。B 切换版本，V 轮换镜头。以下各版按键说明对应各自的历史工程。
+以 0.11.1 受光规则为基础。重建完角色与环境后执行 20-PostLab.cmd -ChromaRig 和 28-SilkLab.cmd 恢复珍珠与 Chroma。B 切换版本，V 轮换镜头。以下各版按键说明对应各自的历史工程。
 
 ## 0.11.1 · 环境光与受影
 
@@ -86,7 +88,7 @@
 | 部位与槽位 | 实例和数据 | 调整重点 |
 | --- | --- | --- |
 | 翼膜、翼骨和爪 · LD_Wings | MI_SunsetWing · [WingField](../Pipeline/DrakeMaps/Wing/WingField.png) | G × 3 为翼膜厚度，B 控制到翼指和前缘梁的距离。用 Density 和 Transmission 调整背光穿过翼膜的范围和亮度，红色翼骨与深色翼爪保持不透光 |
-| 头发、角和发绳 · LH_Hair | MI_EmberHorn · [HornField](../Pipeline/DrakeMaps/Horn/HornField.png) | G × 45 为截面直径，B 为从根到尖的弧长比例。用 TipGain 调角尖透光、HornGrain 调节细纹。更换图集时同时核对角区、发流图和 UV 边界，保留头发响应 |
+| 头发、角和发绳 · LH_Hair | MI_Ribbon_Pearl · [HornField](../Pipeline/DrakeMaps/Horn/HornField.png) | G × 45 为截面直径，B 为从根到尖的弧长比例。用 TipGain 调角尖透光、HornGrain 调节细纹。更换图集时同时核对角区、发流图和 UV 边界，保留头发响应 |
 
 翼膜允许较宽的透光区域，角根保持厚实。主光从背面照射时，虚拟阴影贴图沿光线调整采样起点，以估计厚度之外的遮挡。网格仍写入原有深度。换模型、缩放或调整近处遮挡物时，应重查掠射角和贴近表面的漏光。
 
@@ -105,7 +107,7 @@
 | 对象 | 旧入口 | 当前槽位 |
 | --- | --- | --- |
 | 面部 | 0.3 的 M_Petal | /Game/AO051/MI_AO_Petal。五官使用 MI_AsterEye_Laseta，口腔跳过眼部响应 |
-| 头发 | 0.4 的 M_Silk | /Game/AO051/MI_AO_Silk。眉眼的局部叠加沿用 /Game/Hair04/MI_BrowInk |
+| 头发 | 0.4 的 M_Silk | /Game/Silk/MI_Ribbon_Pearl。眉眼的局部叠加沿用 /Game/Hair04/MI_BrowInk |
 | 身体 | 0.5 的 MI_BlossomSkin | /Game/AO051/MI_AO_BlossomSkin。加入 BodyAO，继续用实时法线计算明暗 |
 | 衣装 | 0.5.1 及更早的通用材质 | /Game/Wardrobe06/MI_W06_ 加槽名。CPD 6 控制演示状态，0 为新版 |
 | B 键 | 0.3 脸部、0.4 头发、0.4.1 投影、0.5 皮肤、0.5.1 自身 AO | 0.6 切换新旧衣装。F5 / F9 控制自身 AO 的关与综合模式 |
@@ -114,7 +116,7 @@
 
 [0.11.1 运行时控制](../Aster/Source/Aster/Aster.cpp)　[海岸构建](../Pipeline/CoastLab.py)　[材质构建](../Pipeline/AOLab.py)　[服装构建](../Pipeline/WardrobeLab.py)　[翼角构建](../Pipeline/DrakeLab.py)　[龙尾构建](../Pipeline/TailLab.py)　[场景校验](../Pipeline/audit.py)
 
-旧脚本有独立的目录和绑定目标。重跑 [FaceLab.py](../Pipeline/FaceLab.py)、[HairLab.py](../Pipeline/HairLab.py) 或 [SkinLab.py](../Pipeline/SkinLab.py) 会写回早期材质。更换实例前先另存美术调参。AOLab 会一起更新脸、发和身体三个槽，WardrobeLab 只更新六个衣装槽。如果重建了头发或整套材质，再用 `14-DrakeLab.cmd` 恢复翼角和头发的共用槽。尾部由 `15-TailLab.cmd` 单独构建。
+旧脚本有独立的目录和绑定目标。重跑 [FaceLab.py](../Pipeline/FaceLab.py)、[HairLab.py](../Pipeline/HairLab.py) 或 [SkinLab.py](../Pipeline/SkinLab.py) 会写回早期材质。更换实例前先另存美术调参。AOLab 会一起更新脸、发和身体三个槽，WardrobeLab 只更新六个衣装槽。如果重建了头发或整套材质，再用 `14-DrakeLab.cmd` 恢复翼角和头发的共用槽。尾部由 `15-TailLab.cmd` 单独构建。运行历史重建脚本之后请恢复描边、眼部和发丝绑定，按顺序执行 16-InkLab.cmd、22-EyeLab.cmd 和 28-SilkLab.cmd。
 
 角色父材质重建后，用 `16-InkLab.cmd` 恢复线宽图接入。0.11 的海岸场景按[海岸制作规范](CoastSpec.html)重建，再按[描边制作规范](InkSpec.html#verify)检查禁画区和默认效果。0.10 的 `17-SkyLab.cmd` 会写入旧版的环境与角色合成，重现旧版时请在 [Aster10 工程](../../Aster10/README.md) 中操作。
 

@@ -1,0 +1,403 @@
+{
+  "size": [
+    2560,
+    1440
+  ],
+  "poses": {
+    "Canopy": {
+      "lens": "Canopy xyz=X=-22664.514 Y=-28.046 Z=254.452 aim=P=2.000000 Y=166.000000 R=-7.000000 fov=39.00 key=P=-39.000000 Y=-158.000000 R=-0.000000 aperture=1.880 focus=111.50 ev=0.3950 bloom=1.260 flags=805306624",
+      "rig": "Canopy loc=X=-22664.514 Y=-28.046 Z=254.452 view=P=2.000000 Y=166.000000 R=-7.000000 sun=P=-39.000000 Y=-158.000000 R=-0.000000 lux=9.100 fstop=1.88",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "79f8550b6cc3fac5c354a7d7de69036e2acf0e030624faa7c7ece726859897d2",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "7c66ab3e69b53bdccab9b408c84ecf1c6b1de63ca04af0ea15fa9fc7be28b0bf",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "ea84c33d71888028a451edd1086d14a3b3bbda023b2b4c63601e97260a5c5743",
+          "maxByte": 255
+        },
+        "Amber": {
+          "material": "MI_Ribbon_Amber",
+          "sha256": "50b5ea4b4ebc8d2e83eb2c3861e8163c50919400dad7045b0d3b39d1a4d8a521",
+          "maxByte": 255
+        },
+        "Violet": {
+          "material": "MI_Ribbon_Violet",
+          "sha256": "d3de7af2d07e85e39865fbd3fef2d4d4a4c1b1231270a29c226848d2d030588e",
+          "maxByte": 255
+        }
+      }
+    },
+    "Veranda": {
+      "lens": "Veranda xyz=X=-22695.134 Y=12.966 Z=262.344 aim=P=-3.000000 Y=-171.000000 R=4.000000 fov=39.00 key=P=-25.000000 Y=147.000000 R=-0.000000 aperture=5.400 focus=78.50 ev=0.3950 bloom=0.486 flags=805306375",
+      "rig": "Veranda loc=X=-22695.134 Y=12.966 Z=262.344 view=P=-3.000000 Y=-171.000000 R=4.000000 sun=P=-25.000000 Y=147.000000 R=-0.000000 lux=5.270 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "68c8098e0a3b2eba62adab800428bf08891f37e53687abedc9d1d403c4564b34",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "c533c236b7eae7c1fccd4b8e77a0e49271b820f752a8d8b418a25412073888a1",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "e122f7371443bafb88a6a8ae58bf211f1466bd23a8687ce38a717992b0f77c08",
+          "maxByte": 255
+        }
+      }
+    },
+    "Mint": {
+      "lens": "Mint xyz=X=-22660.374 Y=44.769 Z=250.638 aim=P=2.000000 Y=-159.000000 R=8.000000 fov=39.00 key=P=-36.000000 Y=-136.000000 R=-0.000000 aperture=1.880 focus=120.50 ev=0.3950 bloom=0.451 flags=805306624",
+      "rig": "Mint loc=X=-22660.374 Y=44.769 Z=250.638 view=P=2.000000 Y=-159.000000 R=8.000000 sun=P=-36.000000 Y=-136.000000 R=-0.000000 lux=6.110 fstop=1.88",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "4b932dc15693d2a2a4889a99aaf06c60146af9bfe88cb0e4be51d41043ab8410",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "23923b93e0fa6dfa4fb8512f890f50cd3753db247ef911458830e2f15768df11",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "02aa909b83f26650bad74c793b7644bd6a19d912158b2f6a3f23e4774f53d38b",
+          "maxByte": 255
+        }
+      }
+    },
+    "Lapis": {
+      "lens": "Lapis xyz=X=-22676.434 Y=-32.676 Z=263.394 aim=P=-4.000000 Y=162.000000 R=-5.000000 fov=39.00 key=P=-22.000000 Y=151.000000 R=-0.000000 aperture=1.880 focus=101.50 ev=0.0700 bloom=0.524 flags=805567503",
+      "rig": "Lapis loc=X=-22676.434 Y=-32.676 Z=263.394 view=P=-4.000000 Y=162.000000 R=-5.000000 sun=P=-22.000000 Y=151.000000 R=-0.000000 lux=3.580 fstop=1.88",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "de848077c346644c839c24242fb1081e336cd7f4980bdc8c5ad7768171188750",
+          "maxByte": 247
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "1425392e31351b2af6504251be270f6c3cbb6f9305b7c1fedde10ce0b1b62108",
+          "maxByte": 248
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "7dbf627609d36e55a3d27e45186360434209424b0a25cc42a9dfde39ace19869",
+          "maxByte": 247
+        },
+        "Amber": {
+          "material": "MI_Ribbon_Amber",
+          "sha256": "929073b09b7bc28310d0b08be133c7b1955b5cbaacac6eb3f62e6fee95093148",
+          "maxByte": 247
+        },
+        "Violet": {
+          "material": "MI_Ribbon_Violet",
+          "sha256": "fc8a78a5209b19e1a7458a7531353a2fd043320ab99e208865ed5148efc8608e",
+          "maxByte": 247
+        }
+      }
+    },
+    "Halo": {
+      "lens": "Halo xyz=X=-22656.485 Y=53.657 Z=-1361.393 aim=P=-2.000000 Y=-156.000000 R=0.000000 fov=39.00 key=P=-4.373203 Y=-26.077698 R=-0.000000 aperture=5.400 focus=127.50 ev=0.3950 bloom=0.747 flags=805306431",
+      "rig": "Halo loc=X=-22656.485 Y=53.657 Z=-1361.393 view=P=-2.000000 Y=-156.000000 R=0.000000 sun=P=-4.373203 Y=-26.077698 R=-0.000000 lux=3.119 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "85750f5cfb7f026b92f7eca3fbb80d4174e1d0ce280497f1675915234b102d8c",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "db69d87fa2aed0a5236552e362bfa524970f0ca941a765647e4caa3be9ae46d8",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "9a7ddda9bed1dc841d5001640d23ac8b82304ae340b7a192c1150d929df2bc53",
+          "maxByte": 255
+        }
+      }
+    },
+    "Noon": {
+      "lens": "Noon xyz=X=-22684.557 Y=-43.107 Z=-1360.500 aim=P=0.000000 Y=155.000000 R=-0.000000 fov=39.00 key=P=-61.490479 Y=-113.008240 R=-0.000000 aperture=5.400 focus=97.50 ev=0.3950 bloom=0.451 flags=805306368",
+      "rig": "Noon loc=X=-22684.557 Y=-43.107 Z=-1360.500 view=P=0.000000 Y=155.000000 R=-0.000000 sun=P=-61.490479 Y=-113.008240 R=-0.000000 lux=4.850 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "0b493d7dfd09cb89ea00790330188755232238dc2e6e3351301ad95bb9ceaeea",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "d4e57bda4c946d1c46de745427f7e80f4c8d33ecec28fa4def6123f10d40be8b",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "678db55e6b93e9a7d24e4a434b53fa4d8091e74f805c518098f9a24ae4b0a936",
+          "maxByte": 255
+        },
+        "Amber": {
+          "material": "MI_Ribbon_Amber",
+          "sha256": "f9615ab066234dc2052edd062833c41b3a18bfe3bb02f7e85804c80b3d32da10",
+          "maxByte": 255
+        },
+        "Violet": {
+          "material": "MI_Ribbon_Violet",
+          "sha256": "77c77af369a26bf0bf37c2e456bba050ac3079d3b5173b7c71c5210edef0ca21",
+          "maxByte": 255
+        }
+      }
+    },
+    "Window": {
+      "lens": "Window xyz=X=32120.306 Y=17224.934 Z=1329.812 aim=P=2.000000 Y=-168.000000 R=-0.000000 fov=39.00 key=P=-20.500000 Y=114.000000 R=-0.000000 aperture=5.400 focus=115.50 ev=0.3950 bloom=0.545 flags=805306388",
+      "rig": "Window loc=X=32120.306 Y=17224.934 Z=1329.812 view=P=2.000000 Y=-168.000000 R=-0.000000 sun=P=-20.500000 Y=114.000000 R=-0.000000 lux=3.840 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "6b2aa109e53d803505ca30334be71cef5da955c51089dc166d1bb5f35e61a9c8",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "1312b6fb89937d6e854ee93087b81fc743a66b5fe18ece5508fad8d40ac4255a",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "9d01de317e3461e3ee49ff99d28aa7784f7112a0d0fc6df65a07bb02a2572c6d",
+          "maxByte": 255
+        }
+      }
+    },
+    "Neon": {
+      "lens": "Neon xyz=X=32122.374 Y=21463.504 Z=1341.542 aim=P=-3.000000 Y=163.000000 R=0.000000 fov=39.00 key=P=-26.433258 Y=-4.100006 R=0.000000 aperture=5.400 focus=120.50 ev=0.8430 bloom=0.684 flags=805567488",
+      "rig": "Neon loc=X=32122.374 Y=21463.504 Z=1341.542 view=P=-3.000000 Y=163.000000 R=0.000000 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.760 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "a860312d9b763943475e0f555238a9148481390521b691f810800db9d7f43728",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "9d33e332be6a79fdbdb55e8870b863f7c239c68838a22d2e0e19a81da294bb96",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "18250d240c6634c22733fcc425f17db907524a9dec70d2ea8b30080a4be9e1c9",
+          "maxByte": 255
+        }
+      }
+    },
+    "Wide": {
+      "lens": "Wide xyz=X=-22572.673 Y=-32.362 Z=243.224 aim=P=-2.000000 Y=171.000000 R=-3.000000 fov=39.00 key=P=-39.000000 Y=-158.000000 R=-0.000000 aperture=1.880 focus=202.50 ev=0.3950 bloom=1.260 flags=805306624",
+      "rig": "Wide loc=X=-22572.673 Y=-32.362 Z=243.224 view=P=-2.000000 Y=171.000000 R=-3.000000 sun=P=-39.000000 Y=-158.000000 R=-0.000000 lux=9.100 fstop=1.88",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "9b5d445d85850fae743f770eb781f30dda39043b46947d2c27dfeb8ba5bb68c9",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "f2ede63af6612fa826a4ff90b2bf7aaf0fad09671fbd76324b01eddd51fc7a76",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "bd619f6dd33251a0e59184cfcc31b0fa8d990b847e370e30a4d0aa5f9c78c8b2",
+          "maxByte": 255
+        }
+      }
+    },
+    "High": {
+      "lens": "High xyz=X=-22695.486 Y=40.245 Z=289.768 aim=P=-17.000000 Y=-154.000000 R=0.000000 fov=39.00 key=P=-39.000000 Y=-158.000000 R=-0.000000 aperture=2.650 focus=88.00 ev=0.3950 bloom=1.260 flags=805306624",
+      "rig": "Canopy loc=X=-22664.514 Y=-28.046 Z=254.452 view=P=2.000000 Y=166.000000 R=-7.000000 sun=P=-39.000000 Y=-158.000000 R=-0.000000 lux=9.100 fstop=1.88",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "8cf57dd82774d2b2bf69bde2c6a459e7f535a14f91dac7dd666a69226e34ae1f",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "75d341e1bc689cd1742d6926800a19af2721f0e9352aac55f526f8cc78f3f0d2",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "731e56c8fdd5dd513de992a03216ee3647d79de5e4b9fb1a7689c3afdd3d6329",
+          "maxByte": 255
+        }
+      }
+    },
+    "Profile": {
+      "lens": "Profile xyz=X=-22728.580 Y=-89.157 Z=-1361.860 aim=P=2.000000 Y=119.000000 R=-0.000000 fov=39.00 key=P=-61.490479 Y=-113.008240 R=-0.000000 aperture=7.800 focus=93.00 ev=0.3950 bloom=0.451 flags=805306368",
+      "rig": "Noon loc=X=-22684.557 Y=-43.107 Z=-1360.500 view=P=0.000000 Y=155.000000 R=-0.000000 sun=P=-61.490479 Y=-113.008240 R=-0.000000 lux=4.850 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "a0d532f3aba56807cd7e938a38bcfa8616c106746c3c763967d2554ceb2385b0",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "0fc164379f4285d3b0b7496b6ef99954f0e193da28337043066c8822a1af85ae",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "f09c676a1335a7e3749d0b0462123c3c3c80759f9d204eee72793adca11c58f0",
+          "maxByte": 255
+        }
+      }
+    },
+    "Back": {
+      "lens": "Back xyz=X=-22856.253 Y=72.972 Z=-1337.502 aim=P=-11.000000 Y=-43.000000 R=-0.000000 fov=39.00 key=P=-61.490479 Y=-113.008240 R=-0.000000 aperture=7.800 focus=100.00 ev=0.3950 bloom=0.451 flags=805306368",
+      "rig": "Noon loc=X=-22684.557 Y=-43.107 Z=-1360.500 view=P=0.000000 Y=155.000000 R=-0.000000 sun=P=-61.490479 Y=-113.008240 R=-0.000000 lux=4.850 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "3e3e0c2705a69b8cbf76341aa77f775b45d57b05449b8de7b516bac51c3e327e",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "638b950767acb3e99e916f1358889dd62f8e7e0b12569d5b3c2a7dc1132cc3e3",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "2e56a411e82001f735315fb8bb1f6e1652112173ed4255e02103331ecca87e75",
+          "maxByte": 255
+        }
+      }
+    },
+    "Black": {
+      "lens": "Black xyz=X=32112.000 Y=25800.000 Z=1338.000 aim=P=0.000000 Y=180.000000 R=-0.000000 fov=39.00 key=P=-26.433258 Y=-4.100006 R=0.000000 aperture=5.400 focus=104.50 ev=0.8430 bloom=0.684 flags=805567488",
+      "rig": "Black loc=X=32112.000 Y=25800.000 Z=1338.000 view=P=0.000000 Y=180.000000 R=-0.000000 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.000 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+          "maxByte": 0
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+          "maxByte": 0
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+          "maxByte": 0
+        }
+      }
+    },
+    "Torch": {
+      "lens": "Torch xyz=X=32112.000 Y=30100.000 Z=1338.000 aim=P=0.000000 Y=180.000000 R=-0.000000 fov=39.00 key=P=-26.433258 Y=-4.100006 R=0.000000 aperture=5.400 focus=104.50 ev=0.8430 bloom=0.684 flags=805567488",
+      "rig": "Torch loc=X=32112.000 Y=30100.000 Z=1338.000 view=P=0.000000 Y=180.000000 R=-0.000000 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.000 fstop=5.40",
+      "versions": {
+        "Before": {
+          "material": "MI_EmberHorn",
+          "sha256": "dd35ae95ba5fd274864b209eb12fbf752342b4a5a2148a5b5097c6611a89f7f8",
+          "maxByte": 255
+        },
+        "Preset": {
+          "material": "MI_Tune_Pearl",
+          "sha256": "a13b902b690483bafce3654becd7f232a5c74333b44fd90ceb8658d678cf2a04",
+          "maxByte": 255
+        },
+        "After": {
+          "material": "MI_Ribbon_Pearl",
+          "sha256": "996d27b4d041223a7819a3cc3bedb4981fc515e0de07a6062a7ba22fb8162b05",
+          "maxByte": 255
+        }
+      }
+    }
+  },
+  "analysis": {
+    "leafEdge": {
+      "Before": {
+        "rows": 49,
+        "pxMedian": 3.0
+      },
+      "Preset": {
+        "rows": 49,
+        "pxMedian": 3.0
+      },
+      "After": {
+        "rows": 49,
+        "pxMedian": 7.0
+      }
+    },
+    "leafMethod": "49 horizontal rows, x 1000:1150, y 281:330. Distance between last G <205 and first G >243. Reject rows with under 11 bright pixels or less than 12 pixels of left margin. Display bytes, not physical measurements.",
+    "differenceOrder": [
+      "Before to Preset",
+      "Preset to After"
+    ],
+    "meanAbsByteDifference": {
+      "crown": {
+        "bounds": [
+          1127,
+          300,
+          1390,
+          475
+        ],
+        "values": [
+          1.52,
+          16.87
+        ]
+      },
+      "side": {
+        "bounds": [
+          1380,
+          409,
+          1492,
+          592
+        ],
+        "values": [
+          1.28,
+          16.68
+        ]
+      },
+      "face": {
+        "bounds": [
+          1177,
+          748,
+          1331,
+          835
+        ],
+        "values": [
+          0.33,
+          0.34
+        ]
+      },
+      "horn": {
+        "bounds": [
+          1742,
+          158,
+          1815,
+          252
+        ],
+        "values": [
+          0.44,
+          0.49
+        ]
+      }
+    }
+  }
+}

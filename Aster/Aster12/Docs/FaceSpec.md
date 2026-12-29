@@ -1,5 +1,7 @@
 # Aster 面部资产制作规范
 
+**默认采用 Chroma、Silk 珍珠与 Aster Eye。常规启动按 P 切换整体画风，K 对照藏色，R 复位。**　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+
 **Aster Eye 默认规范**　新角色按眼白、虹膜、瞳孔、高光分区交付 EyeID，沿用单层受影和面部环境光保护。拉塞塔已接入，E 键对照旧版。 [眼部材质与验收](EyeSpec.md)　[12 秒实拍与逐帧对照](../Review/Eye/index.html)
 
 **0.12 默认后期规范**　本章材质随 0.12 后期一起验收。常规镜头沿用面部保护与合并受影。旧版参数仅用于复现历史对照。 [后期参数与验收](PostSpec.md)
@@ -66,7 +68,7 @@
 | 24、25、26、27 | 分别为关闭 Aster 直射分支、脸部 SDF、刘海贴图影、眼部细节的开关，0 为启用效果 |
 | 28 | 闭嘴修色权重。样本取五元音、Smile、SmileMouth 的最大权重，从 0.01 到 0.11 逐渐解除修色。若使用下颌骨或新口型驱动，需同步传入实际张口量 |
 
-**0.4 的接口补充。** [头发数据图](../Pipeline/Flow/README.md) 需要独立标记允许透眉眼的前发。五官形状仍用现有网格和形态键，新增 [Ink.ush](../Pipeline/Ink.ush) 按五官图集的位置限制覆盖范围。调整五官 UV 时同步更新它和 PrismEye。角色的 CPD 0–2 存头心，29 关闭发丝反光，30、31 存左右眼闭合量。如使用单眼闭眼笑、动画蓝图曲线或骨骼眨眼，要把实际闭合量接入 30、31。当前预览由 Blink、SmileEye、Blink_L、Blink_R 驱动。
+**0.4 的接口补充。** [头发数据图](../Pipeline/Flow/README.md) 需要独立标记允许透眉眼的前发。五官形状仍用现有网格和形态键，新增 [Ink.ush](../Pipeline/Ink.ush) 按五官图集的位置限制覆盖范围。调整五官 UV 时同步更新它和 PrismEye。角色的 CPD 0–2 存头心，29 关闭发丝反光，30、31 存双眼闭合量，拉塞塔右键写入 30、左键写入 31。如使用单眼闭眼笑、动画蓝图曲线或骨骼眨眼，要把实际闭合量接入 30、31。当前预览由 Blink、SmileEye、Blink_L、Blink_R 驱动。
 
 **调色入口。** 默认主光合并时，用 `FringeDepth` 0.80 和 `FringeSoftness` 0.081 调投影强度和影缘，用 `LightBias` −0.004 和 `Feather` 0.014 调脸部形体影。CastTint 和 Waterline 只影响旧叠乘路径。AO 由 CPD 5 控制，参数见[自身 AO 默认表](ShadowStandard.html)。
 

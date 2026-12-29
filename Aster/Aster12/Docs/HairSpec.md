@@ -1,5 +1,7 @@
 # Aster 头发与眉眼透显制作规范
 
+**默认采用 Chroma、Silk 珍珠与 Aster Eye。常规启动按 P 切换整体画风，K 对照藏色，R 复位。**　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+
 **Aster Eye 默认规范**　新角色按眼白、虹膜、瞳孔、高光分区交付 EyeID，沿用单层受影和面部环境光保护。拉塞塔已接入，E 键对照旧版。 [眼部材质与验收](EyeSpec.md)　[12 秒实拍与逐帧对照](../Review/Eye/index.html)
 
 **0.12 默认后期规范**　本章材质随 0.12 后期一起验收。常规镜头沿用面部保护与合并受影。旧版参数仅用于复现历史对照。 [后期参数与验收](PostSpec.md)
@@ -43,15 +45,15 @@
 
 ## 上色与透显
 
-0.6 基准实例为 `/Game/AO051/MI_AO_Silk`。在 [AOLab.py](../Pipeline/AOLab.py) 的 hair 函数与 [SilkAO.ush](../Pipeline/AO/SilkAO.ush) 中调节。后续若更新共用槽，先查[本版材质回读](../Review/Stats/editor.json)，保留原有发区与透显信号。
+本版使用 /Game/Silk/MI_Ribbon_Pearl，主带参数见下表。Petals 为 1，CounterLight 为 0.92。拉塞塔的 GridPhase 为 1，新图集先核对 13 × 6 分区。0.6 历史基准实例为 `/Game/AO051/MI_AO_Silk`。在 [AOLab.py](../Pipeline/AOLab.py) 的 hair 函数与 [SilkAO.ush](../Pipeline/AO/SilkAO.ush) 中调节。后续若更新共用槽，先查[本版材质回读](../Review/Stats/editor.json)，保留原有发区与透显信号。
 
 | 调整顺序 | 初值 | 目标 |
 | --- | --- | --- |
 | HeadSize、Rounding | 12 cm、0.71 | 让大块阴影沿头形转面，发束保留局部法线 |
 | Border、Feather | 0.135、0.138 | 控制主光形体分界的位置与柔度 |
-| PaintLift、Tips | 0.36、0.83 | 降低底图固定高光影响，校准发尖颜色 |
-| RingLevel、RingWidth | 0.555、0.083 | 先确定发顶亮带所在位置与宽度 |
-| Gloss、Rim、Lines | 1、1、0.96 | 交替检查分束高光、光侧窄边和远景细线稳定性 |
+| PaintLift、Tips | 0.46、0.88 | 降低底图固定高光影响，校准发尖颜色 |
+| RingLevel、RingWidth | 0.565、0.053 | 先确定发顶亮带所在位置与宽度 |
+| Gloss、Rim、Lines | 1.26、0.82、1.18 | 交替检查分束高光、光侧窄边和远景细线稳定性 |
 | ArtFill、Bloom | 0.124、0.091 | 仅用于旧版对照，当前默认关闭固定补色 |
 | VeilStart、VeilEnd、Veil | 0.36、0.97、1 | 用 HairFlow.R 渐变并受 B 限制。根部遮挡，尖端逐渐出现眉眼 |
 

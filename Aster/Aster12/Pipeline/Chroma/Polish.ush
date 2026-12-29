@@ -1,0 +1,124 @@
+// Chroma is a pigment response on the existing character pass. No camera-space
+// paint, extra silhouettes, scene-wide exposure shift or fixed emissive floor.
+BRANCH if ((flags & (1u<<29))!=0u && !eyes && ChromaStrength>0.)
+{
+    float3 base13=max(.006.xxx,SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+    float3 q13=grade;
+    float ref13=dot(base13,weights);
+    float ev13=dot(rgb,weights)/max(.045,ref13);
+    float lit13=smoothstep(.28,1.23,ev13);
+    // Read the actual scene illuminants once, independent of portrait pose.
+    float3 skyLight13=max(0.xxx,View.SkyLightColor.rgb);
+    float3 white13=skyLight13/max(.001,max(skyLight13.x,max(skyLight13.y,skyLight13.z)));
+    float ocean13=smoothstep(.18,.62,white13.b-white13.r);
+    float3 keyColor13=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+    float keyEnergy13=dot(keyColor13,weights);
+    float sunPower13=smoothstep(4.8,7.1,keyEnergy13);
+    float keyAmber13=smoothstep(.19,.48,(keyColor13.r-keyColor13.b)/max(.01,keyColor13.r));
+    float beam13=smoothstep(.45,1.76,ev13)*sunPower13*keyAmber13;
+    float leafy13=smoothstep(.477,.785,white13.g);
+    float moon13=ocean13*(1.-leafy13);
+    float mint13=ocean13*leafy13;
+    float sunWash13=sunPower13*keyAmber13;
+    float3 n13=normalize(NormalPort.xyz+float3(.0001,0,0));
+    float up13=.5+.5*n13.z;
+    float sky13=smoothstep(.125,.89,up13);
+    float3 irradiance13=rgb/max(base13,.105.xxx);
+    float3 chromaticity13=clamp(irradiance13/max(.0001,dot(irradiance13,weights)),.52,1.61);
+    float cool13=saturate((chromaticity13.b-chromaticity13.r+.04)*1.27);
+    float visibility13=smoothstep(.001,.073,ev13);
+    // Shift pigments gently along the head's transferred normal, independently
+    // on either side. Curvature follows animation, not the screen coordinates.
+    float orient13=.5+.5*dot(n13,normalize(SunDir+.00001));
+    float pearl13=smoothstep(.31,.935,orient13);
+    float3 below13=lerp(float3(1.02,.895,.87),float3(.965,1.014,1.075),sky13);
+    float3 high13=lerp(float3(.961,.88,.841),float3(1.12,1.098,1.07),pearl13);
+    float3 plane13=lerp(below13,high13,lit13);
+    // The lower turns take peach bounce. Sky-facing surfaces pick up periwinkle.
+    float3 low13=lerp(float3(1.125,.935,.915),float3(.963,1.026,1.156),sky13);
+    float3 hi13=lerp(float3(1.125,.965,.871),float3(1.119,1.041,.986),sky13);
+    if(face||skin)
+    {
+        float3 rose=float3(1.115,1.047,1.063);
+        float3 water=float3(.925,1.022,1.114);
+        float3 shadow13=lerp(rose,water,cool13*.71);
+        float3 tint13=lerp(shadow13*lerp(1.xxx,low13,.48),lerp(hi13,1.xxx,.42),lit13);
+        float3 under13=lerp(float3(.871,.974,1.193),float3(.577,1.123,1.39),leafy13);
+        // Retain pigments on the cheeks even under teal or blue bounced light.
+        tint13=lerp(tint13,under13,ocean13*AirPigment*(1.-.67*lit13));
+        float faceLift=face?.156:.095;
+        q13*=tint13*(1.+faceLift*(1.-lit13)*visibility13-.032*lit13);
+        float shift=lerp(.022,.049,lit13);
+        q13+=beam13*float3(.432,.429,.409)*ev13;
+        q13*=lerp(1.xxx,plane13,face?.73:.93);
+        float3 creamy13=float3(1.38,1.32,1.205);
+        q13*=lerp(1.xxx,creamy13,saturate(sunWash13*1.31)*(1.-.5*lit13));
+        q13*=lerp(1.xxx,float3(1.14,1.157,1.14),lit13);
+        q13*=lerp(1.xxx,float3(.685,.627,.84),moon13*(1.-lit13));
+        q13*=lerp(1.xxx,float3(1.07,1.25,1.56),mint13*lit13);
+        q13*=1.-.115*(1.-lit13)*(1.-sunPower13)*(1.-ocean13)*(1.-golden);
+        float3 softened13=dot(q13,weights)*float3(.766,1.065,1.246);
+        // Blush should not disappear inside a cool ambient wash.
+        float flush13=smoothstep(.335,.65,1.-base13.g/max(.01,base13.r));
+        q13=lerp(q13,softened13,.48*mint13*(1.-lit13)*(1.-.83*flush13));
+        q13*=lerp(1.xxx,float3(1.245,.95,.948),flush13*mint13);
+        q13=lerp(q13,q13*chromaticity13,shift*AirPigment);
+    }
+    else if(hair)
+    {
+        float3 polished=lerp(float3(1.147,.928,1.026),float3(1.019,1.005,1.137),sky13);
+        float3 dye13=lerp(polished,hi13,lit13);
+        float3 pearly=lerp(float3(1.17,.795,.453),float3(.656,.872,1.136),cool13);
+        q13*=dye13*lerp(1.09,.918,lit13)*lerp(1.xxx,plane13,.67);
+        q13*=lerp(1.xxx,float3(.665,.727,.965),moon13*(1.-lit13));
+        q13*=lerp(1.xxx,float3(1.206,1.103,1.069),sunWash13);
+        q13=lerp(q13,q13*lerp(float3(.761,.995,1.14),float3(.60,1.19,1.31),leafy13),.8*ocean13*(1.-.49*lit13));
+        q13+=beam13*float3(1.794,1.728,.87)*ref13*ev13;
+        float3 opal13=dot(q13,weights)*float3(.85,1.136,1.34);
+        q13=lerp(q13,opal13,ocean13*.258);
+        float noonSilk=smoothstep(.29,.73,dot(q13,weights))*(1.-sunPower13)*(1.-ocean13);
+        q13*=lerp(1.xxx,float3(.928,.82,.883),noonSilk*.86);
+        q13+=pearly*(.106*lit13+.028)*max(.0,ev13)*ref13*AirPigment;
+    }
+    else if(gear||drake||tail||ribbon)
+    {
+        float bounce13=tagged && gear?.092:.036;
+        q13*=lerp(lerp(low13,float3(.974,.92,1.174),.46),hi13,lit13);
+        q13*=lerp(1.xxx,plane13,.47);
+        q13*=lerp(1.xxx,float3(.67,.76,1.063),moon13*(1.-lit13));
+        q13+=bounce13*dot(q13,weights)*lerp(float3(.47,.67,1.),float3(1.,.846,.494),lit13);
+    }
+    // At a sharp leaf opening let a trace of amber survive the HDR shoulder.
+    // This is a local optical tint inside a direct highlight, not a second shadow.
+    BRANCH if(hair && beam13>.035 && (flags&(1u<<30))==0u && HoneyRim>0.)
+    {
+        float cm13=.5*abs(View.ViewToClip[1][1])*View.ViewSizeAndInvSize.y/max(1.,DepthPort.r);
+        float reach13=clamp(.145*cm13,1.,6.);
+        float near13=ev13;
+        float litNeighbors=0.;
+        [unroll]for(int k13=0;k13<4;++k13)
+        {
+            int2 dir13=(k13<2?int2(1,0):int2(0,1))*((k13&1)!=0?1:-1);
+            int2 t13=clamp(p+dir13*int(round(reach13)),lo,hi);
+            float4 adj13=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(t13,0)))*255.);
+            float2 uv13=(float2(t13)+.5)*View.BufferSizeAndInvSize.zw;
+            float luma13=dot(max(0.xxx,SceneTextureLookup(Parameters,uv13,PPI_PostProcessInput0,false).rgb),weights);
+            float refN13=dot(SceneTexturesStruct.GBufferCTexture.Load(int3(t13,0)).rgb,weights);
+            float keep13=(adj13.r==197. && adj13.a>=160. && adj13.a<=191.)?
+                1.-smoothstep(.21,.84,abs(DepthPort.r-CalcSceneDepth(uv13))):0.;
+            float side13=luma13/max(.045,refN13);
+            litNeighbors+=keep13*smoothstep(.48,.83,side13/max(.1,ev13));
+            near13=min(near13,lerp(ev13,side13,keep13));
+        }
+        float halo13=smoothstep(.32,.83,(ev13-near13)/max(.1,ev13))*saturate(beam13*1.68);
+        // A thin glint or a strand on the forehead must not gain a yellow outline.
+        halo13*=smoothstep(.95,2.28,litNeighbors)*smoothstep(.41,1.14,q13.g);
+        q13*=lerp(1.xxx,float3(1.052,1.002,.487),halo13*saturate(HoneyRim));
+    }
+    float y13=dot(q13,weights);
+    float glimmer13=smoothstep(.704,1.79,y13)*sunPower13;
+    q13+=glimmer13*float3(.28,.245,.064);
+    y13=dot(q13,weights);
+    q13=lerp(y13.xxx,q13,1.+(face||skin?.042:.102)*(1.-chroma*.44)*ColorBody);
+    grade=lerp(grade,max(q13,0.xxx),saturate(ChromaStrength)*visibility13);
+}

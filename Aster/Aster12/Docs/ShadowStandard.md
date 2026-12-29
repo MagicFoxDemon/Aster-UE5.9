@@ -1,5 +1,7 @@
 # Aster 主光与自身 AO 规范
 
+**默认采用 Chroma、Silk 珍珠与 Aster Eye。常规启动按 P 切换整体画风，K 对照藏色，R 复位。**　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+
 **0.12 默认后期规范**　本章材质随 0.12 后期一起验收。常规镜头沿用面部保护与合并受影。旧版参数仅用于复现历史对照。 [后期参数与验收](PostSpec.md)
 
 独立维护的 Unreal Engine 修改分支 · [Epic EULA](../../../LICENSE.txt)

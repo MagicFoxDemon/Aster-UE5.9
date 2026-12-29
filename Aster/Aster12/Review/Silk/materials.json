@@ -1,0 +1,88 @@
+{
+  "defaultHair": "MI_Ribbon_Pearl",
+  "defaultChroma": true,
+  "defaultEdge": true,
+  "controlHair": "MI_EmberHorn",
+  "presets": {
+    "MI_Tune_Pearl": {
+      "parent": "MI_EmberHorn",
+      "params": {
+        "RingLevel": 0.565,
+        "RingWidth": 0.053,
+        "Gloss": 1.26,
+        "Rim": 0.82,
+        "Lines": 1.18,
+        "PaintLift": 0.46,
+        "Tips": 0.88
+      }
+    },
+    "MI_Ribbon_Pearl": {
+      "parent": "M_SilkLocks",
+      "params": {
+        "RingLevel": 0.565,
+        "RingWidth": 0.053,
+        "Gloss": 1.26,
+        "Rim": 0.82,
+        "Lines": 1.18,
+        "PaintLift": 0.46,
+        "Tips": 0.88,
+        "Petals": 1,
+        "CounterLight": 0.92
+      }
+    },
+    "MI_Tune_Amber": {
+      "parent": "MI_EmberHorn",
+      "params": {
+        "RingLevel": 0.582,
+        "RingWidth": 0.072,
+        "Gloss": 0.87,
+        "Rim": 1.09,
+        "Lines": 1.26,
+        "PaintLift": 0.58,
+        "Tips": 0.94
+      }
+    },
+    "MI_Ribbon_Amber": {
+      "parent": "M_SilkLocks",
+      "params": {
+        "RingLevel": 0.582,
+        "RingWidth": 0.072,
+        "Gloss": 0.87,
+        "Rim": 1.09,
+        "Lines": 1.26,
+        "PaintLift": 0.58,
+        "Tips": 0.94,
+        "Petals": 1.17,
+        "CounterLight": 0.73
+      }
+    },
+    "MI_Tune_Violet": {
+      "parent": "MI_EmberHorn",
+      "params": {
+        "RingLevel": 0.535,
+        "RingWidth": 0.064,
+        "Gloss": 1.35,
+        "Rim": 1.1,
+        "Lines": 1.03,
+        "PaintLift": 0.28,
+        "Tips": 0.68
+      }
+    },
+    "MI_Ribbon_Violet": {
+      "parent": "M_SilkLocks",
+      "params": {
+        "RingLevel": 0.535,
+        "RingWidth": 0.064,
+        "Gloss": 1.35,
+        "Rim": 1.1,
+        "Lines": 1.03,
+        "PaintLift": 0.28,
+        "Tips": 0.68,
+        "Petals": 0.82,
+        "CounterLight": 1
+      }
+    }
+  },
+  "post": "MI_SilkInk",
+  "sharedMapsVerified": true
+}
