@@ -1,0 +1,457 @@
+{
+  "sha256": {
+    "OffPetal": "fa030e83195360afaea536f4bae2d72d3d6a2d1cca54e7989ee147292ef8e573",
+    "MulPetal": "c3d2ccca9306b7a24751e73c527b0561efae0c7f56239b57b327ef0b29b500a2",
+    "BandPetal": "699c2a0e135516a0dac06ebe5bcdaed68073b1b763ee8b585a696749f8acf0f5",
+    "FillPetal": "79923bfd207e78705786a3419fe6889fddc2b0a9b66274c17ba1afa5cd85dd9f",
+    "MixPetal": "69c4be0134a6591980fad3dc08c27ba3e3dcdc65aea5fe2fb124ed98b3c4bf6d",
+    "OffHorn": "8e2129cc0606a46809ae9a00d5db695aa8812592b62f48c2e618850ad1197c8c",
+    "MulHorn": "f9875fc60b9c33a6a8826c789e5ae4c06498ee2042020a0faf839e9febbb68db",
+    "BandHorn": "606ff8810547255d888f6e5d324c868a14ead57eb0bdff5f77ec45d134683283",
+    "FillHorn": "755f2b0000274c2cc89e8f88f5af110d824177ccf8be283d5e763c0894a94e8a",
+    "MixHorn": "f3a9afc97fbde727cf0bf0aadc007245a0ba369b73614a4e29677ff2a0eb7516",
+    "ShapeHorn": "5410d13b210752602c9fe4802665c2e313b9370f31ad66bb1c473bfc827f923d",
+    "OffShoulder": "354153dd4099360bb4ef9da03c410be1683b3bdcb1f524432c69c40964a874d6",
+    "MulShoulder": "cda80c41786310f0d7474847246fecc54154f8230b4938bfafd819a6ef9f1157",
+    "BandShoulder": "51003aae0e210dcf52eeb7e3903225b0bc49656d6e05a78b99bc3510ad73e397",
+    "FillShoulder": "4c0c0229b0cfd83c5ce004469c80b06c704edf3a7970bbfb332b031438b9d8f8",
+    "MixShoulder": "a159282fd46af8fb74de604e97ebdf0310a490164f1065e3c174a2fa66abd4e0",
+    "ShapeShoulder": "e7bd50756bb5b57736a98487ae8cf8e962612a734af001b3a4b85b8b0d3e4796",
+    "OffSide": "9102bd43cba43c4365bd7e1893048ed345504142ee8d75642bf5b84ab1a320d9",
+    "MulSide": "fb76c61b75a5b4e9be7870db2b4aa87571e4946d18c639cef8e1b43f24019b93",
+    "BandSide": "6ff16a3e98676b1d4df9076759607f3da1145b8ba5271448f58868d0759264f0",
+    "FillSide": "89b457eeda18e79edc3a0e66698e40b4d848af1871633b8749647e285b96e962",
+    "MixSide": "394d04c6609808cb3ddd913611670d61aaba9240921aee8af2c086f5e0e57c00",
+    "ShapeSide": "aed08d53e1a0a2cf912f68f6674c4330e68fd5145d4eb5920987b335194c9f28",
+    "OffCrown": "3491fab5ec48a6d763afcbaf0847d2750db2ebc3cc821698e28533ae80878c3c",
+    "MulCrown": "4ea48711e0bcc302c9d4867de1090f402c444519ac6e9cba5ea49a8af4c08569",
+    "BandCrown": "170afaaf95672e54818ce8f47b1484879bd78ffe530b98183bd43f38411d5a77",
+    "FillCrown": "3030d1f3529ad25349652b54ad4ffd8818652740e9f17d90f7705f71fda44152",
+    "MixCrown": "5cfb41a7cd1077e25e8f984b6992803c3c67a8e9d629f4ad0bbf100098057f23",
+    "OffBraid": "524e86ded28b53362f5ec9c2085e30a2f1b2ea38ef9eac48d760e22b547669ad",
+    "MulBraid": "6c94ac14c05dbcd2b16e54368567b9608d298d994050249b2eaca7b22c88b2d0",
+    "BandBraid": "267269c73d1ab8af0e44f2b7689a2fdef2d27b83329da3c58c1bca4468cdc7dd",
+    "FillBraid": "882708ce5534b7a9db65276d7ac4911266252bb49c39bb374ba21e7f8d4dd287",
+    "MixBraid": "382cfaf256cd2b59431721e4a288a2115c6193894c416408ff07dfaf82f04d1e",
+    "OffDay": "029962527ebb81052e8439efccf64831afaf3a254b751b29269187984fb806cf",
+    "MulDay": "67bc89730617ae54b0e021126d9a8246839bc21cbd157570783d7f537052ae6c",
+    "BandDay": "e2b62b8b514bd61afd9994530ccdc943c401eb0e42e5b054377ef16a1f8d721a",
+    "FillDay": "c1e401104e8bb7111a60b02a4edf50047a45d79c59e9409d1b18c34ad9f9315a",
+    "MixDay": "82ec01a6d1290e1993affe9146226be692a56fe82154d34884443908634ab447",
+    "ShapeDay": "c54fc7c9dcc6468ac091f6f194f0b889e716d14252d6605aa37d4436a4fd9c11",
+    "OffDusk": "61fcfebe1b80cd7e7883ba3d6751dd2ae006691395a198dfd7b340655a05956c",
+    "MulDusk": "2af20b75967b71545f4f0004672e9c195c546e0a54cca25d881cd171313a66f3",
+    "BandDusk": "4e7536d58da12504563774851748961425f604c465d45932e7d736be95036d6c",
+    "FillDusk": "9bfd7a1838e8f1cdd76bc25cc0e17a8febc07c16985aa4620517dcf49772f645",
+    "MixDusk": "b964abce67c4411d4d7523342b711971a951d6646742baef44456b86318e8732",
+    "OffTop": "abfd476659ab21b1cf095fac04d57dab47e068c96110efcbd2da3c68a26a47e8",
+    "MulTop": "07db2df63b4985e82a439c02ed2ff4273138b866bd7a4136eb5651d86dd6605e",
+    "BandTop": "a13bfd3df602e7ddc240718b421f8c8eb4bccdedcc3ea4be84863ee5bc3a8570",
+    "FillTop": "e8a255a92ec800a794134931d56558c350070ee57a730c19cf2cf3bb2ee389a5",
+    "MixTop": "b17b74e01388ee3f4ffef80af03bdf87d850aeae2b538e0e44b4d843ac762752",
+    "OffReverse": "b92b918d199c077802ec19f08fdf1f86727f333b1d87660fad25654c58047019",
+    "MulReverse": "795764a6b2524e2c6731a953c2df177fdaef3a2248e32e47020a4c3fc727ac9e",
+    "BandReverse": "c84df7751abb06401800cce56cfa70c83cbdd016adc5881b5dce007928a108b0",
+    "FillReverse": "463056837512526f6e7a1a6d524267ce6f50078c8d71fd6064e6b33c5af27610",
+    "MixReverse": "e8ba539761c93c60641074799f2eed7f3e93a91be6152715f99c3b35220c739b",
+    "OffCollar": "906d4b6d883366ac803ca9848f15123940cf2992c3e5ad835dcec51000bd12c1",
+    "MulCollar": "c55626868605e2fc3586163ddeef6a06b353a38dde4af7f96bff140a524c2b3c",
+    "BandCollar": "12eadc5e7035bde1bb755155cf9c0c7eba3dc54c04785cc069224fc3f48af87d",
+    "FillCollar": "37ef8ec8917306949f7e5954153b05e835ea2ee05add63c8e608a3ecea816c7b",
+    "MixCollar": "6ba9d648bd3154dbb1642c51d240976ef75fb010d77f4610e615bd9d3db61e43",
+    "OffTurn": "275db6266224e2b6759a5fd6af471420c1535a658e686f9c71a8ef63f432004d",
+    "MulTurn": "1c7340dcef763f2ba30332bc3a7f4c8b6cb2310e7901fdd4daa78d251c03106b",
+    "BandTurn": "63d2155c68be4eb7c3bc3a4c980cf921b8bd8c1a488da3ba40e083fa388bd24e",
+    "FillTurn": "62b06ddda9f61dbb41adb2e942428066abd25e7216886fc213024cc41e765576",
+    "MixTurn": "388f928f5e61beb75836f32e1c1e3ad9f3e628cd7863286caa41246d673663b5"
+  },
+  "diffs": {
+    "Petal": {
+      "Mul": [
+        38996,
+        10287,
+        61
+      ],
+      "Band": [
+        19597,
+        8778,
+        71
+      ],
+      "Fill": [
+        17516,
+        2709,
+        55
+      ],
+      "Mix": [
+        22841,
+        7905,
+        70
+      ]
+    },
+    "Horn": {
+      "Mul": [
+        16736,
+        3386,
+        96
+      ],
+      "Band": [
+        23484,
+        6198,
+        91
+      ],
+      "Fill": [
+        31021,
+        3242,
+        78
+      ],
+      "Mix": [
+        31132,
+        6140,
+        81
+      ],
+      "Cast": [
+        144348,
+        100113,
+        221
+      ]
+    },
+    "Shoulder": {
+      "Mul": [
+        12267,
+        3558,
+        105
+      ],
+      "Band": [
+        8979,
+        1756,
+        116
+      ],
+      "Fill": [
+        15504,
+        1108,
+        86
+      ],
+      "Mix": [
+        10675,
+        1293,
+        115
+      ],
+      "Cast": [
+        239162,
+        169652,
+        186
+      ]
+    },
+    "Side": {
+      "Mul": [
+        17295,
+        3774,
+        159
+      ],
+      "Band": [
+        13750,
+        4115,
+        111
+      ],
+      "Fill": [
+        15007,
+        1805,
+        98
+      ],
+      "Mix": [
+        13369,
+        2972,
+        72
+      ],
+      "Cast": [
+        372688,
+        248900,
+        220
+      ]
+    },
+    "Crown": {
+      "Mul": [
+        65525,
+        15842,
+        59
+      ],
+      "Band": [
+        14310,
+        6255,
+        62
+      ],
+      "Fill": [
+        17868,
+        2683,
+        50
+      ],
+      "Mix": [
+        19767,
+        5718,
+        62
+      ]
+    },
+    "Braid": {
+      "Mul": [
+        46380,
+        12632,
+        66
+      ],
+      "Band": [
+        7315,
+        2193,
+        60
+      ],
+      "Fill": [
+        13623,
+        1516,
+        55
+      ],
+      "Mix": [
+        10678,
+        2145,
+        56
+      ]
+    },
+    "Day": {
+      "Mul": [
+        18383,
+        2673,
+        91
+      ],
+      "Band": [
+        12946,
+        2571,
+        115
+      ],
+      "Fill": [
+        14520,
+        1180,
+        95
+      ],
+      "Mix": [
+        13858,
+        1875,
+        73
+      ],
+      "Cast": [
+        179141,
+        141979,
+        150
+      ]
+    },
+    "Dusk": {
+      "Mul": [
+        14320,
+        1803,
+        54
+      ],
+      "Band": [
+        29258,
+        2108,
+        50
+      ],
+      "Fill": [
+        36135,
+        801,
+        71
+      ],
+      "Mix": [
+        41656,
+        1065,
+        53
+      ]
+    },
+    "Top": {
+      "Mul": [
+        38814,
+        10961,
+        60
+      ],
+      "Band": [
+        26857,
+        12145,
+        77
+      ],
+      "Fill": [
+        23211,
+        3253,
+        64
+      ],
+      "Mix": [
+        30641,
+        11318,
+        86
+      ]
+    },
+    "Reverse": {
+      "Mul": [
+        14708,
+        3155,
+        143
+      ],
+      "Band": [
+        12312,
+        3333,
+        158
+      ],
+      "Fill": [
+        16738,
+        1874,
+        156
+      ],
+      "Mix": [
+        14875,
+        3274,
+        135
+      ]
+    },
+    "Collar": {
+      "Mul": [
+        33007,
+        8267,
+        101
+      ],
+      "Band": [
+        16325,
+        5777,
+        94
+      ],
+      "Fill": [
+        23109,
+        2112,
+        85
+      ],
+      "Mix": [
+        20995,
+        4709,
+        89
+      ]
+    },
+    "Turn": {
+      "Mul": [
+        24606,
+        8405,
+        76
+      ],
+      "Band": [
+        20218,
+        8608,
+        75
+      ],
+      "Fill": [
+        25203,
+        3925,
+        66
+      ],
+      "Mix": [
+        26938,
+        9534,
+        64
+      ]
+    }
+  },
+  "patches": {
+    "(1277, 250)": {
+      "means": [
+        [
+          220.39,
+          145.49,
+          187.15
+        ],
+        [
+          220.34,
+          145.4,
+          186.99
+        ],
+        [
+          220.4,
+          145.46,
+          187.02
+        ]
+      ],
+      "mae": 0.355
+    },
+    "(1328, 455)": {
+      "means": [
+        [
+          215.26,
+          113.58,
+          158.37
+        ],
+        [
+          215.1,
+          113.19,
+          157.98
+        ],
+        [
+          215.28,
+          113.33,
+          158.17
+        ]
+      ],
+      "mae": 0.567
+    },
+    "(1398, 456)": {
+      "means": [
+        [
+          221.65,
+          142.06,
+          180.72
+        ],
+        [
+          221.72,
+          141.92,
+          180.58
+        ],
+        [
+          221.69,
+          141.98,
+          180.5
+        ]
+      ],
+      "mae": 0.358
+    },
+    "(1480, 530)": {
+      "means": [
+        [
+          221.96,
+          139.5,
+          179.71
+        ],
+        [
+          221.96,
+          139.4,
+          179.6
+        ],
+        [
+          222.01,
+          139.5,
+          179.62
+        ]
+      ],
+      "mae": 0.377
+    },
+    "(1580, 558)": {
+      "means": [
+        [
+          221.98,
+          139.05,
+          176.18
+        ],
+        [
+          222.02,
+          138.96,
+          176.0
+        ],
+        [
+          237.0,
+          174.18,
+          191.92
+        ]
+      ],
+      "mae": 22.041
+    }
+  },
+  "maskPairs": 65536
+}

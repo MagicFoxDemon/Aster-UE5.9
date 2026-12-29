@@ -1,0 +1,105 @@
+{
+  "aoSources": {
+    "M_AO_BlossomSkin": [
+      "BodyAO"
+    ],
+    "M_AO_Silk": [
+      "LH_Hair",
+      "HairAO",
+      "HairFlow",
+      "BangCaster"
+    ],
+    "M_AO_Petal": [
+      "FaceAO",
+      "LS_Face",
+      "LS_FaceMask",
+      "LS_FaceSDF_16bit",
+      "LS_Bangs03_SDF"
+    ]
+  },
+  "skin": "M_AO_BlossomSkin",
+  "skinTextures": [
+    "BodyAO"
+  ],
+  "hair": "M_AO_Silk",
+  "ink": "M_BrowInk",
+  "ink_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
+  "flow": "<TextureCompressionSettings.TC_BC7: 11>",
+  "engine": "C:/Drives/UE/UE_5.9/Engine/",
+  "version": "5.9.0-61469031+++UE5+Release-5.9",
+  "skinnedActors": 1,
+  "bones": 126,
+  "mesh": "Laseta_A",
+  "cameras": [
+    "View0",
+    "View1",
+    "View2"
+  ],
+  "sections": {
+    "LS_Face": false,
+    "LS_Nose": false,
+    "LS_Skin": true,
+    "LS_Features": false,
+    "LL_Gauntlet_Boot": true,
+    "LA_Breastplate": true,
+    "LH_Hair": true,
+    "LS_Lining": true,
+    "LA_Pauldron": true,
+    "LA_Pleats": true,
+    "LD_Scales": true,
+    "LD_Gold": true,
+    "LD_Ridge": true,
+    "LA_Trim": true,
+    "LD_Wings": true
+  },
+  "materials": [
+    "MI_AO_Petal",
+    "MI_F03_LS_Nose",
+    "MI_AO_BlossomSkin",
+    "MI_F03_LS_Features",
+    "MI_LL_Gauntlet_Boot",
+    "MI_LA_Breastplate",
+    "MI_AO_Silk",
+    "MI_LS_Lining",
+    "MI_LA_Pauldron",
+    "MI_LA_Pleats",
+    "MI_LD_Scales",
+    "MI_LD_Gold",
+    "MI_LD_Ridge",
+    "MI_LA_Trim",
+    "MI_LD_Wings"
+  ],
+  "morphs": [
+    "Blink",
+    "Blink_L",
+    "Blink_R",
+    "Smile",
+    "SmileEye",
+    "SmileEye_L",
+    "SmileEye_R",
+    "SmileMouth",
+    "Brow_Smile",
+    "Brow_Up",
+    "Brow_Down",
+    "Brow_Angry",
+    "Brow_Sad",
+    "Brow_Trouble",
+    "Brow_Straight",
+    "A",
+    "I",
+    "U",
+    "E",
+    "O",
+    "Gaze_Left",
+    "Gaze_Right",
+    "Gaze_Up",
+    "Gaze_Down"
+  ],
+  "r.DynamicGlobalIlluminationMethod": 1,
+  "r.ReflectionMethod": 1,
+  "r.Substrate": 0,
+  "r.Shadow.Virtual.Enable": 1,
+  "r.RayTracing": 0,
+  "r.GenerateMeshDistanceFields": 1,
+  "r.ForwardShading": 0
+}
