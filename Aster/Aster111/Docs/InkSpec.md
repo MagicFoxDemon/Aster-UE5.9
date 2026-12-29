@@ -4,7 +4,7 @@
 
 **0.11.1 默认受光规范**　描边使用当前已受光的前景颜色限制亮度。关闭 0.11 的海面常量补色和夜蓝叠色，避免在无光处留下边线。眉眼透显同样检查熄灯状态。 [接入与验收](LightSpec.md)
 
-**0.11 沿用本章的默认描边。** 在[海岸街景](CoastSpec.html)中可查看[全身投影](../Review/index.html#Noon/Hero/Sunset)和[树下近景](../Review/index.html#Afternoon/Portrait/Night)。 本页的描边检查按键和五种模式对照来自 [Aster09](../../Aster09/README.md)。在 [0.10 工程](../../Aster10/README.md)中，请按[天空与大气](SkySpec.html)切换机位和时段，查看[落日与正午](../../Aster10/Review/index.html#Sunset/West/Noon)、[人物近景](../../Aster10/Review/index.html#Night/Portrait/Afternoon)和[天空实机视频](../../Aster10/Review/Laseta-Sky10.mp4)。
+**0.11 沿用本章的默认描边。** 在[海岸街景](CoastSpec.html)中可查看[全身投影](../../Aster11/Review/index.html#Noon/Hero/Sunset)和[树下近景](../../Aster11/Review/index.html#Afternoon/Portrait/Night)。 本页的描边检查按键和五种模式对照来自 [Aster09](../../Aster09/README.md)。在 [0.10 工程](../../Aster10/README.md)中，请按[天空与大气](SkySpec.html)切换机位和时段，查看[落日与正午](../../Aster10/Review/index.html#Sunset/West/Noon)、[人物近景](../../Aster10/Review/index.html#Night/Portrait/Afternoon)和[天空实机视频](../../Aster10/Review/Laseta-Sky10.mp4)。
 
 **生产默认使用可变宽度彩色描边（New）。** 新角色沿用原网格和材质槽，在景深前合成一次轮廓，不为描边增加第二套网格。线宽按槽绘制，颜色随局部材质与受光变化。全局宽度、各槽倍率和色板可按角色调整。
 

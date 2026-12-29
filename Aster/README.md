@@ -4,6 +4,8 @@
 
 [调研报告](Aster59/ArtDirection/Aster-Study.pdf) · [调研来源](Aster59/ArtDirection/Sources.csv) · [实验记录](Aster59/ArtDirection/Trials.csv) · [制作规范](Aster111/Docs/index.md) · [当前测试工程](Aster111/README.md) · [对比视频](Aster111/Review/Laseta-Light111.mp4)
 
+[11 个场景的在线对比与验证](Review.md) · [可编辑模型 FBX](Aster59/Pipeline/Import/Laseta_A.fbx) · [原始贴图](Aster59/Pipeline/Import/Textures) · [UE 材质与模型](Aster111/Aster/Content)
+
 ## 下载与运行
 
 仓库包含引擎历史。要使用安装版编辑器运行最新示例，可在短路径下使用 Git 进行稀疏检出。保留 Git 元数据和下列基线对象，项目同步时要比较上游文件。
@@ -27,7 +29,7 @@ python -m pip install numpy Pillow imageio-ffmpeg
 .\01-Play.cmd
 ```
 
-把 ASTER_UE59 换成包含 Engine 子目录的实际安装路径。项目在本地生成被忽略的 ShaderMirror，复用官方编辑器。开发机的 UE_SDKS_ROOT 可通过本机环境指定。完整源码构建按[上游构建文档](../README.md)准备依赖，避免将安装版引擎与自编译编辑器的模块混用。源码版的独立分支标识位于编辑器标题与启动日志中。
+首次同步时，Git 可能需要联网读取官方标签的对象。离线工作前请先完成一次同步。把 ASTER_UE59 换成包含 Engine 子目录的实际安装路径。项目在本地生成被忽略的 ShaderMirror，复用官方编辑器。开发机的 UE_SDKS_ROOT 可通过本机环境指定。完整源码构建按[上游构建文档](../README.md)准备依赖，避免将安装版引擎与自编译编辑器的模块混用。源码版的独立分支标识位于编辑器标题与启动日志中。
 
 ## 默认验收
 
@@ -46,3 +48,7 @@ python -m pip install numpy Pillow imageio-ffmpeg
 | [Aster111](Aster111/README.md) | 当前运行版本与六类光照、十一景对照 |
 
 历史项目是制作记录。查看旧版时将相应目录加入稀疏检出。其启动器和烘焙脚本会引用原工作机路径、原始 Blender 工程或当时的工具链，重新生成前应核对输入与输出。旧补丁已按提交顺序合入引擎，不要在当前分支上重复应用。成品工程包含可编辑的 UE 网格、材质、贴图及地图。只需重放与审查画面时，无需重新烘焙角色。
+
+## 重建素材
+
+FBX 和贴图是 UE 导入数据，历史工序中引用的外部 Blender 工程与分层 PSD 未随引擎上传。离线重烘时按各部件的 README 准备 Blender、Embree、MSVC 和源文件。各脚本的 --help 列出可覆盖的输入路径。视频脚本还会读取 Windows 微软雅黑字体 msyh.ttc 和 msyhbd.ttc。仅打开现成项目、播放对比或查看报告无需这些重烘依赖。
