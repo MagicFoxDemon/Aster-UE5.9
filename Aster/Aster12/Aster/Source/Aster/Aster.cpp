@@ -193,7 +193,8 @@ void AAsterMode::BeginPlay()
     // Normal play uses the serialized Pearl + SilkInk pair. Archival studies
     // explicitly restore the pre-Silk pair to keep the control frames comparable.
     const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
-    bNightReview=FParse::Param(FCommandLine::Get(),TEXT("NocturneStudy"));
+    bFringeStudy=bCapture && FParse::Param(FCommandLine::Get(),TEXT("FringeStudy"));
+    bNightReview=bFringeStudy || FParse::Param(FCommandLine::Get(),TEXT("NocturneStudy"));
     bCrossing=FParse::Param(FCommandLine::Get(),TEXT("NocturneCrossing"));
     const bool Archive=(bCapture || bBench || bChromaStudio || Stock) && !bSilk && !bNightReview && !bCrossing;
     bNightAvailable=!Archive && !bSilk && !Stock;
@@ -213,12 +214,12 @@ void AAsterMode::BeginPlay()
         {
             UE_LOG(LogTemp,Error,TEXT("Nocturne scene incomplete"));FPlatformMisc::RequestExitWithStatus(false,2);return;
         }
-        NightFolder=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Nocturne"));
+        NightFolder=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(bFringeStudy?TEXT("Fringe"):TEXT("Nocturne")));
         if(bCrossing)NightFolder/=TEXT("Crossing");
         if(bCapture)for(const TCHAR* Track:{TEXT("Before"),TEXT("After")})
             IFileManager::Get().MakeDirectory(*(NightFolder/Track),true);
         SetInk(0);SetAO(4);ShadowMode(0);
-        SelectNightMode(bCapture?0:2);
+        SelectNightMode(bCapture && !bFringeStudy?0:2);
         if(bCrossing)BeginCrossing();
         return;
     }

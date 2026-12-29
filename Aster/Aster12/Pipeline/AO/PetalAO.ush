@@ -80,4 +80,20 @@ base+= AOControl.z*Highlights*skin*(float3(.40,.34,.21)*exp2(-dot(pin,pin)*2.)+f
 float nv=saturate(dot(CameraRay,NormalWS));
 float softContour=smoothstep(.68,.97,1.-nv);
 base *= 1.-skin*softContour*float3(.062,.18,.137);
-return float4(max(base,.001),legacyShadow?saturate(lit*(1.-.46*coverage)):min(AOControl.w,min(saturate(lit),1.-saturate(coverage))));
+if(legacyShadow) return float4(max(base,.001),saturate(lit*(1.-.46*coverage)));
+
+// The shared direct ramp has no room below zero visibility. Keep its original
+// input for the SDF, AO and VSM union. Only the fringe can extend the last
+// shade stop. Interpolate the two candidate depths at the existing SDF edge.
+float formDepth=1.-min(saturate(lit),saturate(AOControl.w));
+float joint=max(formDepth,saturate(coverage));
+float footprint=shade*skin*saturate(1.-FringeOff)*saturate(FringeDepth/.80);
+float core=clamp(FringeShadowDepth,1.,1.25);
+float covered=lerp(formDepth,max(formDepth,core),footprint);
+float deepest=max(joint,covered);
+float beyond=max(0.,deepest-1.);
+// Shift just the dark endpoint, in linear pigment, before lighting. No cast
+// colour, final shadow multiplication, or extra information in the GBuffer.
+float3 deepEnd=base*(1.-beyond);
+base=lerp(base,deepEnd,smoothstep(.77,.99,joint));
+return float4(max(base,.001),1.-joint);

@@ -1,0 +1,150 @@
+{
+  "depth": {
+    "Before": 1.0,
+    "After": 1.15
+  },
+  "region": [
+    880,
+    384,
+    1648,
+    928
+  ],
+  "block": 16,
+  "shots": {
+    "Sun": {
+      "rig": "camera=X=-22697.018 Y=-0.000 Z=258.704 rotation=P=1.200000 Y=180.000000 R=0.000000 lens=35.500 focus=72.00 sun=P=-35.000000 Y=-178.000000 R=-0.000000 lux=4.8500 ev=0.3950 bloom=0.4508 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 805830656,
+      "weights": {
+        "Before": 0.0,
+        "After": 0.0
+      },
+      "sha256": {
+        "Before": "f826b1643150183f1d08d076f9dc203bafac2de210a6f07a01776a0738939bae",
+        "After": "a58ad1e830aaea939d3142e42788efe5f881a5cd56a277d93b0016868479e46b"
+      },
+      "maxBlock": 0.73,
+      "maxAbsoluteBlock": 0.73,
+      "tiles": 0
+    },
+    "East": {
+      "rig": "camera=X=-22698.506 Y=-15.452 Z=258.704 rotation=P=1.200000 Y=169.000000 R=0.000000 lens=35.500 focus=72.00 sun=P=-26.000000 Y=-114.000000 R=-0.000000 lux=4.8500 ev=0.3950 bloom=0.4508 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 805830656,
+      "weights": {
+        "Before": 0.0,
+        "After": 0.0
+      },
+      "sha256": {
+        "Before": "7e09b289921d44d14d5d1ded00d4661c30d2302b327982dcf196fca0ab16bc55",
+        "After": "ce1ecccfff993e8945986deb8596d326abdc9c758cad97689c3335c1029c8fbf"
+      },
+      "maxBlock": 10.889,
+      "maxAbsoluteBlock": 10.889,
+      "tiles": 9
+    },
+    "West": {
+      "rig": "camera=X=-22700.981 Y=25.025 Z=258.704 rotation=P=1.200000 Y=-162.000000 R=-0.000000 lens=35.500 focus=72.00 sun=P=-21.000000 Y=102.000000 R=-0.000000 lux=4.8500 ev=0.3950 bloom=0.4508 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 805830656,
+      "weights": {
+        "Before": 0.0,
+        "After": 0.0
+      },
+      "sha256": {
+        "Before": "e6a04538563f8bf36fcbc2faf89989a31f91da8a581aac6eee172661bfe6017b",
+        "After": "e03107c2ece669b3a219b6814f0fe67d28b36456e1efdb29dd712d8d976c9e6c"
+      },
+      "maxBlock": 14.123,
+      "maxAbsoluteBlock": 14.123,
+      "tiles": 80
+    },
+    "Shade": {
+      "rig": "camera=X=-22697.129 Y=-4.238 Z=258.704 rotation=P=1.200000 Y=177.000000 R=0.000000 lens=35.500 focus=72.00 sun=P=-29.000000 Y=-18.000000 R=0.000000 lux=4.8500 ev=0.3950 bloom=0.4508 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 805830656,
+      "weights": {
+        "Before": 0.0,
+        "After": 0.0
+      },
+      "sha256": {
+        "Before": "8c120bf67cc24f1f638755f2f7330f771f3ef4971bdadb44910d9a9fe2e6909a",
+        "After": "c9655c637ea89d66ae7ae6d19fb51028d9f2357eeb3cbef70eee13f2c0210973"
+      },
+      "maxBlock": 11.853,
+      "maxAbsoluteBlock": 11.853,
+      "tiles": 140
+    },
+    "Profile": {
+      "rig": "camera=X=-22710.863 Y=45.285 Z=258.704 rotation=P=1.200000 Y=-146.000000 R=-0.000000 lens=35.500 focus=72.00 sun=P=-24.000000 Y=48.000000 R=-0.000000 lux=4.8500 ev=0.3950 bloom=0.4508 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 805830656,
+      "weights": {
+        "Before": 0.0,
+        "After": 0.0
+      },
+      "sha256": {
+        "Before": "00565052164eaa6cc51e062fc141c79a790c688793f3fb861c9ce522842f4df1",
+        "After": "59a003d88b4f3c6fe73e6e092795321d52dce08e33f05d956a9a405b4a39daae"
+      },
+      "maxBlock": 11.971,
+      "maxAbsoluteBlock": 11.971,
+      "tiles": 121
+    },
+    "Dawn": {
+      "rig": "camera=X=-22698.506 Y=-15.452 Z=-1361.296 rotation=P=1.200000 Y=169.000000 R=0.000000 lens=35.500 focus=72.00 sun=P=-4.133276 Y=161.853622 R=0.000000 lux=3.1002 ev=0.3950 bloom=0.7481 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 805830975,
+      "weights": {
+        "Before": 0.512821,
+        "After": 0.512821
+      },
+      "sha256": {
+        "Before": "254b9b1903fa67ca7bd5c6073e0a25522beceb6a4f240d00b9ec1ab090e0cb3b",
+        "After": "c7756c7fd5077ef0231964ebb260fc795e9fc314998e784ae9f4f01fccefae7f"
+      },
+      "maxBlock": 1.071,
+      "maxAbsoluteBlock": 4.589,
+      "tiles": 0
+    },
+    "Night": {
+      "rig": "camera=X=-22697.621 Y=-9.869 Z=-1361.296 rotation=P=1.200000 Y=173.000000 R=-0.000000 lens=35.500 focus=72.00 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.7600 ev=0.8430 bloom=0.6843 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 806091776,
+      "weights": {
+        "Before": 1.0,
+        "After": 1.0
+      },
+      "sha256": {
+        "Before": "b40e58845d1643df5ac645e2a793293e80323d1d237b873baed8bf577b1b0985",
+        "After": "c94d572104e25104a9fb85318a91da7fcd2b376faa7e88ef9c2f91726ac43ea8"
+      },
+      "maxBlock": 12.226,
+      "maxAbsoluteBlock": 12.226,
+      "tiles": 254
+    },
+    "Off": {
+      "rig": "camera=X=-22697.129 Y=-4.238 Z=258.704 rotation=P=1.200000 Y=177.000000 R=0.000000 lens=35.500 focus=72.00 sun=P=-29.000000 Y=-18.000000 R=0.000000 lux=4.8500 ev=0.3950 bloom=0.4508 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 805830656,
+      "weights": {
+        "Before": 0.0,
+        "After": 0.0
+      },
+      "sha256": {
+        "Before": "20abae078272a6d85497a454cbd9619b8871f3ecba34e966c22d69b7e3803ab0",
+        "After": "c2777b0cb993df2cddfbe06ae49d18f0e4c3c38eb4ebb9d709d3858b1bb3423a"
+      },
+      "maxBlock": 0.468,
+      "maxAbsoluteBlock": 0.468,
+      "tiles": 0
+    },
+    "Black": {
+      "rig": "camera=X=32082.982 Y=25800.000 Z=1338.704 rotation=P=1.200000 Y=180.000000 R=0.000000 lens=35.500 focus=72.00 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.0000 ev=0.8430 bloom=0.6843 hair=MI_Ribbon_Pearl eye=MI_AsterEye_Laseta post=MI_SilkInk",
+      "flags": 806091776,
+      "weights": {
+        "Before": 1.0,
+        "After": 1.0
+      },
+      "sha256": {
+        "Before": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+        "After": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41"
+      },
+      "maxBlock": 0.0,
+      "maxAbsoluteBlock": 0.0,
+      "tiles": 0
+    }
+  }
+}

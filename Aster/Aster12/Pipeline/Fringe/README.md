@@ -10,6 +10,10 @@
 | Inspect.png | 原始左右极值与中间方向的正交几何检查图，眼窝留空。 |
 | InspectHalfSDF.png | 距离版本在左右各 50% 和正面的几何检查图。检查图都用加深的色块增强可见度，并非引擎实机画面。 |
 
+## 当前默认值
+
+拉塞塔的 `MI_AO_Petal` 使用 `FringeShadowDepth = 1.15`，让已经背光的额头仍能看见刘海轮廓。调回 1.00 可关闭这段暗端延伸。原有覆盖强度 `FringeDepth = 0.80`、高度 0.0045 和柔边 0.081 保持不变。主光合并后的可见度仍取最小值，只在刘海覆盖的暗部调整一次同色明度。详见[面部材质](../AO/PetalAO.ush)、[主光规范](../../Docs/ShadowStandard.md)与[九组实拍](../../Review/Fringe/README.md)。
+
 ## 采样约定
 
 只在脸部材质使用原始 UV0，无须镜像。DirToLight 从脸部指向光源，HeadRight 为正面观察时朝向画面右方、脸部 U 轴增加的方向。脸部形体 SDF 与本图含义不同，二者分开控制。
@@ -18,12 +22,12 @@
 float q = clamp(dot(normalize(DirToLight), normalize(HeadRight)) * 1.25, -1.0, 1.0);
 float field = lerp(Bangs.g, q < 0 ? Bangs.r : Bangs.b, abs(q));
 // Only for LS_Bangs03_SDF. For LS_Bangs03 use field directly.
-float width = max(0.065, fwidth(field) * 0.7);
+float width = max(0.025, FringeSoftness) + min(0.04, fwidth(field) * 0.45);
 float coverage = smoothstep(0.5 - width, 0.5 + width, field);
-float3 tint = lerp(1.0.xxx, float3(0.79, 0.50, 0.55), 0.70 * coverage);
+// The face material combines coverage with the head-space light response.
 ```
 
-投影对照明方向做了美术压缩。按适当距离保护下眼睑、鼻尖和脸下半部。三方向取样适合前侧及上方的主光，可随太阳仰角和背光程度衰减。此图跟随头部 UV，单根发丝物理摆动、极端表情及大范围刘海改造不会实时重新投影。投影强度、色相与衰减值为建议起点，注意不要与整脸暗色重复相乘。纯黑与满白在距离版本中对应边界外、内至少 40 个纹素。
+投影对照明方向做了美术压缩。按适当距离保护下眼睑、鼻尖和脸下半部。三方向取样适合前侧及上方的主光，可随太阳仰角和背光程度衰减。此图跟随头部 UV，单根发丝物理摆动、极端表情及大范围刘海改造不会实时重新投影。刘海沿用面部暗色，不要在已有阴影上重复叠乘。纯黑与满白在距离版本中对应边界外、内至少 40 个纹素。
 
 ## 复现
 

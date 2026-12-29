@@ -25,7 +25,7 @@
 | [BangCaster](../Pipeline/Fringe/BangCaster.png) → FringeSections | 2048²，线性灰度，Clamp，最近点，无 mip | 头发 UV 上白色的 21 束前发在投影深度路径中剔除。显示路径仍完整遮挡 |
 | [HairAO](../Pipeline/AO/Hair/HairAO.png) → SelfAO | 2048²，线性灰度，Clamp，保留 mip | 只在 83 束发与发帽之间计算局部遮蔽，角、发绳保持白色 |
 
-**落脸的阴影另有一张图。** [LS_Bangs03_SDF](../Pipeline/Fringe/LS_Bangs03_SDF.png) 属于脸部 UV，按左、中、右来光分别存入 RGB。发束投影、眉眼透显、头发自身遮蔽各用独立范围。禁投影的发束也会失去对其它接收物的该路阴影。
+**落脸的阴影另有一张图。** [LS_Bangs03_SDF](../Pipeline/Fringe/LS_Bangs03_SDF.png) 属于脸部 UV，按左、中、右来光分别存入 RGB。发束投影、眉眼透显、头发自身遮蔽各用独立范围。落脸的发影在 `MI_AO_Petal` 里调，`FringeShadowDepth` 默认 1.15。调深浅时保持头发的透显范围不变。见[面部规范](FaceSpec.md)和[九组实拍](../Review/Fringe/README.md)。禁投影的发束也会失去对其它接收物的该路阴影。
 
 ## 建模、UV 与烘焙顺序
 

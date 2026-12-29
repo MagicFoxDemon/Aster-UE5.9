@@ -8,6 +8,8 @@
 
 **基础画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
 
+拉塞塔的 `MI_AO_Petal` 默认使用 `FringeShadowDepth = 1.15`。将它调回 `1.00` 可对照原版，`FringeDepth` 仍为 `0.80`。见[面部规范](Docs/FaceSpec.md)和[九组刘海影实拍](Review/Fringe/README.md)。
+
 [Chroma 规范](Docs/Chroma.md) · [Silk 珍珠规范](Docs/Silk.md) · [11 组光影实拍](Review/Chroma/README.md) · [14 组发丝实拍](Review/Silk/README.md) · [移动投影](Review/Chroma/LightSweep.mp4) · [发丝动态演示](Review/Silk/Silk.mp4)
 
 运行 `26-ChromaPlay.cmd` 单看 Chroma。`30-SilkPlay.cmd` 中按 1、2、3 在 Chroma、仅参数和精修之间切换，Tab 轮换预设。离线比较请打开 [Chroma 审片页](Review/Chroma/index.html)、[Silk 审片页](Review/Silk/index.html) 或[三套预设](Review/Silk/recipes.html)。
@@ -26,6 +28,7 @@
 
 ## 看画面
 
+- 打开[刘海影离线对照](Review/Fringe/index.html)。先看逆光下眉毛上方和两眼之间的发尖，再切到正光，确认亮面没有整体变暗。
 - 阅读 [Nocturne 审片记录](Review/Nocturne/README.md)。新旧两版都保留 Chroma、Silk 珍珠与 Aster Eye，单独比较 Nocturne 的影响。书屋演示里，5–7 秒是固定站位的开灯与关灯测试。
 - 下表是 0.12 后期基线，仍可复现旧版对照。
 
@@ -52,3 +55,4 @@
 - 验证环境为 Windows DX12、SM6、经典延迟渲染、软件 Lumen。详细采样结果、性能波动及适用限制见[后期规范](Docs/PostSpec.md)。
 - Chroma 用 `25-Chroma.cmd`、`27-LightSweep.cmd` 拍摄。Silk 用 `29-SilkStudy.cmd`、`31-SilkMotion.cmd` 拍摄。复拍会更新对应目录的实拍与校验记录。
 - `33-NocturneLab.cmd` 重建夜景所用的 Silk 后期，`34-NocturneStudy.cmd` 与 `35-NocturneMotion.cmd` 分别复拍静帧和视频，`37-NocturneAudit.cmd` 复核结果。复拍会更新 Review/Nocturne 中的对应文件。
+- 刘海影参数已保存在面部父材质。`38-FringeLab.cmd -VerifyFringe` 只读检查，改动 [PetalAO.ush](Pipeline/AO/PetalAO.ush) 后用 `38-FringeLab.cmd` 更新父材质。`39-FringeStudy.cmd` 复拍并核验九组对照，`40-FringeAudit.cmd` 离线复核。

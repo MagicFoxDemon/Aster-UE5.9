@@ -2,7 +2,22 @@
 // review translation enters the controller. CPD12 = 0 means unmetered.
 namespace NightStudy
 {
-struct FShot { const TCHAR* Slug; int View; int Lens; float Yaw; float Pitch; };
+struct FShot
+{
+    const TCHAR* Slug;
+    int View, Lens;
+    float Yaw, Pitch;
+    float Azimuth=0.f, Altitude=0.f;
+    bool DisableFringe=false;
+};
+// Identical Nocturne lighting in both takes. Only one face parameter changes.
+static constexpr FShot FringeShots[]={
+    {TEXT("Sun"),2,1,0,1.2f,2,35}, {TEXT("East"),2,1,-11,1.2f,66,26},
+    {TEXT("West"),2,1,18,1.2f,-78,21}, {TEXT("Shade"),2,1,-3,1.2f,162,29},
+    {TEXT("Profile"),2,1,34,1.2f,-132,24}, {TEXT("Dawn"),0,1,-11,1.2f},
+    {TEXT("Night"),5,1,-7,1.2f}, {TEXT("Off"),2,1,-3,1.2f,162,29,true},
+    {TEXT("Black"),9,1,0,1.2f}
+};
 static constexpr FShot Shots[]={
     {TEXT("Neon"),8,1,-8,0},{TEXT("NeonWide"),8,0,6,1},
     {TEXT("Night"),5,1,18,-2},{TEXT("NightWide"),5,0,8,2},
@@ -145,20 +160,53 @@ void AAsterMode::MeterHero(float Dt)
 void AAsterMode::CaptureNight()
 {
     if(FScreenshotRequest::IsScreenshotRequested())return;
-    if(NightFrame==UE_ARRAY_COUNT(NightStudy::Shots))
+    const int32 ShotCount=bFringeStudy?UE_ARRAY_COUNT(NightStudy::FringeShots):UE_ARRAY_COUNT(NightStudy::Shots);
+    if(NightFrame==ShotCount)
     {
-        if(NightTrack){UE_LOG(LogTemp,Display,TEXT("NOCTURNE STILLS COMPLETE"));FPlatformMisc::RequestExit(false);return;}
+        if(NightTrack)
+        {
+            UE_LOG(LogTemp,Display,TEXT("%s STILLS COMPLETE"),bFringeStudy?TEXT("FRINGE"):TEXT("NOCTURNE"));
+            FPlatformMisc::RequestExit(false);
+            return;
+        }
         NightFrame=0;
         ++NightTrack;
         SelectNightMode(2);
     }
-    const auto& S=NightStudy::Shots[NightFrame];
+    const auto& S=bFringeStudy?NightStudy::FringeShots[NightFrame]:NightStudy::Shots[NightFrame];
     if(NightHeld==0)
     {
         Lens=S.Lens;
         Orbit=S.Yaw;
         Elev=S.Pitch;
         SetView(S.View);
+        if(bFringeStudy)
+        {
+            Bangs(S.DisableFringe);
+            if(S.Altitude>0.f)
+            {
+                // Keep the directed light tests out of the promenade's shadow.
+                Stage.Z+=1620.;
+                Hero->GetOwner()->SetActorLocation(Stage,false,nullptr,ETeleportType::TeleportPhysics);
+                const FVector L=FRotator(S.Altitude,S.Azimuth,0.f).Vector();
+                Sun->SetActorRotation((-L).Rotation());
+                SkyMat->SetVectorParameterValue(TEXT("SolarAxis"),FLinearColor(L.X,L.Y,L.Z,1.f));
+            }
+            Aim(FVector(2.,0.,140.4),S.Yaw,S.Pitch,81.f,35.5f,true);
+            const int32 Slot=Hero->GetMaterialIndex(TEXT("LS_Face"));
+            auto* Face=Slot==INDEX_NONE?nullptr:Hero->CreateDynamicMaterialInstance(Slot);
+            if(!Face)
+            {
+                UE_LOG(LogTemp,Error,TEXT("Missing LS_Face for fringe study"));
+                FPlatformMisc::RequestExitWithStatus(false,3);
+                return;
+            }
+            const FName DepthName(TEXT("FringeShadowDepth"));
+            if(NightTrack==0) Face->SetScalarParameterValue(DepthName,1.f);
+            else Face->ClearParameterValues(); // Read the serialized instance.
+            UE_LOG(LogTemp,Display,TEXT("FRINGE VIEW %s %d depth=%.4f disable=%d"),
+                S.Slug,NightTrack,Face->K2_GetScalarParameterValue(DepthName),int(S.DisableFringe));
+        }
         Expression(0.f,.23f);
         EyePose(0.f,0.f);
     }
@@ -174,7 +222,7 @@ void AAsterMode::CaptureNight()
         *GetNameSafe(Hero->GetMaterial(Hero->GetMaterialIndex(TEXT("LH_Hair")))),*GetNameSafe(Hero->GetMaterial(InkIndex)),
         *GetNameSafe(InkVolume->Settings.WeightedBlendables.Array[0].Object.Get()));
     UE_LOG(LogTemp,Display,TEXT("NOCTURNE PLATE %s %s flags=%u weight=%.6f light=%.6f gpu=%.6f"),
-        Track,S.Slug,uint32(P.UserFlags),NightTrack?float(Reading.Step)/39.f:0.f,Reading.Irradiance,Reading.GPU);
+        Track,S.Slug,uint32(P.UserFlags),(bFringeStudy || NightTrack)?float(Reading.Step)/39.f:0.f,Reading.Irradiance,Reading.GPU);
     FScreenshotRequest::RequestScreenshot(NightFolder/Track/(FString(S.Slug)+TEXT(".png")),false,false);
     NightHeld=0;
     ++NightFrame;

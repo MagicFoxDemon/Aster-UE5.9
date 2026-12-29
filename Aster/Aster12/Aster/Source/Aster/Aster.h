@@ -126,6 +126,7 @@ private:
 
     // 0 = original Pearl, 1 = time of day only, 2 = adaptive.
     int32 NightMode=2, NightFrame=0, NightHeld=0, NightTrack=0;
+    bool bFringeStudy=false;
     bool bNightReview=false,bCrossing=false,bNightAvailable=false,bMeterStarted=false;
     bool bDoorFreeze=false,bExtraLamp=false;
     float DoorTime=0.f, DoorY=0.f;
