@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "",
+  "Category": "Rendering",
+  "Description": "Aster | UE 5.7.4 desktop lighting study",
+  "Modules": [{"Name":"Aster","Type":"Runtime","LoadingPhase":"Default"}],
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "ModelingToolsEditorMode",
+      "Enabled": false
+    }
+  ]
+}
