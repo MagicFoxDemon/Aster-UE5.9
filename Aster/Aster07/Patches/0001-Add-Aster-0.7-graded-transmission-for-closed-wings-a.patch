@@ -1,0 +1,203 @@
+From b916c756c7c67b5061da7ee2b3e4d7ab39d14f4c Mon Sep 17 00:00:00 2001
+From: Aster Local <aster@localhost>
+Date: Tue, 29 Dec 2026 01:01:22 +0900
+Subject: [PATCH] Add Aster 0.7 graded transmission for closed wings and
+ keratin with directional VSM receiver offsets
+
+---
+ Engine/Shaders/Private/AsterLighting.ush      | 61 ++++++++++++++++++-
+ .../VirtualShadowMapPageMarking.usf           |  7 ++-
+ .../VirtualShadowMapProjection.usf            | 36 +++++++++--
+ 3 files changed, 97 insertions(+), 7 deletions(-)
+
+diff --git a/Engine/Shaders/Private/AsterLighting.ush b/Engine/Shaders/Private/AsterLighting.ush
+index cbd4b04b7..484998c50 100644
+--- a/Engine/Shaders/Private/AsterLighting.ush
++++ b/Engine/Shaders/Private/AsterLighting.ush
+@@ -1,4 +1,4 @@
+-// Aster 0.6 | PC deferred, classic GBuffer | UE 5.9.0
++// Aster 0.7 | PC deferred, classic GBuffer | UE 5.9.0
+ // Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
+ // R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
+ // Other shading models and all non-directional lights keep their standard paths.
+@@ -97,7 +97,9 @@ bool AsterAcceptsUnion(FGBufferData G)
+     float2 id=round(saturate(G.CustomData.rg)*255.);
+     float part=round((id.g-19.)/31.);
+     float equip=round((id.y-14.)/27.);
+-    return (id.x==226. && equip>=1. && equip<=7. && id.y==14.+27.*equip) ||
++    bool drake=(id.x==238.||id.x==239.) &&
++        ((id.y>=10.&&id.y<=70.) || (id.y>=90.&&id.y<=160.) || id.y==172. || id.y==191.);
++    return drake || (id.x==226. && equip>=1. && equip<=7. && id.y==14.+27.*equip) ||
+            ((id.x==209. || id.x==210.) && id.y>=32. && id.y<=223.) ||
+            (id.x==197. && id.y>=32. && id.y<=223.) ||
+            (id.x==185. && (id.y==19. || id.y==143.)) ||
+@@ -116,6 +118,61 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+     float3 base=Diffuse_Lambert(G.DiffuseColor);
+     Result.Transmission=0.;
+ 
++    if(tag.r==238. || tag.r==239.)
++    {
++        // 0.7 | Opaque membranes and keratin: G encodes the sampling advance,
++        // B the artist's transmission weight. VSM has already traced past the
++        // local shell. Only the isolated visibility test uses signature 239.
++        bool sail=tag.g<=70.;
++        bool horn=tag.g>=90. && tag.g<=160.;
++        bool talon=tag.g==191.;
++        float through=(horn||sail)?tag.b/255.:0.;
++        float occ=(horn||sail)?0.:1.-tag.b/255.;
++        float lit=min(smoothstep(.018+.12*occ,sail?.30:.225+.12*occ,nl),sun);
++        float nl01=saturate(nl);
++        float facing=smoothstep(.11,.91,nl);
++        float3 H=L+V;
++        float nh=saturate(dot(N,H)*rsqrt(max(dot(H,H),1e-5)));
++        float rev=saturate(dot(-V,L));
++        float back=smoothstep(.028,.91,-nl);
++        float source=(tag.r==239.?1.:sun)*through*back;
++        float3 ink=Diffuse_Lambert(G.BaseColor);
++        float3 cold=sail?float3(.343,.194,.216):(horn?float3(.39,.203,.252):float3(.342,.179,.268));
++        float3 warm=sail?float3(.812,.754,.628):(horn?float3(.864,.757,.709):float3(.743,.664,.684));
++        float3 paint=lerp(cold,warm*(.74+.26*facing),lit);
++        paint*=lerp(1.xxx,float3(1.09,.812,.71),lit*(1.-lit)*4.);
++        float rim=smoothstep(.45,.96,edge);
++        float cap=sail?.115:(talon?.29:.405);
++        float3 ggx=max(Result.Specular,0.);
++        ggx/=1.+max(ggx.r,max(ggx.g,ggx.b))/cap;
++        float3 spec=ggx*(sail?.40:.89);
++        float3 transmit=0.;
++        if(sail)
++        {
++            // Wide cosine transmission and a small forward peak. Thin tissue
++            // passes more green; the thick inner edge stays orange-red.
++            float3 spectrum=lerp(float3(1.,.211,.034),float3(1.,.655,.178),smoothstep(.18,.94,through));
++            transmit=source*(.304+.223*pow(rev,6.))*spectrum;
++            spec+=float3(.043,.026,.009)*smoothstep(.88,.987,nh);
++        }
++        else if(horn)
++        {
++            // Keep the base opaque, including when seen head-on against the sun.
++            transmit=source*float3(.548,.245,.034)*(.32+.68*rev)*(.48+.52*rim);
++            spec+=float3(.133,.086,.042)*smoothstep(.899,.978,nh);
++            spec+=float3(.25,.184,.112)*smoothstep(.974,.997,nh);
++        }
++        else
++        {
++            spec+=float3(.144,.080,.060)*smoothstep(.919,.985,nh)*(talon?.75:1.);
++        }
++        spec+=float3(.114,.068,.038)*rim*nl01;
++        // Add transmitted energy exactly once, not multiplied again by
++        // front-face visibility or by the toon shadow endpoint.
++        Result.Diffuse=ink*paint+transmit;
++        Result.Specular=spec*lit*(1.-.76*occ);
++        return;
++    }
+     if(tag.r==226.)
+     {
+         // Aster 0.6 wardrobe. Real material-dependent GGX and indirect response
+diff --git a/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapPageMarking.usf b/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapPageMarking.usf
+index 71eb732f1..7ed03b5ea 100644
+--- a/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapPageMarking.usf
++++ b/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapPageMarking.usf
+@@ -351,6 +351,7 @@ void GeneratePageFlagsFromPixels(
+ 
+ 	half3  WorldNormal				= half3(0, 0, 0);
+ 	bool   bBackfaceCull			= bCullBackfacingPixels != 0;
++    bool bAsterExitReceiver=false;
+ 	float  DeviceZ					= 0;
+ 	float  DeviceZWater				= 0;
+ 	float  DeviceZTranslucency		= 0;
+@@ -382,6 +383,10 @@ void GeneratePageFlagsFromPixels(
+ 		bIsValid = GBufferData.ShadingModelID != SHADINGMODELID_UNLIT;
+ 		bBackfaceCull = bBackfaceCull && !IsSubsurfaceModel(GBufferData.ShadingModelID);
+ 		bIsFirstPersonPixel = IsFirstPerson(GBufferData);
++        float3 drake=round(saturate(GBufferData.CustomData.rgb)*255.);
++        bAsterExitReceiver = GBufferData.ShadingModelID==SHADINGMODELID_CLOTH && GBufferData.CustomData.a<.001 &&
++            (drake.x==238.||drake.x==239.) && drake.z>0. &&
++            ((drake.y>=10.&&drake.y<=70.)||(drake.y>=90.&&drake.y<=160.));
+ 	#endif // SUBSTRATE_GBUFFER_FORMAT==1
+ 
+ 	#if PERMUTATION_WATER_DEPTH
+@@ -512,7 +517,7 @@ void GeneratePageFlagsFromPixels(
+ 			bool bMarkPrimary = true;
+ 			#if PERMUTATION_INPUT_TYPE != INPUT_TYPE_HAIRSTRANDS
+ 			// Backface test if requested
+-			if (bBackfaceCull && IsBackfaceToDirectionalLight(WorldNormal, ProjectionData.LightDirection, ProjectionData.LightSourceRadius))
++			if (bBackfaceCull && !bAsterExitReceiver && IsBackfaceToDirectionalLight(WorldNormal, ProjectionData.LightDirection, ProjectionData.LightSourceRadius))
+ 			{
+ 				bMarkPrimary = false;
+ 			}
+diff --git a/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapProjection.usf b/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapProjection.usf
+index 52032650e..dc1668f46 100644
+--- a/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapProjection.usf
++++ b/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapProjection.usf
+@@ -88,6 +88,7 @@ StructuredBuffer< FPhysicalPageMetaData > PhysicalPageMetaData;
+ 
+ struct FProjectionShadingInfo
+ {
++    float AsterExitCm;
+ 	bool bIsValid;
+ 	bool bIsHair;
+ 	bool bIsSubsurface;
+@@ -100,6 +101,7 @@ struct FProjectionShadingInfo
+ FProjectionShadingInfo GetProjectionShadingInfo(uint2 PixelPos)
+ {
+ 	FProjectionShadingInfo Out;
++    Out.AsterExitCm = 0.0f;
+ 	Out.bDisableBackFaceCulling = false;
+ 
+ #if SUBSTRATE_GBUFFER_FORMAT==1
+@@ -130,6 +132,18 @@ FProjectionShadingInfo GetProjectionShadingInfo(uint2 PixelPos)
+ 	Out.bIsSubsurface = IsSubsurfaceModel(GBufferData.ShadingModelID);
+ 	Out.bDisableBackFaceCulling = GBufferData.ShadingModelID == SHADINGMODELID_CLEAR_COAT;
+ 	Out.WorldNormal = GBufferData.WorldNormal;
++#if DIRECTIONAL_LIGHT
++    // Only back-lit receivers on the new closed sheets and keratin.
++    float3 drake = round(saturate(GBufferData.CustomData.rgb) * 255.);
++    if (GBufferData.ShadingModelID == SHADINGMODELID_CLOTH && GBufferData.CustomData.a<.001 &&
++        (drake.x==238. || drake.x==239.) && drake.z>0.)
++    {
++        // Body scale 1.5. Positive lengths are sheets; negative lengths encode horn chords.
++        if (drake.y>=10. && drake.y<=70.) Out.AsterExitCm=(drake.y-10.)*.0075;
++        else if (drake.y>=90. && drake.y<=160.) Out.AsterExitCm=-(drake.y-90.)*.10;
++        Out.bDisableBackFaceCulling = Out.bDisableBackFaceCulling || Out.AsterExitCm!=0.;
++    }
++#endif
+ 	Out.bIsFirstPerson = IsFirstPerson(GBufferData);
+ #endif
+ 
+@@ -384,9 +398,23 @@ FVirtualShadowMapSampleResult ProjectLight(
+ 	BRANCH
+ 	if (bInLightRegion && bValidPixel)
+ 	{
+-		const float3 WorldNormal = (bIsHairInput || ShadingInfo.bIsHair) ? L : ShadingInfo.WorldNormal;
++		float3 WorldNormal = (bIsHairInput || ShadingInfo.bIsHair) ? L : ShadingInfo.WorldNormal;
++        bool bAsterExit=false;
++#if DIRECTIONAL_LIGHT
++        // Move only the shadow lookup, along the actual light ray. The VSM
++        // caster, scene depth and normal buffer stay in their original locations.
++        float backFacing = -dot(WorldNormal,L);
++        bAsterExit = !bIsHairInput && ShadingInfo.AsterExitCm!=0. && backFacing>.025;
++        if(bAsterExit)
++        {
++            const float T=ShadingInfo.AsterExitCm;
++            float advance=T>0.?min(T/max(backFacing,.27)+.055,1.42):min(.08-T*1.11,4.8);
++            TranslatedWorldPosition += L*advance;
++            WorldNormal=-WorldNormal;
++        }
++#endif
+ 
+-		if (!ShadingInfo.bIsSubsurface)
++		if (!ShadingInfo.bIsSubsurface && !bAsterExit)
+ 		{
+ 			TranslatedWorldPosition += WorldNormal * VirtualShadowMapGetNormalBiasLength(TranslatedWorldPosition);
+ 		}
+@@ -402,8 +430,8 @@ FVirtualShadowMapSampleResult ProjectLight(
+ 		// Do not run contact shadow when computing the hair shadow mask (i.e. shadow mask applied on hair, has the scene 
+ 		// depth buffer contains fully opaque depth, which create false positive intersection resulting in wrong self shadowing)
+ 		// PCSS uses a simple depth bias and doesn't cast screen rays
+-		float SMRTRayOffset = ScreenRayLengthWorld;
+-		if (!bPCSSEnabled && !bIsHairInput && !ShadingInfo.bIsSubsurface)
++		float SMRTRayOffset = bAsterExit ? 0.0 : ScreenRayLengthWorld;
++		if (!bPCSSEnabled && !bIsHairInput && !ShadingInfo.bIsSubsurface && !bAsterExit)
+ 		{
+ 			if (ScreenRayLengthWorld > 0.0f)
+ 			{
