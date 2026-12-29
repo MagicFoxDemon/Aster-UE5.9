@@ -1,0 +1,20 @@
+// One LS_Features overlay, no SceneColor lookup. Front-most receiver must be the 0.4 hair.
+// Classic deferred PPI_SubsurfaceColor exposes raw CustomData on Cloth in 5.9.0.
+float3 tag=round(Data.rgb*255.);
+float gap=Depth-Surface.r;
+float ok=(tag.r==197. && tag.g>=32. && tag.g<=223. && gap>.035 && gap<MaxGap) ? 1. : 0.;
+float3 F=dot(AxisF,AxisF)>.1?normalize(AxisF):float3(1,0,0);
+float front=dot(F,CameraRay);
+float f=smoothstep(.455,.785,front);
+float v=UV0.y;
+float u=min(UV0.x,1.-UV0.x);
+float blink=UV0.x<.5?BlinkR:BlinkL;
+float open=1.-smoothstep(.11,.59,blink);
+bool brow=u>.048&&u<.072&&v>.335&&v<.458;
+bool lash=v>.2207 && v<.79;
+bool iris=(u<.168&&v<.211)||(u>.169&&u<.212&&v>.159&&v<.2206);
+bool sclera=u>.18 && u<.319 && v<.125;
+float weight=brow?Brow:(lash?Line:(iris?Iris*open:(sclera?White*open:0.)));
+float3 ink=brow?float3(.172,.034,.053):(lash?float3(.081,.015,.035):lerp(Atlas.rgb,float3(.27,.102,.188),.25));
+float opacity=ok*Data.b*f*weight*(1.-smoothstep(.73*MaxGap,MaxGap,gap));
+return float4(ink*(.65+.24*saturate(dot(SunDir,F))),saturate(opacity));
