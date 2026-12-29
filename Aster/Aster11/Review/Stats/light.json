@@ -1,0 +1,909 @@
+{
+  "cameraOrigin": [
+    -23000,
+    0,
+    -1500
+  ],
+  "cameras": {
+    "Street": [
+      747,
+      -1228,
+      122,
+      -92,
+      5,
+      82,
+      0
+    ],
+    "Glass": [
+      738,
+      -497,
+      122,
+      -146,
+      20,
+      73,
+      0
+    ],
+    "Wall": [
+      1170,
+      -1115,
+      148,
+      -146,
+      4,
+      61,
+      0
+    ],
+    "Road": [
+      598,
+      -782,
+      43,
+      -82,
+      -6,
+      73,
+      0
+    ],
+    "Leaves": [
+      211,
+      1075,
+      85,
+      -117,
+      1,
+      61,
+      0
+    ],
+    "Water": [
+      -30,
+      -1620,
+      79,
+      -60,
+      -25,
+      74,
+      0
+    ],
+    "Beacon": [
+      -1630,
+      -2370,
+      285,
+      32,
+      1,
+      51,
+      0
+    ],
+    "Hero": [
+      214,
+      -3,
+      88,
+      -21,
+      -2,
+      57,
+      337
+    ],
+    "Portrait": [
+      221,
+      0,
+      139,
+      -37,
+      3,
+      43,
+      127
+    ],
+    "Bay": [
+      -3202,
+      3021,
+      1382,
+      128,
+      -10,
+      84,
+      0
+    ]
+  },
+  "light": {
+    "Dawn": {
+      "clockMinutes": 340,
+      "sunDegrees": 4.1333,
+      "yaw": 161.8536,
+      "light": 3.1002,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": 0.00173
+    },
+    "Morning": {
+      "clockMinutes": 480,
+      "sunDegrees": 35.4684,
+      "yaw": 193.2203,
+      "light": 4.85,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": -0.00336
+    },
+    "Noon": {
+      "clockMinutes": 720,
+      "sunDegrees": 61.4905,
+      "yaw": 246.9918,
+      "light": 4.85,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": -0.00844
+    },
+    "Afternoon": {
+      "clockMinutes": 930,
+      "sunDegrees": 42.6892,
+      "yaw": 294.0418,
+      "light": 4.85,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": -0.00593
+    },
+    "Sunset": {
+      "clockMinutes": 1108,
+      "sunDegrees": 4.3732,
+      "yaw": 333.9223,
+      "light": 3.1192,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": 4e-05
+    },
+    "Night": {
+      "clockMinutes": 1290,
+      "sunDegrees": -34.3494,
+      "yaw": 24.31479999999999,
+      "light": 0.76,
+      "moonKey": true,
+      "sunOcclusion": 0.0,
+      "drift": 0.00609
+    }
+  },
+  "files": {
+    "Dawn_Street": {
+      "sha256": "f56d4fdf5512f781cdce0e25d9b3593e62fbad38e93aee943a66059f048f6f74",
+      "mean": 60.57,
+      "quantiles": [
+        1.21,
+        3.56,
+        43.62,
+        157.73,
+        221.56
+      ]
+    },
+    "Dawn_Glass": {
+      "sha256": "4d4a997df576e41f7bd55287ca3d08d2c4da94d4af666b2337c99b23d38c311e",
+      "mean": 69.32,
+      "quantiles": [
+        6.22,
+        14.15,
+        55.05,
+        158.81,
+        195.18
+      ]
+    },
+    "Dawn_Wall": {
+      "sha256": "7092efa2d7d49fba0bfe5e05b02f83967c7d2d2ef3b3085f1986402da0327ec1",
+      "mean": 24.71,
+      "quantiles": [
+        1.0,
+        3.08,
+        28.49,
+        43.84,
+        46.2
+      ]
+    },
+    "Dawn_Road": {
+      "sha256": "4cf3a3e95ac8ab4b6c25470feb0a93c31e73ba81a73927da7b53ee7d53d7f8ff",
+      "mean": 57.01,
+      "quantiles": [
+        3.44,
+        9.59,
+        43.63,
+        183.54,
+        221.63
+      ]
+    },
+    "Dawn_Leaves": {
+      "sha256": "0d952f423d6d05e5469308234ef0b7c525c72021f33eee993d7a0e9cb0889f52",
+      "mean": 46.45,
+      "quantiles": [
+        0.07,
+        1.91,
+        33.37,
+        148.48,
+        181.71
+      ]
+    },
+    "Dawn_Water": {
+      "sha256": "ece9bd8cac65a5e80bed146a725dc6028ab379532fc71517025b0f2a7fcb6c22",
+      "mean": 74.05,
+      "quantiles": [
+        32.95,
+        47.41,
+        68.43,
+        113.92,
+        155.22
+      ]
+    },
+    "Dawn_Beacon": {
+      "sha256": "1b1669d8ad8d1c62e66c14ac34479aa39f659c9bd80dd4cdebb27f607e37c5f2",
+      "mean": 125.24,
+      "quantiles": [
+        55.37,
+        67.68,
+        109.9,
+        219.41,
+        226.14
+      ]
+    },
+    "Dawn_Hero": {
+      "sha256": "ee6203a5e298c5b5976006e021c52050941ccdf0a5fd0782573f6e3095b6339d",
+      "mean": 97.68,
+      "quantiles": [
+        2.86,
+        12.65,
+        89.62,
+        209.55,
+        222.7
+      ]
+    },
+    "Dawn_Portrait": {
+      "sha256": "219d8e0dd66156669fc95c21228284995d7f5ffff68071e1df295919cca17468",
+      "mean": 123.24,
+      "quantiles": [
+        4.87,
+        32.35,
+        123.98,
+        216.63,
+        225.28
+      ]
+    },
+    "Dawn_Bay": {
+      "sha256": "73d1c068438efd32f32e9ac49e45e00dbe2bd469357bd07ac6ce96b1045db7c7",
+      "mean": 110.17,
+      "quantiles": [
+        48.14,
+        54.84,
+        89.59,
+        217.86,
+        233.73
+      ]
+    },
+    "Morning_Street": {
+      "sha256": "3aeac46dc9bf2b2b5a6bb71f8721ea7c8854ffbaf2589b06a59adde3242a43ac",
+      "mean": 71.86,
+      "quantiles": [
+        2.44,
+        6.99,
+        50.02,
+        195.07,
+        237.07
+      ]
+    },
+    "Morning_Glass": {
+      "sha256": "c656302f22ab21362f2bad1bd2d960d14e8cf47eb7ade80c62b09bc1b31a74f9",
+      "mean": 79.95,
+      "quantiles": [
+        9.25,
+        20.11,
+        71.21,
+        181.42,
+        207.54
+      ]
+    },
+    "Morning_Wall": {
+      "sha256": "f8d77ed5f75268a38a5fc559b88ef249bf47ffdba94b553d274ec7ed809e55af",
+      "mean": 36.4,
+      "quantiles": [
+        3.23,
+        7.08,
+        40.69,
+        62.48,
+        65.34
+      ]
+    },
+    "Morning_Road": {
+      "sha256": "f1be5ec199fd92cbef288ffb3a08f103a88afffafc7b84451bd36967cd2b56d8",
+      "mean": 67.76,
+      "quantiles": [
+        3.52,
+        11.69,
+        49.59,
+        214.39,
+        237.79
+      ]
+    },
+    "Morning_Leaves": {
+      "sha256": "8ac585be14ee6ba2cbfccd712f9f36df06bfddd4abfffa75fef90abea456b836",
+      "mean": 60.57,
+      "quantiles": [
+        1.57,
+        6.09,
+        41.36,
+        190.2,
+        214.17
+      ]
+    },
+    "Morning_Water": {
+      "sha256": "40037a1b18b4a453ceba3f546eb27bdce04a4a157dea3590a351c71ef0968b78",
+      "mean": 124.38,
+      "quantiles": [
+        46.09,
+        77.69,
+        124.31,
+        181.73,
+        205.17
+      ]
+    },
+    "Morning_Beacon": {
+      "sha256": "62a82ead09042f4c40210da3beca5ebbf313a83acc24ace996859e4e86ab27a2",
+      "mean": 177.09,
+      "quantiles": [
+        98.58,
+        120.87,
+        171.2,
+        238.07,
+        242.0
+      ]
+    },
+    "Morning_Hero": {
+      "sha256": "76b0d5a82117464749fa0b633067280924d900190c07e9bdc9dc2d56505558f8",
+      "mean": 120.91,
+      "quantiles": [
+        3.3,
+        16.24,
+        139.05,
+        229.15,
+        238.79
+      ]
+    },
+    "Morning_Portrait": {
+      "sha256": "690a013ce1e589ea5c7f77de8859e4be4fb01ae06d12a8105f29656cf7401c0d",
+      "mean": 159.42,
+      "quantiles": [
+        9.09,
+        53.96,
+        167.46,
+        233.0,
+        240.07
+      ]
+    },
+    "Morning_Bay": {
+      "sha256": "e0805d2924d9ccd919d2c72b22e9ac6822355ccf644cdf14424c9c1fb59bad6f",
+      "mean": 141.46,
+      "quantiles": [
+        49.64,
+        59.66,
+        146.84,
+        231.51,
+        240.07
+      ]
+    },
+    "Noon_Street": {
+      "sha256": "dc184ecef0f08cf64bba9b15be958d77cbe5873cfe0b736bd6271c75df5f8917",
+      "mean": 112.04,
+      "quantiles": [
+        13.25,
+        21.29,
+        115.82,
+        213.78,
+        240.28
+      ]
+    },
+    "Noon_Glass": {
+      "sha256": "99211811197a0bdc86c15f4895fd33bc2af3dffd45e5380d31f540c8eed7ae08",
+      "mean": 91.17,
+      "quantiles": [
+        14.86,
+        28.17,
+        84.81,
+        183.41,
+        208.54
+      ]
+    },
+    "Noon_Wall": {
+      "sha256": "f3fbd2baac7f763192b4239e5360aaea4f2268e81837dfa6d2cce05a78a002be",
+      "mean": 45.95,
+      "quantiles": [
+        4.87,
+        11.29,
+        52.61,
+        70.83,
+        75.16
+      ]
+    },
+    "Noon_Road": {
+      "sha256": "995316a8d21b24ce824ea488b6c103be83ef8460c54dd35e45f29d7060fddabd",
+      "mean": 141.63,
+      "quantiles": [
+        20.65,
+        35.91,
+        134.59,
+        228.99,
+        239.79
+      ]
+    },
+    "Noon_Leaves": {
+      "sha256": "4593fef8b6bafc3f2fa158c0a7338314c64d658e37d6e64f71fda213076329b2",
+      "mean": 88.22,
+      "quantiles": [
+        2.29,
+        10.45,
+        68.6,
+        210.35,
+        234.0
+      ]
+    },
+    "Noon_Water": {
+      "sha256": "6ee912654179030f633c201aa1951199d6b03df43966785aff98c31fe6e318dd",
+      "mean": 178.33,
+      "quantiles": [
+        64.9,
+        115.28,
+        192.32,
+        213.38,
+        222.72
+      ]
+    },
+    "Noon_Beacon": {
+      "sha256": "2a73bd4044d239d8b4e992b1ca36f5c29d5e4cbaed7ae18de39b7fd330c68a6c",
+      "mean": 182.07,
+      "quantiles": [
+        109.74,
+        130.58,
+        180.21,
+        238.07,
+        242.0
+      ]
+    },
+    "Noon_Hero": {
+      "sha256": "91bc2691be23353f6cda3faf7044094220f0bbedd2097b61d39b956cb2988b94",
+      "mean": 151.58,
+      "quantiles": [
+        5.87,
+        20.38,
+        169.52,
+        228.99,
+        238.86
+      ]
+    },
+    "Noon_Portrait": {
+      "sha256": "8769668affd7f871a23aa81294583ab3b9fdfdf994048c83f25de4e4d2da2a67",
+      "mean": 168.99,
+      "quantiles": [
+        15.89,
+        64.52,
+        173.22,
+        234.93,
+        241.0
+      ]
+    },
+    "Noon_Bay": {
+      "sha256": "d8475b11a9e447b0d6518f647ee08b415db5601f3b0c587a41ac0fff3de8fbe1",
+      "mean": 162.08,
+      "quantiles": [
+        62.03,
+        75.45,
+        170.55,
+        233.79,
+        241.0
+      ]
+    },
+    "Afternoon_Street": {
+      "sha256": "1dfa55a35d75359b327b9839da2374a08689cd49c992934be747359d05523b1e",
+      "mean": 116.81,
+      "quantiles": [
+        14.2,
+        22.46,
+        115.65,
+        213.13,
+        242.0
+      ]
+    },
+    "Afternoon_Glass": {
+      "sha256": "1cf33922f5289d350a22ba42fda33e423b88242de1c13be5b695863464ce2499",
+      "mean": 105.19,
+      "quantiles": [
+        18.14,
+        35.7,
+        100.83,
+        194.99,
+        212.61
+      ]
+    },
+    "Afternoon_Wall": {
+      "sha256": "68473921de0df792365865579eeea84fba12c3c3d6ce67f3f7c778023771febf",
+      "mean": 81.79,
+      "quantiles": [
+        6.31,
+        17.57,
+        70.5,
+        165.56,
+        170.78
+      ]
+    },
+    "Afternoon_Road": {
+      "sha256": "029a048e81dcdc979b21a21faf25ef1b28822072c1068d4fab53573f0eb6ca1d",
+      "mean": 135.94,
+      "quantiles": [
+        21.24,
+        35.14,
+        132.97,
+        227.35,
+        241.21
+      ]
+    },
+    "Afternoon_Leaves": {
+      "sha256": "80958c97dfb25798129daf4ae2f76316bb821b6599c8ee0bd98401b6a7d15d91",
+      "mean": 101.11,
+      "quantiles": [
+        2.29,
+        11.67,
+        88.17,
+        205.4,
+        233.72
+      ]
+    },
+    "Afternoon_Water": {
+      "sha256": "3e3ba7e9d3bb5aa48eac1e5a8a4ec6f62a67a1cfb8a92e34a7f5c95f77e14003",
+      "mean": 189.49,
+      "quantiles": [
+        115.11,
+        146.88,
+        189.43,
+        229.58,
+        237.72
+      ]
+    },
+    "Afternoon_Beacon": {
+      "sha256": "d4a313a2e627dfcc2f98ce5918eacde214fba7b1f01f669331cc9b1998b6c7fa",
+      "mean": 178.76,
+      "quantiles": [
+        102.39,
+        130.64,
+        175.37,
+        236.86,
+        241.0
+      ]
+    },
+    "Afternoon_Hero": {
+      "sha256": "841ced8f610d89d751858d3efb34eb643531770f7648dfbad77862d97231838b",
+      "mean": 130.95,
+      "quantiles": [
+        7.59,
+        24.77,
+        148.62,
+        227.8,
+        238.79
+      ]
+    },
+    "Afternoon_Portrait": {
+      "sha256": "5887d9beed079d06f1ec8bfdc45bf5921dfabed0770a7fe78fa2cec48ab500bf",
+      "mean": 163.93,
+      "quantiles": [
+        20.69,
+        60.51,
+        171.82,
+        235.14,
+        242.21
+      ]
+    },
+    "Afternoon_Bay": {
+      "sha256": "69d11a1bd81abd0620d817cbcdc5a6cfd20b0661b61cd11ea94a3c050dd94310",
+      "mean": 166.64,
+      "quantiles": [
+        70.65,
+        95.98,
+        172.11,
+        234.72,
+        241.0
+      ]
+    },
+    "Sunset_Street": {
+      "sha256": "bf7576fa0d27eba15249de5bf36957e910c24df243f4a0c7ec73226317b130f7",
+      "mean": 64.0,
+      "quantiles": [
+        2.71,
+        6.85,
+        54.24,
+        155.76,
+        212.62
+      ]
+    },
+    "Sunset_Glass": {
+      "sha256": "a3a3e15cfd3d326b6fd02988832a44324939a039ff32637d081930e371083e90",
+      "mean": 83.27,
+      "quantiles": [
+        6.94,
+        17.59,
+        70.66,
+        180.75,
+        216.26
+      ]
+    },
+    "Sunset_Wall": {
+      "sha256": "ce2920e77b370a20f0b626c539f5aa3dc6c79666d0d3d3f28c39eb8d97b461c9",
+      "mean": 44.0,
+      "quantiles": [
+        1.5,
+        4.76,
+        35.61,
+        87.33,
+        104.64
+      ]
+    },
+    "Sunset_Road": {
+      "sha256": "aa07f3214ac4e70ed5cdd4a6c010e1fdfe972cc74bc5b5f50e6a99dd936120e6",
+      "mean": 52.47,
+      "quantiles": [
+        2.71,
+        7.0,
+        39.02,
+        163.31,
+        212.98
+      ]
+    },
+    "Sunset_Leaves": {
+      "sha256": "229dd722174cd29752c3e0a3e4eefe6b6b78cc870a516a1872135a0669a669e7",
+      "mean": 49.78,
+      "quantiles": [
+        0.14,
+        2.22,
+        33.71,
+        153.54,
+        199.55
+      ]
+    },
+    "Sunset_Water": {
+      "sha256": "76609be02f7e78ea8a8b921d6694302eb8e73a47913d61c3c91c8ecfca23a710",
+      "mean": 84.05,
+      "quantiles": [
+        38.29,
+        41.87,
+        78.13,
+        156.75,
+        208.47
+      ]
+    },
+    "Sunset_Beacon": {
+      "sha256": "d40a4512af6d66305f60bc18915c1cfd6b8c6915f2b9183cc77f10ae088f8964",
+      "mean": 118.1,
+      "quantiles": [
+        58.05,
+        65.36,
+        108.96,
+        214.34,
+        227.92
+      ]
+    },
+    "Sunset_Hero": {
+      "sha256": "ecfd74b129877ef258937a3b93d9290316540f6fe2cfe49e27ca6f3491cfb775",
+      "mean": 104.99,
+      "quantiles": [
+        2.22,
+        10.58,
+        105.79,
+        213.91,
+        233.79
+      ]
+    },
+    "Sunset_Portrait": {
+      "sha256": "79c0bb6fe71667183fc3e56332f52a3021b1409ea888a2c27774f8c22d349fe6",
+      "mean": 138.46,
+      "quantiles": [
+        4.0,
+        31.44,
+        141.92,
+        224.21,
+        240.02
+      ]
+    },
+    "Sunset_Bay": {
+      "sha256": "3dd86ec7f0e227c1907a6a90f2b048e8834d03ab6335c5460f338f399885607f",
+      "mean": 102.09,
+      "quantiles": [
+        41.85,
+        48.8,
+        88.87,
+        212.19,
+        225.35
+      ]
+    },
+    "Night_Street": {
+      "sha256": "6661ff71a45f02c3c177c2d66998373bfa5c2f63152f0d0dbbd248b8e7c3a4c5",
+      "mean": 45.79,
+      "quantiles": [
+        3.79,
+        7.27,
+        31.36,
+        138.86,
+        211.51
+      ]
+    },
+    "Night_Glass": {
+      "sha256": "605b9e826c8770d5aa9d8340b3641ee8c5006544d8d33f766591e1928410d09c",
+      "mean": 84.31,
+      "quantiles": [
+        6.81,
+        12.48,
+        61.74,
+        214.29,
+        233.98
+      ]
+    },
+    "Night_Wall": {
+      "sha256": "afb9f5c71342ef4f1a92c8043ea7270b81384975e3edbf976151b542397568bd",
+      "mean": 26.46,
+      "quantiles": [
+        1.07,
+        2.07,
+        21.51,
+        81.32,
+        84.39
+      ]
+    },
+    "Night_Road": {
+      "sha256": "0f85e8e1cd25aa1cc22413fd79a3d7097f12531246b6f62d351e4fa766a91377",
+      "mean": 38.74,
+      "quantiles": [
+        2.22,
+        5.23,
+        31.04,
+        80.39,
+        139.67
+      ]
+    },
+    "Night_Leaves": {
+      "sha256": "eb70565daadea8d0c2e17e1be9f08928442c1ae86212c53161e4ed1e04587967",
+      "mean": 48.27,
+      "quantiles": [
+        2.36,
+        7.97,
+        35.85,
+        140.74,
+        208.81
+      ]
+    },
+    "Night_Water": {
+      "sha256": "d715c278615f88f67293fdc5a347a9f351325466c0fb81212013679667e73af1",
+      "mean": 45.96,
+      "quantiles": [
+        24.08,
+        27.5,
+        40.68,
+        83.26,
+        104.18
+      ]
+    },
+    "Night_Beacon": {
+      "sha256": "454697c26b3a596e6d5f77506ac8a5ed6d570410c6f16e96404424770a35622e",
+      "mean": 43.65,
+      "quantiles": [
+        14.49,
+        19.2,
+        37.65,
+        94.09,
+        106.8
+      ]
+    },
+    "Night_Hero": {
+      "sha256": "328b564987197661b4c1cfbee1b4afa4e707d82992be31b55b02ba7a9674a39b",
+      "mean": 57.83,
+      "quantiles": [
+        7.59,
+        16.95,
+        52.28,
+        109.73,
+        153.57
+      ]
+    },
+    "Night_Portrait": {
+      "sha256": "42307c9c5e459e84ac60058010c0066b1916f98a10db0ef15694cf5598b9e7b9",
+      "mean": 53.37,
+      "quantiles": [
+        10.01,
+        17.34,
+        41.74,
+        136.19,
+        165.08
+      ]
+    },
+    "Night_Bay": {
+      "sha256": "a62abc1143f0640dacd06e355fd8cdfc680012418589b5c652c922acd1672ba9",
+      "mean": 46.85,
+      "quantiles": [
+        16.12,
+        20.85,
+        40.9,
+        97.34,
+        172.91
+      ]
+    },
+    "Dry_Afternoon_Road": {
+      "sha256": "f7246dc77c36ee862170a61950fc03f1ca4be2f56c370fa72838278bcea067b6"
+    },
+    "Dry_Sunset_Road": {
+      "sha256": "464fadfc55d47857648ef2aee3aac1809780f753f1365887cbda6647ceafe7fb"
+    },
+    "Dry_Night_Road": {
+      "sha256": "2f0366cc5a76d810ab9f7d85b6f2c136178b82b675605e1ad673ac65c57b6395"
+    },
+    "NoFill_Afternoon_Hero": {
+      "sha256": "55ea5a01bbe9e91cb231f5359ee54ebf8cb177c70f543c6a486165a42fee55a4"
+    },
+    "NoFill_Sunset_Hero": {
+      "sha256": "54cdefb9628174da74b8eb039b24b0348ffbab16006e34301c9e22c06feb784b"
+    },
+    "NoFill_Night_Hero": {
+      "sha256": "861ee29a7f2e8dee16552dc2e32d001b27e16ba89c0d26cdbfb2b706bd170417"
+    },
+    "NoFill_Afternoon_Portrait": {
+      "sha256": "e5ecf4a03b0a335541d228c90b9e7dd294082a629b103875bc1ea32079ab1c10"
+    },
+    "NoFill_Sunset_Portrait": {
+      "sha256": "dd82539c987e0b449143eaf170afc20920a2a208e5622f14dbcf0fc995985c9f"
+    },
+    "NoFill_Night_Portrait": {
+      "sha256": "c537e6dc1faf6fe442909afff8805486c007cd9a8169206020474c25e82fa683"
+    },
+    "Dry_Afternoon_Street": {
+      "sha256": "9a017be8998cb9084a6afa419cefc9c2866978dbcacc8c20ed36f58420684885"
+    }
+  },
+  "switches": {
+    "Dry_Afternoon_Road": {
+      "on": "Afternoon_Road",
+      "overFive": 1634129,
+      "overTwenty": 604152,
+      "peak": 128
+    },
+    "Dry_Sunset_Road": {
+      "on": "Sunset_Road",
+      "overFive": 2532594,
+      "overTwenty": 606750,
+      "peak": 154
+    },
+    "Dry_Night_Road": {
+      "on": "Night_Road",
+      "overFive": 2206693,
+      "overTwenty": 279929,
+      "peak": 159
+    },
+    "NoFill_Afternoon_Hero": {
+      "on": "Afternoon_Hero",
+      "overFive": 357118,
+      "overTwenty": 4072,
+      "peak": 76
+    },
+    "NoFill_Sunset_Hero": {
+      "on": "Sunset_Hero",
+      "overFive": 401050,
+      "overTwenty": 23383,
+      "peak": 51
+    },
+    "NoFill_Night_Hero": {
+      "on": "Night_Hero",
+      "overFive": 340130,
+      "overTwenty": 1522,
+      "peak": 60
+    },
+    "NoFill_Afternoon_Portrait": {
+      "on": "Afternoon_Portrait",
+      "overFive": 539924,
+      "overTwenty": 5250,
+      "peak": 75
+    },
+    "NoFill_Sunset_Portrait": {
+      "on": "Sunset_Portrait",
+      "overFive": 908169,
+      "overTwenty": 12070,
+      "peak": 78
+    },
+    "NoFill_Night_Portrait": {
+      "on": "Night_Portrait",
+      "overFive": 889628,
+      "overTwenty": 1450,
+      "peak": 54
+    },
+    "Dry_Afternoon_Street": {
+      "on": "Afternoon_Street",
+      "overFive": 1555455,
+      "overTwenty": 273887,
+      "peak": 159
+    }
+  }
+}
