@@ -1,0 +1,57 @@
+{
+  "videos": {
+    "Laseta-Eyes.mp4": {
+      "size": [
+        1920,
+        1200
+      ],
+      "frames": 288,
+      "fps": 24,
+      "seconds": 12.0,
+      "audio": false,
+      "bytes": 13554702,
+      "max_frame_mae_20px": [
+        4.326
+      ]
+    },
+    "Compare.mp4": {
+      "size": [
+        2560,
+        1080
+      ],
+      "frames": 288,
+      "fps": 24,
+      "seconds": 12.0,
+      "audio": false,
+      "bytes": 17650678,
+      "max_frame_mae_20px": [
+        4.326,
+        4.348
+      ]
+    }
+  },
+  "columns": [
+    "Off",
+    "On"
+  ],
+  "source_size": [
+    1920,
+    1080
+  ],
+  "shots": [
+    "拂晓   连续眨眼",
+    "落日   左右转头",
+    "正午   远近切换"
+  ],
+  "frames_per_shot": 96,
+  "center_crop_first_two": [
+    320,
+    80,
+    1600,
+    1000
+  ],
+  "wide_pane": [
+    1280,
+    720
+  ]
+}

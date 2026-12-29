@@ -1,0 +1,350 @@
+{
+  "Dawn": {
+    "lighting": "5.66667 elevation=4.1333 azimuth=161.8536 key=3.1002 moon=0 cloud=0.0000 drift=0.00173",
+    "pose": {
+      "frame": 0.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "357ddc58ca294f5ce518fc61048292744f7252d70cc97695582a6e109e9e4dcd",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "b3d62252b5d18a78a1a7c521ddde341772aff71ac1b75660373f0ff3170be08b",
+      "maxByte": 255
+    }
+  },
+  "Sunset": {
+    "lighting": "18.46667 elevation=4.3732 azimuth=333.9223 key=3.1192 moon=0 cloud=0.0000 drift=0.00004",
+    "pose": {
+      "frame": 1.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "d7b11db4c3aed58a130ab184f078508efdfc7b25fbbba46cb2d8449f4154ac81",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "2692b3904cfbb79fd2d87fa00da95c738f2671ec9780885645c3d59b49ce8a4e",
+      "maxByte": 255
+    }
+  },
+  "Noon": {
+    "lighting": "12.00000 elevation=61.4905 azimuth=246.9918 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844",
+    "pose": {
+      "frame": 2.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "9c7f3855d6f11f502d368dd52d7c63a6622800ca7621b1e2fc710068d2bf4a74",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "a07b0c74c002253b23e47de297ede084febc4fe28e5787ca09fed4d944155ba9",
+      "maxByte": 255
+    }
+  },
+  "Window": {
+    "lighting": "12.00000 elevation=20.5000 azimuth=114.0000 key=4.7883 moon=0 cloud=0.0000 drift=-0.00844",
+    "pose": {
+      "frame": 3.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "57b388c133a45c7593cf06bfc82027b742a5117fb16954945b77b11ea0f1a774",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "3c1f4f60f2cf7330907f82310504e5b0239fe9a9d57cb5f7b6fd578f2c2006cc",
+      "maxByte": 255
+    }
+  },
+  "Neon": {
+    "lighting": "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609",
+    "pose": {
+      "frame": 4.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "84ce4953fc58a733446d800b6eadbe2b497069b00d82850a2b8a67feba6a8133",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "12d26c81ccbec7e1814fa447dce437d81834857d7074693af7c6a9b44a7db0e8",
+      "maxByte": 255
+    }
+  },
+  "Far": {
+    "lighting": "12.00000 elevation=61.4905 azimuth=246.9918 key=4.8500 moon=0 cloud=0.0000 drift=-0.00844",
+    "pose": {
+      "frame": 5.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 528.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1250.243,
+      "eye0y": 357.785,
+      "eye1x": 1309.757,
+      "eye1y": 357.785,
+      "scale0": 7.1155,
+      "scale1": 7.1155
+    },
+    "Before": {
+      "sha256": "c375182582f9b1da83da1e674a70425faae0848eda5df9e03981fb60e1b440d9",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "b0c01797c4c8d9862784a9769d039ce40876c812ce6d35973db2b0f0b68ff7e8",
+      "maxByte": 255
+    }
+  },
+  "Closed": {
+    "lighting": "5.66667 elevation=4.1333 azimuth=161.8536 key=3.1002 moon=0 cloud=0.0000 drift=0.00173",
+    "pose": {
+      "frame": 6.0,
+      "blink": 1.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "4ec96649fe60f785f8bd8fdc9436b3a1d41c2187b0250b0ea1af5db8de50fe19",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "f2078ad7d0dad7fd768adc2e5adcd930e3d935b6b1638e419ea0f859393bd72c",
+      "maxByte": 255
+    }
+  },
+  "Smile": {
+    "lighting": "5.66667 elevation=4.1333 azimuth=161.8536 key=3.1002 moon=0 cloud=0.0000 drift=0.00173",
+    "pose": {
+      "frame": 7.0,
+      "blink": 0.0,
+      "smile": 1.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "ae3c939b156d5e8d3af8e2cc2f039b43b60958f941b8fb75e0a726f63200fca6",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "e65d88769eac5697695bf5fb436e584783c1b5bcb258cbc1cca3ab6ccc042238",
+      "maxByte": 255
+    }
+  },
+  "Left": {
+    "lighting": "18.46667 elevation=4.3732 azimuth=333.9223 key=3.1192 moon=0 cloud=0.0000 drift=0.00004",
+    "pose": {
+      "frame": 8.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": -49.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1092,
+      "headY": -0.0736,
+      "headZ": 128.775,
+      "eye0x": 1523.488,
+      "eye0y": 777.648,
+      "eye1x": 1768.683,
+      "eye1y": 772.917,
+      "scale0": 52.6456,
+      "scale1": 48.3255
+    },
+    "Before": {
+      "sha256": "484e5c644b1d1a3230f93e067307efdeb6123f9a47999426bc44190320433626",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "f7f1247a4365700b79f88ac247a7784b3b2976c6c0321fbaa9b59bc020007601",
+      "maxByte": 255
+    }
+  },
+  "Right": {
+    "lighting": "18.46667 elevation=4.3732 azimuth=333.9223 key=3.1192 moon=0 cloud=0.0000 drift=0.00004",
+    "pose": {
+      "frame": 9.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 49.0,
+      "pitch": -0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1092,
+      "headY": 0.0736,
+      "headZ": 128.775,
+      "eye0x": 791.318,
+      "eye0y": 772.917,
+      "eye1x": 1036.513,
+      "eye1y": 777.648,
+      "scale0": 48.3255,
+      "scale1": 52.6456
+    },
+    "Before": {
+      "sha256": "3a387edcc72da8591d394b1f03cfebb1b62cb0309d562bd4337d2411b0dba88b",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "61c567936cb1a360eae8ed96ede8ef827fff0ccaf9b397914dd383c64617c028",
+      "maxByte": 255
+    }
+  },
+  "Black": {
+    "lighting": "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609",
+    "pose": {
+      "frame": 10.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+      "maxByte": 0
+    },
+    "After": {
+      "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+      "maxByte": 0
+    }
+  },
+  "Torch": {
+    "lighting": "21.50000 elevation=-34.3494 azimuth=384.3148 key=0.7600 moon=1 cloud=0.0000 drift=0.00609",
+    "pose": {
+      "frame": 11.0,
+      "blink": 0.0,
+      "smile": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "radius": 76.0,
+      "hfov": 38.0,
+      "headX": -2.1,
+      "headY": -0.0,
+      "headZ": 128.775,
+      "eye0x": 1059.281,
+      "eye0y": 777.793,
+      "eye1x": 1500.719,
+      "eye1y": 777.793,
+      "scale0": 52.7783,
+      "scale1": 52.7783
+    },
+    "Before": {
+      "sha256": "703501d99d3153373ad7e792cbcbdc27e32514d9221836b00f20fb376777de7d",
+      "maxByte": 255
+    },
+    "After": {
+      "sha256": "7b43f0bb179c80929304cab36a56758cd66ccbf4569b09562baf72e9ef1996d3",
+      "maxByte": 255
+    }
+  }
+}

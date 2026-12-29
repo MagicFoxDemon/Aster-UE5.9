@@ -1,5 +1,7 @@
 # Aster 0.12 · 海岸余晖
 
+**Aster Eye 已默认启用。** 拉塞塔使用四通道眼部分区。按 E 切换眼睛新旧效果。 [制作与验收规范](Aster12/Docs/EyeSpec.md) · [12 秒实机](Aster12/Review/Eye/Laseta-Eyes.mp4) · [新旧同轨对照](Aster12/Review/Eye/Compare.mp4)
+
 [当前版本运行说明](Aster12/README.md) · [后期规范](Aster12/Docs/PostSpec.md) · [20 秒前后对比](Aster12/Review/Laseta-Afterlight12.mp4)
 
 **默认工程为 Aster/Aster12。** 在 0.11.1 的环境光、主光合并、AO 和描边基础上叠加 0.12 后期。Aster 是独立维护的 Unreal Engine 修改分支。引擎及修改适用 [Unreal Engine EULA](../LICENSE.txt)。

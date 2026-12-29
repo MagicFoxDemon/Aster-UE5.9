@@ -1,0 +1,58 @@
+// Aster Eye | reserved codes 185.143.185..188 on visible eye parts only.
+// This runs on the frontmost visible fragment. No transparent or emissive eye mesh.
+BRANCH if(tagged && id==185. && key==143. && data.a>=185. && data.a<=188. && mode<=1u && EyeBalance>0.)
+{
+    const float3 weightY=float3(.2126,.7152,.0722);
+    float3 pigment=max(0.xxx,SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+    float part=data.a-184.;
+    float3 initial=scene;
+    float px=.5*abs(View.ViewToClip[1][1])*View.ViewSizeAndInvSize.y/max(1.,DepthPort.r);
+    float2 invEye=View.BufferSizeAndInvSize.zw;
+    float3 samples=0.;
+    float hits=0.;
+    float coverage=0.;
+    // Search for nearby skin below and to either side of the eyelid.
+    // Exclude front hair, other props, sockets, eyes and distant heads.
+    [loop] for(int j=0;j<12;++j)
+    {
+        float2 dir=float2(j%4-1.5,j/4);
+        float2 shift=float2(dir.x*(1.94-.18*dir.y),1.59+dir.y*.94);
+        int2 q=clamp(p+int2(round(px*shift)),lo,hi);
+        float4 t=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(q,0)))*255.);
+        float2 tap=(float2(q)+.5)*invEye;
+        float dz=abs(CalcSceneDepth(tap)-DepthPort.r);
+        float keep=(t.r==185. && t.g==19. && t.a>=160. && t.a<=191.)?1.-smoothstep(3.,7.,dz):0.;
+        float3 value=max(0.xxx,SceneTextureLookup(Parameters,tap,PPI_PostProcessInput0,false).rgb);
+        // Reduce discontinuities when a tap passes the shadow along the hairline.
+        float yTap=dot(value,weightY);
+        float w=keep*(.14+yTap/(yTap+.15));
+        samples+=value*w/(1.+yTap*.39);
+        hits+=w;
+        coverage+=keep;
+    }
+    float3 anchor=samples/max(.01,hits);
+    float lum=dot(anchor,weightY);
+    float goldenEye=float(flags&63u)/63.;
+    float gain=(1.+(.28+1.36*goldenEye)*(1.-smoothstep(.05,.39,lum))*smoothstep(.001,.042,lum));
+    float brightness=lum*gain;
+    float3 lightTint=clamp(anchor/max(.0001,lum),.55,1.65);
+    // Smooth shoulder separates direct light from the dark-adapted response.
+    float day=smoothstep(.232,.535,brightness);
+    float3 source=brightness*lerp(1.xxx,lightTint,.31);
+    float3 target=pigment*source;
+    // Keep a relative luminance hierarchy rather than raising all dark pixels.
+    if(part==1.)target*=lerp(1.54,.84,day);
+    if(part==2.)target*=lerp(1.69,.94,day);
+    if(part==3.)target*=1.12;
+    if(part==4.)target=pigment*lerp(1.xxx,lightTint,.18)*brightness*lerp(5.0,2.48,day)*EyeGlint;
+    // The white of the eye in sunlight must still leave room for the painted pin light.
+    float incident=dot(max(0.xxx,scene),weightY)/max(.019,dot(pigment,weightY));
+    float shoulder=smoothstep(.22,.735,incident);
+    if(part==1.)scene*=lerp(1.,.649,shoulder);
+    if(part==2.)scene*=lerp(1.,.609,shoulder);
+    float sy=dot(max(0.xxx,scene),weightY);
+    float ty=dot(target,weightY);
+    float need=smoothstep(.37,.84,ty/max(.0001,sy+ty));
+    float mixWeight=smoothstep(.12,3.6,coverage);
+    scene=lerp(initial,lerp(scene,lerp(scene,target,.16+.84*need),mixWeight),saturate(EyeBalance));
+}

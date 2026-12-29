@@ -1,5 +1,7 @@
 # Aster 0.12　角色材质与场景制作手册
 
+**Aster Eye 默认规范**　新角色按眼白、虹膜、瞳孔、高光分区交付 EyeID，沿用单层受影和面部环境光保护。拉塞塔已接入，E 键对照旧版。 [眼部材质与验收](EyeSpec.md)　[12 秒实拍与逐帧对照](../Review/Eye/index.html)
+
 **0.12 默认后期规范**　新建角色、服装与关卡默认使用 0.12 后期。沿用 0.11.1 的 Lumen 受光、面部颜色保护、单层受影、短距自身 AO 和前景描边。常规模式关闭旧版旁路，开启光晕与描边。场景和角色分别调色，最后共用一套镜头。 [后期参数与验收](PostSpec.md)
 
 独立维护的 Unreal Engine 修改分支 · [Epic EULA](../../../LICENSE.txt)
@@ -100,9 +102,9 @@
 
 ## 常见版本差异
 
-| 对象 | 旧入口 | 0.6 基线 |
+| 对象 | 旧入口 | 当前槽位 |
 | --- | --- | --- |
-| 面部 | 0.3 的 M_Petal | /Game/AO051/MI_AO_Petal。眼睛与口腔仍由 MI_F03_LS_Features 控制 |
+| 面部 | 0.3 的 M_Petal | /Game/AO051/MI_AO_Petal。五官使用 MI_AsterEye_Laseta，口腔跳过眼部响应 |
 | 头发 | 0.4 的 M_Silk | /Game/AO051/MI_AO_Silk。眉眼的局部叠加沿用 /Game/Hair04/MI_BrowInk |
 | 身体 | 0.5 的 MI_BlossomSkin | /Game/AO051/MI_AO_BlossomSkin。加入 BodyAO，继续用实时法线计算明暗 |
 | 衣装 | 0.5.1 及更早的通用材质 | /Game/Wardrobe06/MI_W06_ 加槽名。CPD 6 控制演示状态，0 为新版 |

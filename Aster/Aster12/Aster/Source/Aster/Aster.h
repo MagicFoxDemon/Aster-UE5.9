@@ -19,6 +19,9 @@ public:
     bool bTailValid=false;
     int32 MeshIds[12]{};
     FQuat Steps[12];
+    int32 TurnIds[2]={INDEX_NONE,INDEX_NONE};
+    FQuat TurnBasis[2]={FQuat::Identity,FQuat::Identity};
+    FQuat Turn[2]={FQuat::Identity,FQuat::Identity};
     virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;
     virtual void DestroyAnimInstanceProxy(FAnimInstanceProxy* Proxy) override;
 };
@@ -58,6 +61,14 @@ private:
     bool bPlainSkin=false, bBangsOff=false, bEyeOff=false, bReel=false;
     int32 ReelFrame=0, Repeats=0;
     void Reel();
+    bool bEyeMovie=false,bEyeStill=false,bEyePilot=false;
+    float TestYaw=0.f, TestPitch=0.f, TestDistance=0.f;
+    void UseEye(bool Legacy);
+    void EyeSequence();
+    void EyePose(float Yaw,float Pitch);
+    void EyeLog(int32 Index);
+    UPROPERTY() TObjectPtr<UMaterialInterface> ModernEye;
+    UPROPERTY() TObjectPtr<UMaterialInterface> OriginalEye;
     bool bDry=false, bPlain=false;
     int32 InkIndex=INDEX_NONE;
     UPROPERTY() TObjectPtr<UMaterialInterface> Ink;

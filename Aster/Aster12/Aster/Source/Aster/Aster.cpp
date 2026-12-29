@@ -48,11 +48,14 @@ struct FTailPreviewProxy final : public FAnimInstanceProxy
     bool bHasTail=false;
     int32 Ids[12]{};
     FQuat Deltas[12];
+    int32 TurnIds[2]={INDEX_NONE,INDEX_NONE};
+    FQuat Turn[2]={FQuat::Identity,FQuat::Identity};
     virtual void PreUpdate(UAnimInstance* Instance,float Dt) override
     {
         FAnimInstanceProxy::PreUpdate(Instance,Dt);
         const auto* State=CastChecked<UTailPreviewAnim>(Instance);
         bHasTail=State->bTailValid;
+        for(int i=0;i<2;++i){ TurnIds[i]=State->TurnIds[i]; Turn[i]=State->Turn[i]; }
         if(bHasTail) for(int i=0;i<12;++i)
         {
             Ids[i]=State->MeshIds[i];
@@ -62,6 +65,13 @@ struct FTailPreviewProxy final : public FAnimInstanceProxy
     virtual bool Evaluate(FPoseContext& Output) override
     {
         Output.ResetToRefPose();
+        for(int i=0;i<2;++i) if(TurnIds[i]!=INDEX_NONE && !Turn[i].IsIdentity())
+        {
+            const auto Id=Output.Pose.GetBoneContainer().MakeCompactPoseIndex(FMeshPoseBoneIndex(TurnIds[i]));
+            if(Id.GetInt()==INDEX_NONE)continue;
+            auto& Bone=Output.Pose[Id];
+            Bone.SetRotation((Turn[i]*Bone.GetRotation()).GetNormalized());
+        }
         if(bHasTail) for(int i=0;i<12;++i)
         {
             auto Index=Output.Pose.GetBoneContainer().MakeCompactPoseIndex(FMeshPoseBoneIndex(Ids[i]));
@@ -97,6 +107,16 @@ void AAsterMode::InitTailPose()
         Anim->MeshIds[i]=Index;
         Prev=TailWorldDelta[i];
     }
+    Anim->TurnIds[1]=Hero->GetBoneIndex(TEXT("J_Bip_C_Head"));
+    Anim->TurnIds[0]=Hero->GetBoneIndex(TEXT("J_Bip_C_Neck"));
+    for(int i=0;i<2;++i) if(Anim->TurnIds[i]!=INDEX_NONE)
+    {
+        FQuat Parent=FQuat::Identity;
+        for(int j=Ref.GetParentIndex(Anim->TurnIds[i]);j!=INDEX_NONE;j=Ref.GetParentIndex(j))
+            Parent=Locals[j].GetRotation()*Parent;
+        Anim->TurnBasis[i]=(Hero->GetComponentQuat()*Parent).GetNormalized();
+    }
+    UE_LOG(LogTemp,Display,TEXT("EYE_RIG neck=%d head=%d"),Anim->TurnIds[0],Anim->TurnIds[1]);
     Anim->bTailValid=true;
     Posing=Anim;
 }
@@ -144,6 +164,8 @@ void AAsterMode::BeginPlay()
         SetAO(4);
         Ink=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Hair04/MI_BrowInk.MI_BrowInk"));
         InkIndex=Hero->GetMaterialIndex(TEXT("LS_Features"));
+        ModernEye=Hero->GetMaterial(InkIndex);
+        OriginalEye=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Face03/MI_F03_LS_Features.MI_F03_LS_Features"));
         Veil(false);
         UE_LOG(LogTemp,Display,TEXT("ASTER_12 slot=%d overlay=%s"),InkIndex,*GetNameSafe(Hero->GetOverlayMaterial(true,InkIndex)));
         StartHead=Hero->GetSocketQuaternion(Head);
@@ -153,7 +175,10 @@ void AAsterMode::BeginPlay()
             UE_LOG(LogTemp,Display,TEXT("ASTER slot[%d] %s"),Slot,*GetNameSafe(Hero->GetMaterial(Slot)));
     }
     bReel=FParse::Param(FCommandLine::Get(),TEXT("AsterReel"));
-    bCapture=bReel || FParse::Param(FCommandLine::Get(),TEXT("AsterCapture"));
+    bEyeMovie=FParse::Param(FCommandLine::Get(),TEXT("AsterEyeMovie"));
+    bEyeStill=FParse::Param(FCommandLine::Get(),TEXT("AsterEyeStill"));
+    bEyePilot=FParse::Param(FCommandLine::Get(),TEXT("EyePilot"));
+    bCapture=bEyeMovie || bEyeStill || bReel || FParse::Param(FCommandLine::Get(),TEXT("AsterCapture"));
     if (bReel) IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("AfterlightReel")),true);
     bBench=FParse::Param(FCommandLine::Get(),TEXT("AsterBench"));
     bQuick=FParse::Param(FCommandLine::Get(),TEXT("AsterQuick"));
@@ -162,7 +187,17 @@ void AAsterMode::BeginPlay()
         IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("Aster")),true);
         if(CoastMats.Num()==0 || !SkyMat || !Dome.IsValid() || !Haze.IsValid() || !Hero.IsValid() || !Sun.IsValid() || !InkVolume.IsValid() || !Posing.IsValid()) { UE_LOG(LogTemp,Error,TEXT("ASTER Missing scene actors")); FPlatformMisc::RequestExitWithStatus(false,2); return; }
         Samples=TEXT("phase,frame,mode,gpu_ms,delta_ms,rhi_draws,rhi_prims\n");
-        if(bReel)
+        if(bEyeMovie || bEyeStill)
+        {
+            if(!ModernEye || !OriginalEye || ModernEye->GetName()!=TEXT("MI_AsterEye_Laseta") || Posing->TurnIds[1]==INDEX_NONE)
+            {
+                UE_LOG(LogTemp,Error,TEXT("Missing Aster Eye binding or head"));FPlatformMisc::RequestExitWithStatus(false,3);return;
+            }
+            SetAO(4); SetInk(0); ShadowMode(0);
+            for(const TCHAR* Dir:{TEXT("On"),TEXT("Off"),TEXT("Before"),TEXT("After")})
+                IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("Eye")/Dir),true);
+        }
+        else if(bReel)
         {
             SetAO(4);
             SetInk(0);
@@ -650,6 +685,7 @@ void AAsterMode::Interactive(float DT)
     if(PC->WasInputKeyJustPressed(EKeys::SpaceBar))SetView(Study+1);
     if(PC->WasInputKeyJustPressed(EKeys::BackSpace))SetView(Study-1);
     if(PC->WasInputKeyJustPressed(EKeys::V)){Lens=(Lens+1)%(Study<6?5:2);SetView(Study);}
+    if(PC->WasInputKeyJustPressed(EKeys::E))UseEye(!bEyeOff);
     if(PC->WasInputKeyJustPressed(EKeys::B)){bLegacy=!bLegacy;SetView(Study);}
     if(PC->WasInputKeyJustPressed(EKeys::D)){bNoDiffuse=!bNoDiffuse;SetView(Study);}
     if(PC->WasInputKeyJustPressed(EKeys::C))ShadowMode(MergeMode==0?2:0);
@@ -658,7 +694,7 @@ void AAsterMode::Interactive(float DT)
     if(Posing.IsValid())Posing->Curl=FMath::FInterpConstantTo(Posing->Curl,Goal,DT,.49f);
     if(PC->WasInputKeyJustPressed(EKeys::R))
     {
-        Orbit=0; Elev=0; Goal=1; SetInk(0); ShadowMode(0); Lens=0; bNoDiffuse=false; bLegacy=false; SetView(4);
+        UseEye(false); Orbit=0; Elev=0; Goal=1; SetInk(0); ShadowMode(0); Lens=0; bNoDiffuse=false; bLegacy=false; SetView(4);
     }
     static const FKey Keys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six};
     for(int32 i=0;i<6;++i)if(PC->WasInputKeyJustPressed(Keys[i]))SetView(i);
@@ -688,8 +724,8 @@ void AAsterMode::Tick(float DT)
         const FQuat R=Hero->GetSocketQuaternion(Head) * StartHead.Inverse();
         Hero->SetCustomPrimitiveDataVector3(0,Hero->GetSocketLocation(Head)+R.RotateVector(FVector(2.10,0,11.70)));
         const float Blink=FMath::Clamp(Hero->GetMorphTarget(TEXT("Blink"))+Hero->GetMorphTarget(TEXT("SmileEye")),0.f,1.f);
-        Hero->SetCustomPrimitiveDataFloat(30,FMath::Max(Blink,Hero->GetMorphTarget(TEXT("Blink_L"))));
-        Hero->SetCustomPrimitiveDataFloat(31,FMath::Max(Blink,Hero->GetMorphTarget(TEXT("Blink_R"))));
+        Hero->SetCustomPrimitiveDataFloat(30,FMath::Clamp(Blink+Hero->GetMorphTarget(TEXT("Blink_L"))+Hero->GetMorphTarget(TEXT("SmileEye_L")),0.f,1.f));
+        Hero->SetCustomPrimitiveDataFloat(31,FMath::Clamp(Blink+Hero->GetMorphTarget(TEXT("Blink_R"))+Hero->GetMorphTarget(TEXT("SmileEye_R")),0.f,1.f));
         Hero->SetCustomPrimitiveDataVector3(16,R.RotateVector(FVector::ForwardVector));
         Hero->SetCustomPrimitiveDataVector3(20,R.RotateVector(-FVector::RightVector));
         static const FName Vowels[]={TEXT("A"),TEXT("I"),TEXT("U"),TEXT("E"),TEXT("O"),TEXT("Smile"),TEXT("SmileMouth")};
@@ -701,6 +737,7 @@ void AAsterMode::Tick(float DT)
 #if WITH_EDITOR
     if(FAssetCompilingManager::Get().GetNumRemainingAssets()>0 && Warm<1800) {++Warm;Frame=0;return;}
 #endif
+    if(bEyeMovie || bEyeStill){EyeSequence();return;}
     if(bReel){Reel();return;}
     ++Frame;
     if (bBench)
@@ -727,3 +764,5 @@ void AAsterMode::Tick(float DT)
         }
     }
 }
+
+#include "EyeReview.inl"
