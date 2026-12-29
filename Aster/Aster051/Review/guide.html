@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拉塞塔 · 自身 AO 动态对照和选型</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.72 "Microsoft YaHei",system-ui;color:#372839;background:#fcf8f6;margin:0}main{width:min(94%,1150px,145vh);margin:auto;padding:24px 0 56px}header,.ctrl,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header b{letter-spacing:.17em;font:700 18px Arial;letter-spacing:.19em}em{font:13px Consolas;color:#a64560;letter-spacing:0}a{text-decoration:none;color:#99445c}a:hover{text-decoration:underline}button{background:#fffdfa;cursor:pointer;color:inherit;padding:9px 14px;border:1px solid #ded1d3;border-radius:8px;font-size:14px}button.on,button:hover{background:#39283a;color:white;border-color:#39283a}
+figure{margin:16px 0 10px;position:relative;background:#332336;overflow:hidden;aspect-ratio:16/9;border-radius:14px}video,#range{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#off{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}#range{opacity:0;margin:0;cursor:ew-resize}#line{position:absolute;top:0;height:100%;width:2px;background:white;left:var(--pos);pointer-events:none}#line:after{content:'↔';position:absolute;top:75%;left:-17px;background:white;padding:5px 10px;border-radius:32px;font-size:16px}.a,.b{position:absolute;top:14px;border-radius:6px;font-size:13px;line-height:2.4;background:#27192ccd;color:white;padding:0 12px;pointer-events:none}.a{left:14px}.b{right:14px}#seek{flex:1;min-width:90px;accent-color:#a64560}#stamp{font:14px Consolas}h1{font-size:22px;margin:0}h2{margin:22px 0 6px;font-size:21px}p{margin:8px 0}small,.note{color:#755d6a;font-size:13px}.row{margin:13px 0 23px}table{width:100%;border-collapse:collapse;background:#fff}td,th{border-bottom:1px solid #e7dadd;padding:12px 14px;text-align:left}th{background:#f0e6e7}td:first-child{min-width:8em;font-weight:600}
+@media(max-width:640px){body{font-size:13px}td,th{padding:8px}td:first-child{min-width:6em}button{padding:6px}header{gap:6px}h1{font-size:18px}.a,.b{top:5px;font-size:11px}}
+</style></head>
+<body><main><header><b>ASTER <em>0.5.1</em></b><h1>拉塞塔 · 自身 AO 动态对照</h1><a href="index.html">五种方案自由对比 ↗</a></header>
+<figure id="screen" style="--pos:50%">
+<video muted playsinline preload="auto" id="mix" src="Laseta-AO051.mp4"></video>
+<video muted playsinline preload="auto" id="off" src="Laseta-AO051-Off.mp4"></video>
+<span class="a" id="left">关闭自身 AO</span><span class="b" id="right">综合</span>
+<div id="line"></div><input type="range" id="range" min="0" max="100" value="50" aria-label="比较两种模式">
+</figure>
+<div class="ctrl"><button id="play" class="on">播放</button><input id="seek" aria-label="定位帧" type="range" min="0" max="359" value="0"><span id="stamp">0.00 / 12 s</span><button id="toggle">只看综合</button></div>
+<div class="row"><nav><button data-start="0">00　环绕</button><button data-start="120">04　扫光</button><button data-start="240">08　逆光</button></nav>
+<nav><a href="Laseta-AO051-Off.mp4">关 AO 原片 ↗</a><a href="Laseta-AO051.mp4">综合原片 ↗</a></nav></div>
+<p class="note">拖动白线或暂停逐帧看。两次 UE 采集使用相同的相机、光源及表情轨迹。浏览器解码时可能相差一帧，精细判断请用 2560 × 1440 的静帧对比页。</p>
+<h2>先看发束，再看皮肤</h2>
+<p>建议先打开<a href="index.html#Petal/Off/Mix/detail">辫子根部的放大对比</a>。观察外层亮丝和内侧发束，再切换到<a href="index.html#Shoulder/Mul/Mix/detail">肩颈侧光</a>。背景、衣甲和五官沿用 0.5，关闭自身 AO 后仍有 Lumen 和实时投影。</p>
+<table><thead><tr><th>方案</th><th>做法与观察点</th></tr></thead><tbody>
+<tr><td>关闭 AO</td><td>基准画面。保留原底图与已画好的发根色。</td></tr>
+<tr><td>乘法限深</td><td>为传统乘法加暗部下限，等效取两个受光量的较小值。亮处的缝隙更容易显色。</td></tr>
+<tr><td>明暗分界</td><td>把分界往受光方向推，让发束根部更早进入同一阴影色。重点看<a href="index.html#Turn/Off/Band/detail">侧发</a>和辫子内侧。</td></tr>
+<tr><td>环境与高光</td><td>接入材质 AO，并削弱受遮蔽位置的亮丝、眼下与皮肤亮点。保留原来的主光边界。</td></tr>
+<tr><td>综合 · 默认</td><td>分界偏移、环境遮蔽和高光控制分别减量。头发的层次优先，皮肤只做轻度修饰，不再叠一遍乘法。</td></tr></tbody></table>
+<h2>投影是否重复变暗</h2>
+<p>在<a href="index.html#Horn/Shape/Mix/detail">龙角投影检查</a>中，左边保留形体阴影和自身 AO，右边加回物体投影。观察亮面的阴影边缘是否止于已有暗面。环境间接光、场景反射和纹理仍会造成局部色差。</p>
+<nav><a href="../Pipeline/AO/Hair/HairAO.png">头发 AO</a> · <a href="../Pipeline/AO/Skin/FaceAO.png">脸部 AO</a> · <a href="../Pipeline/AO/Skin/BodyAO.png">身体 AO</a> · <a href="../README.md">工程与参数</a></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id),o=$('off'),m=$('mix'),vs=[o,m],play=$('play'),seek=$('seek');
+function split(x){$('screen').style.setProperty('--pos',x+'%');$('left').hidden=x<18;$('right').hidden=x>82;$('line').hidden=x==0||x==100;$('range').value=x;$('toggle').textContent=x==0?'只看关闭':x==100?'拖动对比':'只看综合'}
+$('range').oninput=e=>split(+e.target.value);$('toggle').onclick=()=>{const v=+$('range').value;split(v==0?100:v==100?50:0)}
+function hold(){vs.forEach(v=>v.pause());play.textContent='播放'}
+function jump(f){hold();vs.forEach(v=>v.currentTime=f/30);seek.value=f}
+async function toggle(){if(!m.paused){hold();o.currentTime=m.currentTime;return}
+ if(m.currentTime>=11.966)jump(0);o.currentTime=m.currentTime;try{await Promise.all(vs.map(v=>v.play()));play.textContent='暂停'}catch{hold()}}
+play.onclick=toggle;seek.oninput=e=>jump(+e.target.value);document.querySelectorAll('[data-start]').forEach(el=>el.onclick=()=>jump(+el.dataset.start));
+m.onended=hold;
+function check(){if(!m.paused&&!o.seeking&&o.readyState>=2&&Math.abs(o.currentTime-m.currentTime)>.061)o.currentTime=m.currentTime;
+ if(!m.seeking)seek.value=Math.min(359,Math.round(m.currentTime*30));$('stamp').textContent=m.currentTime.toFixed(2)+' / 12 s';requestAnimationFrame(check)}check();
+</script></body></html>
