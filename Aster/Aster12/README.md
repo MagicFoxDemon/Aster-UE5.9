@@ -1,5 +1,9 @@
 # Aster 0.12　海岸余晖
 
+**Aster Eye 默认规范**　新角色按眼白、虹膜、瞳孔、高光分区交付 EyeID，沿用单层受影和面部环境光保护。拉塞塔已接入，E 键对照旧版。 [眼部材质与验收](Docs/EyeSpec.md)　[12 秒实拍与逐帧对照](Review/Eye/index.html)　[同步视频](Review/Eye/Compare.mp4)
+
+`22-EyeLab.cmd` 重建眼部表面及后期，`23-EyeStills.cmd` 复拍十二组静态对照，`24-EyeMotion.cmd` 录制、测量并编码真实骨骼与形态键测试。历史后期图库保留 0.12 原始画面，最新眼部演示在 Review/Eye。
+
 独立维护的 Unreal Engine 修改分支 · [Epic EULA](../../LICENSE.txt)
 
 [前后对比页](Review/index.html#Sunset/Wide)　[同步实机视频](Review/Laseta-Afterlight12.mp4)　[后期规范](Docs/PostSpec.html)　[制作手册](Docs/index.html)　[上一版](../Aster111/README.md)

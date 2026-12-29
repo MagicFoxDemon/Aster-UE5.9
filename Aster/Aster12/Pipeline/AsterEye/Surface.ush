@@ -1,0 +1,27 @@
+// Aster Eye | artist-owned color + head-relative, luminance-limited corneal response.
+// The ID map labels material regions, never changes opacity or draws through a lid.
+float3 c=lerp(Atlas.rgb,Painted.rgb,saturate(UsePortraitArt));
+float fade=1.-smoothstep(.26,.86,Lid);
+if(Part==1.)
+{
+    // Keep the existing lid band. Remove the pink cheek tint, not the upper shade.
+    c=lerp(c,Atlas.rgb*float3(.99,.973,1.),.30)*WhiteLevel;
+}
+else if(Part==2.)
+{
+    // A low-contrast, moving cool reflection distinct from the fixed painted dots.
+    float3 f=normalize(AxisF+.00001),r=normalize(AxisR+.00001);
+    float3 up=normalize(cross(r,f)+.00001);
+    float2 q=(UV0-float2(UV0.x<SplitU?LeftU:RightU,CenterV))/max(.0001,float2(RadiusU,RadiusV));
+    float band=q.y+.42-.165*q.x*q.x+.141*dot(CameraRay,r)+.18*dot(CameraRay,up);
+    float dome=exp2(-53.*band*band)*(1.-smoothstep(.56,.91,length(q)));
+    c*=IrisLevel;
+    c+=float3(.032,.052,.094)*dome*fade*Sheen;
+}
+else if(Part==3.) c*=PupilLevel;
+else if(Part==4.)
+{
+    // Preserve hue and point size. Fade the reflection before the aperture closes.
+    c=lerp(c,float3(1.,.988,.987),.23)*GlintLevel*lerp(.17,1.,fade);
+}
+return saturate(c);
