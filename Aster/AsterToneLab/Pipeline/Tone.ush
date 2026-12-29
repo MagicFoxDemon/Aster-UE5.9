@@ -1,0 +1,124 @@
+// Aster 0.9 | Post-process material, before DOF and temporal reconstruction.
+// The scene input is already de-pre-exposed by UE. Never expand an edge
+// onto a background pixel: only its visible foreground owner can deposit ink.
+#if POST_PROCESS_MATERIAL && SHADING_PATH_DEFERRED && !SUBSTRATE_ENABLED && !SHADING_PATH_MOBILE
+float3 scene = InputScene.rgb;
+uint flags=(uint)View.PostVolumeUserFlags;
+uint mode=(flags>>22)&7u;
+int2 p=int2(GetDefaultSceneTextureUV(Parameters,PPI_SceneDepth)*View.BufferSizeAndInvSize.xy);
+int2 lo=int2(View.ViewRectMin.xy), hi=lo+int2(View.ViewSizeAndInvSize.xy)-1;
+p=clamp(p,lo,hi);
+uint sm=uint(SceneTexturesStruct.GBufferBTexture.Load(int3(p,0)).a*255.+.5)&15u;
+float4 data=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(p,0)))*255.);
+float id=data.r, key=data.g;
+bool hair=id==197.;
+bool face=id==185. && key==19.;
+bool skin=(id==209.||id==210.);
+bool eyes=(id==185. && key==143.)||(id==173.&& key==50.);
+bool ribbon=(id==173. && key==81.);
+bool gear=id==226.;
+bool drake=id==238.||id==239.;
+bool wing=drake && key<75.;
+bool horn=drake && key>=90. && key<=160.;
+bool tail=id==244. || id==245. || id==246.;
+bool tagged=(face||skin||eyes||hair||gear||drake||tail||ribbon) && sm==SHADINGMODELID_CLOTH && data.a>=160. && data.a<=191.;
+BRANCH if(!tagged || mode==1u) return scene;
+// Portrait protection within the existing pass. No second actor capture.
+if((flags&(1u<<18))!=0u && mode!=4u)
+{
+    float3 sun=normalize(SunVector.xyz);
+    float late=1.-smoothstep(.135,.393,sun.z);
+    float3 facingN=normalize(NormalPort.xyz);
+    float facing=saturate(dot(facingN,sun));
+    float hue=dot(scene,float3(.226,.707,.067));
+    float dark=1.-smoothstep(.06,.67,hue);
+    float influence=eyes?.125:(face?.385:(skin?.54:(hair?.76:1.)));
+    float3 bounce=lerp(float3(.026,.054,.108),float3(.094,.048,.065),late);
+    float3 lit=lerp(float3(.034,.021,.005),float3(.149,.059,.025),late);
+    float3 response=bounce*dark*(1.-facing)+lit*facing;
+    scene+=scene*response*influence;
+    float3 pigment=saturate(SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+    float deep=1.-smoothstep(.036,.49,hue);
+    scene+=deep*sqrt(pigment)*bounce*(eyes?.013:(face||skin?.153:.268));
+    float lift=face?1.:(skin?.67:(hair?.32:0.));
+    scene*=1.+lift*(.132*dark-.087*smoothstep(.49,1.15,hue));
+}
+float width=saturate((data.a-160.)/31.);
+bool gem=(gear&&key==149.) || (id==244.&&key==44.);
+if(eyes||gem) width=0.;
+if(mode==4u) return pow(width,2.2).xxx;
+BRANCH if(width<.001) return scene;
+
+float z=DepthPort.r;
+float3 base=saturate(SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+// Material scene ports register the GBuffer and scene-depth dependencies.
+float luma=dot(scene,float3(.27,.61,.12));
+float energy=saturate(luma/(.12+dot(base,float3(.27,.61,.12))));
+float shade=smoothstep(.14,.85,energy);
+bool uniformInk=mode==2u||mode==3u;
+float runtimeScale=((flags>>25)&15u)==0u ? 1. : float((flags>>25)&15u)*.125;
+float worldPerPx=2.*z/max(View.ViewToClip[1][1]*View.ViewSizeAndInvSize.y,1.);
+float distanceScale=lerp(1.,.51,smoothstep(.101,.427,worldPerPx*View.ViewSizeAndInvSize.y/1080.));
+float w=uniformInk?.74:width*lerp(1.067,.843,shade*LightTaper);
+float size=clamp(LinePixels*runtimeScale*View.ViewSizeAndInvSize.y/1080.*distanceScale*w,0.,4.);
+float gain=0.;
+float guard=clamp(worldPerPx,.006,.75);
+float stepLimit=(hair?.105:(skin||face?.47:.186))+guard*(hair?1.3:1.87);
+// Pixel distances within a disk. Nearer samples resolve fine boundaries.
+// Internal lines are quieter. A rear surface never wins against a nearer one.
+[loop] for(int ring=1;ring<=4;++ring)
+{
+    if(float(ring)>=size+1. || gain>=.999) break;
+    int d=ring==1?1:ring-1;
+    [unroll] for(int i=0;i<8;++i)
+    {
+        int2 axis=(i&2)!=0?int2(0,1):int2(1,0);
+        int2 ray=i<4 ? axis*ring : int2(d,(i&2)!=0?-d:d);
+        if((i&1)!=0) ray=-ray;
+        if(i>=4 && ring==2)continue;
+        float ds=sqrt((float)dot(ray,ray));
+        float weight=saturate(size+1.-ds);
+        int2 q=clamp(p+ray,lo,hi);
+        float diff=CalcSceneDepth(uint2(q))-z;
+        // Do not use luma or painted normals to find silhouettes.
+        if(diff<=.004 || weight<=0.)continue;
+        float4 b=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(q,0)))*255.);
+        bool other=b.a>=160.&&b.a<=191.&&b.r>=173.&&b.r<=246.;
+        bool otherEye=(b.r==185.&&b.g==143.)||(b.r==173.&&b.g==50.);
+        bool otherSkin=b.r==209.||b.r==210.||(b.r==185.&&b.g==19.);
+        bool otherGem=(b.r==226.&&b.g==149.)||(b.r==244.&&b.g==44.);
+        if(other && ((otherEye && !hair) || otherGem)) continue;
+        bool sameSkin=(face||skin)&&otherSkin;
+        bool join=other && !sameSkin && (id!=b.r || (gear&&key!=b.g));
+        float threshold=stepLimit*ds;
+        float silhouette=smoothstep(threshold*.70,threshold*1.37,diff);
+        if(face && sameSkin) silhouette=smoothstep(1.20+guard*ds,2.075+guard*ds*2.,diff);
+
+        float inner=join ? smoothstep(.016,.104+guard*ds*.45,diff) : 0.;
+        float opacityAtEdge=other ? max(silhouette,inner)*Interior: silhouette;
+        if(otherEye)opacityAtEdge*=.48;
+        if(other && b.a==160. && !hair)opacityAtEdge=0.;
+        gain=max(gain,weight*opacityAtEdge);
+    }
+}
+if(gain<.001)return scene;
+// Colour tracing: tint ink from the local linear albedo, not the sky behind it.
+// These palette anchors keep metal cool, skin red-brown and horn warm.
+float3 dye=float3(.047,.013,.024);
+if(skin||face) dye=SkinInk;
+else if(hair) dye=HairInk;
+else if(gear && (key==41.||key==68.))dye=SteelInk;
+else if(gear && (key==122.||key==203.))dye=FabricInk;
+else if(gear && key==95.)dye=float3(.031,.010,.014);
+else if(wing||horn||id==245.||id==246.||(gear&&key==176.)||(id==244.&&key!=11.))dye=AmberInk;
+else if(drake || ribbon || tail)dye=ScaleInk;
+float3 pigment=base*float3(.117,.074,.084);
+float3 pen=lerp(dye,pigment,AlbedoMix)*lerp(.59,1.04,shade);
+pen=min(pen,scene*.69);
+if(mode==2u)pen=.002.xxx;
+float coverage=1.-pow(saturate(1.-gain),1.38);
+float opacity=coverage*LineOpacity*(uniformInk?1.:lerp(1.,.936,shade*LightTaper));
+return lerp(scene,pen,saturate(opacity));
+#else
+return InputScene.rgb;
+#endif

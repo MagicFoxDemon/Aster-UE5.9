@@ -1,0 +1,109 @@
+// Terrace daylight study. Unlit sky, scene-linear output. The same optical
+// atlas is shared by the main camera, Lumen environment and sky capture.
+// R = silhouette, G = exposure to the open sky, B = optical transmittance.
+float3 rayDir = normalize(-CameraRay);
+float3 sunDir = normalize(SunDir);
+float facing = saturate(dot(rayDir, sunDir));
+float sunDistance = length(rayDir - sunDir);
+float day = smoothstep(.157, .409, sunDir.z);
+float warm = 1. - day;
+float horizonHeight = max(rayDir.z, 0.);
+float az = atan2(-rayDir.y, -rayDir.x) * .15915494309 + .5;
+float alt = asin(clamp(rayDir.z, -1., 1.)) * 57.29577951;
+float sunSide = pow(facing, 8.);
+float sunCone = pow(facing, 34.);
+float aureole = exp2(-15.2 * sunDistance);
+float3 solar = lerp(float3(1., .416, .108), float3(1., .934, .790), day);
+
+// Retain a strip of clear blue between the white tops and the zenith.
+// Slightly compress the vertical extent of the towers in the source atlas.
+float2 atlasUV = float2(az, saturate((40. - 1.145 * alt) / 45.));
+float3 cell = Texture2DSample(Clouds, CloudsSampler, atlasUV).rgb;
+float2 toLight = float2(dot(sunDir.xy, float2(-rayDir.y, rayDir.x)),
+                        dot(sunDir, rayDir) * rayDir.z - sunDir.z);
+toLight *= rsqrt(dot(toLight, toLight) + .0036);
+float2 towardSun = (toLight + float2(0., -.20)) * float2(1. / 360., 1.145 / 45.);
+float3 closeCell = Texture2DSample(Clouds, CloudsSampler, atlasUV + .22 * towardSun).rgb;
+float3 farCell = Texture2DSample(Clouds, CloudsSampler, atlasUV + 1.05 * towardSun).rgb;
+float cover = saturate(cell.r);
+float directRim = saturate((cover - closeCell.r) * 1.85);
+float openEdge = saturate(cover - farCell.r);
+float airy = exp2(-horizonHeight * 11.8);
+float highSky = 1. - exp2(-max(0., horizonHeight - .075) * 5.25);
+float3 blue = lerp(float3(.018, .316, .99), float3(.0018, .053, .485), highSky);
+blue = lerp(blue, float3(.642, 1.03, 1.49), airy);
+float3 violet = lerp(float3(.136, .098, .397), float3(.027, .062, .304), highSky);
+float3 twilightHorizon = lerp(float3(.735, .442, .470), float3(1.975, .624, .144), sunSide);
+float3 evening = lerp(violet, twilightHorizon, exp2(-horizonHeight * 8.4));
+float3 skyColor = lerp(evening, blue, day);
+skyColor += solar * (sunSide * (.101 + warm * .212) + sunCone * .28 + aureole * 1.35);
+
+// Broad coloured planes, soft secondary folds and a sun-facing silver lining.
+// Keep shading on the bulbous upper side even when the sunset is behind it.
+float openSky = saturate(cell.g * .984 + .050 * openEdge + .057 * (cell.g - farCell.g));
+float bounce = smoothstep(.085, .592, openSky);
+float keyWeight = smoothstep(.469, .759, openSky);
+float crown = smoothstep(.701, .978, openSky);
+float3 cloudLow = lerp(float3(.081, .042, .176), float3(.106, .216, .443), day);
+float3 cloudMid = lerp(float3(.381, .128, .194), float3(.333, .538, .92), day);
+float3 cloudTop = lerp(float3(1.10, .415, .192), float3(1.31, 1.456, 1.653), day);
+float3 cloudsRGB = lerp(lerp(cloudLow, cloudMid, bounce), cloudTop, keyWeight);
+cloudsRGB += solar * (.476 * crown + (.073 + .177 * warm) * openSky);
+cloudsRGB += solar * sunSide * (.151 + .193 * warm) * (.39 + .61 * openSky);
+float thinShell = saturate(cell.b) * (.19 + .81 * bounce);
+float edgeGlow = (.43 * openEdge + .95 * directRim) * (.21 + .79 * openSky);
+cloudsRGB += solar * (edgeGlow * (.32 + 1.18 * sunCone) +
+                      thinShell * (.191 + 1.13 * sunCone) + aureole * (.235 + 1.36 * thinShell));
+float3 skyBank = lerp(skyColor, cloudsRGB, cover);
+skyBank *= lerp(float3(1.,.636,.60),1.xxx,day);
+skyBank += solar*.186*warm*sunCone*exp2(-sunDistance*4.1);
+
+// Stretch a second, faint sample of the baked high veil along the wind.
+// No per-frame noise. At the longitudinal seam the source fades to clear.
+float cirrusAlt = 8.8 + 1.41 * alt + rayDir.y * 2.8 + rayDir.x * 1.2;
+float3 cirrusCell = Texture2DSample(Clouds, CloudsSampler,
+                      float2(az + .206, saturate((40. - cirrusAlt) / 45.))).rgb;
+float cirrus = smoothstep(14., 22., cirrusAlt) * (1. - cover) *
+               saturate(cirrusCell.r * 4.) * smoothstep(.67, .83, cirrusCell.b);
+skyBank = lerp(skyBank, float3(.728, .952, 1.14) * solar, .119 * cirrus);
+
+// A bright, small disc is allowed to feed bloom. Deep cloud cores occlude it.
+float discWeight = 1. - smoothstep(.0106, .0121, sunDistance);
+float windowLight = lerp(1., .020 + .66 * thinShell, cover);
+skyBank += solar * windowLight * (discWeight * 9.7 + 1.87 * exp2(-47. * sunDistance));
+
+// Three headlands share a continuous horizon. Valleys catch pale sea mist
+// and the sunset can tint the distant layer without warming every mountain.
+float along = rayDir.y * .92 - rayDir.x * .37;
+float crosswind = rayDir.y * .37 + rayDir.x * .92;
+float ripple = .00104 * sin(along * 246. + crosswind * 22.) + .00055 * sin(along * 572.);
+float highest = .084 + .024 * sin(along * 13.4) + .012 * sin(along * 26. + .6)
+                    + .0064 * sin(along * 58.) + .0038 * sin(along * 116.) + ripple;
+float middle = .052 + .016 * sin(along * 18. + 2.2) + .007 * sin(along * 34. + .1)
+                   + .0031 * sin(along * 97.) + ripple * .87;
+float closest = .021 + .014 * sin(along * 22. + .64) + .0065 * sin(along * 72.) + ripple;
+float basin = exp2(-horizonHeight * 23.);
+float3 airTint = lerp(float3(.534, .241, .276), float3(.377, .746, 1.29), day);
+float3 distant = lerp(float3(.312, .242, .384), float3(.202, .403, .821), day);
+float3 mids = lerp(float3(.198, .149, .293), float3(.089, .239, .604), day);
+float3 foreground = lerp(float3(.104, .084, .203), float3(.052, .171, .401), day);
+float3 afterlight = solar * (.078 * sunSide + .158 * sunCone + .363 * aureole);
+float streak = smoothstep(.028, .063, highest - rayDir.z);
+distant += afterlight + airTint * (.225 * basin + .057 * streak);
+mids += .65 * afterlight + .238 * basin * airTint;
+foreground += .31 * afterlight + .129 * basin * airTint;
+// Narrow atmospheric valleys between ridges and a few broken slopes.
+float fold = .44*sin(along*52.)+.31*sin(along*121.+crosswind*19.)+.163*sin(along*247.+2.);
+float flanks = .5+.5*sin(along*101.+fold*1.32+rayDir.z*100.);
+float3 slopeLight = lerp(float3(.18,.064,.027),float3(.046,.084,.1),day)*flanks;
+highest += .0065*fold+.00156*sin(along*297.);
+middle += .0061*sin(along*49.+2.)+.0021*sin(along*163.)+.0015*sin(along*188.);
+closest += .0045*fold+.00147*sin(along*166.);
+distant = distant*(.83+.11*fold) + .137*airTint*smoothstep(.0,.051,highest-rayDir.z);
+mids = mids*(.905-.088*fold) + .133*airTint*smoothstep(.0,.041,middle-rayDir.z) + .2*slopeLight;
+foreground = foreground*(.847+.131*fold)+.37*slopeLight + .099*airTint*smoothstep(.0,.03,closest-rayDir.z);
+skyBank = lerp(skyBank, distant, 1. - smoothstep(highest - .0012, highest + .0012, rayDir.z));
+skyBank = lerp(skyBank, mids, 1. - smoothstep(middle - .0009, middle + .0009, rayDir.z));
+skyBank = lerp(skyBank, foreground, 1. - smoothstep(closest - .0006, closest + .0006, rayDir.z));
+float3 underHorizon = lerp(float3(.077, .058, .120), float3(.104, .202, .291), day);
+return lerp(underHorizon, skyBank, smoothstep(-.115, .012, rayDir.z)) * Exposure;
