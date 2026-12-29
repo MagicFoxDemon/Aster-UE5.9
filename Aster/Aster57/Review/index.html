@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拉塞塔 · 临海天台 — Aster 0.1</title>
+<style>
+:root{--ink:#132540;--muted:#4a637b;--line:#ccd9e3;--accent:#1658b0;--page:#f3f7fa}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1340px;width:min(93%,144vh);margin:auto;padding:24px 0 46px}
+header,nav,.title,.bar,.foot,.files{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.title,.bar,.foot{justify-content:space-between}
+header{padding:0 0 14px;border-bottom:1px solid var(--line);color:var(--muted);font:600 11px/1.5 Consolas,monospace;letter-spacing:.12em}
+header strong{display:flex;align-items:center;gap:8px;font:850 16px/1 system-ui;letter-spacing:.22em;color:var(--ink)}
+.title{padding:18px 0 14px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2.1vw,32px);letter-spacing:.02em;line-height:1.3}h2{font-size:21px}
+nav{gap:4px}button,a{font:inherit;color:var(--accent);cursor:pointer}
+button{background:none;border:none;color:var(--muted);padding:7px 13px;border-radius:7px;font-size:14px}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+button:hover:not([aria-pressed=true]){background:#e0eaf6;color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0aa5dd;outline-offset:2px}
+figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#c2ddeb;border-radius:12px;isolation:isolate;--split:39%}
+figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figcaption{position:absolute;inset:16px 16px auto;display:flex;justify-content:space-between;pointer-events:none}
+figcaption span{color:#fff;background:rgba(9,25,50,.73);backdrop-filter:blur(12px);border-radius:6px;font-size:13px;padding:5px 10px}
+#track{position:absolute;width:2px;top:0;bottom:0;left:var(--split);background:white;box-shadow:0 0 5px #00163655;pointer-events:none}
+#track b{width:43px;height:43px;border-radius:50%;position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);background:white;display:grid;place-items:center;box-shadow:0 1px 9px #10274c66;color:var(--accent);font-size:24px}
+#slide{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:2px solid var(--accent);outline-offset:4px}
+figure.single #track,figure.single #slide,figure.single #tagA,figure.single #before{display:none}
+.bar{padding:13px 0 24px;color:var(--muted);font-size:14px}
+#full,#wipe{border:1px solid var(--line);border-radius:7px;padding:5px 10px;text-decoration:none;color:var(--accent);font-size:13px;background:white}
+section{border-top:1px solid var(--line);padding-top:22px}
+small{font-size:13px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0 13px;gap:14px}
+.stat{background:white;padding:14px 20px;border-radius:9px;border:1px solid #dce6ee}
+.stat p{font-size:13px;color:var(--muted);margin-bottom:6px}.stat strong{font-size:clamp(22px,2.2vw,33px);font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.stat small{display:block;margin-top:6px}section>p{font-size:14px;max-width:75em;color:var(--muted)}.files{margin-top:17px;font-size:13px;gap:18px}a{text-underline-offset:4px}
+@media(max-width:820px){main{width:94%}.title{gap:10px}nav{gap:1px}nav button{font-size:13px;padding:6px 7px}header{letter-spacing:0}.stat{padding:12px}.stats{gap:6px}.stat p,.stat small,small{font-size:12px}figcaption{inset:7px 7px auto}figcaption span{font-size:11px}#track b{width:32px;height:32px;font-size:18px}.bar{font-size:13px}.files{gap:10px}}
+</style>
+<main>
+<header><strong><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1962b6" d="M12 0 15 8 24 12 15 15 12 24 9 15 0 12 9 8Z"/><circle cx="19" cy="4" r="2.5" fill="#f19573"/></svg>ASTER <small>0.1</small></strong><span>UE 5.7.4 &nbsp; / &nbsp; DX12 · SM6 &nbsp; / &nbsp; 1920 × 1080</span></header>
+<div class="title"><h1>拉塞塔 · 临海天台</h1><nav id="tabs" aria-label="选择对照组"></nav></div>
+<figure id="stage">
+<img id="after" src="Images/Portrait.png" alt="正面人像"><img id="before" src="Images/Baseline.png" alt="旁路">
+<figcaption><span id="tagA"></span><span id="tagB"></span></figcaption>
+<div id="track"><b>↔</b></div><input id="slide" type="range" min="0" max="100" value="39" aria-label="拖动对比，也可按左右键">
+</figure>
+<div class="bar"><p id="note" aria-live="polite"></p><div class="files" style="margin:0"><button id="wipe">单看右图</button><a id="full" target="_blank" rel="noopener">打开原图 ↗</a></div></div>
+<section>
+<div class="foot"><h2>全身机位的 GPU 实测</h2><small>RTX 5080　·　软件 Lumen　·　100% 屏幕百分比　·　3 轮交替采样</small></div>
+<div id="stats" class="stats"></div>
+<p>两组都使用同一份角色、镜头、灯光、SDF 采样和材质。旁路只关闭自定义直接光照。每组采集 1,440 帧，P95 表示 95% 的采样帧耗时不超过该值。两组的时间差小于各轮之间的波动。这些结果仅适用于本测试关卡，无法推算旧版多层角色的提速比例。</p>
+<div class="files"><a href="Stats/summary.json">汇总与校验值</a><a href="Stats/editor.json">编辑器回读</a><a href="Stats/run1.csv">第 1 轮 CSV</a><a href="Stats/run2.csv">第 2 轮 CSV</a><a href="Stats/run3.csv">第 3 轮 CSV</a><a href="../README.md">工程说明</a></div>
+</section>
+</main>
+<script src="measurements.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const sets=[
+ ['人像','Baseline','Portrait','旁路','Aster','拖动分界线观察脸颊、发梢和肩甲的明暗过渡。',39],
+ ['侧光','NormalFace','Side','法线明暗','脸部 SDF','同一束侧光下，对比鼻尖、上唇和下巴。刘海仍能投下阴影。',50],
+ ['日落','Daylight','Dusk','晴天','黄昏','同一片云和同一机位。太阳高度与方向改变后，留意地面倒影和金属受光。',48],
+ ['间接光','NoGI','Daylight','间接光关闭','Lumen 间接光','保留反射，观察时钟下方、侧翼和建筑暗面。',59],
+ ['反射','NoReflections','Daylight','反射关闭','Lumen 反射','保留间接光，观察地砖上天空和栏杆的倒影。',31],
+ ['全身','Terrace','Terrace','','A Pose','单个骨骼网格 · 15 个材质分区 · 24 个表情形态键。',0]
+];
+let current=0;
+function split(v){
+ const slider=el('slide');slider.value=v;el('stage').style.setProperty('--split',slider.value+'%');
+ el('wipe').textContent=v==0?'恢复对照':'单看右图';
+ el('tagA').style.visibility=v<12?'hidden':'visible';el('tagB').style.visibility=v>85?'hidden':'visible';
+}
+function pick(i){
+ current=i;
+ const [name,a,b,x,y,t,v]=sets[i];
+ el('stage').classList.toggle('single',a===b);el('wipe').hidden=a===b;
+ el('before').src='Images/'+a+'.png';el('before').alt=x;el('after').src='Images/'+b+'.png';el('after').alt=y;
+ el('full').href=el('after').src;
+ el('tagA').textContent=x;el('tagB').textContent=y;el('note').textContent=t;
+ [...el('tabs').children].forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+ split(v);
+}
+sets.forEach(([name],i)=>{const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>pick(i);el('tabs').append(btn)});
+el('slide').oninput=e=>split(+e.target.value);
+el('wipe').onclick=()=>split(+el('slide').value===0?sets[current][6]:0);
+pick(0);
+const r=window.results.all;
+for(const [title,prop] of [['GPU 帧时间中位数','median'],['GPU 帧时间 P95','p95'],['全场景绘制调用中位数','draws']]){
+ const fmt=v=>prop==='draws'?v+' 次':v.toFixed(2)+' ms';
+ const block=document.createElement('div');block.className='stat';
+ block.innerHTML='<p>'+title+'</p><strong>'+fmt(r.Aster[prop])+'</strong><small>旁路　'+fmt(r.Bypass[prop])+'</small>';
+ el('stats').append(block);
+}
+</script>
+</html>
