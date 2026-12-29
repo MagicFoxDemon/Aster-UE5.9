@@ -1,0 +1,733 @@
+{
+  "cameras": {
+    "Bay": [
+      -1110,
+      20100,
+      845,
+      53,
+      6.5,
+      82
+    ],
+    "Tower": [
+      -755,
+      -157,
+      564,
+      -21,
+      19,
+      88
+    ],
+    "West": [
+      -640,
+      -360,
+      450,
+      -13,
+      9.5,
+      74
+    ],
+    "East": [
+      -24000,
+      -1600,
+      680,
+      143,
+      9,
+      79
+    ],
+    "Hero": [
+      -7,
+      -8,
+      88,
+      -29,
+      -4,
+      58,
+      335
+    ],
+    "Portrait": [
+      0,
+      0,
+      141.5,
+      -13,
+      2,
+      41,
+      126
+    ]
+  },
+  "light": {
+    "Blue": {
+      "clockMinutes": 285,
+      "sunDegrees": -8.8094,
+      "yaw": 147.312,
+      "light": 0.4375,
+      "moonKey": true,
+      "sunOcclusion": 0.0,
+      "drift": 0.00366
+    },
+    "Dawn": {
+      "clockMinutes": 340,
+      "sunDegrees": 4.1333,
+      "yaw": 161.8536,
+      "light": 3.1002,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": 0.00173
+    },
+    "Morning": {
+      "clockMinutes": 480,
+      "sunDegrees": 35.4684,
+      "yaw": 193.2203,
+      "light": 4.85,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": -0.00336
+    },
+    "Noon": {
+      "clockMinutes": 720,
+      "sunDegrees": 61.4905,
+      "yaw": 246.9918,
+      "light": 4.85,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": -0.00844
+    },
+    "Afternoon": {
+      "clockMinutes": 930,
+      "sunDegrees": 42.6892,
+      "yaw": 294.0418,
+      "light": 4.85,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": -0.00593
+    },
+    "Gold": {
+      "clockMinutes": 1060,
+      "sunDegrees": 15.7431,
+      "yaw": 323.168,
+      "light": 2.7758,
+      "moonKey": false,
+      "sunOcclusion": 1.0,
+      "drift": -0.00173
+    },
+    "Sunset": {
+      "clockMinutes": 1108,
+      "sunDegrees": 4.3732,
+      "yaw": 333.9223,
+      "light": 3.1192,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": 4e-05
+    },
+    "Twilight": {
+      "clockMinutes": 1145,
+      "sunDegrees": -4.4006,
+      "yaw": 343.3157,
+      "light": 0.028,
+      "moonKey": false,
+      "sunOcclusion": 0.0,
+      "drift": 0.0014
+    },
+    "Night": {
+      "clockMinutes": 1290,
+      "sunDegrees": -34.3494,
+      "yaw": 24.31479999999999,
+      "light": 0.76,
+      "moonKey": true,
+      "sunOcclusion": 0.0,
+      "drift": 0.00609
+    }
+  },
+  "files": {
+    "Blue_Bay": {
+      "sha256": "7d2de986cd1d1bc121ad373ed7a0b5911a94bceb8bf05ab449042041eeff07f0",
+      "mean": 71.1,
+      "quantiles": [
+        18.69,
+        28.27,
+        64.63,
+        136.73,
+        167.46
+      ]
+    },
+    "Blue_Tower": {
+      "sha256": "4a6d1fe20e41ca224ccc78ac70299fada163bd3d2afe7e5400f0c477cfd7e268",
+      "mean": 69.27,
+      "quantiles": [
+        28.83,
+        38.41,
+        63.83,
+        122.5,
+        135.51
+      ]
+    },
+    "Blue_West": {
+      "sha256": "7a27046cfe5d7a15bdef2084aa6f3e730fd2562a056a0b8e1fcf0a0f966f1a71",
+      "mean": 72.41,
+      "quantiles": [
+        22.92,
+        31.81,
+        70.64,
+        123.72,
+        135.06
+      ]
+    },
+    "Blue_East": {
+      "sha256": "acffa403f3963a7ce88961c4582afb7acae7704b79ed8367cb83ba3c8686d03b",
+      "mean": 76.13,
+      "quantiles": [
+        29.05,
+        34.49,
+        69.29,
+        145.67,
+        164.74
+      ]
+    },
+    "Blue_Hero": {
+      "sha256": "c672fe59172555397862dc3f887ce704a7ac5e8c9684d4fd677c0d024dbea134",
+      "mean": 54.45,
+      "quantiles": [
+        9.29,
+        15.62,
+        34.88,
+        121.43,
+        144.28
+      ]
+    },
+    "Blue_Portrait": {
+      "sha256": "2290d432c590620a440ddc4163f5a36800655f1d83d3fdcbb13b88c75f52ed3b",
+      "mean": 72.65,
+      "quantiles": [
+        11.55,
+        15.25,
+        71.64,
+        135.99,
+        154.87
+      ]
+    },
+    "Dawn_Bay": {
+      "sha256": "c9c93507ea4b0503e6722e3718ba3bb8cd9055bf318f42791c14ef4bd11f6564",
+      "mean": 123.19,
+      "quantiles": [
+        54.87,
+        65.35,
+        117.98,
+        221.63,
+        227.07
+      ]
+    },
+    "Dawn_Tower": {
+      "sha256": "2141823ec4bd8be5e882ef156a0aee2f429b8d2de0be5e65206dc62eff8e446c",
+      "mean": 131.4,
+      "quantiles": [
+        71.98,
+        86.6,
+        123.37,
+        218.27,
+        227.07
+      ]
+    },
+    "Dawn_West": {
+      "sha256": "b851cfd213a730296685bab0ab228cad8be33d9cd13f731ab04fe09c7c2e2664",
+      "mean": 135.53,
+      "quantiles": [
+        61.47,
+        80.35,
+        130.29,
+        221.7,
+        227.07
+      ]
+    },
+    "Dawn_East": {
+      "sha256": "fe735713555947e1f98181ff22684215000d554ff970e42ba8740f6f8563857c",
+      "mean": 148.86,
+      "quantiles": [
+        84.25,
+        97.77,
+        143.61,
+        217.7,
+        233.59
+      ]
+    },
+    "Dawn_Hero": {
+      "sha256": "38e5ff291fe16d147f49a8043297e446e7cb5a4f144daf7ad2c62d3ae03b4a52",
+      "mean": 99.77,
+      "quantiles": [
+        27.08,
+        41.95,
+        75.56,
+        209.69,
+        223.49
+      ]
+    },
+    "Dawn_Portrait": {
+      "sha256": "28536198492db70b4e130506a09ca9ac70f04180e2d2f23e58174651f2ec46b8",
+      "mean": 124.22,
+      "quantiles": [
+        28.52,
+        42.41,
+        125.88,
+        215.06,
+        224.28
+      ]
+    },
+    "Morning_Bay": {
+      "sha256": "a2aacd89f9cddf360274aeb9a80156cb1ffe533b2855582c296e8f973d83d6e4",
+      "mean": 165.25,
+      "quantiles": [
+        95.11,
+        104.2,
+        160.26,
+        239.07,
+        242.0
+      ]
+    },
+    "Morning_Tower": {
+      "sha256": "cec5323803621dee0a7e89e7ea74ded5d8bfa6a57235bd714bbe4541cd9a31bc",
+      "mean": 153.24,
+      "quantiles": [
+        76.01,
+        80.45,
+        155.42,
+        235.72,
+        242.0
+      ]
+    },
+    "Morning_West": {
+      "sha256": "08ea4ea22bd41ac94b851cfb61666ce33c65da1d7da912d2dc182e5aaf103348",
+      "mean": 173.67,
+      "quantiles": [
+        95.19,
+        107.05,
+        175.18,
+        238.07,
+        242.0
+      ]
+    },
+    "Morning_East": {
+      "sha256": "3e879a5b8a5c79b0f53b6fdb26ca0c9b3a4dc448a1bbd209529c0b86563b7f72",
+      "mean": 162.84,
+      "quantiles": [
+        100.26,
+        113.02,
+        158.97,
+        233.0,
+        242.0
+      ]
+    },
+    "Morning_Hero": {
+      "sha256": "63939c4ebe3a68dffd8dbedf49d4f1f54733bfa9807d19a9ea19cf8008e411df",
+      "mean": 169.23,
+      "quantiles": [
+        58.27,
+        87.53,
+        173.67,
+        230.4,
+        239.79
+      ]
+    },
+    "Morning_Portrait": {
+      "sha256": "0b8daeb7f47cd3891e5455a72bcfedc406327c4b0c648ae5438844e91b91d882",
+      "mean": 181.88,
+      "quantiles": [
+        71.46,
+        108.96,
+        187.22,
+        234.12,
+        240.0
+      ]
+    },
+    "Noon_Bay": {
+      "sha256": "b7cf96fd37814ecaecf0580ee87f3633f9b026c81179c70f0113185ded24ffd8",
+      "mean": 167.37,
+      "quantiles": [
+        95.19,
+        102.85,
+        169.27,
+        239.07,
+        242.0
+      ]
+    },
+    "Noon_Tower": {
+      "sha256": "eb362e59a3e99c1b052c54f3eef55a620e16fbe23fe9efcf5de7b5c487ed5e6f",
+      "mean": 151.38,
+      "quantiles": [
+        78.23,
+        84.08,
+        152.55,
+        234.14,
+        242.0
+      ]
+    },
+    "Noon_West": {
+      "sha256": "6be57d23ba471d80cc0103093707d3e07de930f6043974f2e5a479ecefd9808c",
+      "mean": 169.59,
+      "quantiles": [
+        95.19,
+        109.56,
+        168.83,
+        237.86,
+        242.21
+      ]
+    },
+    "Noon_East": {
+      "sha256": "6f8f086ba035d862aa920f53ab76cb1810cb850b7f6bdcf0f89824f0198fc9bf",
+      "mean": 162.19,
+      "quantiles": [
+        98.05,
+        108.56,
+        159.45,
+        233.79,
+        241.21
+      ]
+    },
+    "Noon_Hero": {
+      "sha256": "b5d196ca659a9af5830b483ef97722d4d0f43d24edff212aeb46fbe100259ff1",
+      "mean": 172.02,
+      "quantiles": [
+        56.46,
+        76.34,
+        190.37,
+        230.37,
+        240.0
+      ]
+    },
+    "Noon_Portrait": {
+      "sha256": "301fde1b4063201d2e083fbc71d99983ae352eefbd62d540e22396d45543c225",
+      "mean": 170.02,
+      "quantiles": [
+        60.82,
+        79.57,
+        175.81,
+        233.79,
+        240.07
+      ]
+    },
+    "Afternoon_Bay": {
+      "sha256": "fc95445b855a6ed349b4620932073098aafc3e255408ff72c146f61dc2b3a0ca",
+      "mean": 163.22,
+      "quantiles": [
+        76.54,
+        92.69,
+        161.97,
+        237.86,
+        242.0
+      ]
+    },
+    "Afternoon_Tower": {
+      "sha256": "58f785c4ec6110a26ae0f8faabb030653e674fab972b1aa34a475f9aae495c4c",
+      "mean": 160.02,
+      "quantiles": [
+        83.38,
+        91.37,
+        165.04,
+        235.65,
+        243.0
+      ]
+    },
+    "Afternoon_West": {
+      "sha256": "4a5204ac621ba9d6a98b99942488306beb4ce3dfbbdf4573716a0b4de609fce1",
+      "mean": 166.06,
+      "quantiles": [
+        80.6,
+        105.99,
+        166.25,
+        238.07,
+        243.93
+      ]
+    },
+    "Afternoon_East": {
+      "sha256": "929a909cd56a3a98da6c08b67350b81752eb6d24506aaf3a24f9c00de3be8488",
+      "mean": 166.53,
+      "quantiles": [
+        96.33,
+        108.56,
+        166.36,
+        234.93,
+        242.0
+      ]
+    },
+    "Afternoon_Hero": {
+      "sha256": "f0b97851a9fcc04b38a03238847b4866d6907e3c9b6369acac1c4d89021ef229",
+      "mean": 163.06,
+      "quantiles": [
+        42.93,
+        60.73,
+        183.29,
+        229.51,
+        240.07
+      ]
+    },
+    "Afternoon_Portrait": {
+      "sha256": "ec7d9d37ceffced15281e19270d9550150950b5a6f299abd5047bbd766d565e4",
+      "mean": 156.19,
+      "quantiles": [
+        47.87,
+        61.09,
+        168.42,
+        231.44,
+        239.07
+      ]
+    },
+    "Gold_Bay": {
+      "sha256": "b542cc84f77ff1dc3ab3dd4f51f89491c16005b77bfe6b1fa3a2b3eee8ddc9ed",
+      "mean": 139.45,
+      "quantiles": [
+        60.42,
+        69.94,
+        135.25,
+        231.85,
+        238.63
+      ]
+    },
+    "Gold_Tower": {
+      "sha256": "10c725b23fe43e1be8958208e267cbd9aa0212082309422fab5fd2f13367a0e5",
+      "mean": 152.94,
+      "quantiles": [
+        81.91,
+        90.42,
+        152.42,
+        228.42,
+        238.63
+      ]
+    },
+    "Gold_West": {
+      "sha256": "25e82d3d907d1de4c4b2334cc4e1691a594b95467c23807c288289342a92c65e",
+      "mean": 161.99,
+      "quantiles": [
+        68.39,
+        91.7,
+        167.74,
+        231.78,
+        238.85
+      ]
+    },
+    "Gold_East": {
+      "sha256": "0677c3e1d25466f2cf8185653429297138d51aedd649a5438172359a77773689",
+      "mean": 151.95,
+      "quantiles": [
+        91.78,
+        103.57,
+        143.85,
+        231.71,
+        238.63
+      ]
+    },
+    "Gold_Hero": {
+      "sha256": "46aed5449f2b0d7a1712cf667c78df7a9e158e5ded3730925c23a6531b5e3b90",
+      "mean": 132.93,
+      "quantiles": [
+        24.64,
+        39.07,
+        127.12,
+        227.42,
+        239.47
+      ]
+    },
+    "Gold_Portrait": {
+      "sha256": "74ae220455c716907253317207de8e7072b5ecaafa0a6ecf51910456293c528f",
+      "mean": 139.59,
+      "quantiles": [
+        24.14,
+        36.41,
+        137.8,
+        228.99,
+        237.92
+      ]
+    },
+    "Sunset_Bay": {
+      "sha256": "402530118dbabdc8c8a773240a333155060df28e4c655f1e7984c84844a077d6",
+      "mean": 113.46,
+      "quantiles": [
+        45.79,
+        58.08,
+        100.41,
+        218.2,
+        227.85
+      ]
+    },
+    "Sunset_Tower": {
+      "sha256": "c4cdb5dde0ebf82fa1489a57191b6dc1104cc3310f0bdfab8f7cfa30507351c7",
+      "mean": 125.84,
+      "quantiles": [
+        65.08,
+        69.22,
+        119.92,
+        217.98,
+        229.64
+      ]
+    },
+    "Sunset_West": {
+      "sha256": "282d47b9fe36da2d8fbc80ea0036f1e033d4c924f186ca876a09be0a633e5354",
+      "mean": 139.56,
+      "quantiles": [
+        57.92,
+        74.24,
+        137.83,
+        223.2,
+        232.0
+      ]
+    },
+    "Sunset_East": {
+      "sha256": "2c3669bf08db6a7e0b44ebbe34e181fbcfcf4fad0950a56e9051f04a7b88d08d",
+      "mean": 120.27,
+      "quantiles": [
+        68.93,
+        76.91,
+        109.22,
+        217.41,
+        226.21
+      ]
+    },
+    "Sunset_Hero": {
+      "sha256": "0e41edbab739bb4fe8889b858749d033d310773973ddaafca3524d66e11b8a94",
+      "mean": 93.37,
+      "quantiles": [
+        14.17,
+        25.93,
+        65.45,
+        212.41,
+        233.08
+      ]
+    },
+    "Sunset_Portrait": {
+      "sha256": "5dfc760de524e047595f409b38333b09a7b632b24d90b890fe1937f93b656c2b",
+      "mean": 126.33,
+      "quantiles": [
+        15.38,
+        26.23,
+        118.71,
+        225.99,
+        238.44
+      ]
+    },
+    "Twilight_Bay": {
+      "sha256": "e1dff35d420dfddbda0044a32b974a16b6b906bf06e2f81fe24e05e38f6d9f07",
+      "mean": 86.76,
+      "quantiles": [
+        27.81,
+        36.18,
+        80.99,
+        165.17,
+        192.66
+      ]
+    },
+    "Twilight_Tower": {
+      "sha256": "c2d596993eacbc6de9a8bfb1a83d6477de885a1213b77379e19d43b39d3c1148",
+      "mean": 100.12,
+      "quantiles": [
+        34.54,
+        52.38,
+        91.41,
+        179.02,
+        200.59
+      ]
+    },
+    "Twilight_West": {
+      "sha256": "466f062ddb2b0d0651eb537c85f30ae520ec0fb6a311a28680d05170fc8c1eaa",
+      "mean": 107.81,
+      "quantiles": [
+        29.04,
+        42.96,
+        105.94,
+        184.81,
+        203.59
+      ]
+    },
+    "Twilight_East": {
+      "sha256": "cd2e49dbe1f09e4af1fc7464608d0395eb1ce07e1feb4b634623a8ec4865d1b2",
+      "mean": 92.64,
+      "quantiles": [
+        44.96,
+        52.16,
+        85.41,
+        157.61,
+        167.25
+      ]
+    },
+    "Twilight_Hero": {
+      "sha256": "c98a8f8c5f4df312059ed10b64985afaefcdbb5d6e19679c10b435c75661d56c",
+      "mean": 70.24,
+      "quantiles": [
+        9.9,
+        15.85,
+        36.46,
+        180.94,
+        206.51
+      ]
+    },
+    "Twilight_Portrait": {
+      "sha256": "8ee8bab2be9abdab1fcd3fc29d56b5b2ace5c23634a141da6a0a5f4fb1d57675",
+      "mean": 101.6,
+      "quantiles": [
+        11.62,
+        16.69,
+        92.16,
+        194.51,
+        208.94
+      ]
+    },
+    "Night_Bay": {
+      "sha256": "1ae1b0bffbf1cc6df39e6d2f387099437b762cd6c8d5e4f34bd1370e1979cf5a",
+      "mean": 43.24,
+      "quantiles": [
+        12.42,
+        16.11,
+        37.01,
+        95.51,
+        159.37
+      ]
+    },
+    "Night_Tower": {
+      "sha256": "dbd16b5a8b15fe65be71d29ea279f95d9b05761c46ae5c143f95feba37f26970",
+      "mean": 47.7,
+      "quantiles": [
+        9.91,
+        12.27,
+        40.28,
+        101.3,
+        126.69
+      ]
+    },
+    "Night_West": {
+      "sha256": "3daa701582ba6abd7386b6134f7fe57ec8427886b3d3eaa9c5a3c0b63e9a2249",
+      "mean": 55.63,
+      "quantiles": [
+        13.91,
+        20.2,
+        46.52,
+        106.54,
+        129.62
+      ]
+    },
+    "Night_East": {
+      "sha256": "d79e2c926aa88ad20f4b5fdc2f3bd6be09da19975288d15e70b3232806f99117",
+      "mean": 38.9,
+      "quantiles": [
+        12.27,
+        14.63,
+        34.3,
+        73.23,
+        96.93
+      ]
+    },
+    "Night_Hero": {
+      "sha256": "45c550cd6927367e63d7591c02fe9eb2375eccd62a9ebb3deaf33d4009024275",
+      "mean": 47.13,
+      "quantiles": [
+        3.74,
+        8.75,
+        40.34,
+        98.88,
+        139.74
+      ]
+    },
+    "Night_Portrait": {
+      "sha256": "b0972d0f465342f2474cc6b5ea9d005615cc29dfffce322f3c5a3fff7a9fa168",
+      "mean": 54.23,
+      "quantiles": [
+        8.5,
+        11.61,
+        46.74,
+        128.6,
+        153.17
+      ]
+    }
+  }
+}
