@@ -50,9 +50,9 @@
 | Brass | 调镶座和尾环的金属度。红宝石保留独立的粗糙度和反光，靠视角变化模拟内部亮色 |
 | CavityGain、ArtFill | 前者控制接缝遮挡量，后者仅用于旧版补色对照。当前采用实时环境光 |
 
-**主光与 AO。** [AsterLighting.ush](../../Aster08/UE/Engine/Shaders/Private/AsterLighting.ush) 取形体受光量和太阳可见度的较小值，只映射一次亮暗色。红鳞、腹甲、镶座、尾环与宝石的局部 AO 轻推明暗分界并削弱缝内高光。背棘与尾刃用局部 AO 限制透光。三套材质都减量使用环境遮蔽，避免把 AO 再乘到最终暗面色。
+**主光与 AO。** [AsterLighting.ush](../../../Engine/Shaders/Private/AsterLighting.ush) 取形体受光量和太阳可见度的较小值，只映射一次亮暗色。红鳞、腹甲、镶座、尾环与宝石的局部 AO 轻推明暗分界并削弱缝内高光。背棘与尾刃用局部 AO 限制透光。三套材质都减量使用环境遮蔽，避免把 AO 再乘到最终暗面色。
 
-**背光与遮挡。** 透光量由根尖位置、厚度、背光角度、观察方向和太阳可见度共同决定。虚拟阴影贴图的[页标记](../../Aster08/UE/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapPageMarking.usf)和[投影](../../Aster08/UE/Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapProjection.usf)沿用角质采样路径。背光像素沿光线前移采样起点，最多 4.8 cm，原网格的深度和投影轮廓保持不变。该近似按 Terrace 中的 1.5 倍缩放标定，极近的遮挡物可能被越过。改变尺度或让尾段靠得很近时，复查掠射角与漏光。
+**背光与遮挡。** 透光量由根尖位置、厚度、背光角度、观察方向和太阳可见度共同决定。虚拟阴影贴图的[页标记](../../../Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapPageMarking.usf)和[投影](../../../Engine/Shaders/Private/VirtualShadowMaps/VirtualShadowMapProjection.usf)沿用角质采样路径。背光像素沿光线前移采样起点，最多 4.8 cm，原网格的深度和投影轮廓保持不变。该近似按 Terrace 中的 1.5 倍缩放标定，极近的遮挡物可能被越过。改变尺度或让尾段靠得很近时，复查掠射角与漏光。
 
 **着色器标记。** 经典延迟路径使用 Cloth 的 CustomData，按 8 位值回读。R 为 244 时，G 依次以 11、22、33、44、55 标识红鳞、腹甲、镶座、红宝石、尾环，B 保存局部可见度。R 为 245 或 246 时分别表示背棘或尾刃，G 在 90 至 160 之间编码阴影采样偏移，B 保存透光权重。材质图、主光分支和虚拟阴影的识别条件需要同步维护。
 

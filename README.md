@@ -10,7 +10,7 @@ Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装�
 - [默认环境光规范](Aster/Aster111/Docs/LightSpec.md) · [主光与自身 AO](Aster/Aster111/Docs/ShadowStandard.md) · [制作手册](Aster/Aster111/Docs/index.md)
 - [风格与管线调研 PDF](Aster/Aster59/ArtDirection/Aster-Study.pdf) · [来源表](Aster/Aster59/ArtDirection/Sources.csv) · [第一版管线选型](Aster/Aster57/Pipeline/Design.md)
 - [Aster 核心着色](Engine/Shaders/Private/AsterLighting.ush) · [局部灯与投影](Engine/Shaders/Private/DeferredLightingCommon.ush) · [Lumen 漫反射合成](Engine/Shaders/Private/DiffuseIndirectComposite.usf)
-- [前后对比视频](Aster/Aster111/Review/Laseta-Light111.mp4) · [下载后用浏览器打开交互对照](Aster/Aster111/Review/index.html)
+- [11 景在线对比](Aster/Review.md) · [前后对比视频](Aster/Aster111/Review/Laseta-Light111.mp4) · [下载后用浏览器打开交互对照](Aster/Aster111/Review/index.html)
 
 | 0.11 · 原版 | 0.11.1 · 环境光与单层受影 |
 |---|---|
