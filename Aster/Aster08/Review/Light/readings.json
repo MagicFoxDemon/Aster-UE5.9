@@ -1,0 +1,530 @@
+[
+  {
+    "camera": -91,
+    "elevation": 9,
+    "yaw": -90,
+    "Off": {
+      "file": "Off0.png",
+      "sha256": "355990150eddd8954f25b1358618155e20fadda649e575f00ac4c88e35c8e255",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        206.89,
+        94.49,
+        14.14
+      ]
+    },
+    "Sun": {
+      "file": "Sun0.png",
+      "sha256": "1f2bece931cda31e055a4967e59de533ba9c822bc556b2bff0fc7d169161ae11",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        176.47,
+        0.0
+      ]
+    },
+    "Free": {
+      "file": "Free0.png",
+      "sha256": "8651dbcbfd9811ee36c14e2a12696274cc0d1542e7f8b691add1294a0044cb2f",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        176.47,
+        0.0
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 20,
+    "yaw": -90,
+    "Off": {
+      "file": "Off1.png",
+      "sha256": "56517194cadcaf0694844df16a87fd16c134b08594fc493a34db2e154517eeb1",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        222.27,
+        132.05,
+        38.76
+      ]
+    },
+    "Sun": {
+      "file": "Sun1.png",
+      "sha256": "4e122e643dc7c8d6fa1b5f08905764e23e70c2a3680ab78b3dc970b1be22352b",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        222.63,
+        129.46,
+        34.38
+      ]
+    },
+    "Free": {
+      "file": "Free1.png",
+      "sha256": "538201f58d58b4e0ab058a48b2dccaa3e21896983d5e5e88b7acb341bbe69790",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        202.76,
+        6.97
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 31,
+    "yaw": -90,
+    "Off": {
+      "file": "Off2.png",
+      "sha256": "e578711618693228210dfbae6f64cbbbbc4e9a2433ec593f0c9c766271916bb2",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        228.48,
+        147.61,
+        44.29
+      ]
+    },
+    "Sun": {
+      "file": "Sun2.png",
+      "sha256": "5a98849e34f27c011ebf271afdf5d3939b606d1f3844b50e88e3722c5d185184",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        205.09,
+        17.31
+      ]
+    },
+    "Free": {
+      "file": "Free2.png",
+      "sha256": "3754b6edaaecacf6ddf88ebc58b8bf70124a9534dd88a8985153d14abd8b0f11",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        205.05,
+        17.98
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 44,
+    "yaw": -90,
+    "Off": {
+      "file": "Off3.png",
+      "sha256": "f464e647b98348db98a59afc38af688ce50e5bb71a9cff4a22616007ed995bc0",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        231.68,
+        156.75,
+        48.77
+      ]
+    },
+    "Sun": {
+      "file": "Sun3.png",
+      "sha256": "37917d9d0d0d503f747d7ad67d15d29d62dc5477b2b6e96e8b60e95f617cf72f",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        254.4,
+        197.51,
+        32.77
+      ]
+    },
+    "Free": {
+      "file": "Free3.png",
+      "sha256": "7ad9a230ceb638321c1797c5a9ee2ac0a9cacdea016e6277687518b5f900d5d6",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        254.41,
+        197.68,
+        33.27
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 56,
+    "yaw": -90,
+    "Off": {
+      "file": "Off4.png",
+      "sha256": "f89039b2a581b078a6a570f3a6d9cea6b2ef0ce74472e5efa197ec54cb060dd2",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        233.54,
+        161.89,
+        51.71
+      ]
+    },
+    "Sun": {
+      "file": "Sun4.png",
+      "sha256": "2b75c4ef4c8a7e0bb1642708a50e26f1482f7250c255ecd7a12c35ce910b3428",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        247.71,
+        185.4,
+        44.85
+      ]
+    },
+    "Free": {
+      "file": "Free4.png",
+      "sha256": "327292a899785cdd158db5e1b2a4ee66d7d78d6ae41f3be91e07231603a24aaf",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        247.77,
+        185.7,
+        45.08
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 23,
+    "yaw": -112,
+    "Off": {
+      "file": "Off5.png",
+      "sha256": "c99a701bc4b73411f840ecb69c70839830805ddbe07b03daff3f33f0215148e2",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        225.49,
+        140.43,
+        41.51
+      ]
+    },
+    "Sun": {
+      "file": "Sun5.png",
+      "sha256": "6763832fe3839b9e03c43d4689e50171117d1ed8fbb500c555b255798e4e4886",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        199.4,
+        14.02
+      ]
+    },
+    "Free": {
+      "file": "Free5.png",
+      "sha256": "13260bf11ff49072bddab37a3299478eda94aa9e56bb1e8ed4f12b4c372e618b",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        199.08,
+        13.01
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 23,
+    "yaw": -63,
+    "Off": {
+      "file": "Off6.png",
+      "sha256": "9d82ce794e30457d176be7207985a7895a70350eec434e267ea98ffa5342aafe",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        224.66,
+        138.22,
+        40.83
+      ]
+    },
+    "Sun": {
+      "file": "Sun6.png",
+      "sha256": "1e29ff309a8cd23cc913c0cbb21a4f42d6ec2268f5f65c0eee77faa731b7c1aa",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        197.6,
+        12.42
+      ]
+    },
+    "Free": {
+      "file": "Free6.png",
+      "sha256": "d89441e7b0cedb11420ecb87f43d71e2b41cfa0a500d7ffc1cb2f03aec43d134",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        255.0,
+        197.39,
+        12.53
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 17,
+    "yaw": -145,
+    "Off": {
+      "file": "Off7.png",
+      "sha256": "a7958abb958a8cd083814a64b13731d27192154736c345a92bd4641a0c02595f",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        221.94,
+        130.71,
+        36.1
+      ]
+    },
+    "Sun": {
+      "file": "Sun7.png",
+      "sha256": "ddfae8020d8745871fc51692e91162301a918fb0b28955e263343ab70882c85d",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        245.53,
+        164.76,
+        25.52
+      ]
+    },
+    "Free": {
+      "file": "Free7.png",
+      "sha256": "a0adfd57ad834545e58f0955f05b49d88ac7b5e6a47410d1ac10e6cbedc5311a",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        245.62,
+        164.56,
+        24.23
+      ]
+    }
+  },
+  {
+    "camera": -91,
+    "elevation": 31,
+    "yaw": -54,
+    "Off": {
+      "file": "Off8.png",
+      "sha256": "1baacd65f2f80715ef82324e5efe478d091fda0e3fc8e1c71239c28edcbf404f",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        227.74,
+        146.14,
+        43.84
+      ]
+    },
+    "Sun": {
+      "file": "Sun8.png",
+      "sha256": "9d01f2f957822e4ec4b7fa4c6683c12a48f0e441f8bbadd235e0e17555d9ccb1",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        253.02,
+        188.8,
+        24.41
+      ]
+    },
+    "Free": {
+      "file": "Free8.png",
+      "sha256": "221a474b24fae4ca53e6ca7fc4340fde33bc05ee5fb3a5639da1ef212e61108b",
+      "center": [
+        1760,
+        456
+      ],
+      "mean21": [
+        252.97,
+        189.14,
+        26.04
+      ]
+    }
+  },
+  {
+    "camera": 86,
+    "elevation": 20,
+    "yaw": 90,
+    "Off": {
+      "file": "Off9.png",
+      "sha256": "835d42c701050ba78f1b63bf32d0eb45a51e3f1dde357ee01d3948a27700d8f1",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        222.88,
+        133.56,
+        40.75
+      ]
+    },
+    "Sun": {
+      "file": "Sun9.png",
+      "sha256": "d7eb1bbc405e89b66c742802580fc69c3b610a709b46c5500f1f6175e7f597ca",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        223.19,
+        134.59,
+        40.94
+      ]
+    },
+    "Free": {
+      "file": "Free9.png",
+      "sha256": "dd31d29c341d604a83271bcff01a15e789bb3a3d8edf9331fd91a62918958a62",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        255.0,
+        202.18,
+        8.6
+      ]
+    }
+  },
+  {
+    "camera": 86,
+    "elevation": 44,
+    "yaw": 86,
+    "Off": {
+      "file": "Off10.png",
+      "sha256": "7fa7ca2afc00e0bbe5ef5b8c246e18358b5e807f9f9c54d04108fe2657dd5481",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        232.09,
+        157.33,
+        50.16
+      ]
+    },
+    "Sun": {
+      "file": "Sun10.png",
+      "sha256": "3513ce896a273b18d2c94e78d74aabdfb9bf1720570f0fed47f0b12e82889ff2",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        254.33,
+        197.14,
+        34.47
+      ]
+    },
+    "Free": {
+      "file": "Free10.png",
+      "sha256": "05ad106077b73bd8fe2c6d3c1e0f4c75fd76bda18d94fd79cd8bcaae6e89eec8",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        254.34,
+        197.51,
+        35.45
+      ]
+    }
+  },
+  {
+    "camera": 86,
+    "elevation": 25,
+    "yaw": 59,
+    "Off": {
+      "file": "Off11.png",
+      "sha256": "de60272a505586bae62e83a61c4a3673f76eaf77a651827962b02d20ba41ab2d",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        225.93,
+        141.43,
+        43.19
+      ]
+    },
+    "Sun": {
+      "file": "Sun11.png",
+      "sha256": "c0479b4df37d5e2fe11b4160a2699c69bccf7c32e96f87348e9831820438bebe",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        255.0,
+        196.92,
+        17.78
+      ]
+    },
+    "Free": {
+      "file": "Free11.png",
+      "sha256": "a02571db2a97a7eb1135e2e7394a7466fa37b7c0c41e5530f2679987dfcd06b6",
+      "center": [
+        800,
+        456
+      ],
+      "mean21": [
+        255.0,
+        196.68,
+        17.15
+      ]
+    }
+  }
+]

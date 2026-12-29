@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尾刃透光实验 · 拉塞塔 | Aster 0.8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf8f3;color:#371e27;font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}main{margin:2.5vh auto;width:min(94%,1500px)}a{color:#93364c;text-decoration:none}a:hover{text-decoration:underline}header,footer,figcaption,.row{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #e9dcd2;padding:6px 0 15px}header strong{letter-spacing:.13em;font-size:17px}em{font-style:normal;color:#ab6719}p{margin:8px 0 18px;color:#715456}h1{font-size:clamp(23px,2.3vw,34px);margin:25px 0 4px;letter-spacing:.02em}button{border:1px solid #e2d5ca;background:#fffcf9;border-radius:8px;font:inherit;padding:6px;cursor:pointer;color:#573e3f}button:hover{background:#f5e5d8}button[aria-pressed=true]{background:#842e45;border-color:#842e45;color:white}
+button small{font-size:12px;opacity:.85;display:block}.row{margin:24px 0 10px}.row b{font-size:20px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}figure{margin:0;background:#fff;border:1px solid #e9dcd2;overflow:hidden;border-radius:12px}figure:nth-child(2){outline:2px solid #a44153}figure a{display:block;position:relative}img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}figcaption{padding:12px 14px;font-size:16px}figcaption span{font-size:12px;font-family:Consolas,monospace;color:#7f6561}
+#angles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}#hint{min-height:3em;border-left:3px solid #d29138;padding:9px 16px;background:#fff1dc;margin:20px 0}footer{font-size:13px;border-top:1px solid #e9dcd2;padding-top:12px;color:#735c5b}summary{cursor:pointer}details{margin-bottom:22px}input{accent-color:#852c44}.marked figure a::after{content:'';position:absolute;left:var(--cx);top:31.667%;width:14px;height:14px;border:2px solid #fff;box-shadow:0 0 0 1px #50263c;border-radius:50%;transform:translate(-50%,-50%)}
+@media(max-width:1130px){#angles{grid-template-columns:repeat(6,1fr)}figcaption{font-size:14px;gap:4px}}@media(max-width:740px){#angles{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr}main{width:93%}button{font-size:13px}}
+</style>
+<main>
+<header><strong>ASTER <em>0.8</em>　/　拉塞塔</strong><a href="index.html#Sunset/Off/New">← 回到同机位对照</a></header>
+<h1>尾刃的光，什么时候该消失？</h1>
+<p>先看 01 的低角度逆光，再切到 02。光线被挡住时，中间的尾尖应该接近左图。右图让主光忽略投影，便于检查漏光。</p>
+<div id="angles"></div>
+<div class="row"><b id="title"></b><label><input type="checkbox" id="mark"> 标出取样位置</label></div>
+<section class="grid" id="panels"><figure><a target="_blank" rel="noopener" title="打开 UE 原图"><img alt="关掉透光"></a><figcaption><b>关掉透光</b><span></span></figcaption></figure><figure><a target="_blank" rel="noopener" title="打开 UE 原图"><img alt="默认效果"></a><figcaption><b>默认效果</b><span></span></figcaption></figure><figure><a target="_blank" rel="noopener" title="打开 UE 原图"><img alt="忽略主光投影"></a><figcaption><b>忽略主光投影</b><span></span></figcaption></figure></section>
+<div id="hint"></div>
+<details><summary>读数与拍摄条件</summary>
+<p>UE 5.9.0 · Terrace，屏幕原图为 2560 × 1440。前九组从一侧观察，后三组换到另一侧。每组三张使用相同的直尾、光向、曝光和相机。按钮显示太阳高度与方向光的 UE 偏航角。图下数值为尾刃上 21 × 21 像素的平均 RGB，四舍五入到整数。不同视角的取样点只用于同组比较。小幅波动包含时域采样和间接光变化。<a href="Light/readings.json">查看采样坐标和原图校验值 ↗</a></p></details>
+<footer><span>← → 切换光向　·　点图查看完整分辨率</span><a href="../Docs/TailSpec.html">龙尾制作规范 ↗</a></footer>
+</main>
+<script>
+const records=[[9,-90,[207,94,14],[255,176,0],[255,176,0]],[20,-90,[222,132,39],[223,129,34],[255,203,7]],[31,-90,[228,148,44],[255,205,17],[255,205,18]],[44,-90,[232,157,49],[254,198,33],[254,198,33]],[56,-90,[234,162,52],[248,185,45],[248,186,45]],[23,-112,[225,140,42],[255,199,14],[255,199,13]],[23,-63,[225,138,41],[255,198,12],[255,197,13]],[17,-145,[222,131,36],[246,165,26],[246,165,24]],[31,-54,[228,146,44],[253,189,24],[253,189,26]],[20,90,[223,134,41],[223,135,41],[255,202,9]],[44,86,[232,157,50],[254,197,34],[254,198,35]],[25,59,[226,141,43],[255,197,18],[255,197,17]]],names=['Off','Sun','Free'];
+const el=id=>document.getElementById(id);
+let ix=0;
+function show(i){
+ ix=(i+records.length)%records.length;const r=records[ix];
+ el('title').textContent=(ix<9?'近侧':'另一侧')+'　/　太阳高度 '+r[0]+'°　偏航 '+r[1]+'°';
+ el('panels').style.setProperty('--cx',ix<9?'68.75%':'31.25%');
+ [...el('angles').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===ix));
+ document.querySelectorAll('figure').forEach((f,j)=>{
+ const file='Light/'+names[j]+ix+'.png';
+ f.querySelector('a').href=file;f.querySelector('img').src=file;f.querySelector('span').textContent='RGB  '+r[j+2].join('  ');
+ });
+ el('hint').textContent=ix===1||ix===9?'场景遮挡了这束光。中图只有暗部底色，右图的亮黄显示忽略遮挡时会多出的光。':'看刃尖沿弧线朝根部的过渡。薄处呈蜜金色，厚处保留琥珀色，金属圈与红宝石保持独立反光。';
+ history.replaceState(null,'','#'+(ix+1))
+}
+records.forEach(([e,a],i)=>{const b=document.createElement('button');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><small>'+e+'° / '+a+'°</small>';b.onclick=()=>show(i);el('angles').append(b)});
+el('mark').onchange=()=>document.body.classList.toggle('marked',el('mark').checked);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(ix+(e.key==='ArrowLeft'?-1:1))}});
+function go(){let n=Number(location.hash.slice(1));show(Number.isInteger(n)&&n>=1&&n<=12?n-1:0)}
+addEventListener('hashchange',go);go();
+</script></html>
