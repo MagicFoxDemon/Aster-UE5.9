@@ -1,0 +1,323 @@
+{
+  "sha256": {
+    "NewDay": "762be6f739d4d9d8b6be0d914a1a4063f3e23385c4d03db99b018f02a3349948",
+    "OldDay": "e2e8bda14b8971aa043b4798b4ec2595f34f5c191f84ef9002389c1554ac7989",
+    "PbrDay": "b2fc9e4daea121dec388d7ec3dd4cfcf341455a646ffc53dd891afb3ed90728c",
+    "NewPlate": "7b65b7f432f1ebd6a9c58cea38c4bfb4475eeebdc97fb0cf7d4333e477cc5f99",
+    "OldPlate": "8e1bc38a2779a41c07bcfd9ead51419bbbb86f1dd048060c6b14452c583342f3",
+    "PbrPlate": "31144e3675afeae54232d574a9df64a0eae094133c2947d522919179a98cc02c",
+    "PlainPlate": "9ef0fe22c665f54865df6b676511ebbc1892e24244c2fec3ad17b69a656835c0",
+    "ClearPlate": "999f01632ee7f0eb4efda859f4c1f7ff5058524d83b64ae5ea7affeb0437a6fd",
+    "ShapePlate": "add0acb62cf3882d350f449abe27f931afd12011f4236ecc9f41abaa2866255e",
+    "NewGem": "380eef89932179b9e250350c9d033cdd8dde8d10f03ae5e6bac0fe270bfd129f",
+    "OldGem": "e74a52a52c99ff36e733dfd3cf4448121ae793658cd34979e8d3662ce8a04b30",
+    "PbrGem": "991f62d8b8605d579bc966952e4bf3845cf5eafb78c029f63760eb8a0527ae8e",
+    "PlainGem": "a108c79ee6c49623024ed77d402bd1a180a89748598ce3d92e36494b1c8a20a2",
+    "ClearGem": "9c4fd62132cab2d39798845890761a66ef0126967104f25083d3b8f74ddeeeb7",
+    "ShapeGem": "50073e627f15487c61ac0e9cf2b348bbb7f07717ec9837d358c83da25e43ff11",
+    "NewBelt": "21736924ba70bdf1c1d8575e798613ce405ce96a1f3630eee47c4e468ac30a42",
+    "OldBelt": "c4ea31148c10b7f31db605aa332e99bafb3b90f9dbc59381e80f0b3738794e11",
+    "PbrBelt": "7e9d0bb185e0051d4783351bd0f5587e23874320f07d1cbe72c0200b44e718e0",
+    "PlainBelt": "ade5f6b60c8eaa3cd24cb0ffe6272146a9b18e9ff95f27c0077eaf8dd24b87c3",
+    "ClearBelt": "83ffa36c70f5c58fc991970bcddff3fc652317c17fbf5dc2a80725cb6fdc577c",
+    "ShapeBelt": "27832ecf29845d7050cf2a4fce55ee8886b63cf69a2f7bb6151fd92ebe1a0b35",
+    "NewBoots": "d3f413cdb599042bc156720a2fa642d59b979bbe90156f296bf601c6f4901ada",
+    "OldBoots": "d606fc6342c1f473c002f60db68ade77f6cd0faddb223d8b76b37b7d694f208a",
+    "PbrBoots": "470e9fa5e048a8706e41477fdcb20bf51f121da568cec13ebc3bc4fb6757bc60",
+    "PlainBoots": "1a172c865d7b8a5700ad773fd96c6516a846733860609029c58073058ce9e8d3",
+    "ClearBoots": "017fe030739dbcdddc7359ee943ecc9731682b379e2c2e9eeb039732eadd51fb",
+    "ShapeBoots": "359ffb14825e739ab71449d543d2cef0284d024302e8269397d7355fbdccca36",
+    "NewFull": "0ab3b44209bf800a38623232cff18953471c5edba790213f8af1b328efe6dc54",
+    "OldFull": "ea6e5190098ad5e7414e65855a24b2c69fe6a6c46b6fad7dd243bbfa7b28907e",
+    "PbrFull": "6c3cf313f5055407e28278cf62ae26ea56180bbee90fb67354ba6442ba6afb2e",
+    "NewCuff": "82d88de171531b82989d76a2cd7a9788a5aa1d8385af7173d7213dda1cc0119d",
+    "OldCuff": "272415e74c58a05c52d733d59a11a13d63770c5896e3f6fa6505af8e47830263",
+    "PbrCuff": "925d7de90d4339e98e1d50bc897dcb0c2c0de6bb8fb7c037071792b6d130438a",
+    "NewBack": "cb8aa37dc3b44a5578a071cb045cf8b486adb40aaff8c2e1137b62767874707b",
+    "OldBack": "04adf24aa3de3f13168fa97fe6d79b31cddd1e912ae9dbf2a4b8c77cc48093e2",
+    "PbrBack": "131e0ab4c1dff3b428fc6bcc66f7866536d5c6f6ce82fdd22f83106a79589a9e",
+    "NewCool": "b5570ea4b5a662f6929aac47d10767cb7676c9b7cf1e70a49ddf68dc204a087c",
+    "OldCool": "24641a35f5bdf84e548a55b3cd6dcb037f7a609304b73190c6ba5ab27fcfad71",
+    "PbrCool": "d5d6251b60775ef0c13b7889eb28a97d4fc786dceb43a341a3f6f6a69f1f7d96",
+    "NewGold": "392676b8fe9eb81f7108adf484838488ed8ea41adf155f6d7049f9992b5bfddc",
+    "OldGold": "9aec2d4c9a3eceda27ed629711dea8afa32b5f43803188ea0939240c41e29048",
+    "PbrGold": "008aa65260ecbe225657b490ba3089f9ef2ea5bb5c2ff8c7a148c5a83bf24aea",
+    "NewSide": "9c54e745fbdc764ae0e7c3cc9468e618f1e237ca5b812de8d9a255a435cdd9c2",
+    "OldSide": "3342ab4e3c9116601796e3506938bc22a860494976481f279030c8ab26c559d2",
+    "PbrSide": "bc04d76c093dc4a9742030228a7354641aed81e339a6d6fe6615118fa95b2adc",
+    "NewTop": "7dcdddc85f2426e981629e178c857ed92d45f89e3ba49e4f43bcef202bfa989b",
+    "OldTop": "1280b9a7e0f9c7234d3393f235b462ae0486d485e4abdeb8514276be8a4fcae7",
+    "PbrTop": "6ba20727f683f5c357a097ca074059522327ef6b2b7958a45886e74face1aa2c",
+    "NewLeft": "77a790df3652eadc5bc3888c4c48027b7c8f66deac6e5939edeb98d99411303f",
+    "OldLeft": "5b81013920bba117686a4efe3d5652a30b53b758fc0e1d17ecdd0843a4a6c7e5",
+    "PbrLeft": "e55f7724a99c0d3d21d2dc7db10ab41a28c8f9d54812f57fadaace43b7405c02",
+    "NewRight": "0e35dc45c4a665d95c1652e407f94b2213eaee38c1b25af7129337eef5175de8",
+    "OldRight": "c03ee4c6b3743f8e8cb6285e41f0f4ff17afb999985a8c10656b61a4e9ee3ca4",
+    "PbrRight": "984971044d5b7398e142237ce0b5727440f52ce55be14bc2cceb668660b67690",
+    "NewProfile": "81679d335e720efd00c87f49d7afa8290d923901ea22b7677b5241fb69142d58",
+    "OldProfile": "bcd912ddd0bc850e7c1a34ba54cf5a166aac190cce496c89c99005b8cec4df50",
+    "PbrProfile": "02e9aa7a0886683071f66cfddfcaaa422b63979520071a47abb00cfddd246da9",
+    "NewDusk": "d77e220dce249082c29bbf23ef816691d172a906bdd1066bc87304d7e73df4c5",
+    "OldDusk": "8211303f5240985a91dd84d43b8d4bb7d65b6340c93042100d5e58b0eb0fb1fe",
+    "PbrDusk": "cdc9084da8e2c74437c5820b0b374632fb8b488de1273bccc8c8ca6e9a8c8432"
+  },
+  "deltaFromNew": {
+    "Day": {
+      "Old": [
+        218717,
+        112865,
+        233
+      ],
+      "Pbr": [
+        236552,
+        141603,
+        125
+      ]
+    },
+    "Plate": {
+      "Old": [
+        733173,
+        431939,
+        235
+      ],
+      "Pbr": [
+        800509,
+        560006,
+        145
+      ],
+      "Plain": [
+        21562,
+        3935,
+        216
+      ],
+      "Clear": [
+        13620,
+        946,
+        98
+      ],
+      "Shape": [
+        546219,
+        477588,
+        150
+      ]
+    },
+    "Gem": {
+      "Old": [
+        1765072,
+        897022,
+        239
+      ],
+      "Pbr": [
+        1853725,
+        1600392,
+        135
+      ],
+      "Plain": [
+        81206,
+        29312,
+        218
+      ],
+      "Clear": [
+        19656,
+        1871,
+        39
+      ],
+      "Shape": [
+        315611,
+        269001,
+        129
+      ]
+    },
+    "Belt": {
+      "Old": [
+        606734,
+        397526,
+        173
+      ],
+      "Pbr": [
+        752601,
+        507194,
+        148
+      ],
+      "Plain": [
+        32559,
+        17347,
+        139
+      ],
+      "Clear": [
+        7414,
+        243,
+        78
+      ],
+      "Shape": [
+        268777,
+        205108,
+        148
+      ]
+    },
+    "Boots": {
+      "Old": [
+        341039,
+        243957,
+        92
+      ],
+      "Pbr": [
+        368906,
+        273394,
+        131
+      ],
+      "Plain": [
+        14837,
+        90,
+        38
+      ],
+      "Clear": [
+        7484,
+        92,
+        42
+      ],
+      "Shape": [
+        38362,
+        21922,
+        146
+      ]
+    },
+    "Full": {
+      "Old": [
+        122161,
+        58461,
+        214
+      ],
+      "Pbr": [
+        131690,
+        67209,
+        131
+      ]
+    },
+    "Cuff": {
+      "Old": [
+        739104,
+        440191,
+        141
+      ],
+      "Pbr": [
+        884067,
+        631344,
+        132
+      ]
+    },
+    "Back": {
+      "Old": [
+        139166,
+        75851,
+        148
+      ],
+      "Pbr": [
+        143364,
+        103845,
+        140
+      ]
+    },
+    "Cool": {
+      "Old": [
+        279880,
+        156630,
+        225
+      ],
+      "Pbr": [
+        317580,
+        208076,
+        129
+      ]
+    },
+    "Gold": {
+      "Old": [
+        293898,
+        244211,
+        236
+      ],
+      "Pbr": [
+        310071,
+        273185,
+        167
+      ]
+    },
+    "Side": {
+      "Old": [
+        528322,
+        420374,
+        228
+      ],
+      "Pbr": [
+        541287,
+        484398,
+        142
+      ]
+    },
+    "Top": {
+      "Old": [
+        360186,
+        240873,
+        209
+      ],
+      "Pbr": [
+        412960,
+        274897,
+        119
+      ]
+    },
+    "Left": {
+      "Old": [
+        371540,
+        243179,
+        223
+      ],
+      "Pbr": [
+        411993,
+        335440,
+        135
+      ]
+    },
+    "Right": {
+      "Old": [
+        368623,
+        228986,
+        232
+      ],
+      "Pbr": [
+        417189,
+        318217,
+        136
+      ]
+    },
+    "Profile": {
+      "Old": [
+        139616,
+        80805,
+        198
+      ],
+      "Pbr": [
+        149305,
+        95620,
+        138
+      ]
+    },
+    "Dusk": {
+      "Old": [
+        159504,
+        116627,
+        206
+      ],
+      "Pbr": [
+        173368,
+        130950,
+        157
+      ]
+    }
+  },
+  "legend": [
+    "count>5",
+    "count>16",
+    "peak"
+  ]
+}
