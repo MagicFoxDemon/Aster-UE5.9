@@ -1,0 +1,52 @@
+{
+  "portrait_direct": {
+    "rgb_mean_abs_8bit": 4.385,
+    "area_px": 789600,
+    "above_10_8bit": 130427
+  },
+  "face_sdf": {
+    "rgb_mean_abs_8bit": 0.995,
+    "area_px": 90650,
+    "above_10_8bit": 1681
+  },
+  "world_indirect": {
+    "rgb_mean_abs_8bit": 6.521,
+    "area_px": 2073600,
+    "above_10_8bit": 526349
+  },
+  "world_reflection": {
+    "rgb_mean_abs_8bit": 2.277,
+    "area_px": 2073600,
+    "above_10_8bit": 136634
+  },
+  "stock_vs_aster": {
+    "rgb_mean_abs_8bit": 4.256,
+    "area_px": 789600,
+    "above_10_8bit": 128968
+  },
+  "stock_vs_bypass": {
+    "rgb_mean_abs_8bit": 0.536,
+    "area_px": 789600,
+    "above_10_8bit": 1319
+  },
+  "vs57_Portrait": {
+    "rgb_mean_abs_8bit": 1.173,
+    "area_px": 2073600,
+    "above_10_8bit": 42912
+  },
+  "vs57_Terrace": {
+    "rgb_mean_abs_8bit": 1.855,
+    "area_px": 2073600,
+    "above_10_8bit": 73951
+  },
+  "vs57_Dusk": {
+    "rgb_mean_abs_8bit": 1.648,
+    "area_px": 2073600,
+    "above_10_8bit": 62626
+  },
+  "vs57_Daylight": {
+    "rgb_mean_abs_8bit": 2.196,
+    "area_px": 2073600,
+    "above_10_8bit": 162651
+  }
+}
