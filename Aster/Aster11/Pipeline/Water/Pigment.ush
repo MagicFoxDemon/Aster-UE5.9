@@ -1,0 +1,38 @@
+// Carved highlights on the virtual seabed. The water remains a single
+// shadow-receiving opaque surface, with no second depth or refraction pass.
+float2 p=Position.xy*.01;
+float footprint=max(.0001,length(fwidth(p)));
+float t=Pulse;
+float detail=1.-smoothstep(.055,.411,footprint);
+float3 V=normalize(ViewRay.xyz);
+float3 S=normalize(SolarAxis.xyz);
+float day=smoothstep(-.032,.41,S.z);
+float eye=saturate(V.z);
+float2 current=p+float2(.264,.193)*t;
+float4 floorMap=Texture2DSample(WindMap,WindMapSampler,p*.0087+.254);
+float2 weave=p+float2(Sea.r,-Sea.g)*1.43;
+float4 filigree=Texture2DSample(WindMap,WindMapSampler,weave*.0332+.35+float2(-.0031,.0015)*t);
+float4 crossRipples=Texture2DSample(WindMap,WindMapSampler,
+                   float2(weave.x*.706-weave.y*.708,weave.x*.708+weave.y*.706)*.0317+
+                   float2(.329+.00152*t,.061-.004*t));
+float bent=(filigree.a-.5)*2.68+(crossRipples.b-.5)*.54;
+float3 waves=float3(current.x*2.918-.37*t,current.y*3.416-.411*t,(current.x+current.y)*2.271-.97*t);
+float3 network=sin(waves+float3(bent,-.684*bent,crossRipples.a*2.19-.91));
+float seam=min(abs(network.x-network.z),abs(network.y-network.z));
+float caustic=(1.-smoothstep(.009,.105+.592*footprint,seam))*detail;
+caustic*=.3+.7*smoothstep(.19,.73,filigree.a);
+float depthBlend=saturate(.016+Sea.b*.615+smoothstep(.039,.585,eye)*.297+(floorMap.b-.5)*.225);
+float3 c=lerp(DeepTone.rgb,ReefTone.rgb,smoothstep(.005,.716,depthBlend));
+float beach=smoothstep(.505,1.,depthBlend);
+c=lerp(c,ShallowTone.rgb,beach);
+float fluctuations=(floorMap.b-.5)*.452+(floorMap.a-.5)*.215+(filigree.b-.5)*.16;
+c*=1.+fluctuations*lerp(.51,1.,Sea.b);
+c*=lerp(float3(.485,.579,.759),1.xxx,smoothstep(-.17,.28,S.z));
+c+=float3(.145,.268,.136)*Lace*caustic*beach*day*smoothstep(.086,.597,eye);
+float crest=smoothstep(.647,.876,filigree.a+.142*crossRipples.a)*detail;
+c+=float3(.009,.042,.064)*crest*day;
+c=lerp(c,float3(.679,.911,.969),Sea.a);
+float rough=.253+.076*(1.-eye)+.052*(filigree.b-.5)+.037*(1.-detail);
+rough+=.064*(1.-smoothstep(.108,.297,eye));
+rough=lerp(rough,.627,Sea.a);
+return float4(saturate(c),clamp(rough,.227,.66));

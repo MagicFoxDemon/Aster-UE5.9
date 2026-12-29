@@ -1,0 +1,73 @@
+// Default Lit already supplies the environment, sun and Lumen reflections.
+// This layer adds soft sky pigment, optically bounded glints and brush accents.
+float3 V=normalize(ViewRay.xyz);
+float3 N=normalize(float3(Sea.rg,1.));
+float3 S=normalize(SolarAxis.xyz);
+float3 M=normalize(LunarAxis.xyz);
+float2 p=Position.xy*.01;
+float day=smoothstep(.044,.421,S.z);
+float lightUp=smoothstep(-.157,.036,S.z);
+float night=saturate(Lantern)*(1.-smoothstep(-.141,.001,S.z));
+float late=smoothstep(10.,14.,ClockHour)*(1.-smoothstep(22.,24.,ClockHour));
+float sunset=smoothstep(-.118,.017,S.z)*(1.-smoothstep(.045,.371,S.z));
+float3 amber=lerp(float3(1.,.563,.205),float3(1.,.419,.125),late);
+float3 solar=lerp(amber,float3(.981,.952,.898),day);
+float incidence=saturate(dot(N,V));
+float grazing=1.-smoothstep(.055,.642,incidence);
+float3 R=reflect(-V,N);
+float2 h=Position.xy*.01;
+float footprint=max(.0001,length(fwidth(h)));
+float nearWeight=1.-smoothstep(.047,.332,footprint);
+float midWeight=1.-smoothstep(.31,1.756,footprint);
+// Sample the sky's cloud bank with a smoother normal than the micro-reflection.
+// A minimum angular footprint suppresses the pin-point noise of dark thin cells.
+float3 upper=reflect(-V,normalize(float3(Sea.rg*.40,1.)));
+float az=atan2(-upper.y,-upper.x)*.15915494309+.5;
+float alt=degrees(asin(clamp(upper.z,-1.,1.)));
+float2 skyUV=float2(az+Advection,(40.-alt)/45.);
+float cloudLod=clamp(3.12+log2(1.+footprint*1.66)+.73*nearWeight,3.,6.66);
+float4 cell=Texture2DSampleLevel(Tower,TowerSampler,skyUV,cloudLod);
+float cloud=cell.r*(1.-smoothstep(28.,38.,alt))*smoothstep(1.,5.1,alt);
+float3 dayWash=lerp(float3(.026,.146,.337),float3(.184,.47,.677),grazing);
+float toward=pow(saturate(dot(upper,S)),8.);
+float3 eventide=lerp(float3(.118,.107,.283),amber*(.262+.41*toward),grazing);
+float3 cool=lerp(float3(.007,.022,.094),eventide,lightUp);
+float3 wash=lerp(cool,dayWash,day);
+float3 cloudTint=lerp(float3(.028,.083,.191),solar,lightUp);
+wash=lerp(wash,cloudTint*(.209+.691*cell.g),.608*cloud);
+float3 scatter=SkyWash*wash*(.032+.159*grazing);
+scatter+=float3(.008,.068,.082)*Sea.b*(.139+.526*day);
+scatter+=amber*sunset*toward*.057;
+float2 base=float2(.959*p.x+.284*p.y,-.284*p.x+.959*p.y);
+float4 bank=Texture2DSample(WindMap,WindMapSampler,base*float2(.021,.0078)+float2(-.0062,.00064)*Pulse);
+float4 blades=Texture2DSample(WindMap,WindMapSampler,
+                  base*float2(.063,.0137)+float2(-.0128,.00176)*Pulse+.651);
+float ripple=saturate(.308*bank.b+.575*bank.a+.117*blades.b);
+float glitter=smoothstep(.574,.807,ripple+.22*(blades.a-.5)*nearWeight);
+glitter=lerp(.156,glitter,midWeight);
+float specks=smoothstep(.635,.841,blades.a+.165*(bank.b-.5))*nearWeight;
+float3 mirror=float3(-V.xy,abs(V.z));
+float2 lateral=float2(-V.y,V.x)*rsqrt(max(dot(V.xy,V.xy),.0001));
+float3 lightScatter=0.;
+[unroll] for(int k=0;k<2;k++)
+{
+    float3 axis=k==0?S:M;
+    float gate=k==0?smoothstep(-.015,.041,S.z):night*smoothstep(.011,.141,M.z);
+    float3 tint=k==0?solar:float3(.356,.647,.982);
+    float power=k==0?1.:.34;
+    float response=saturate(dot(R,axis));
+    float3 delta=mirror-axis;
+    float crosswind=dot(axis.xy,lateral);
+    float across=exp2(-147.*crosswind*crosswind);
+    float path=exp2(-28.*dot(delta,delta))*across;
+    float alive=smoothstep(.944,.995,response);
+    float crest=smoothstep(.985,.9993,response);
+    float micro=alive*glitter*(.24+.66*crest)+path*(.532*specks+.202*glitter);
+    float ribbon=path*(.049+.094*ripple);
+    lightScatter+=gate*power*tint*(ribbon+micro*GlintGain*1.72);
+}
+float flakes=smoothstep(.641,.828,blades.a*.63+bank.a*.45+.22*(blades.b-.46));
+float3 pearly=float3(.284,.623,.835)*day*(specks*.48+.73*flakes)*smoothstep(.44,.698,bank.a)*.537;
+pearly*=.54+.46*nearWeight;
+float3 bubbles=Sea.a*lerp(float3(.008,.027,.049),float3(.092,.183,.174),lightUp);
+return max(0.xxx,scatter+bubbles+(1.-Sea.a)*(lightScatter+pearly));
