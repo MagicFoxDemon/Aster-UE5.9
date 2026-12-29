@@ -1,0 +1,14 @@
+// Aster | pattern generated for Laseta. Increasing texture U points to screen right.
+// Head axes come from per-primitive parameters updated after skeletal animation.
+float3 f = dot(AxisF,AxisF)>0.01 ? normalize(AxisF) : float3(1,0,0);
+float3 r = dot(AxisR,AxisR)>0.01 ? normalize(AxisR) : float3(0,-1,0);
+float2 plane = float2(dot(SunDir,r),dot(SunDir,f));
+float v2 = dot(plane,plane);
+plane = v2>1e-6 ? plane*rsqrt(max(1e-6,v2)) : float2(0,1);
+float theta = acos(clamp(plane.y,-1.0,1.0)) * 0.3183098862;
+float2 uvS = float2(plane.x < 0 ? 1.0 - UV0.x : UV0.x, UV0.y);
+float threshold = Texture2DSample(SdfTex,SdfTexSampler,uvS).r;
+float width = max(max(Softness,0.002),min(0.04,0.5*fwidth(threshold)));
+float visible = smoothstep(-width,width,threshold-theta+Bias);
+float fallback = smoothstep(-0.09,0.09,dot(SunDir,NormalWS));
+return lerp(fallback,visible,saturate(SkinArea*Influence*(1.0-DisableMask)));
