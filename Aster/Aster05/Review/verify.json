@@ -1,0 +1,323 @@
+{
+  "sha256": {
+    "Day": "c2d36ce0b7752eab1ab15e45362e31258262d27cda5d4e6567d5fa38cb9a9d2a",
+    "PrevDay": "b1544445928c9c40825bd35fb115ca4db7e7f3bc1ad495fdbc6742dd14c113e9",
+    "ShapeDay": "fbe4d2deddb48e51785def825a963d0937c99926560cfd1273669cd02a57a7b4",
+    "PlainDay": "b428c095a67da6e5b4904a68dd4eff7c15d881723217ace097e94d7f273fa275",
+    "Shoulder": "c874da540d1568767284a202228c86f1b5201f8ac0a41b4cc9b3deb9c8ab9224",
+    "PrevShoulder": "0d641d216cf3b2917683c9159c23c3d98d0ca60fe0d8e90373138070e3d20308",
+    "ShapeShoulder": "22a56b78562543107655abd1394e555332cb12c26bdf409877c2648467f75718",
+    "PlainShoulder": "323dc89293bd81f964c89f45a07beb69a18a179267ae9e90541701f84d472abb",
+    "Side": "e8cbcd3feedc710ecf853c527d59b50a0633491acd868d0c6ca59e41512dfc67",
+    "PrevSide": "c101d8f5b303465c3c5a422a340451e7200d947c68b7db82c41f3843ea7a7190",
+    "ShapeSide": "0dd400a110a710c3003eea26c1b12dbd3a28fe4c2418dce46177cea959324fcf",
+    "PlainSide": "1808edc59f9a9fd480f9d8ff99c23286be035825bf52aa4ed33c655c7b7e7a38",
+    "Upper": "53e88d2377e13d37e4d5fc118ecba7e2c24e6f1470267ef2febcd8b01ba75164",
+    "PrevUpper": "6dda873eca8de25818c57156c76077ce0d5e018f745ab1a7b3b901484771d112",
+    "ShapeUpper": "c244fd7eea415619261f46170221f1052f2d99d417540333133842b6b7b02656",
+    "PlainUpper": "80806c48bb7ae3a5abfe3ed713a7c00579c4874ed1470beca5413f056ec67d86",
+    "Front": "6196c1120e83d9d451229015b7feaa03578e1f61258df8657c51fcf18f855998",
+    "PrevFront": "7e2f000056269f83c5c4245a23ca667b91dee99deb5756811399e042a662724c",
+    "Collar": "5f560af2e47322fa0ce7619b9be307f9bcc826480390063553126c719853faef",
+    "PrevCollar": "65b7927a2fc6f76580aa3047e0d253e122b6306155c965cd65722da94a91cc59",
+    "Dusk": "6e19609f6b7f8475486ffdfa341eef3a6b69bba2bd5278c1e579f58b7465b045",
+    "PrevDusk": "94626c282fc73a299cff77aa8e900c2afc5c86a9a42e93429448b7673ce55c0b",
+    "Legs": "d012e3cb326e3c4e5b0269282520d76cb0e4f38b8ec2c296a2a8a5132c8a6e3d",
+    "PrevLegs": "c43262ef531ba1f9ec5cfe7520e41082b86e7967ed435fb63e7e23382057c808",
+    "ShapeLegs": "b295424fb0d639702f21ef01857cc2f66fd760661d92f275e17959d8de21d56e",
+    "PlainLegs": "174ed07399cafd5def9c0282c1910ec906fb0a2aaae1d280bc11d42088bec9db",
+    "Turn": "acea2d4c43778bb30da7499d54066a450508037f847054b2fac6fc0d56cda053",
+    "PrevTurn": "40d59bc5b9e7a55273a4d7cd2f7c357b616683547ea0a3199720e3b00f6665aa",
+    "Sky": "070b4ba3913b426d3a9298875364a88b4a200483a87fad13737c30e4fff3b60c",
+    "PrevSky": "ee99ed855c32fd09110b7d808a87cafcbe3ae3d69125fb774fd862fc1eb88db2",
+    "Cool": "26cd1726a91356f72d654ef05d2150194458fb510617f52f4aaf983ef28ae0b0",
+    "PrevCool": "0beab851696bd6d20d269e15c370a517a04312d6adba1ddc179daa864d34e51e",
+    "Gold": "2815cb76ff224a05a814be9c842a03c110314ba1dac8c113fc79455f87d598cc",
+    "PrevGold": "8b12deb910a563de7ef1bb502fa2d09c46c86d9f0df294719a0ce1d94261d31c",
+    "Outfit": "65591f3cdeb630080fe42df07b753c686a0b83aa9fc82b1cc8ab52ddb6a6258a",
+    "PrevOutfit": "436b9d20f02441c7bf8abb5500defc73f5b1da65c4c5c134951ba21a807a9129",
+    "Pose": "f84f9f051db69d4f8a6c138f0b8cb60bcc8c4816e48f770824c371b11cde4b1b",
+    "PrevPose": "688e98e8fd79e17faa0eed614416831b6bd797b8b154e15fdfe2b2af8c759295",
+    "Cuff": "25d353091b4fd93f947b808011c7816cbf62ff565ff5be754a4042abe07325d7",
+    "PrevCuff": "0e4896308e21f403b97109b72e99774c4ab00868bdda90ea290ec65f4e17f48f",
+    "ShapeCuff": "f1cc0b2ecf980d6c7b045b955f420198ba5e0f7632505308b9de92fe64046fcd",
+    "PlainCuff": "87e1e8fd4dfb71b5e6a3dde79cf653c93bdb8b0c42f9ab5536c98d55c89e5927",
+    "Grazing": "d0a32545492203a99cc5c4446040864e334b7f606f296bd62fa90fd19d4a971e",
+    "PrevGrazing": "7b62fc9f4806ea81c30e6ab270a87b65e59e556a61f0c8a0f1aac96e76f9c152",
+    "Armor": "93fd91386eb0c926ee895b8f4f0cc69d251e5086bf99ea40c05d461e3fea48c1",
+    "PrevArmor": "c97e5eb780ae9994dafdcb822cfa9e1876b74fd50d81ee88bebd34df07cc6ad5",
+    "ShapeArmor": "249d1595b98ce0eab7421237d7e6d791e12a486485ce511aad36cab5d91893b3",
+    "PlainArmor": "8e5e0c43506a8f7bbd1436b07dd85beac814408e77c2df3c8d1d6c7c023576dc",
+    "Rim": "815cb55de8608c6a51c58b9c1caad899a5564c921eceebb573bfb72fc4ffaf8f",
+    "PrevRim": "b0a67506a77017678208fbafcd0aaa4707ba3135969ed7418d491f9bb9d0ebef",
+    "LightL": "74ca9e9a716096733d502af04fd37e6661e40865f270d49286a05393671e409d",
+    "PrevLightL": "b9ef9a94e87c4770f2fa6e2c9901367424f2d4909c7a5c5bd12b61589238cda1",
+    "LightC": "50ec3ca6fdc0212b5f93c688db39ab88008f6665248f85739f246fd66cd78fe9",
+    "PrevLightC": "004496c5aa7b0d49171071c863d62aa4225359ca335dbf4d79b1aaece14b3bf6",
+    "LightR": "dc9e09ed40ffc438c1d6ff79b3299ffa12d17c19b15d1a345ddc95e7243deb50",
+    "PrevLightR": "a1a562e8b29067175f40c1144998b6b3b4c002f9452af4a9c80c16d0e5232adb",
+    "ShapeLightR": "4021c71228785e48f6359a37fba43132377a4c864f49f7d0fda2eb3fc0feb6d1",
+    "PlainLightR": "672ac154ba26d58c536c29c00351e86d827948961691da1b4156d14ab0d0675a",
+    "LightBack": "a92d334cc3fb8eb1102114213c7d358b5e68b5e24db031a352bc8de55ae3ba5f",
+    "PrevLightBack": "23c4bde722d1b311501ed1cd77b8217078cb5a0603c81426d77472d87caab2b5",
+    "Back": "283cfec6b7b58278a23a0812c2baf3b2bcebcf51dae3b86ccd4b792827e8542a",
+    "PrevBack": "fa307b0351f9a4b7aaa578e5ba14ab6e85c7f84a3ae98f4569a5d4ca43410a0b",
+    "Walk": "056f5f65ce3953a416b9a48a3f392ad70c053e95734fc988301a8db07105a232",
+    "PrevWalk": "f50b988771078fcd217fc9fa6ab2f705163205b67d80b26c44db84025c1a9379"
+  },
+  "deltaLabels": [
+    "count>10",
+    "count>24",
+    "max"
+  ],
+  "diffs": {
+    "Day": {
+      "Prev": [
+        72786,
+        15623,
+        97
+      ],
+      "Shape": [
+        148971,
+        121717,
+        157
+      ],
+      "Plain": [
+        21033,
+        360,
+        89
+      ]
+    },
+    "Shoulder": {
+      "Prev": [
+        288198,
+        84573,
+        116
+      ],
+      "Shape": [
+        177444,
+        127735,
+        185
+      ],
+      "Plain": [
+        94785,
+        3898,
+        96
+      ]
+    },
+    "Side": {
+      "Prev": [
+        213810,
+        49785,
+        101
+      ],
+      "Shape": [
+        275283,
+        167702,
+        221
+      ],
+      "Plain": [
+        39729,
+        4605,
+        85
+      ]
+    },
+    "Upper": {
+      "Prev": [
+        127005,
+        35558,
+        101
+      ],
+      "Shape": [
+        304906,
+        266960,
+        187
+      ],
+      "Plain": [
+        48537,
+        260,
+        80
+      ]
+    },
+    "Front": {
+      "Prev": [
+        50636,
+        14117,
+        96
+      ]
+    },
+    "Collar": {
+      "Prev": [
+        170807,
+        53937,
+        99
+      ]
+    },
+    "Dusk": {
+      "Prev": [
+        166172,
+        122965,
+        103
+      ]
+    },
+    "Legs": {
+      "Prev": [
+        119021,
+        15461,
+        102
+      ],
+      "Shape": [
+        206653,
+        153052,
+        151
+      ],
+      "Plain": [
+        19884,
+        173,
+        114
+      ]
+    },
+    "Turn": {
+      "Prev": [
+        91394,
+        22212,
+        97
+      ]
+    },
+    "Sky": {
+      "Prev": [
+        87447,
+        14010,
+        94
+      ]
+    },
+    "Cool": {
+      "Prev": [
+        86067,
+        18534,
+        110
+      ]
+    },
+    "Gold": {
+      "Prev": [
+        183058,
+        70577,
+        104
+      ]
+    },
+    "Outfit": {
+      "Prev": [
+        39921,
+        5291,
+        113
+      ]
+    },
+    "Pose": {
+      "Prev": [
+        61695,
+        11786,
+        98
+      ]
+    },
+    "Cuff": {
+      "Prev": [
+        192281,
+        46183,
+        104
+      ],
+      "Shape": [
+        238900,
+        178120,
+        179
+      ],
+      "Plain": [
+        53621,
+        770,
+        58
+      ]
+    },
+    "Grazing": {
+      "Prev": [
+        232798,
+        50336,
+        105
+      ]
+    },
+    "Armor": {
+      "Prev": [
+        119909,
+        24019,
+        99
+      ],
+      "Shape": [
+        215585,
+        163680,
+        198
+      ],
+      "Plain": [
+        27954,
+        163,
+        84
+      ]
+    },
+    "Rim": {
+      "Prev": [
+        206041,
+        51395,
+        102
+      ]
+    },
+    "LightL": {
+      "Prev": [
+        203151,
+        42022,
+        100
+      ]
+    },
+    "LightC": {
+      "Prev": [
+        71270,
+        20880,
+        112
+      ]
+    },
+    "LightR": {
+      "Prev": [
+        158503,
+        34881,
+        100
+      ],
+      "Shape": [
+        253247,
+        167043,
+        191
+      ],
+      "Plain": [
+        33804,
+        2287,
+        73
+      ]
+    },
+    "LightBack": {
+      "Prev": [
+        278912,
+        51029,
+        101
+      ]
+    },
+    "Back": {
+      "Prev": [
+        16658,
+        4100,
+        97
+      ]
+    },
+    "Walk": {
+      "Prev": [
+        146103,
+        27092,
+        139
+      ]
+    }
+  }
+}

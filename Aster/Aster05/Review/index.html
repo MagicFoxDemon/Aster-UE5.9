@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拉塞塔 · 日光下的肤色 · Aster 0.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf7f4;color:#312335;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}main{width:min(94%,1300px,155vh);margin:auto;padding:17px 0 32px}header,nav,.bar,.row,footer,.meta,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.bar,footer,.row{justify-content:space-between}
+header{padding:4px 0 14px;border-bottom:1px solid #dfd5d4}header strong{font:bold 17px Arial;letter-spacing:.22em}small,.meta,footer{font:12px/1.6 Consolas,monospace;color:#745e6c}header strong:before{content:"✦";color:#c25f70;font-size:22px;margin-right:9px}h1{margin:0;font:700 clamp(22px,2.3vw,34px)/1.35 "Noto Serif SC",serif;letter-spacing:.04em}h1 em{font-style:normal;color:#b15267}.row{margin:15px 0}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{background:none;border:0;padding:6px 13px;border-radius:6px;font-size:14px}button:hover,a:hover{color:#bb3d65;background:#f8e6e6}button.on{background:#432d42;color:white}button:focus-visible,a:focus-visible{outline:3px solid #cb7b8f}
+a{font-size:13px;padding:5px 9px;border:1px solid #d7c6c8;border-radius:7px}nav{gap:3px}
+figure{margin:0;position:relative;background:#f5e4e4;aspect-ratio:16/9;isolation:isolate;overflow:hidden;border-radius:12px;--split:41%}figure img,video{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:contain}figure img{pointer-events:none;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}#line{position:absolute;left:var(--split);width:2px;height:100%;background:white;box-shadow:0 0 4px #0003;pointer-events:none}#line:before{content:"↔";font-size:20px;position:absolute;top:71%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 15px #0003;display:grid;place-items:center}
+#drag{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.label{position:absolute;top:13px;font-size:13px;background:#251827bd;color:white;padding:5px 11px;border-radius:5px;pointer-events:none}
+#lhs{left:15px}#rhs{right:15px}figure:not(.dual) .op,body:not(.film) video,.film .review,.film #strip,.film .tools button,.film .tools a#full,[hidden]{display:none!important}figure:focus-within{outline:2px solid #e8a3b4}
+.bar{padding:11px 0 15px}.bar b{display:inline-block;font-size:17px;margin-right:9px}#caption{font-size:13px;color:#695061}.tools button{border:1px solid #d7c6c8;font-size:13px;padding:5px 9px}#strip{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}#strip button{position:relative;border:2px solid transparent;padding:2px;overflow:hidden;text-align:left;border-radius:8px}#strip .on{border-color:#c0526b;color:#8b3552;background:#fff}#strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}#strip span{font-size:13px;padding:6px 4px 4px;display:block}
+footer{border-top:1px solid #dfd5d4;margin-top:15px;padding-top:14px;font:13px/1.7 "Microsoft YaHei",sans-serif}
+@media(max-width:750px){main{width:95%;padding-top:10px}.meta{font-size:10px}header strong{font-size:13px}nav button{padding:6px 8px;font-size:13px}#strip{grid-template-columns:repeat(3,1fr);gap:4px}.label{font-size:10px;top:6px;padding:3px 6px}#lhs{left:6px}#rhs{right:6px}#line:before{width:30px;height:30px}.tools,.bar{gap:6px}.row{margin:10px 0}}
+figure img{transform-origin:50% 43%}figure.enlarge img{transform:scale(1.92)}#old{clip-path:none}#clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}main{width:min(94%,1370px,136vh)}#strip{grid-template-columns:repeat(auto-fit,minmax(min(15%,154px),1fr))}#strip button{max-width:240px}button:disabled{opacity:.45}body.film figure{background:#251827}
+@media(max-width:810px){#strip{grid-template-columns:repeat(3,1fr)}}
+body{background:#fbf7f3}main{width:min(95%,1340px,140vh)}.tools{display:flex;gap:7px;align-items:center}#strip{display:grid;grid-template-columns:repeat(6,1fr)}.row{gap:10px}h1{font-size:clamp(21px,2.3vw,31px)}.bar{gap:8px}#strip button{max-width:100%;padding:1px}#strip button span{padding:2px 4px}figure img{transform-origin:50% 20%}figure.shoulder img{transform-origin:65% 87%}figure.enlarge img{transform:scale(1.85)}.bar b{font-size:15px}#caption{color:#846974}#photos{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}#photos button{font-size:13px}#strip button img{border-radius:5px}small{letter-spacing:.05em}#line:before{top:77%}footer{margin-bottom:15px}
+@media(max-width:800px){#strip{grid-template-columns:repeat(3,1fr)}.tools{flex-wrap:wrap}.bar{align-items:flex-start;flex-direction:column}}
+figure img,figure.shoulder img{transform-origin:var(--target,51% 60%)}figure.enlarge img{transform:scale(1.8)}#strip{grid-template-columns:repeat(6,minmax(0,1fr))}.tools a:first-child{background:#814257;color:white;border-color:transparent}#tabs button{white-space:nowrap}#tabs button:disabled{opacity:.39;cursor:default;background:none;color:inherit}#tabs{gap:3px}#line:before{top:80%}#strip span{padding:5px 4px!important}footer a{font-size:12px}@media(max-width:770px){#strip{grid-template-columns:repeat(3,minmax(0,1fr))}.tools{flex-wrap:wrap}footer{gap:10px}}
+</style></head>
+
+<body><main>
+<header><strong>ASTER <small>0.5</small></strong><div class="meta">UE 5.9 / DX12 · LUMEN · 2560 × 1440</div></header>
+<div class="row"><h1>拉塞塔 <em>·</em> 日光下的肤色</h1><nav id="tabs"></nav></div>
+<figure id="scene"><div class="review"><img id="photo" alt="0.5 皮肤"><div class="op" id="clip"><img id="old" alt="对照"></div><div class="op" id="line"></div><span class="label op" id="lhs"></span><span class="label op" id="rhs">0.5 皮肤</span><input type="range" min="0" max="100" value="54" aria-label="拖动查看着色差异" class="op" id="drag"></div></figure>
+<div class="bar"><div><b id="title"></b><span id="caption"></span></div>
+<div class="tools"><a href="Laseta-Skin05.mp4" target="_blank">12 秒实机 ↗</a><button id="zoom">局部放大</button><a id="full" target="_blank" rel="noopener">新版原图 ↗</a><a id="ref" target="_blank" rel="noopener">对照原图 ↗</a></div></div>
+<nav id="photos"></nav><div id="strip"></div>
+<footer><span>拖动分界线 · ← → 切换画面 · 空格切换新旧版本 · 同一关卡实机采集</span><div><a href="Images/">全部 64 张</a>　<a href="../Docs/BodySpec.html">皮肤规范</a>　<a href="../Docs/ShadowStandard.html">阴影规范</a></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),names={"Day":"晨光","Shoulder":"肩部","Side":"强侧光","Upper":"斜前光","Front":"正面","Collar":"颈部接缝","Dusk":"夕阳","Legs":"膝与腿部","Turn":"另一侧","Sky":"顶光","Cool":"冷色天光","Gold":"暖逆光","Outfit":"全身","Pose":"转侧全身","Cuff":"护腕与手肘","Grazing":"侧后轮廓","Armor":"腰带与上身","Rim":"薄边逆光","LightL":"左侧光","LightC":"正面光","LightR":"右侧光","LightBack":"侧逆光","Back":"后侧","Walk":"下半身"},groups={"肩颈与手臂":["Day","Shoulder","Upper","Collar","Cuff","Grazing"],"光线与肤色":["Side","Cool","Gold","Rim","Sky","Dusk"],"同机位扫光":["LightL","LightC","LightR","LightBack"],"整体与四肢":["Outfit","Pose","Legs","Walk","Armor","Back"],"前后转面":["Front","Turn","Day","Side","Grazing","Back"]},special=["Day","Shoulder","Side","Upper","Legs","Cuff","Armor","LightR"],modes=['0.5 皮肤','新旧对比','投影开关','血色与高光','0.4.1 皮肤']
+let group=0,ix=0,mode=0,zoomed=false
+function src(name){return 'Images/'+name+'.png'}
+function pos(v){$('scene').style.setProperty('--split',v+'%');$('drag').value=v;$('lhs').style.visibility=v<18?'hidden':'visible';$('rhs').style.visibility=v>86?'hidden':'visible'}
+function focus(v){zoomed=v;$('scene').classList.toggle('enlarge',v);$('zoom').textContent=v?'恢复全图':'局部放大'}
+function mark(id,n){Array.from($(id).children).forEach((el,i)=>{el.classList.toggle('on',i===n);el.setAttribute('aria-pressed',String(i===n))})}
+function cur(){return Object.values(groups)[group][ix]}
+function show(i){
+ const list=Object.values(groups)[group];ix=(i+list.length)%list.length
+ let s=cur()
+ if((mode===2||mode===3)&&!special.includes(s))mode=1
+ ;[2,3].forEach(k=>{const b=$('tabs').children[k];b.disabled=!special.includes(s);b.title=b.disabled?'此角度只拍了新旧版本。选择晨光、肩部、强侧光、斜前光或膝与腿部可看更多开关。':''})
+ const before=src((mode===2?'Shape':mode===3?'Plain':'Prev')+s),after=src(s)
+ $('photo').src=mode===4?before:after;$('old').src=before;$('full').href=after;$('ref').href=before
+ $('scene').classList.toggle('dual',mode>0&&mode<4)
+ $('scene').style.setProperty('--target',s==='Collar'?'50% 42%':s==='Shoulder'||s==='Cuff'?'63% 56%':s==='Outfit'||s==='Pose'||s==='Legs'?'51% 51%':'51% 61%')
+ $('lhs').textContent=mode===2?'关闭物体投影':mode===3?'关闭血色与高光':'0.4.1 皮肤'
+ $('title').textContent=names[s]
+ $('caption').textContent=[group===2?'相机与曝光固定，只改变太阳方位。':'实时受光 · 观察颈肩、手臂和衣物下的阴影。','左右只切换身体皮肤，脸、头发和衣装保持一致。','左侧保留形体阴影，右侧加入物体投影。','比较皮肤固有色与随光移动的亮点。','原身体材质包含固定衣甲投影。'][mode]
+ mark('strip',ix);mark('tabs',mode)
+}
+function go(g){group=g;mark('photos',g);$('strip').replaceChildren()
+ Object.values(groups)[g].forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<img alt="" src="'+src(s)+'"><span>'+names[s]+'</span>';b.onclick=()=>show(i);$('strip').append(b)})
+ show(0)
+}
+function setMode(k){let s=cur();if((k===2||k===3)&&!special.includes(s))go(0);mode=k;show(ix)}
+modes.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>setMode(i);$('tabs').append(b)})
+Object.keys(groups).forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>go(i);$('photos').append(b)})
+$('zoom').onclick=()=>focus(!zoomed)
+$('drag').oninput=e=>pos(+e.target.value)
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();setMode(mode===0?4:0)}else if(['ArrowLeft','ArrowRight'].includes(e.key)&&e.target.tagName!=='INPUT'){show(ix+(e.key==='ArrowLeft'?-1:1))}})
+function init(){const [hash,val]=location.hash.slice(1).split('/');let i=Object.values(groups).findIndex(x=>x.includes(hash));go(i<0?0:i);if(i>=0)show(Object.values(groups)[i].indexOf(hash));pos(50);focus(false);setMode([1,2,3,4].includes(+val)?+val:0)}
+addEventListener('hashchange',init);init()
+</script></body></html>
