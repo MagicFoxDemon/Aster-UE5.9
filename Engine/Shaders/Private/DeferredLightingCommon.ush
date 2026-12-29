@@ -437,6 +437,40 @@ FLightAccumulator AccumulateDynamicLighting(
 			MaskedLightColor *= GetLocalLightFunctionCommon(TranslatedWorldPosition, LightData.LightFunctionAtlasLightIndex);
 		#endif
 
+#if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED
+            // Aster 0.11.1 | Keep each real light's falloff, cookies and shadow.
+            BRANCH if(LightData.bRadialLight && (View.PostVolumeUserFlags&128)==0 && AsterAcceptsUnion(GBuffer))
+            {
+                float2 id111=round(saturate(GBuffer.CustomData.rg)*255.);
+                bool face111=id111.x==185.;
+                bool skin111=id111.x==209. || id111.x==210.;
+                float blend111=skin111?saturate(floor((id111.y-32.)/16.)*.20):0.;
+                float gray111=dot(MaskedLightColor,float3(.2126,.7152,.0722));
+                float sat111=(face111||skin111)?lerp(.39,.69,blend111):.89;
+                MaskedLightColor=lerp(gray111.xxx,MaskedLightColor,sat111);
+                // Compress the incoming source, never the painted darks. A per-pixel
+                // clamp after albedo would bleach the iris and lash lines.
+                if(!LightData.bRectLight)
+                {
+                    float fall111=LightData.bInverseSquared?rcp(1.+dot(ToLight,ToLight)):1.;
+                    float peak111=max(MaskedLightColor.r,max(MaskedLightColor.g,MaskedLightColor.b))*fall111;
+                    float knee111=face111?1.23:(skin111?1.82:2.25);
+                    float over111=max(0.,peak111-knee111);
+                    float curve111=min(peak111,knee111)+over111/(1.+over111*(face111?.49:.34));
+                    MaskedLightColor*=(1.+.14/(1.+peak111))*curve111/max(peak111,.00001);
+                    if(face111||skin111)
+                    {
+                        float wrap111=lerp(.695,.23,blend111);
+                        float soft111=smoothstep(-wrap111,1.,dot(N,L));
+                        float3 paint111=Diffuse_Lambert(GBuffer.DiffuseColor)*fall111*LightData.DiffuseScale;
+                        Lighting.Diffuse=lerp(paint111*(.83*soft111),Lighting.Diffuse,.72*blend111);
+                    }
+                }
+                Lighting.Specular*=(face111||skin111)?lerp(.035,.42,blend111):(id111.x==197.?.245:1.);
+                float3 glint111=Lighting.Specular*MaskedLightColor;
+                Lighting.Specular/=1.+1.31*max(glint111.r,max(glint111.g,glint111.b));
+            }
+#endif
 			LightAccumulator_AddSplit( LightAccumulator, Lighting.Diffuse, Lighting.Specular, Lighting.Diffuse, MaskedLightColor * DirectVisibility, bNeedsSeparateSubsurfaceLightAccumulation );
 			LightAccumulator_AddSplit( LightAccumulator, Lighting.Transmission, 0.0f, Lighting.Transmission, MaskedLightColor * Shadow.TransmissionShadow, bNeedsSeparateSubsurfaceLightAccumulation );
 

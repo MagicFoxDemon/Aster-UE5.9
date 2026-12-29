@@ -1660,6 +1660,12 @@ void FPixelShaderInOut_MainPS(
 	#endif
 
 	Emissive = GetMaterialEmissive(PixelMaterialInputs);
+#if USES_GBUFFER && MATERIAL_SHADINGMODEL_CLOTH && !SHADING_PATH_MOBILE
+    // Aster 0.11.1 | Tagged portrait materials use light-dependent fill.
+    if ((View.PostVolumeUserFlags & 128)==0 && GBuffer.ShadingModelID==SHADINGMODELID_CLOTH &&
+        GetMaterialCustomData0(PixelMaterialInputs)<=-1. && GBuffer.CustomData.r>.65)
+        Emissive = 0.xxx;
+#endif
 
 #endif // !SUBSTRATE_ENABLED
 
