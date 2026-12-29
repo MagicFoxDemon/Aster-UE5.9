@@ -1,0 +1,468 @@
+{
+  "sha256": {
+    "NewHalo": "413170f106e12c70ed8611f466183deed8af34b43391e936174ec57cac85c6aa",
+    "OldHalo": "89f1ba6e9516da974681ea8788420bbae960b26f982311117eddad515d19ba8a",
+    "OffHalo": "7de30ff6277925c8dc40cf505d82e1250d606b4ac1f910a3543f3de366cc292a",
+    "EvenHalo": "fbe4f546beca50841196123b33fb3a3b87bd38080fc841f2d5518d6e8520834e",
+    "FreeHalo": "8f221a45533ef6edbc3772bb18af863068a16fca58d796e5b35cc9f67ebf2c5a",
+    "PlainHalo": "8a5d50be3464fef1c37da9c71aaa9723c2c57e65dbdaf8302b6515d0ac0e087e",
+    "NewSail": "38ccdc567648b8c7505d6cb30decdfe2abdb5cb4a50136e1b64404b83e4cf83d",
+    "OldSail": "7e8c57fa587e901915c08a933c5489c567cc9bc1e198b759f6c3fb1d18a75c4b",
+    "OffSail": "f0611b330237aed54ba5dfcc4d2a40858e091f6f076ea67ca40817c48c143030",
+    "EvenSail": "01be782cf2eea80761e3d9a4f164102ec244fb300baca063e2b3c7aedebb0b6d",
+    "FreeSail": "cce4a8ac20d87ab3b6531c5a9c3725b011129a1387fed1fcc75529d011bcb92e",
+    "PlainSail": "d381caf2f312737ddc7b14a6f3a4e3f16a360324d55d3f1e56e33d9bf53407dd",
+    "NewCrest": "4bf635afeb888cc358b464a8bd6dca80daaf09884745a2d89288c238ee94250c",
+    "OldCrest": "e3aff521b0fe29b24b7817b61a015d8cd2a459946cc2c758ca81d32a661ca332",
+    "OffCrest": "5ce8d089e1be2bd7b3d73a918d78809cc5616ed357554c94c0555a256e996d2e",
+    "EvenCrest": "4899fc9cdb5c7c6eaa72de36965fa6863672aa859e116776c0ef6e98337f3f1b",
+    "FreeCrest": "1f083a221b7d9f9204048dd1e56396c74ac625e9ae76ffb610853c9b47a611e7",
+    "PlainCrest": "ce519c4c4c509395ccf5373daf04d6d6dc71e82f5e59622c3d4e944d8ab8d31a",
+    "NewProng": "330babafb0d7630d96f08a7b65e0c0c4ec78ae9df2388010225775a7c365ef56",
+    "OldProng": "b333b886ed1758f9efcce0c9ca96f4728d879802af55852bf32993e430f0ffad",
+    "OffProng": "adf62489d6dea934d216b6c868436a6a999c5ed2354aca8ee7488028a6a7ab9d",
+    "EvenProng": "df96b3069a08269a6a37f7b4f85670a61f1cc916b2b3a85f677ebeb96698c50d",
+    "FreeProng": "45179c12cca944e2eb5948b83c08c291acb12ded266cd54ffbce59fe8f6ec0ca",
+    "PlainProng": "7a2f31b4b166205ae02a5cbc5f56ea64c3da12eca9d0c16a262a92758e75bac6",
+    "NewSatin": "16f047e1bff49b4553eb4a594e72c54f6082ba3257cbed6bc812c7273c0d46fa",
+    "OldSatin": "e851e26aebbd3c80522bc067a09d529d6b5119f4b20962d5880ce4a0873d44eb",
+    "OffSatin": "5b0996f14116564d6dc45ff7501f9e981d446b221b0d92219815aacf7deb5233",
+    "EvenSatin": "372687234f08b83bcc6fdf9ef543dc5282ad97e64c5b4a3bd0eb9d15a9920fac",
+    "NewCross": "e3be7fbb803ef47992a3cf7729ac0b58d78065df843949d1ab7a96cc25fc41c2",
+    "OldCross": "bb467607f67d54fba07ec4edbfcd1d803e1d36bf325754355ac6e00f15a13b7a",
+    "OffCross": "a5c38d998e49d022a243f5c6433deec54dc7cf918ce028a2121d8b72cb125d8c",
+    "EvenCross": "a85e6f58c27864c27dc254706fe01f6f1fb9b80a089e0b1ff0b7246f1b631f6e",
+    "NewRear": "35332bd3cb1827a8c7387cbc083f882d3038db530e5fa5a4b733ba53610f50f3",
+    "OldRear": "a0ffb6abd1e676ce2d6299e1d7ebe0520318da9132442a550656c7a7cb33c8a2",
+    "OffRear": "839e38980fba545c17f06888268e6a52d65e1317ab06e0a07c8a1644d00c57e6",
+    "EvenRear": "98c5ff98ea694b69c2015655cf0b7ff7fcfb73f003ecc0acb3a3276734ab9fd5",
+    "NewHead": "b4997f7fe8036966dcf9f68ac99c0396f53dc0f8446ef5ebde54abb4e3459da0",
+    "OldHead": "7420e17e51452541a012df9448c0cdccfad2da434558928472317d301555e3b5",
+    "OffHead": "d98f9f6168abf7cb9f8c916fadbec24d46d9bad6ef82e2a2a7d07c89f1881878",
+    "EvenHead": "dca0a4f2b0c1ff4b701742528ecf45b28a893a7ad54d521eeebbd784271e5ef6",
+    "NewGlide": "26677f3064be28c14f206f604b2b5941cb54cc531eb0466ddb7f4159fccf9db4",
+    "OldGlide": "c2ed1408c2508119502318cbd97ed4a94d0374881ade484946fabd594c3c0d01",
+    "OffGlide": "ad0c7f9da9d4165681175354badf535e355789ffbcc44bc1ea4475c06cf8680f",
+    "EvenGlide": "aea5bc83971094a06b158c340076937f5a405013f7a1746b2c22f6df226dd6db",
+    "NewRuby": "0498d6ef8a12f831768ed76f049d9664fe95e9454913deff1a9fd670faabc2e7",
+    "OldRuby": "1b69cf67830c61437d86ea66f371e46f2bdb7135d594f7cb2941f430f9ca87a0",
+    "OffRuby": "573bb62d614d42ab00bf5107cd229e0d320fdc954f67278e8b1ba43aa12c2041",
+    "EvenRuby": "be986319596044b46d6406852627cceee4e0d01c91e4a56658a2b5668466d5ff",
+    "NewVeins": "c467bc5ac5bd31156b66c2a8c2e97a2680bdd19baff0dda237c4b1519d7d40fa",
+    "OldVeins": "934c26adadc3cb298b9419088e94ea0d89dd83caf6ef6e0381f9d86dd2f0073d",
+    "OffVeins": "decd895b0764c59b571669237564b9a6b7f8590d8caf76632f365aeb497a21e5",
+    "EvenVeins": "25f482dfcf5e8a66ccdb33b878a0fd676a378d46df753c1ede705d5cb76c3c17",
+    "NewFull": "dbe7253454704eff255d18738e05b6d8430fbecab7a37ee1e01f624f55d53b12",
+    "OldFull": "33662184db8114ea03f3647ecea8c7a672f00c63cb0e362c75abb595a13993a8",
+    "OffFull": "6e4412e1e442b1c28e3055a7eb52ca415ba21ef6fdcec2dbc8e6229bbb1ec7e7",
+    "EvenFull": "efef2c8055332f9882cb127ed5e3734f35ab31c45a83e9cdcdd7d966f7e8cc06",
+    "NewCold": "582a85e6350cb837c433c46307d8383e5cdbe9bd27b03bfc38eb445e10a90e42",
+    "OldCold": "bf0b7aa3319c85058af28a94b0c81b8f1d5ce2c5e77d3c022bf82e301717ef08",
+    "OffCold": "72f8463cf486fee36669f5c9b884a6ff22246e281c9efe539c6e27ead4b89657",
+    "EvenCold": "72b0a531020c9d42914469242173d4a3aae40b9e9a3e7ce6dc063014309294fa",
+    "NewDusk": "8cdfbb6b57caeee022adddc96b86723c616ff5713d7c56781103df0cb9c82665",
+    "OldDusk": "54c963b7cb769fc4418535ad45c00e282a39406cf07b45e6dc33fbece1df8454",
+    "OffDusk": "8d5be674dc820d2f5ad4ff7882d7be4061fcfbdeb230757b74fb50e0a1e94786",
+    "EvenDusk": "ef3e527a3a16e8996d193791f0854dddcf75f3ac8c0ed71d4a1043de75198402",
+    "BlockSail": "a9570ba2ab3edc07bdde63664ed425d26106ebca471f45d78386300f74fa3e96",
+    "BlockFreeSail": "39b2e601eda8bb55eac47a06e148d621ea0e01076eb2c5851a680b1fe82b915a"
+  },
+  "deltaFromNew": {
+    "Halo": {
+      "Old": [
+        299831,
+        262740,
+        208
+      ],
+      "Off": [
+        175565,
+        133791,
+        124
+      ],
+      "Even": [
+        185044,
+        114323,
+        143
+      ],
+      "Free": [
+        15575,
+        626,
+        92
+      ],
+      "Plain": [
+        25227,
+        2446,
+        55
+      ]
+    },
+    "Sail": {
+      "Old": [
+        631354,
+        556153,
+        217
+      ],
+      "Off": [
+        433109,
+        337075,
+        122
+      ],
+      "Even": [
+        365031,
+        239065,
+        150
+      ],
+      "Free": [
+        14943,
+        797,
+        92
+      ],
+      "Plain": [
+        34178,
+        2454,
+        85
+      ]
+    },
+    "Crest": {
+      "Old": [
+        283893,
+        241646,
+        184
+      ],
+      "Off": [
+        58714,
+        36020,
+        109
+      ],
+      "Even": [
+        123071,
+        94313,
+        128
+      ],
+      "Free": [
+        8377,
+        1225,
+        67
+      ],
+      "Plain": [
+        53366,
+        12976,
+        65
+      ]
+    },
+    "Prong": {
+      "Old": [
+        565569,
+        466894,
+        182
+      ],
+      "Off": [
+        144969,
+        98793,
+        114
+      ],
+      "Even": [
+        301428,
+        212444,
+        142
+      ],
+      "Free": [
+        6047,
+        736,
+        80
+      ],
+      "Plain": [
+        123059,
+        32869,
+        75
+      ]
+    },
+    "Satin": {
+      "Old": [
+        502143,
+        308901,
+        135
+      ],
+      "Off": [
+        9340,
+        570,
+        98
+      ],
+      "Even": [
+        10892,
+        338,
+        63
+      ]
+    },
+    "Cross": {
+      "Old": [
+        552552,
+        517046,
+        169
+      ],
+      "Off": [
+        57166,
+        13881,
+        75
+      ],
+      "Even": [
+        53747,
+        10922,
+        82
+      ]
+    },
+    "Rear": {
+      "Old": [
+        819504,
+        727062,
+        201
+      ],
+      "Off": [
+        265059,
+        223491,
+        104
+      ],
+      "Even": [
+        228286,
+        133836,
+        143
+      ]
+    },
+    "Head": {
+      "Old": [
+        232761,
+        184999,
+        130
+      ],
+      "Off": [
+        6393,
+        830,
+        122
+      ],
+      "Even": [
+        7359,
+        1057,
+        104
+      ]
+    },
+    "Glide": {
+      "Old": [
+        254329,
+        207793,
+        159
+      ],
+      "Off": [
+        23036,
+        1215,
+        98
+      ],
+      "Even": [
+        31338,
+        3427,
+        87
+      ]
+    },
+    "Ruby": {
+      "Old": [
+        279285,
+        232644,
+        184
+      ],
+      "Off": [
+        38702,
+        19465,
+        138
+      ],
+      "Even": [
+        63158,
+        41307,
+        144
+      ]
+    },
+    "Veins": {
+      "Old": [
+        1503761,
+        1385184,
+        216
+      ],
+      "Off": [
+        1057146,
+        871684,
+        138
+      ],
+      "Even": [
+        950871,
+        700677,
+        154
+      ]
+    },
+    "Full": {
+      "Old": [
+        140728,
+        115279,
+        201
+      ],
+      "Off": [
+        87119,
+        46007,
+        114
+      ],
+      "Even": [
+        82877,
+        39377,
+        141
+      ]
+    },
+    "Cold": {
+      "Old": [
+        263669,
+        174434,
+        121
+      ],
+      "Off": [
+        30837,
+        1820,
+        149
+      ],
+      "Even": [
+        32187,
+        1656,
+        115
+      ]
+    },
+    "Dusk": {
+      "Old": [
+        325587,
+        238187,
+        212
+      ],
+      "Off": [
+        288017,
+        125622,
+        131
+      ],
+      "Even": [
+        315723,
+        99797,
+        131
+      ]
+    }
+  },
+  "blockCount": 94005,
+  "samplesOffNewBlockIgnore": {
+    "(1440, 762)": [
+      [
+        178.64,
+        60.58,
+        36.78
+      ],
+      [
+        191.78,
+        68.6,
+        37.32
+      ],
+      [
+        180.35,
+        60.87,
+        36.45
+      ],
+      [
+        191.47,
+        68.57,
+        37.46
+      ]
+    ],
+    "(1520, 762)": [
+      [
+        216.73,
+        146.18,
+        80.01
+      ],
+      [
+        251.82,
+        191.86,
+        86.66
+      ],
+      [
+        218.16,
+        146.56,
+        79.69
+      ],
+      [
+        251.8,
+        191.73,
+        86.71
+      ]
+    ],
+    "(1600, 762)": [
+      [
+        217.31,
+        155.85,
+        106.08
+      ],
+      [
+        247.44,
+        183.02,
+        108.91
+      ],
+      [
+        247.39,
+        182.76,
+        108.55
+      ],
+      [
+        247.44,
+        182.95,
+        108.95
+      ]
+    ],
+    "(1700, 762)": [
+      [
+        221.21,
+        149.94,
+        80.41
+      ],
+      [
+        250.8,
+        181.65,
+        81.24
+      ],
+      [
+        250.75,
+        181.49,
+        81.03
+      ],
+      [
+        250.68,
+        181.47,
+        81.46
+      ]
+    ],
+    "(1224, 762)": [
+      [
+        216.19,
+        148.78,
+        87.46
+      ],
+      [
+        251.73,
+        197.17,
+        96.63
+      ],
+      [
+        251.71,
+        197.01,
+        96.6
+      ],
+      [
+        251.73,
+        197.15,
+        96.87
+      ]
+    ]
+  },
+  "legend": [
+    "count>5",
+    "count>16",
+    "peak"
+  ]
+}
