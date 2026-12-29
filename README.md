@@ -8,8 +8,19 @@ Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装�
 
 ## Aster 0.12 · 海岸余晖
 
+### Nocturne · 夜间着色与自动测光
+
+**默认启用 Nocturne 与自动测光。** 日照充足时保留原有画风。拉塞塔走进暗处后，脸颊和发束逐渐恢复底色，衣料在彩灯下仍有层次。常规模式按 N 依次切到关闭、仅昼夜、自动。
+
+[夜间着色与自动测光规范](Aster/Aster12/Docs/Nocturne.md) · [拉塞塔 12 组实拍](Aster/Aster12/Review/Nocturne/README.md) · [12 秒进出书屋](Aster/Aster12/Review/Nocturne/Crossing.mp4)
+
+| 霓虹 · 珍珠原版 | 霓虹 · Nocturne 自动适配 |
+|---|---|
+| ![拉塞塔 · 原版](Aster/Aster12/Review/Nocturne/Before/Neon.png) | ![拉塞塔 · 自动适配](Aster/Aster12/Review/Nocturne/After/Neon.png) |
+
 ### Chroma 与 Silk · 珍珠
-**新默认画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
+
+**基础画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
 
 [Chroma 规范](Aster/Aster12/Docs/Chroma.md) · [Silk 珍珠规范](Aster/Aster12/Docs/Silk.md) · [11 组光影实拍](Aster/Aster12/Review/Chroma/README.md) · [14 组发丝实拍](Aster/Aster12/Review/Silk/README.md) · [移动投影](Aster/Aster12/Review/Chroma/LightSweep.mp4) · [发丝动态演示](Aster/Aster12/Review/Silk/Silk.mp4)
 

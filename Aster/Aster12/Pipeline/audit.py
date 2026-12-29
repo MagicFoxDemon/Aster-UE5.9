@@ -136,7 +136,7 @@ assert post.get_name()=='MI_SilkInk'
 assert post.get_editor_property('parent').get_name()=='M_SilkInk'
 settings=pp.get_editor_property('settings')
 bits=settings.get_editor_property('user_flags')
-assert settings.get_editor_property('override_user_flags') and bits & (1<<29) and not bits & (1<<30)
+assert settings.get_editor_property('override_user_flags') and bits & (1<<29) and bits & (1<<19) and not bits & (1<<30)
 pearl=comp.get_material(slots.index('LH_Hair'))
 for config in ('Presets','Finish'):
     expected_values=json.loads((source/'Silk'/(config+'.json')).read_text('utf-8'))['Pearl']
@@ -148,6 +148,8 @@ where=str(parent.get_editor_property('blendable_location'))
 assert 'BEFOREDOF' in where.upper().replace('_','')
 assert u.MaterialEditingLibrary.get_material_property_input_node(parent,u.MaterialProperty.MP_EMISSIVE_COLOR)
 lens={k:u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(post,k) for k in ('WorldGrade','ArtistGrade','AirColor','Diffusion','SolarVeil','EyeBalance','EyeGlint','ChromaStrength','AirPigment','ColorBody','HoneyRim','HoneyScatter','ReflectedHue')}
+for key in ('NightComplexion','NightDensity','NightFabric','NightSilk'):
+    lens[key]=u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(post,key)
 assert all(v>0 for v in lens.values()),lens
 assert (source/'Coast/Afterlight.ush').exists()
 widths={}
@@ -235,7 +237,7 @@ for rel,digest in json.loads((shaders/'manifest.json').read_text())['files'].ite
 text=(shaders/'Private/AsterLighting.ush').read_text()
 assert text.count('min(shape,sun)')>=4 and 'min(saturate(G.CustomData.b),sun)' in text
 assert 'DirectVisibility = 1.;' in (shaders/'Private/DeferredLightingCommon.ush').read_text(encoding='utf-8')
-report=dict(defaults=dict(chroma=True,pigment=True,flags=bits,hair=pearl.get_name(),post=post.get_name()),eyes=dict(instance=eye.get_name(),mask=eyeMap.get_name(),parent=eyeparent.get_name()),grade=lens,lightRooms=rooms,coast=coast,heroLocation=[pos.x,pos.y,pos.z],environment=environment,outline=outline,tail=tail,drake=drake,wardrobeMaps=wardrobeMaps,wardrobeInputs=shaderInputs,aoSources=sources,skin=skin.get_name(),skinTextures=textures,hair=silk.get_name(),ink=ink.get_name(),ink_pass=str(ink.get_editor_property('translucency_pass')),flow=str(flow.get_editor_property('compression_settings')),engine=u.Paths.convert_relative_path_to_full(u.Paths.engine_dir()),version=u.SystemLibrary.get_engine_version(),
+report=dict(defaults=dict(chroma=True,pigment=True,nocturne=True,flags=bits,hair=pearl.get_name(),post=post.get_name()),eyes=dict(instance=eye.get_name(),mask=eyeMap.get_name(),parent=eyeparent.get_name()),grade=lens,lightRooms=rooms,coast=coast,heroLocation=[pos.x,pos.y,pos.z],environment=environment,outline=outline,tail=tail,drake=drake,wardrobeMaps=wardrobeMaps,wardrobeInputs=shaderInputs,aoSources=sources,skin=skin.get_name(),skinTextures=textures,hair=silk.get_name(),ink=ink.get_name(),ink_pass=str(ink.get_editor_property('translucency_pass')),flow=str(flow.get_editor_property('compression_settings')),engine='UE 5.9.0',version=u.SystemLibrary.get_engine_version(),
     skinnedActors=len(meshes),bones=comp.get_num_bones(),mesh=mesh.get_name(),cameras=cams,sections=flags,materials=mats,
     morphs=[m.get_name() for m in mesh.get_editor_property('morph_targets')])
 for k,v in {'r.DynamicGlobalIlluminationMethod':1,'r.ReflectionMethod':1,'r.Substrate':0,'r.Shadow.Virtual.Enable':1,'r.RayTracing':0,'r.GenerateMeshDistanceFields':1,'r.ForwardShading':0}.items():

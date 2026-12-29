@@ -1,0 +1,153 @@
+{
+  "size": [
+    2560,
+    1440
+  ],
+  "scenes": {
+    "Neon": {
+      "Before": {
+        "sha256": "af9c2a91ba6f7eb5c2b99d86b6b2e2688aff82959a1e87d4fdcfbcf714839c06",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "e09008e7e3298b92af4fb04c4b1fb299a8c764c64f2ca574b0e840a40e13dcba",
+        "maxByte": 255
+      },
+      "maeRGB": 5.66612,
+      "percentDeltaOver8": 18.3402
+    },
+    "NeonWide": {
+      "Before": {
+        "sha256": "0d7d3da6b90729cddbc46dce507c144ecc675eb8b12004140f2f2e422f7947fc",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "6bf796d90448e01b05627188e0c55dcbaa56a324f29a0b5549191452bd12a198",
+        "maxByte": 255
+      },
+      "maeRGB": 1.81765,
+      "percentDeltaOver8": 4.1852
+    },
+    "Night": {
+      "Before": {
+        "sha256": "4d7639ea87099bc886a03b5a82f266aaf18765823a4443f9d9c0b2e42a6f578c",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "b035cfca123959a2f9bf3013c22ec931ae3da83399312df3d9be1f6f56418975",
+        "maxByte": 255
+      },
+      "maeRGB": 4.05653,
+      "percentDeltaOver8": 15.2505
+    },
+    "NightWide": {
+      "Before": {
+        "sha256": "7580c44ff02fce1e43aa810c30541d643dc12ab415bd0835ae6a27bb55e27b35",
+        "maxByte": 253
+      },
+      "After": {
+        "sha256": "c74f6df5e180e12cf3aefa373fb02f082e43a79ed96d3f9be08c6391e126b30f",
+        "maxByte": 253
+      },
+      "maeRGB": 1.49203,
+      "percentDeltaOver8": 4.1091
+    },
+    "Dawn": {
+      "Before": {
+        "sha256": "8d9acbca0f9f3338f9167f0a7f0c06109e7f83eb8e4145f33d1a0cebbd96348c",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "6a911fd91cffa83704e9d7f4a873374df975a2b934a390a0cfccec39fcf24f79",
+        "maxByte": 255
+      },
+      "maeRGB": 1.44016,
+      "percentDeltaOver8": 6.3294
+    },
+    "Sunset": {
+      "Before": {
+        "sha256": "f1bee36856ea4fd6493ac02909a9ad201ef939a63a5f2e7712bd7fa6aba182a6",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "3e1397a846d262c6d4b36a64782e90f9a0a710b172b7a527078b7f06f998138e",
+        "maxByte": 255
+      },
+      "maeRGB": 1.47534,
+      "percentDeltaOver8": 7.6556
+    },
+    "Window": {
+      "Before": {
+        "sha256": "71f2828c1995bd0f7e1ef12bf5edae10b1e5f63754442a198e8307fd3afdf6ce",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "8c2460db7498d57ac9b346e9dd26cf7567d349f2dd270a4730eb3bf147885120",
+        "maxByte": 255
+      },
+      "maeRGB": 0.40481,
+      "percentDeltaOver8": 0.0827
+    },
+    "Eaves": {
+      "Before": {
+        "sha256": "1108ddef249194533005d44f79f71a2d981f7ff3f81305dcc0ecfa5bdceeaed5",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "0814810bc5a9e94c88847e6842bb6440e00c07b5b0f91464983e40ac9dabbcad",
+        "maxByte": 255
+      },
+      "maeRGB": 0.40615,
+      "percentDeltaOver8": 0.0865
+    },
+    "Noon": {
+      "Before": {
+        "sha256": "101a222e8177e2a7358f6047a8861330b5bb06197f697bcd2a03ca0e6fccea55",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "555ad785511a28f67a65e5944733139d4d67cb061cd9a640a96407720a7ce9c8",
+        "maxByte": 255
+      },
+      "maeRGB": 0.38789,
+      "percentDeltaOver8": 0.0483
+    },
+    "Black": {
+      "Before": {
+        "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+        "maxByte": 0
+      },
+      "After": {
+        "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+        "maxByte": 0
+      },
+      "maeRGB": 0.0,
+      "percentDeltaOver8": 0.0
+    },
+    "Torch": {
+      "Before": {
+        "sha256": "106f3871d5506abb7b47a89a9f2a037acc85421a46d3274856a279f87bafc21b",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "980f1255a4927989fe416dd4a61cef24f04fd3b4b77f0a3d808be16d8e8a880f",
+        "maxByte": 255
+      },
+      "maeRGB": 2.20943,
+      "percentDeltaOver8": 12.0474
+    },
+    "TorchWide": {
+      "Before": {
+        "sha256": "436ba6c41be615be2b6e7d86a6fae8a221aa464b1b82c3784abaf23f405a6569",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "3f1bd9631eca9ae6b67d806c11e4c5519d56e28f3a352ead74537b25e76593a4",
+        "maxByte": 255
+      },
+      "maeRGB": 0.6922,
+      "percentDeltaOver8": 2.7097
+    }
+  },
+  "units": "Display RGB bytes. Percentages use the largest absolute channel difference."
+}

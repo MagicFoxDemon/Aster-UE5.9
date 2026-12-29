@@ -1,5 +1,7 @@
 # Aster 0.11　海岸街景制作规范
 
+**[Nocturne 默认规范](Nocturne.md)**　跨门槛时观察角色明暗。用 Visibility 检查建筑遮挡，避免天空球拦住探针。
+
 **0.12 默认后期规范**　本章材质随 0.12 后期一起验收。常规镜头沿用面部保护与合并受影。旧版参数仅用于复现历史对照。 [后期参数与验收](PostSpec.md)
 
 独立维护的 Unreal Engine 修改分支 · [Epic EULA](../../../LICENSE.txt)

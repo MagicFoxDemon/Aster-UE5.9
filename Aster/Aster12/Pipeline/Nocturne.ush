@@ -1,0 +1,95 @@
+// Aster Nocturne | existing HDR character pass after Chroma, before ink / DoF.
+// The old indirect-lighting study (bit 7) retains exclusive use of its bit 19.
+// Zero incident light always evaluates to zero: no ambient constant or emission.
+BRANCH if((flags&((1u<<19)|128u))==(1u<<19) && !eyes && (face||skin||hair||gear))
+{
+    float nWeight=actorMeter>=0.?actorMeter:max(smoothstep(.025,.86,night),.34*smoothstep(.56,1.,golden));
+    // Under a strong blue sky retain the original key/shadow silhouette.
+    // The balance is continuous and independent of camera, actor and shot ID.
+    float3 ambientN=max(0.xxx,View.SkyLightColor.rgb);
+    float skyBlueN=smoothstep(.27,.55,(ambientN.b-ambientN.r)/max(.0001,max(ambientN.b,ambientN.r)));
+    float3 pigmentN=saturate(SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+    float baseY=max(.004,dot(pigmentN,weights));
+    float3 sourceN=max(grade,0.xxx);
+    float lumN=dot(weights,sourceN);
+    float relN=lumN/baseY;
+    float available=smoothstep(.00014,.0048,lumN)*smoothstep(.003,.043,relN);
+    float3 lightN=sourceN/max(.032.xxx,pigmentN);
+    float3 hueN=clamp(lightN/max(.0001,dot(weights,lightN)),.35,2.25);
+    float3 surfaceN=normalize(NormalPort.xyz+float3(.00001,0,0));
+    float faceOn=abs(dot(surfaceN,normalize(View.ViewForward.xyz)));
+    float grazing=smoothstep(.37,.875,1.-faceOn);
+    float darkN=1.-smoothstep(.085,.63,relN);
+    float brightN=smoothstep(.64,2.04,relN);
+    float3 targetN=sourceN;
+    float useN=0.;
+    if(face||skin)
+    {
+        // Form one large rose half-tone. Anchor its hue to the original paint
+        // and allow the original cyan / pink light through at a grazing angle.
+        float3 coldN=float3(1.085,.877,1.334);
+        float3 warmN=float3(1.124,1.025,1.067);
+        float sideN=smoothstep(.16,.71,relN);
+        float3 tintN=lerp(coldN,warmN,sideN);
+        float3 anchored=pigmentN*tintN;
+        float holdN=face?.19:.275;
+        float3 painted=anchored*lerp(1.xxx,hueN,holdN+grazing*.55);
+        painted/=max(.0001,dot(painted,weights));
+        float lockN=(face?.88:.812)*(1.-.79*grazing)*(1.-.49*brightN);
+        float3 colorN=lerp(sourceN/max(.0001,lumN),painted,lockN);
+        float warmLine=4.*sideN*(1.-sideN);
+        colorN*=lerp(1.xxx,float3(1.044,.961,.983),warmLine*(skin?.58:.21));
+        // Compress low-to-mid irradiance, not the face atlas. Preserve lashes,
+        // make-up and lines. The broad plateau separates shade from direct light.
+        float ease=relN/(relN+(face?.042:.023));
+        float biasN=face?.564:.336;
+        float wideN=lerp(biasN,biasN+(face?.058:.109),smoothstep(.31,.468,relN));
+        float composeN=lerp(relN,wideN*ease,(face?.818:.805)*(1.-.43*brightN)*(1.-.46*grazing));
+        float yN=baseY*lerp(relN,composeN,NightDensity);
+        colorN=lerp(dot(colorN,weights).xxx,colorN,1.107);
+        targetN=colorN*yN;
+        // Gentle cool reflected light across the unlit plane.
+        float blueN=smoothstep(.27,.92,hueN.b-hueN.r);
+        targetN+=float3(.021,.073,.166)*yN*blueN*(1.-grazing);
+        targetN*=lerp(1.xxx,float3(1.055,1.041,1.074),face?1.:.21);
+        targetN=lerp(targetN,sourceN*.748,smoothstep(1.05,2.8,relN)*.29);
+        float3 coolShadow=lerp(float3(.813,.916,1.164),float3(1.035,1.021,1.083),smoothstep(.22,.54,relN));
+        targetN=lerp(targetN,sourceN*coolShadow,.733*skyBlueN);
+        targetN*=lerp(1.xxx,float3(.942,1.008,1.124),skyBlueN);
+        targetN*=1.-.115*smoothstep(1.33,3.72,relN);
+        useN=NightComplexion;
+    }
+    else if(hair)
+    {
+        // Cool lilac in low values. Preserve the Pearl specular groups.
+        float3 washN=pigmentN*float3(.885,.908,1.315);
+        float3 bodyN=lerp(sourceN,lumN*washN/max(.001,dot(washN,weights)),.18*(1.-grazing));
+        float softN=1.-smoothstep(.055,.66,lumN);
+        float3 valueN=lerp(float3(.16,.123,.365),float3(.302,.234,.43),saturate(surfaceN.z));
+        float3 veilN=softN*valueN*sqrt(max(0.,lumN))*.162;
+        targetN=bodyN*(.946+darkN*.071)+veilN;
+        targetN=lerp(dot(targetN,weights).xxx,targetN,1.078);
+        targetN+=grazing*lumN*clamp(hueN,.4,1.83)*float3(.231,.298,.451);
+        targetN=lerp(targetN,sourceN*float3(.974,1.026,1.075),.407*skyBlueN);
+        useN=NightSilk;
+    }
+    else if(gear && (key==95.||key==122.||key==203.))
+    {
+        // Keep a blue-violet fold in dark wool. Preserve the local rim and
+        // satin highlight. The gold clasp and enamel brooch are left intact.
+        float textileN=1.-smoothstep(.052,.252,baseY);
+        float dimN=1.-smoothstep(.027,.189,lumN);
+        float3 navyN=lerp(pigmentN,sqrt(pigmentN),.43)*float3(.915,.812,1.12);
+        float3 velvetN=lumN*navyN/max(.0001,dot(navyN,weights));
+        targetN=lerp(sourceN,velvetN,.21*dimN*(1.-grazing*.73));
+        float underN=sqrt(max(0.,lumN))*dimN;
+        targetN+=float3(.108,.103,.232)*underN*(.24+.76*textileN);
+        targetN*=float3(.926,.897,.998);
+        targetN=lerp(dot(targetN,weights).xxx,targetN,1.06);
+        targetN+=sourceN*grazing*.217;
+        targetN*=lerp(1.xxx,float3(.742,.873,1.021),skyBlueN);
+        targetN=lerp(targetN,sourceN*float3(.822,.872,.991),.57*skyBlueN);
+        useN=NightFabric;
+    }
+    grade=lerp(grade,max(targetN,0.xxx),saturate(useN*nWeight)*available);
+}

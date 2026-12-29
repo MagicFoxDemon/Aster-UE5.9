@@ -1,0 +1,101 @@
+// Nocturne | UE 5.9.0 deferred character lights. No additional geometry or buffer.
+// The legacy indirect experiment owns 19 only with bit 7 set. Chroma seam is bit 30.
+#pragma once
+float AsterNightResponse(FGBufferData G)
+{
+    uint f=(uint)View.PostVolumeUserFlags;
+    if ((f&((1u<<19)|128u))!=(1u<<19)) return 0.;
+    float mark=G.CustomData.r*255.;
+    float code=mark-round(mark);
+    if(code>.045) return saturate((code-.08)/.32);
+    float evening=float(f&63u)/63.;
+    float dusk=float((f>>10)&255u)/255.;
+    return max(smoothstep(.025,.86,dusk),.34*smoothstep(.56,1.,evening));
+}
+
+// Only direct light can fund a shadow palette. Lift the existing joined endpoint,
+// never apply a second shadow test. A light of zero intensity contributes zero.
+void AsterNightKey(inout FDirectLighting B, FGBufferData G, float3 Lamp)
+{
+    float power=AsterNightResponse(G);
+    BRANCH if(power>0.)
+    {
+        float2 id=round(saturate(G.CustomData.rg)*255.);
+        bool skin=(id.x==209.||id.x==210.);
+        bool face=(id.x==185. && id.y==19.);
+        bool fiber=id.x==226. && (id.y==95.||id.y==122.||id.y==203.);
+        bool hair=id.x==197.;
+        if(!(skin||face||fiber||hair))return;
+        // Suppress blue clipping from the moon. Add a small fraction of painted
+        // irradiance only where the primary response is already in its shadow band.
+        float3 kd=Diffuse_Lambert(G.DiffuseColor);
+        const float3 lumin=float3(.2126,.7152,.0722);
+        float3 hue=Lamp/max(.00001,dot(Lamp,lumin));
+        float dim=1.-smoothstep(.11,.52,dot(B.Diffuse,lumin)/max(.0002,dot(kd,lumin)));
+        float3 palette=skin?float3(.47,.242,.312):(face?float3(.39,.205,.248):
+            (fiber?float3(.38,.34,.445):float3(.263,.204,.321)));
+        float3 shade=kd*palette/clamp(hue,.46,1.76);
+        B.Diffuse=lerp(B.Diffuse,max(B.Diffuse,shade),power*dim);
+    }
+}
+
+// Retain the native attenuation, cone, visibility and single light accumulation.
+// Shape the diffuse bands, tint and specular rolloff using the same lamp.
+void AsterNightLocal(inout FDirectLighting B, inout float3 Lamp, float3 Source,
+    FGBufferData G, float3 N, float3 V, float3 L, float fall, float diffuseScale)
+{
+    float intensity=AsterNightResponse(G);
+    BRANCH if(intensity>0.)
+    {
+        float2 id=round(saturate(G.CustomData.rg)*255.);
+        bool face=id.x==185. && id.y==19.;
+        bool skin=id.x==209.||id.x==210.;
+        bool hair=id.x==197.;
+        bool fiber=id.x==226. && (id.y==95.||id.y==122.||id.y==203.);
+        if(!(face||skin||hair||fiber))return;
+        float peak=max(Source.r,max(Source.g,Source.b));
+        float3 hue=Source/max(.00001,peak);
+        float neutral=min(hue.r,min(hue.g,hue.b));
+        float gel=smoothstep(.22,.8,1.-neutral);
+        float nl=dot(N,L);
+        float silhouette=1.-saturate(abs(dot(N,V)));
+        float rim=smoothstep(.36,.93,silhouette)*smoothstep(.05,.64,nl);
+        float profile=face?.21:(skin?.42:hair?.713:.707);
+        float edge=smoothstep(.49,.85,silhouette)*smoothstep(.24,.72,nl);
+        float vivid=lerp(profile,.953,.38*rim+.62*edge);
+        float grey=dot(hue,float3(.2126,.7152,.0722));
+        // Keep the value hierarchy across coloured lamps, even with saturated blue.
+        float3 lightHue=lerp(grey.xxx,hue,vivid);
+        float gain=max(Lamp.r,max(Lamp.g,Lamp.b))/max(.04,max(lightHue.r,max(lightHue.g,lightHue.b)));
+        float3 tint=lightHue*gain;
+        float3 paint=Diffuse_Lambert(G.DiffuseColor)*fall*diffuseScale;
+        float viewSide=dot(L,V);
+        float diffuseNL=lerp(nl,viewSide,face?.77:(skin?.144:.052));
+        float core=smoothstep(.04,.30,diffuseNL);
+        float side=smoothstep(-.75,.87,diffuseNL);
+        float border=4.*core*(1.-core);
+        float w=face?.96:(skin?.978:(hair?.68:.722));
+        float lit=face?(.128+.385*side+.068*core):
+            (skin?(.124+.137*side+.263*core):hair?(.046+.226*side+.391*core):(.071+.216*side+.386*core));
+        float3 spectrum=lerp(float3(.903,.824,1.095),float3(1.05,.987,.984),side);
+        if(skin||face)
+        {
+            spectrum=lerp(float3(1.13,.866,.94),float3(1.061,.989,.956),side);
+            spectrum*=lerp(1.xxx,float3(1.08,.883,.846),border*(face?.18:.64));
+        }
+        float3 diffuse=paint*lit*spectrum;
+        // A soft, saturated facing strip and a tighter line share actual lamp
+        // attenuation and visibility. Keep this off the eye materials.
+        float strip=smoothstep(.642,.726,silhouette)*smoothstep(.34,.62,nl);
+        float3 ridge=lerp(float3(.054,.056,.08),hue,.77);
+        float scale=face?.14:(skin?.54:hair?.93:.66);
+        float3 sheen=lerp(G.DiffuseColor,sqrt(max(0.xxx,G.DiffuseColor)),.72);
+        diffuse+=paint*rim*(face?.033:(skin?.106:.072));
+        diffuse+=Diffuse_Lambert(sheen+.073)*fall*diffuseScale*scale*ridge*
+                 (.48*edge+.61*strip)*gel;
+        float chroma=lerp(.68,1.,gel);
+        B.Diffuse=lerp(B.Diffuse,diffuse,w*intensity*chroma);
+        Lamp=lerp(Lamp,tint*(1.-gel*(face?.09:skin?.155:.154)),intensity);
+        B.Specular*=lerp(1.,hair?.75:(fiber?.71:.53),intensity*gel);
+    }
+}

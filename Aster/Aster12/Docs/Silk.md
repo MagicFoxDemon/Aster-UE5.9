@@ -1,5 +1,7 @@
 # Aster Silk · 发丝默认规范与珍珠预设
 
+**[Nocturne 默认规范](Nocturne.md)**　珍珠预设与 Nocturne 同时启用。调夜景发色先检查 NightSilk，保留 CPD 29 的发丝反光开关，测光使用 CPD 12。
+
 [14 个机位原图索引](../Review/Silk/README.md) · [离线三版对照](../Review/Silk/index.html) · [三套预设实拍](../Review/Silk/recipes.html) · [移动投影与转头](../Review/Silk/Silk.mp4)
 
 **默认使用珍珠（Pearl）精修版。** 新角色先沿用珍珠参数，再根据发流、底色和灯光调整。拉塞塔使用蓝紫暗部反光与暖阳高光。保留拉塞塔的粉发、发型和既有眼睛着色，从参考中选取成组的梭形高光、沿发束延伸的金紫反射、亮斑边缘的暖色过渡。原插画未放进工程。

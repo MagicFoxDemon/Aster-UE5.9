@@ -35,6 +35,13 @@ for n in ('HoneyScatter','ReflectedHue','ChromaStrength','EyeBalance','EyeGlint'
     assert get(post,n)>.5,n
 for name,code in [('M_SilkLocks','LockLight.ush'),('M_SilkInk','Honey.ush')]:
     expected=(here/'Silk'/code).read_text('utf8').strip()
+    if name=='M_SilkInk':
+        # Nocturne decodes the material IDs on Honey's neighbouring samples too.
+        import Nocturne
+        base=M.get_material_property_input_node(A.load_asset('/Game/Ink09/M_Ink'),u.MaterialProperty.MP_EMISSIVE_COLOR)
+        expected=Nocturne.compose(base.get_editor_property('code')).replace(chr(13),'').strip()
+        for param in Nocturne.PARAMS:
+            assert abs(get(post,param)-1.)<.0002,param
     hits=[n for n in M.get_material_expressions(A.load_asset(D+name)) if isinstance(n,u.MaterialExpressionCustom) and expected in str(n.get_editor_property('code')).replace(chr(13),'')]
     assert len(hits)==1,name
     inputs=M.get_inputs_for_material_expression(A.load_asset(D+name),hits[0])
@@ -46,7 +53,7 @@ st=volumes[0].get_editor_property('settings')
 stack=st.get_editor_property('weighted_blendables').get_editor_property('array')
 assert len(stack)==1 and stack[0].get_editor_property('object')==post and stack[0].get_editor_property('weight')==1.
 bits=st.get_editor_property('user_flags')
-assert st.get_editor_property('override_user_flags') and bits & (1<<29) and not bits & (1<<30)
+assert st.get_editor_property('override_user_flags') and bits & (1<<29) and bits & (1<<19) and not bits & (1<<30)
 data=dict(defaultHair=main[0].get_name(),defaultChroma=True,defaultEdge=True,controlHair=source.get_name(),presets=profile,post=post.get_name(),sharedMapsVerified=True)
 (here.parent/'Review/Silk/materials.json').write_text(json.dumps(data,indent=2),encoding='utf8',newline='\n')
 u.log('SILK READBACK OK')

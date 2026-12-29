@@ -1,10 +1,12 @@
 # Aster Chroma · 插画光影默认规范
 
+**[Nocturne 默认规范](Nocturne.md)**　低照度时 Nocturne 接续 Chroma 调整暗面。常规模式用 N 单独对照夜间补偿，P、K 保持原有用途。
+
 [11 组原图索引](../Review/Chroma/README.md)　[离线同机位对照](../Review/Chroma/index.html)　[9 秒移动投影](../Review/Chroma/LightSweep.mp4)　[角色着色](../../../Engine/Shaders/Private/AsterLighting.ush)　[色彩调整](../Pipeline/Chroma/Polish.ush)
 
-**常规启动默认启用 Chroma、Aster Eye 和 Silk 珍珠。** 01-Play.cmd 和编辑器 Play 使用保存在 Terrace 中的设置。P 切换整套 Chroma 与 Silk，K 单独切换藏色，E 对照眼部，R 恢复默认。原角色 UV、底色、骨骼与合并阴影规则保持不变。
+**常规启动默认启用 Chroma、Aster Eye、Silk 珍珠和 Nocturne 自动测光。** 01-Play.cmd 和编辑器 Play 使用保存在 Terrace 中的设置。P 切换整套 Chroma 与 Silk，K 单独切换藏色，E 对照眼部，R 恢复默认。原角色 UV、底色、骨骼与合并阴影规则保持不变。
 
-26-ChromaPlay.cmd 用原始发材质和 MI_Ink 单独隔离 Chroma，P 在这个模式里只切换 Chroma。空格与退格换景，M 按住闭眼笑，R 回到叶隙暖阳。查看最终组合请运行 30-SilkPlay.cmd 或打开[珍珠实拍](../Review/Silk/README.md)。
+26-ChromaPlay.cmd 用原始发材质和 MI_Ink 单独隔离 Chroma，P 在这个模式里只切换 Chroma。空格与退格换景，M 按住闭眼笑，R 回到叶隙暖阳。单独比较发丝请运行 30-SilkPlay.cmd 或打开[珍珠实拍](../Review/Silk/README.md)。
 
 ## 先看三处
 

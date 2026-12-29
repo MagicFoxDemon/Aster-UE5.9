@@ -1,6 +1,12 @@
 # Aster 0.12　海岸余晖
 
-**新默认画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
+**默认启用 Nocturne 与自动测光。** 日照充足时保留原有画风。拉塞塔走进暗处后，脸颊和发束逐渐恢复底色，衣料在彩灯下仍有层次。常规模式按 N 依次切到关闭、仅昼夜、自动。
+
+[夜间着色与自动测光规范](Docs/Nocturne.md) · [拉塞塔 12 组实拍](Review/Nocturne/README.md) · [12 秒进出书屋](Review/Nocturne/Crossing.mp4) · [离线对照](Review/Nocturne/index.html)
+
+运行 `36-NocturnePlay.cmd` 进入正午书屋。用空格暂停轨迹，左右方向键手动移动，H 控制阅读灯，N 切模式，R 重播。固定站位开关灯，检查补偿能否跟着受光变化。
+
+**基础画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
 
 [Chroma 规范](Docs/Chroma.md) · [Silk 珍珠规范](Docs/Silk.md) · [11 组光影实拍](Review/Chroma/README.md) · [14 组发丝实拍](Review/Silk/README.md) · [移动投影](Review/Chroma/LightSweep.mp4) · [发丝动态演示](Review/Silk/Silk.mp4)
 
@@ -20,6 +26,9 @@
 
 ## 看画面
 
+- 阅读 [Nocturne 审片记录](Review/Nocturne/README.md)。新旧两版都保留 Chroma、Silk 珍珠与 Aster Eye，单独比较 Nocturne 的影响。书屋演示里，5–7 秒是固定站位的开灯与关灯测试。
+- 下表是 0.12 后期基线，仍可复现旧版对照。
+
 先用浏览器打开 Review/index.html。左侧为 0.11.1，右侧为 0.12。拖动中线对比，双击放大，A、B 单看两侧，C 恢复对照，X 交换左右，F 展开画面。相机、太阳、曝光与表情在每对原图中保持一致。
 
 | 镜头 | 观察重点 |
@@ -38,7 +47,8 @@
 - `01-Play.cmd` 进入落日全景。按 B 比较版本，V 轮换机位，空格或退格前后切场景，1 至 6 切换日照，方向键转动，按住 M 闭眼笑，R 复位。
 - D 开关短距离亮部扩散和太阳柔光，I 切换描边，C 切换太阳投影接收。网页和实机的快捷键不同。
 - `02-Editor.cmd` 打开编辑器。动态布光和镜头参数在 Play 时生效。默认发材质为 /Game/Silk/MI_Ribbon_Pearl，后期实例为 /Game/Silk/MI_SilkInk。
-- 已保存材质，正常预览无需重建。完整源码检出和工具链参照[引擎内工程说明](../README.md)。设定 ASTER_UE59 为含 Engine 的 UE 5.9.0 安装目录，在本目录运行 `00-Build.cmd`。本机安装版使用兼容的 MSVC 环境。改后期源码后执行 `20-PostLab.cmd -ChromaRig` 和 `28-SilkLab.cmd`，再运行 `05-Audit.cmd` 与 `32-SilkAudit.cmd`。只运行已保存的示例无须重建资产。
+- 已保存材质，正常预览无需重建。完整源码检出和工具链参照[引擎内工程说明](../README.md)。设定 ASTER_UE59 为含 Engine 的 UE 5.9.0 安装目录，在本目录运行 `00-Build.cmd`。本机安装版使用兼容的 MSVC 环境。改后期源码后执行 `20-PostLab.cmd -ChromaRig` 和 `28-SilkLab.cmd`，再运行 `05-Audit.cmd`、`32-SilkAudit.cmd` 与 `37-NocturneAudit.cmd`。只运行已保存的示例无须重建资产。
 - 历史后期对照与眼部专项对照保留当时的头发与后期，方便复测。后期复拍使用 `03-Capture.cmd`，性能记录使用 `04-Bench.cmd`，验证和发布原图使用 `21-Verify.cmd`，录制视频使用 `08-Reel.cmd`。如已录完 960 帧，可用 `08-Reel.cmd -EncodeOnly` 重新合成。编码、复核需 Python 3.12、numpy、Pillow 和 imageio-ffmpeg，可通过 ASTER_PYTHON 指定解释器。相应脚本会更新本版输出。
 - 验证环境为 Windows DX12、SM6、经典延迟渲染、软件 Lumen。详细采样结果、性能波动及适用限制见[后期规范](Docs/PostSpec.md)。
 - Chroma 用 `25-Chroma.cmd`、`27-LightSweep.cmd` 拍摄。Silk 用 `29-SilkStudy.cmd`、`31-SilkMotion.cmd` 拍摄。复拍会更新对应目录的实拍与校验记录。
+- `33-NocturneLab.cmd` 重建夜景所用的 Silk 后期，`34-NocturneStudy.cmd` 与 `35-NocturneMotion.cmd` 分别复拍静帧和视频，`37-NocturneAudit.cmd` 复核结果。复拍会更新 Review/Nocturne 中的对应文件。

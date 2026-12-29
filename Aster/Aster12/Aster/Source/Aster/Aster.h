@@ -33,6 +33,7 @@ class AAsterMode : public AGameModeBase
 public:
     AAsterMode();
     virtual void BeginPlay() override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void Tick(float DeltaSeconds) override;
 private:
     TWeakObjectPtr<ADirectionalLight> Sun;
@@ -122,4 +123,29 @@ private:
     void Aim(FVector Target,float Yaw,float Pitch,float Radius,float Fov,bool IsPortrait);
     void Interactive(float DT);
     void EndTest();
+
+    // 0 = original Pearl, 1 = time of day only, 2 = adaptive.
+    int32 NightMode=2, NightFrame=0, NightHeld=0, NightTrack=0;
+    bool bNightReview=false,bCrossing=false,bNightAvailable=false,bMeterStarted=false;
+    bool bDoorFreeze=false,bExtraLamp=false;
+    float DoorTime=0.f, DoorY=0.f;
+    const FVector Threshold=FVector(53000.,-41500.,2600.);
+    TWeakObjectPtr<AActor> MeterSkyShell;
+    TArray<TWeakObjectPtr<class UPointLightComponent>> MeterLights;
+    struct FPortraitLight {
+        float Irradiance=0.f, Current=0.f, Target=0.f, Sky=0.f, Beam=0.f, Lamp=0.f, GPU=-1.f, GPUAge=1.f;
+        int32 Step=0;
+        bool Ready=false;
+    };
+    FPortraitLight Reading;
+    FString NightFolder,TraceCsv;
+    void BuildDayroom(const FVector& Base);
+    void BeginCrossing();
+    void MoveCrossing(float Time);
+    void TickCrossing(float Dt);
+    void CaptureNight();
+    void RefreshMeter();
+    void ApplyNocturne();
+    void MeterHero(float Dt);
+    void SelectNightMode(int32 Mode);
 };

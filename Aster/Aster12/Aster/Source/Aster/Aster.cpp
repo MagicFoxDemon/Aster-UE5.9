@@ -1,4 +1,5 @@
 #include "Aster.h"
+#include "DayMeter.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/PostProcessVolume.h"
 #include "Engine/PointLight.h"
@@ -192,10 +193,35 @@ void AAsterMode::BeginPlay()
     // Normal play uses the serialized Pearl + SilkInk pair. Archival studies
     // explicitly restore the pre-Silk pair to keep the control frames comparable.
     const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
-    const bool Archive=(bCapture || bBench || bChromaStudio || Stock) && !bSilk;
+    bNightReview=FParse::Param(FCommandLine::Get(),TEXT("NocturneStudy"));
+    bCrossing=FParse::Param(FCommandLine::Get(),TEXT("NocturneCrossing"));
+    const bool Archive=(bCapture || bBench || bChromaStudio || Stock) && !bSilk && !bNightReview && !bCrossing;
+    bNightAvailable=!Archive && !bSilk && !Stock;
+    if(bNightAvailable && Hero.IsValid())
+    {
+        StartDayMeter(GetWorld());
+        bMeterStarted=true;
+        RefreshMeter();
+    }
     bChroma=bChromaStudio || !Archive || FParse::Param(FCommandLine::Get(),TEXT("Chroma"));
     if(Archive && Hero.IsValid()) {SilkMode=0;SilkApply();}
     bQuick=FParse::Param(FCommandLine::Get(),TEXT("AsterQuick"));
+    if(bNightReview || bCrossing)
+    {
+        if(!bNightAvailable || !Sun.IsValid() || !Dome.IsValid() || !Hero.IsValid() ||
+           !InkVolume.IsValid() || !Posing.IsValid() || !SkyMat || !ModernEye)
+        {
+            UE_LOG(LogTemp,Error,TEXT("Nocturne scene incomplete"));FPlatformMisc::RequestExitWithStatus(false,2);return;
+        }
+        NightFolder=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Nocturne"));
+        if(bCrossing)NightFolder/=TEXT("Crossing");
+        if(bCapture)for(const TCHAR* Track:{TEXT("Before"),TEXT("After")})
+            IFileManager::Get().MakeDirectory(*(NightFolder/Track),true);
+        SetInk(0);SetAO(4);ShadowMode(0);
+        SelectNightMode(bCapture?0:2);
+        if(bCrossing)BeginCrossing();
+        return;
+    }
     if (bBench || bCapture)
     {
         IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("Aster")),true);
@@ -231,11 +257,14 @@ void AAsterMode::BeginPlay()
     else
     {
         SetView(4);
+        if(bNightAvailable)ApplyNocturne();
         if(Hero.IsValid() && InkVolume.IsValid())
         {
             const auto& Stack=InkVolume->Settings.WeightedBlendables.Array;
             const auto* Cam=CastChecked<ACameraActor>(GetWorld()->GetFirstPlayerController()->GetViewTarget());
             const int32 Bits=Cam->GetCameraComponent()->PostProcessSettings.UserFlags;
+            UE_LOG(LogTemp,Display,TEXT("ASTER_NOCTURNE_DEFAULT automatic=%d enabled=%d slot=12"),
+                int(bNightAvailable && NightMode==2),int((Bits&(1<<19))!=0));
             UE_LOG(LogTemp,Display,TEXT("ASTER_PLAY hair=%s post=%s chroma=%d edge=%d"),
                 *GetNameSafe(Hero->GetMaterial(Hero->GetMaterialIndex(TEXT("LH_Hair")))),
                 Stack.Num()==1?*GetNameSafe(Stack[0].Object.Get()):TEXT("invalid"),
@@ -269,6 +298,7 @@ void AAsterMode::FindSky()
         if(!Comp || !Comp->GetMaterial(0))continue;
         if(It->ActorHasTag(TEXT("Cumulus")))
         {
+            MeterSkyShell=*It;
             SkyMat=Comp->CreateDynamicMaterialInstance(0);
         }
         else if(Comp->GetMaterial(0)->GetPathName().StartsWith(TEXT("/Game/Coast11/")))
@@ -629,6 +659,7 @@ void AAsterMode::SetView(int32 Index)
     if(Study>=6 && Lens>1)Lens=0;
     Stage=Port+FVector(220,0,0);
     if(Study>=6)Stage=FVector(32000.,4300.*double(Preset<8?Preset-2:Preset-3),1200.);
+    if(bNightAvailable)Reading=FPortraitLight();
     Hero->GetOwner()->SetActorLocation(Stage,false,nullptr,ETeleportType::TeleportPhysics);
     Pulse=2.f;
     Shot(1);
@@ -731,6 +762,7 @@ void AAsterMode::Interactive(float DT)
         if(PC->WasInputKeyJustReleased(EKeys::M))SilkView(SilkScene);
         return;
     }
+    if(bNightAvailable && PC->WasInputKeyJustPressed(EKeys::N))SelectNightMode((NightMode+1)%3);
     if(PC->WasInputKeyJustPressed(EKeys::P))
     {
         bChroma=!bChroma;
@@ -760,6 +792,7 @@ void AAsterMode::Interactive(float DT)
     if(Posing.IsValid())Posing->Curl=FMath::FInterpConstantTo(Posing->Curl,Goal,DT,.49f);
     if(PC->WasInputKeyJustPressed(EKeys::R))
     {
+        if(bNightAvailable)SelectNightMode(2);
         bChroma=!FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
         bPigment=true;SilkRecipe=0;SilkMode=bChroma?2:0;SilkApply();
         UseEye(false); Orbit=0; Elev=0; Goal=1; SetInk(0); ShadowMode(0); Lens=0; bNoDiffuse=false; bLegacy=false; SetView(4);
@@ -802,6 +835,17 @@ void AAsterMode::Tick(float DT)
         for(const auto& Vowel:Vowels) Opening=FMath::Max(Opening,Hero->GetMorphTarget(Vowel));
         Hero->SetCustomPrimitiveDataFloat(28,1.f-FMath::SmoothStep(.01f,.11f,Opening));
     }
+    if(bNightAvailable)
+    {
+#if WITH_EDITOR
+        if(bCapture && FAssetCompilingManager::Get().GetNumRemainingAssets()>0 && Warm<2400){++Warm;return;}
+#endif
+        if(bCrossing){TickCrossing(DT);return;}
+        if(bNightReview){CaptureNight();return;}
+        Interactive(DT);
+        MeterHero(DT);
+        return;
+    }
     if(!bCapture && !bBench){Interactive(DT);return;}
 #if WITH_EDITOR
     if(FAssetCompilingManager::Get().GetNumRemainingAssets()>0 && Warm<1800) {++Warm;Frame=0;return;}
@@ -839,3 +883,5 @@ void AAsterMode::Tick(float DT)
 #include "EyeReview.inl"
 #include "ChromaReview.inl"
 #include "SilkReview.inl"
+#include "Dayroom.inl"
+#include "Nocturne.inl"
