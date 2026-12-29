@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster · Silk ｜ 发丝预设</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f1;color:#282734;font:15px/1.55 system-ui,"Microsoft YaHei UI",sans-serif}
+main{width:min(calc(100% - 40px),1330px);margin:20px auto}header,nav,aside{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid #dbd9d0;padding-bottom:14px;margin-bottom:22px}
+h1{font:26px Georgia,serif;margin:0} h1 small{font:500 15px system-ui;color:#816748;margin-left:14px}a{color:#764316;text-decoration:none}a:hover{text-decoration:underline}
+nav{gap:6px}button{font:inherit;cursor:pointer;border:1px solid #d3d1ca;background:transparent;color:#323b43;border-radius:8px;padding:7px 13px}
+button[aria-pressed=true]{background:#263947;color:#fff;border-color:#263947}button:focus-visible,a:focus-visible{outline:3px solid #cc681c;outline-offset:2px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,315px);gap:28px;align-items:start}
+article{min-width:0}figure{position:relative;overflow:hidden;margin:14px 0 10px;border-radius:10px;aspect-ratio:16/9;background:#f1ede6}img{position:absolute;object-fit:cover;display:block;inset:0;width:100%;height:100%;transform-origin:center 26%}
+aside{justify-content:space-between;color:#575760;font-size:13px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0}
+th,td{padding:6px 0;border-bottom:1px solid #ddddd8;text-align:right}th{font-weight:500;color:#555052}th:first-child{text-align:left}
+td.active{color:#913312;font-weight:650}td{color:#676273}h2{margin:0;font-size:19px;color:#273c48}p{margin:8px 0 12px}code{font-size:13px;overflow-wrap:anywhere;color:#754721}small{color:#635e55}
+@media(max-width:860px){section{display:block}aside{margin-bottom:18px}main{width:calc(100% - 24px)}button{padding:7px 10px;font-size:14px}}
+</style>
+<main>
+<header><h1>Aster · Silk <small>发丝预设</small></h1><nav><a href="index.html">三版对照</a>　<a href="Silk.mp4">动态实拍</a>　<a href="../../Docs/Silk.md">接入说明</a></nav></header>
+<section><article>
+<nav id="light"><button data-id="Canopy">叶隙暖阳</button><button data-id="Noon">正午</button><button data-id="Lapis">暮蓝</button></nav>
+<figure><img id="pic" alt="拉塞塔发丝预设"></figure>
+<aside><nav id="pick"><button data-id="Pearl">珍珠</button><button data-id="Amber">琥珀</button><button data-id="Violet">紫罗兰</button></nav><button id="focus" type="button" aria-pressed="false">放大发丝</button><a id="original" target="_blank" rel="noopener">原尺寸 PNG ↗</a></aside>
+</article>
+<div><h2 id="name"></h2><p id="intro"></p>
+<code id="mi"></code><table><thead><tr><th>材质参数</th><th>珍珠</th><th>琥珀</th><th>紫罗兰</th></tr></thead><tbody id="list"></tbody></table>
+<small>三版均为 UE 实拍。同一机位沿用相同灯光和曝光。前七项可用于原版，末两项为精修材质新增。</small>
+<p><a href="../../Pipeline/Silk/Presets.json">基础参数</a>　<a href="../../Pipeline/Silk/Finish.json">精修参数</a></p></div>
+</section></main>
+<script>
+const basic={"Pearl":{"RingLevel":0.565,"RingWidth":0.053,"Gloss":1.26,"Rim":0.82,"Lines":1.18,"PaintLift":0.46,"Tips":0.88},"Amber":{"RingLevel":0.582,"RingWidth":0.072,"Gloss":0.87,"Rim":1.09,"Lines":1.26,"PaintLift":0.58,"Tips":0.94},"Violet":{"RingLevel":0.535,"RingWidth":0.064,"Gloss":1.35,"Rim":1.1,"Lines":1.03,"PaintLift":0.28,"Tips":0.68}}, ext={"Pearl":{"Petals":1,"CounterLight":0.92},"Amber":{"Petals":1.17,"CounterLight":0.73},"Violet":{"Petals":0.82,"CounterLight":1}};
+const notes={Pearl:['珍珠','清晰的窄主瓣与轻微的金紫反光，适合跨时间段切换。'],Amber:['琥珀','主光带更宽，轮廓光较强，减少长反光丝的存在感。'],Violet:['紫罗兰','降低主瓣覆盖，保留较强的反射细丝和暗部层次。']};
+const $=k=>document.getElementById(k),items=Object.keys(basic);
+let choice='Pearl',scene='Canopy',zoom=false;
+function paint(){
+ const file=(choice==='Pearl'?'After':choice)+'/'+scene+'.png';
+ $('pic').src=$('original').href=file;$('pic').alt=notes[choice][0]+' · '+scene;
+ $('pic').style.transform=zoom?'scale(2.2)':'scale(1)';
+ $('focus').setAttribute('aria-pressed',String(zoom));$('focus').textContent=zoom?'完整构图':'放大发丝';
+ $('name').textContent=notes[choice][0]+'  /  '+choice;$('intro').textContent=notes[choice][1];$('mi').textContent='/Game/Silk/MI_Ribbon_'+choice;
+ $('list').innerHTML=Object.keys({...basic.Pearl,...ext.Pearl}).map(k=>'<tr><th>'+k+'</th>'+items.map(x=>'<td class="'+(x===choice?'active':'')+'">'+(basic[x][k]??ext[x][k])+'</td>').join('')+'</tr>').join('');
+ for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',String(b.dataset.id===choice||b.dataset.id===scene));
+}
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{if(items.includes(b.dataset.id))choice=b.dataset.id;else scene=b.dataset.id;paint()};
+$('focus').onclick=()=>{zoom=!zoom;paint()};paint();
+</script></html>

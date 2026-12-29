@@ -1,5 +1,9 @@
 # Aster 0.12 · 海岸余晖
 
+**新默认画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
+
+[Chroma 规范](Aster12/Docs/Chroma.md) · [Silk 珍珠规范](Aster12/Docs/Silk.md) · [11 组光影实拍](Aster12/Review/Chroma/README.md) · [14 组发丝实拍](Aster12/Review/Silk/README.md) · [移动投影](Aster12/Review/Chroma/LightSweep.mp4) · [发丝动态演示](Aster12/Review/Silk/Silk.mp4)
+
 **Aster Eye 已默认启用。** 拉塞塔使用四通道眼部分区。按 E 切换眼睛新旧效果。 [制作与验收规范](Aster12/Docs/EyeSpec.md) · [12 秒实机](Aster12/Review/Eye/Laseta-Eyes.mp4) · [新旧同轨对照](Aster12/Review/Eye/Compare.mp4)
 
 [当前版本运行说明](Aster12/README.md) · [后期规范](Aster12/Docs/PostSpec.md) · [20 秒前后对比](Aster12/Review/Laseta-Afterlight12.mp4)
@@ -20,7 +24,7 @@ git rev-parse HEAD
 git merge-base --is-ancestor 3eff67728f3af055923319b71972e86b39cc77bd HEAD
 ```
 
-运行示例使用官方 Windows 版 UE 5.9.0、Windows SDK、UE 支持的 Visual Studio C++ 工具链和 Python 3.12。仅需看实拍时，直接用浏览器打开 `Aster/Aster12/Review/index.html`。为避免工具版本冲突，请使用单独的 Python 环境。
+运行示例使用官方 Windows 版 UE 5.9.0、Windows SDK、UE 支持的 Visual Studio C++ 工具链和 Python 3.12。只看最新实拍时，用浏览器打开 `Aster/Aster12/Review/Silk/index.html` 或 `Aster/Aster12/Review/Chroma/index.html`。为避免工具版本冲突，请使用单独的 Python 环境。
 
 ```powershell
 Set-Location Aster/Aster12
@@ -28,6 +32,7 @@ $env:ASTER_UE59 = 'C:\Program Files\Epic Games\UE_5.9'
 python -m pip install numpy Pillow imageio-ffmpeg
 .\00-Build.cmd
 .\05-Audit.cmd
+.\32-SilkAudit.cmd
 .\01-Play.cmd
 ```
 

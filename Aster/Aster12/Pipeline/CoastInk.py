@@ -25,12 +25,15 @@ def post():
     for i,(name,v) in enumerate(dict(SkinInk=(.155,.027,.029),HairInk=(.100,.007,.041),SteelInk=(.018,.024,.055),
        FabricInk=(.122,.054,.061),AmberInk=(.139,.034,.009),ScaleInk=(.083,.006,.031)).items()):
         args[name]=m.vec(name,v,-1390,-911+i*216)
-    for i,(key,v) in enumerate(dict(WorldGrade=1.,ArtistGrade=1.,AirColor=1.,Diffusion=.29,SolarVeil=1.,EyeBalance=1.,EyeGlint=1.).items()):
+    for i,(key,v) in enumerate(dict(WorldGrade=1.,ArtistGrade=1.,AirColor=1.,Diffusion=.29,SolarVeil=1.,EyeBalance=1.,EyeGlint=1.,ChromaStrength=1.,AirPigment=1.,ColorBody=1.,HoneyRim=1.).items()):
         args[key]=m.scalar(key,v,-935,632+176*i)
     src=(here/'Coast'/'HarbourInk.ush').read_text(encoding='utf-8')
     knot='BRANCH if(!tagged || mode==1u) return scene;'
     assert src.count(knot)==1
     src=src.replace(knot,(here/'Coast'/'Afterlight.ush').read_text(encoding='utf-8')+'\n'+AsterEye.resolve()+'\n'+knot)
+    lift='grade=lerp(rgb,grade,ArtistGrade);'
+    assert src.count(lift)==1
+    src=src.replace(lift,(here/'Chroma'/'Polish.ush').read_text(encoding='utf8')+'\n        '+lift)
     out=m.hlsl('Afterlight | HDR color and foreground ink',src,args,-665,-496)
     m.out(out,'EMISSIVE_COLOR')
     parent=m.finish()

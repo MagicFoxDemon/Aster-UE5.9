@@ -11,6 +11,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
 #include "Materials/MaterialInterface.h"
 #include "Engine/SkeletalMesh.h"
 #include "Animation/SkeletalMeshActor.h"
@@ -180,14 +181,33 @@ void AAsterMode::BeginPlay()
     bEyePilot=FParse::Param(FCommandLine::Get(),TEXT("EyePilot"));
     bCapture=bEyeMovie || bEyeStill || bReel || FParse::Param(FCommandLine::Get(),TEXT("AsterCapture"));
     if (bReel) IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("AfterlightReel")),true);
+    bChromaStudio=FParse::Param(FCommandLine::Get(),TEXT("ChromaStudio"));
+    bSilk=FParse::Param(FCommandLine::Get(),TEXT("SilkStudio"));
+    bSilkParams=FParse::Param(FCommandLine::Get(),TEXT("TuneOnly"));
+    bSilkOnly=FParse::Param(FCommandLine::Get(),TEXT("SilkOnly"));
+    if(bSilkParams)SilkMode=1;
+    bChromaFilm=FParse::Param(FCommandLine::Get(),TEXT("ChromaSweep"));
+    bPure=FParse::Param(FCommandLine::Get(),TEXT("ChromaPure"));
     bBench=FParse::Param(FCommandLine::Get(),TEXT("AsterBench"));
+    // Normal play uses the serialized Pearl + SilkInk pair. Archival studies
+    // explicitly restore the pre-Silk pair to keep the control frames comparable.
+    const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
+    const bool Archive=(bCapture || bBench || bChromaStudio || Stock) && !bSilk;
+    bChroma=bChromaStudio || !Archive || FParse::Param(FCommandLine::Get(),TEXT("Chroma"));
+    if(Archive && Hero.IsValid()) {SilkMode=0;SilkApply();}
     bQuick=FParse::Param(FCommandLine::Get(),TEXT("AsterQuick"));
     if (bBench || bCapture)
     {
         IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("Aster")),true);
         if(CoastMats.Num()==0 || !SkyMat || !Dome.IsValid() || !Haze.IsValid() || !Hero.IsValid() || !Sun.IsValid() || !InkVolume.IsValid() || !Posing.IsValid()) { UE_LOG(LogTemp,Error,TEXT("ASTER Missing scene actors")); FPlatformMisc::RequestExitWithStatus(false,2); return; }
         Samples=TEXT("phase,frame,mode,gpu_ms,delta_ms,rhi_draws,rhi_prims\n");
-        if(bEyeMovie || bEyeStill)
+        if(bChromaStudio)
+        {
+            for(const TCHAR* Folder:{TEXT("Before"),TEXT("After"),TEXT("NoEdge")})
+                IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("Croma")/Folder),true);
+            ShadowMode(0);
+        }
+        else if(bEyeMovie || bEyeStill)
         {
             if(!ModernEye || !OriginalEye || ModernEye->GetName()!=TEXT("MI_AsterEye_Laseta") || Posing->TurnIds[1]==INDEX_NONE)
             {
@@ -206,7 +226,22 @@ void AAsterMode::BeginPlay()
         }
         else SetupPhase();
     }
-    else {SetView(4);}
+    else if(bSilk){SetInk(0);ShadowMode(0);SilkView(0);}
+    else if(bChromaStudio) {ShadowMode(0);ChromaView(0);}
+    else
+    {
+        SetView(4);
+        if(Hero.IsValid() && InkVolume.IsValid())
+        {
+            const auto& Stack=InkVolume->Settings.WeightedBlendables.Array;
+            const auto* Cam=CastChecked<ACameraActor>(GetWorld()->GetFirstPlayerController()->GetViewTarget());
+            const int32 Bits=Cam->GetCameraComponent()->PostProcessSettings.UserFlags;
+            UE_LOG(LogTemp,Display,TEXT("ASTER_PLAY hair=%s post=%s chroma=%d edge=%d"),
+                *GetNameSafe(Hero->GetMaterial(Hero->GetMaterialIndex(TEXT("LH_Hair")))),
+                Stack.Num()==1?*GetNameSafe(Stack[0].Object.Get()):TEXT("invalid"),
+                int((Bits & (1<<29))!=0),int((Bits & (1<<30))==0));
+        }
+    }
 }
 void AAsterMode::Shot(int32 Index)
 {
@@ -537,6 +572,7 @@ void AAsterMode::Version(bool Old)
         // 8 dawn, 9 bypass short-range lens diffusion. Keep scene and ink flags.
         P.UserFlags=(P.UserFlags&~1023)|FMath::RoundToInt(Gold*63.f)|(Old?64:0)|
             (Hour<12.f?256:0)|(bNoDiffuse?512:0);
+        P.UserFlags=(P.UserFlags & ~((1<<29)|(1<<30))) | (bChroma?(1<<29):0) | (bChroma && !bPigment?(1<<30):0);
         P.bOverride_BloomSizeScale=!Old;
         P.bOverride_FilmShoulder=!Old;
         P.bOverride_FilmSlope=!Old;
@@ -682,6 +718,36 @@ void AAsterMode::Interactive(float DT)
 {
     APlayerController* PC=GetWorld()->GetFirstPlayerController();
     if(!PC)return;
+    if(bSilk)
+    {
+        if(PC->WasInputKeyJustPressed(EKeys::SpaceBar))SilkView(SilkScene+1);
+        if(PC->WasInputKeyJustPressed(EKeys::BackSpace))SilkView(SilkScene-1);
+        if(PC->WasInputKeyJustPressed(EKeys::One)){SilkMode=0;SilkApply();}
+        if(PC->WasInputKeyJustPressed(EKeys::Two)){SilkMode=1;SilkApply();}
+        if(PC->WasInputKeyJustPressed(EKeys::Three)){SilkMode=2;SilkApply();}
+        if(PC->WasInputKeyJustPressed(EKeys::Tab)){SilkRecipe=(SilkRecipe+1)%3;SilkMode=FMath::Max(1,SilkMode);SilkApply();}
+        if(PC->WasInputKeyJustPressed(EKeys::R)){SilkMode=2;SilkRecipe=0;SilkView(0);}
+        if(PC->WasInputKeyJustPressed(EKeys::M)){Hero->SetMorphTarget(TEXT("Blink_L"),0.f);Expression(1.f,.81f);}
+        if(PC->WasInputKeyJustReleased(EKeys::M))SilkView(SilkScene);
+        return;
+    }
+    if(PC->WasInputKeyJustPressed(EKeys::P))
+    {
+        bChroma=!bChroma;
+        if(!bChromaStudio){SilkMode=bChroma?2:0;SilkApply();}
+        ChromaToggle();
+    }
+    if(PC->WasInputKeyJustPressed(EKeys::K)){bPigment=!bPigment;ChromaToggle();}
+    if(bChromaStudio)
+    {
+        if(PC->WasInputKeyJustPressed(EKeys::SpaceBar))ChromaView(CScene+1);
+        if(PC->WasInputKeyJustPressed(EKeys::BackSpace))ChromaView(CScene-1);
+        if(PC->WasInputKeyJustPressed(EKeys::R)){bChroma=true;bPigment=true;ChromaView(0);}
+        if(PC->WasInputKeyJustPressed(EKeys::M))Expression(1.f,.78f);
+        if(PC->WasInputKeyJustReleased(EKeys::M))Expression(0.f,0.f);
+        if(PC->WasInputKeyJustPressed(EKeys::E))UseEye(!bEyeOff);
+        return;
+    }
     if(PC->WasInputKeyJustPressed(EKeys::SpaceBar))SetView(Study+1);
     if(PC->WasInputKeyJustPressed(EKeys::BackSpace))SetView(Study-1);
     if(PC->WasInputKeyJustPressed(EKeys::V)){Lens=(Lens+1)%(Study<6?5:2);SetView(Study);}
@@ -694,6 +760,8 @@ void AAsterMode::Interactive(float DT)
     if(Posing.IsValid())Posing->Curl=FMath::FInterpConstantTo(Posing->Curl,Goal,DT,.49f);
     if(PC->WasInputKeyJustPressed(EKeys::R))
     {
+        bChroma=!FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
+        bPigment=true;SilkRecipe=0;SilkMode=bChroma?2:0;SilkApply();
         UseEye(false); Orbit=0; Elev=0; Goal=1; SetInk(0); ShadowMode(0); Lens=0; bNoDiffuse=false; bLegacy=false; SetView(4);
     }
     static const FKey Keys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six};
@@ -724,8 +792,9 @@ void AAsterMode::Tick(float DT)
         const FQuat R=Hero->GetSocketQuaternion(Head) * StartHead.Inverse();
         Hero->SetCustomPrimitiveDataVector3(0,Hero->GetSocketLocation(Head)+R.RotateVector(FVector(2.10,0,11.70)));
         const float Blink=FMath::Clamp(Hero->GetMorphTarget(TEXT("Blink"))+Hero->GetMorphTarget(TEXT("SmileEye")),0.f,1.f);
-        Hero->SetCustomPrimitiveDataFloat(30,FMath::Clamp(Blink+Hero->GetMorphTarget(TEXT("Blink_L"))+Hero->GetMorphTarget(TEXT("SmileEye_L")),0.f,1.f));
-        Hero->SetCustomPrimitiveDataFloat(31,FMath::Clamp(Blink+Hero->GetMorphTarget(TEXT("Blink_R"))+Hero->GetMorphTarget(TEXT("SmileEye_R")),0.f,1.f));
+        // Laseta UV left/right are image halves. The imported Blink_L closes the other half.
+        Hero->SetCustomPrimitiveDataFloat(31,FMath::Clamp(Blink+Hero->GetMorphTarget(TEXT("Blink_L"))+Hero->GetMorphTarget(TEXT("SmileEye_L")),0.f,1.f));
+        Hero->SetCustomPrimitiveDataFloat(30,FMath::Clamp(Blink+Hero->GetMorphTarget(TEXT("Blink_R"))+Hero->GetMorphTarget(TEXT("SmileEye_R")),0.f,1.f));
         Hero->SetCustomPrimitiveDataVector3(16,R.RotateVector(FVector::ForwardVector));
         Hero->SetCustomPrimitiveDataVector3(20,R.RotateVector(-FVector::RightVector));
         static const FName Vowels[]={TEXT("A"),TEXT("I"),TEXT("U"),TEXT("E"),TEXT("O"),TEXT("Smile"),TEXT("SmileMouth")};
@@ -737,6 +806,8 @@ void AAsterMode::Tick(float DT)
 #if WITH_EDITOR
     if(FAssetCompilingManager::Get().GetNumRemainingAssets()>0 && Warm<1800) {++Warm;Frame=0;return;}
 #endif
+    if(bSilk && !bChromaFilm){SilkCapture();return;}
+    if(bChromaStudio){if(bChromaFilm)ChromaSweep();else ChromaCapture();return;}
     if(bEyeMovie || bEyeStill){EyeSequence();return;}
     if(bReel){Reel();return;}
     ++Frame;
@@ -766,3 +837,5 @@ void AAsterMode::Tick(float DT)
 }
 
 #include "EyeReview.inl"
+#include "ChromaReview.inl"
+#include "SilkReview.inl"

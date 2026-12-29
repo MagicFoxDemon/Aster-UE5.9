@@ -1,5 +1,11 @@
 # Aster 0.12　海岸余晖
 
+**新默认画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
+
+[Chroma 规范](Docs/Chroma.md) · [Silk 珍珠规范](Docs/Silk.md) · [11 组光影实拍](Review/Chroma/README.md) · [14 组发丝实拍](Review/Silk/README.md) · [移动投影](Review/Chroma/LightSweep.mp4) · [发丝动态演示](Review/Silk/Silk.mp4)
+
+运行 `26-ChromaPlay.cmd` 单看 Chroma。`30-SilkPlay.cmd` 中按 1、2、3 在 Chroma、仅参数和精修之间切换，Tab 轮换预设。离线比较请打开 [Chroma 审片页](Review/Chroma/index.html)、[Silk 审片页](Review/Silk/index.html) 或[三套预设](Review/Silk/recipes.html)。
+
 **Aster Eye 默认规范**　新角色按眼白、虹膜、瞳孔、高光分区交付 EyeID，沿用单层受影和面部环境光保护。拉塞塔已接入，E 键对照旧版。 [眼部材质与验收](Docs/EyeSpec.md)　[12 秒实拍与逐帧对照](Review/Eye/index.html)　[同步视频](Review/Eye/Compare.mp4)
 
 `22-EyeLab.cmd` 重建眼部表面及后期，`23-EyeStills.cmd` 复拍十二组静态对照，`24-EyeMotion.cmd` 录制、测量并编码真实骨骼与形态键测试。历史后期图库保留 0.12 原始画面，最新眼部演示在 Review/Eye。
@@ -31,7 +37,8 @@
 
 - `01-Play.cmd` 进入落日全景。按 B 比较版本，V 轮换机位，空格或退格前后切场景，1 至 6 切换日照，方向键转动，按住 M 闭眼笑，R 复位。
 - D 开关短距离亮部扩散和太阳柔光，I 切换描边，C 切换太阳投影接收。网页和实机的快捷键不同。
-- `02-Editor.cmd` 打开编辑器。动态布光和镜头参数在 Play 时生效。用于调整颜色的材质实例位于 /Game/Ink09/MI_Ink。
-- 已保存材质，正常预览无需重建。完整源码检出和工具链参照[引擎内工程说明](../README.md)。设定 ASTER_UE59 为含 Engine 的 UE 5.9.0 安装目录，在本目录运行 `00-Build.cmd`。本机安装版使用兼容的 MSVC 环境。单改后期源码后执行 `20-PostLab.cmd`，再运行 `05-Audit.cmd`。
-- 复拍使用 `03-Capture.cmd`，性能记录使用 `04-Bench.cmd`，验证和发布原图使用 `21-Verify.cmd`，录制视频使用 `08-Reel.cmd`。如已录完 960 帧，可用 `08-Reel.cmd -EncodeOnly` 重新合成。编码、复核需 Python 3.12、numpy、Pillow 和 imageio-ffmpeg，可通过 ASTER_PYTHON 指定解释器。相应脚本会更新本版输出。
+- `02-Editor.cmd` 打开编辑器。动态布光和镜头参数在 Play 时生效。默认发材质为 /Game/Silk/MI_Ribbon_Pearl，后期实例为 /Game/Silk/MI_SilkInk。
+- 已保存材质，正常预览无需重建。完整源码检出和工具链参照[引擎内工程说明](../README.md)。设定 ASTER_UE59 为含 Engine 的 UE 5.9.0 安装目录，在本目录运行 `00-Build.cmd`。本机安装版使用兼容的 MSVC 环境。改后期源码后执行 `20-PostLab.cmd -ChromaRig` 和 `28-SilkLab.cmd`，再运行 `05-Audit.cmd` 与 `32-SilkAudit.cmd`。只运行已保存的示例无须重建资产。
+- 历史后期对照与眼部专项对照保留当时的头发与后期，方便复测。后期复拍使用 `03-Capture.cmd`，性能记录使用 `04-Bench.cmd`，验证和发布原图使用 `21-Verify.cmd`，录制视频使用 `08-Reel.cmd`。如已录完 960 帧，可用 `08-Reel.cmd -EncodeOnly` 重新合成。编码、复核需 Python 3.12、numpy、Pillow 和 imageio-ffmpeg，可通过 ASTER_PYTHON 指定解释器。相应脚本会更新本版输出。
 - 验证环境为 Windows DX12、SM6、经典延迟渲染、软件 Lumen。详细采样结果、性能波动及适用限制见[后期规范](Docs/PostSpec.md)。
+- Chroma 用 `25-Chroma.cmd`、`27-LightSweep.cmd` 拍摄。Silk 用 `29-SilkStudy.cmd`、`31-SilkMotion.cmd` 拍摄。复拍会更新对应目录的实拍与校验记录。

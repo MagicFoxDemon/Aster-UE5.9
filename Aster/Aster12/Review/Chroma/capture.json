@@ -1,0 +1,155 @@
+{
+  "size": [
+    2560,
+    1440
+  ],
+  "rigs": [
+    "Canopy loc=X=-22664.514 Y=-28.046 Z=254.452 view=P=2.000000 Y=166.000000 R=-7.000000 sun=P=-39.000000 Y=-158.000000 R=-0.000000 lux=9.100 fstop=1.88",
+    "Veranda loc=X=-22695.134 Y=12.966 Z=262.344 view=P=-3.000000 Y=-171.000000 R=4.000000 sun=P=-25.000000 Y=147.000000 R=-0.000000 lux=5.270 fstop=5.40",
+    "Mint loc=X=-22660.374 Y=44.769 Z=250.638 view=P=2.000000 Y=-159.000000 R=8.000000 sun=P=-36.000000 Y=-136.000000 R=-0.000000 lux=6.110 fstop=1.88",
+    "Lapis loc=X=-22676.434 Y=-32.676 Z=263.394 view=P=-4.000000 Y=162.000000 R=-5.000000 sun=P=-22.000000 Y=151.000000 R=-0.000000 lux=3.580 fstop=1.88",
+    "Halo loc=X=-22656.485 Y=53.657 Z=-1361.393 view=P=-2.000000 Y=-156.000000 R=0.000000 sun=P=-4.373203 Y=-26.077698 R=-0.000000 lux=3.119 fstop=5.40",
+    "Noon loc=X=-22684.557 Y=-43.107 Z=-1360.500 view=P=0.000000 Y=155.000000 R=-0.000000 sun=P=-61.490479 Y=-113.008240 R=-0.000000 lux=4.850 fstop=5.40",
+    "Window loc=X=32120.306 Y=17224.934 Z=1329.812 view=P=2.000000 Y=-168.000000 R=-0.000000 sun=P=-20.500000 Y=114.000000 R=-0.000000 lux=3.840 fstop=5.40",
+    "Neon loc=X=32122.374 Y=21463.504 Z=1341.542 view=P=-3.000000 Y=163.000000 R=0.000000 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.760 fstop=5.40",
+    "Wide loc=X=-22572.673 Y=-32.362 Z=243.224 view=P=-2.000000 Y=171.000000 R=-3.000000 sun=P=-39.000000 Y=-158.000000 R=-0.000000 lux=9.100 fstop=1.88",
+    "Black loc=X=32112.000 Y=25800.000 Z=1338.000 view=P=0.000000 Y=180.000000 R=-0.000000 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.000 fstop=5.40",
+    "Torch loc=X=32112.000 Y=30100.000 Z=1338.000 view=P=0.000000 Y=180.000000 R=-0.000000 sun=P=-26.433258 Y=-4.100006 R=0.000000 lux=0.000 fstop=5.40"
+  ],
+  "groups": {
+    "Canopy": {
+      "Before": {
+        "sha256": "e3c64d5b1168e830a069e08a9450437ce43edeac786b7f370ca634b0ce118bee",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "7a1d6f8bbfc51ac34b43fb698f5c863023089211d4966538912b7ddb6ba06767",
+        "maxByte": 255
+      },
+      "NoEdge": {
+        "sha256": "8c2ad71f6195bfee36f02b52b564d4f03856fc3512a6fa9c98b970f64f5205b5",
+        "maxByte": 255
+      },
+      "edgeCheck": {
+        "medianByteDifference": 1.0,
+        "pixelsOver10": 14959
+      }
+    },
+    "Veranda": {
+      "Before": {
+        "sha256": "ff2915d7912e62a8071529414392739fb71bb4fbe109aadc3a8fa25d11abfd6f",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "eafe6071f25662ad7e22b3358cf392bb483ea040afd9cb3aff941ed1e9478769",
+        "maxByte": 255
+      },
+      "NoEdge": {
+        "sha256": "cab9529eea3e5b19e56d88e636e7ac1738ad815602da4af87654008c0f7783ad",
+        "maxByte": 255
+      },
+      "edgeCheck": {
+        "medianByteDifference": 1.0,
+        "pixelsOver10": 3260
+      }
+    },
+    "Mint": {
+      "Before": {
+        "sha256": "6423ced705cd081f9bdd31ad82043553048892d856feb1e19abc3c392f0c7994",
+        "maxByte": 254
+      },
+      "After": {
+        "sha256": "06e68dd5cd57f7d88a2d63f599bc333c100dd70059d0ddbe44cecf81f30a789b",
+        "maxByte": 255
+      }
+    },
+    "Lapis": {
+      "Before": {
+        "sha256": "421cdab2c9114f782ae4e7b3be29f4efd6a514d9c3e04185f1877a5d2f3ccf93",
+        "maxByte": 238
+      },
+      "After": {
+        "sha256": "3281fe7eb3ca0ec3688c92b9f416baa06161739b08d73af80156dff771b93a51",
+        "maxByte": 247
+      }
+    },
+    "Halo": {
+      "Before": {
+        "sha256": "1b1bfa2353167482f0b42290688018cd7acc14190b5c99a271fa68a1e181c6b3",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "7b082cfaec777717230d74a27d83dd3b88a40839d85ebb2676c5bde8afa4f8f2",
+        "maxByte": 255
+      }
+    },
+    "Noon": {
+      "Before": {
+        "sha256": "5942a5821064643e45d66852c9bd274834be1d360205d8638a1fefb3fe061cdd",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "b53df7cf57e1c7fe8dd2b93c85398ea89a16c7ef8de96ad918a2cff784f9d612",
+        "maxByte": 255
+      },
+      "NoEdge": {
+        "sha256": "f61c95add67c164338fcbe4720c18a5d6b90d1c00684ef1a27b72909c3eb4118",
+        "maxByte": 255
+      },
+      "edgeCheck": {
+        "medianByteDifference": 0.0,
+        "pixelsOver10": 3235
+      }
+    },
+    "Window": {
+      "Before": {
+        "sha256": "4547cf535d3caba7218d7544b91005e0c9d0a4d80d4dd2f9513660ab6fcfc5a5",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "bec62b01688ec25139fdcdbc26d951e5b2152685811e7b795f243664aa80b958",
+        "maxByte": 255
+      }
+    },
+    "Neon": {
+      "Before": {
+        "sha256": "2d92d77fcab777bf9410e69d3c1884da3e125d25713dcc8f1074072dfef16ec8",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "4d939d502cfe88d674856171192897e2f01dd22072e09db14d53a67a4d9af26d",
+        "maxByte": 255
+      }
+    },
+    "Wide": {
+      "Before": {
+        "sha256": "1d17347bc7f9e54ddded2fb75755faaf3997c7abbc3fe5f88a8d53870fb97b83",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "3433c9ca88f78282a6a311b90874e1fe822d58b3aaada6bf28070721854e0007",
+        "maxByte": 255
+      }
+    },
+    "Black": {
+      "Before": {
+        "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+        "maxByte": 0
+      },
+      "After": {
+        "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+        "maxByte": 0
+      }
+    },
+    "Torch": {
+      "Before": {
+        "sha256": "78d1dbacf4e653bb83d740d3a6af682486859b7a2e9c4d8df4e34ded781989db",
+        "maxByte": 255
+      },
+      "After": {
+        "sha256": "102bea23e2164f9ee3aadb3eac0069878afcd0ffa9e4436ef051f3e234b4a2ed",
+        "maxByte": 255
+      }
+    }
+  }
+}

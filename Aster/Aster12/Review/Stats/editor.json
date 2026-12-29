@@ -1,4 +1,11 @@
 {
+  "defaults": {
+    "chroma": true,
+    "pigment": true,
+    "flags": 536870912,
+    "hair": "MI_Ribbon_Pearl",
+    "post": "MI_SilkInk"
+  },
   "eyes": {
     "instance": "MI_AsterEye_Laseta",
     "mask": "LasetaEyeID",
@@ -11,7 +18,13 @@
     "Diffusion": 0.28999999165534973,
     "SolarVeil": 1.0,
     "EyeBalance": 1.0,
-    "EyeGlint": 1.0
+    "EyeGlint": 1.0,
+    "ChromaStrength": 1.0,
+    "AirPigment": 1.0,
+    "ColorBody": 1.0,
+    "HoneyRim": 1.0,
+    "HoneyScatter": 1.0,
+    "ReflectedHue": 1.0
   },
   "lightRooms": {
     "Eaves": 238,
@@ -342,7 +355,7 @@
     "harbourGroups": 15
   },
   "outline": {
-    "post": "/Game/Ink09/MI_Ink.MI_Ink",
+    "post": "/Game/Silk/MI_SilkInk.MI_SilkInk",
     "stage": "<BlendableLocation.BL_SCENE_COLOR_BEFORE_DOF: 2>",
     "widths": {
       "LS_Face": {
@@ -490,8 +503,8 @@
         "BangCaster",
         "LH_Hair"
       ],
-      "parent": "M_EmberHorn",
-      "inst": "MI_EmberHorn",
+      "parent": "M_SilkLocks",
+      "inst": "MI_Ribbon_Pearl",
       "mode": "<BlendMode.BLEND_MASKED: 1>"
     }
   },
@@ -562,7 +575,7 @@
     "BodyAO",
     "LS_Skin"
   ],
-  "hair": "M_EmberHorn",
+  "hair": "M_SilkLocks",
   "ink": "M_BrowInk",
   "ink_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
   "flow": "<TextureCompressionSettings.TC_BC7: 11>",
@@ -600,7 +613,7 @@
     "MI_AsterEye_Laseta",
     "MI_W06_LL_Gauntlet_Boot",
     "MI_W06_LA_Breastplate",
-    "MI_EmberHorn",
+    "MI_Ribbon_Pearl",
     "MI_W06_LS_Lining",
     "MI_W06_LA_Pauldron",
     "MI_W06_LA_Pleats",

@@ -1,0 +1,14 @@
+{
+  "Pearl": {
+    "Petals": 1,
+    "CounterLight": 0.92
+  },
+  "Amber": {
+    "Petals": 1.17,
+    "CounterLight": 0.73
+  },
+  "Violet": {
+    "Petals": 0.82,
+    "CounterLight": 1
+  }
+}

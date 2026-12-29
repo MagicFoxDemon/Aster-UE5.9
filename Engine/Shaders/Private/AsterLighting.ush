@@ -111,12 +111,57 @@ bool AsterAcceptsUnion(FGBufferData G)
 // One visibility, one palette lookup. min(a,b) is idempotent and symmetric.
 // A full shadow returns exactly the same direct response on either side of
 // the terminator. No later multiplication by the directional shadow mask.
-void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, float3 V, float3 L, float Visibility)
+// Aster Chroma. The camera opts in with bit 29. No changes to older Aster maps.
+// Only compare lighting masks, never RGB. A material seam is not a terminator.
+float AsterShape13(float3 tag, float nl)
+{
+    if(tag.r==185.)return tag.b/255.;
+    if(tag.r==197.)return saturate((tag.g-82.)/141.);
+    float code=floor((tag.g-32.)/16.);
+    float w=.055+.01*(tag.g-32.-16.*code);
+    float shape=smoothstep(.02*code-w,.02*code+w,nl);
+    return tag.r==210.?min(shape,floor(tag.b/8.)/31.):shape;
+}
+
+float AsterTurn13(uint2 pix, float depth, float3 tag, float3 L, float joint, bool sampleCast)
+{
+    float bottom=joint, top=joint;
+#if PIXELSHADER && defined(LIGHT_SOURCE_SHAPE) && LIGHT_SOURCE_SHAPE == 0 && SUPPORT_CONTACT_SHADOWS && !USE_VIRTUAL_SHADOW_MAP_MASK
+    // 0.12 cm to either side. Subpixel through medium distance, capped in extreme close-up.
+    float radius=clamp(abs(View.ViewToClip[1][1])*.5*View.ViewSizeAndInvSize.y*.120/max(depth,1.),1.,4.0);
+    int2 lo=int2(View.ViewRectMin.xy),hi=lo+int2(View.ViewSizeAndInvSize.xy)-1;
+    [unroll]for(int j=0;j<4;++j)
+    {
+        int2 dir=(j<2?int2(1,0):int2(0,1))*((j&1)==0?1:-1);
+        int2 q=clamp(int2(pix)+dir*int(round(radius)),lo,hi);
+        float2 uv=(float2(q)+.5)*View.BufferSizeAndInvSize.zw;
+        FGBufferData side=GetGBufferData(uv);
+        float3 s=round(saturate(side.CustomData.rgb)*255.);
+        float4 att=sampleCast ? GetPerPixelLightAttenuation(uv):1.xxxx;
+        float match=(side.ShadingModelID==SHADINGMODELID_CLOTH && tag.r==s.r && (s.r!=185. || s.g==19.))?1.:0.;
+        float gate=match*(1.-smoothstep(.29,.83,abs(depth-side.Depth)));
+        float vis=min(AsterShape13(s,dot(L,side.WorldNormal)),saturate(att.x*att.z));
+        vis=lerp(joint,vis,gate);
+        bottom=min(bottom,vis);
+        top=max(top,vis);
+    }
+#endif
+    float range=top-bottom;
+    // Reject isolated penumbra plateaus, including bangs, and already merged shadow interiors.
+    float crossing=smoothstep(.16,.54,range)*smoothstep(.42,.73,top)*(1.-smoothstep(.29,.60,bottom));
+    return crossing;
+}
+
+void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, float3 V, float3 L, float Visibility, uint2 Pix13, bool Cast13)
 {
     float3 tag = round(saturate(G.CustomData.rgb)*255.);
     float nl=dot(N,L);
     float edge=saturate(1.-abs(dot(N,V)));
     float sun=saturate(Visibility);
+    bool c13=(View.PostVolumeUserFlags & (1<<29))!=0;
+    bool tint13=c13 && (View.PostVolumeUserFlags & (1<<30))==0;
+    float sky13=saturate(.5+.5*N.z);
+    float sunward13=smoothstep(-.67,.85,nl);
     // Aster 0.11.1 | keep a little pigment in shade. Its main source is now GI.
     float reserve=(View.PostVolumeUserFlags & 128) != 0 ? 1. : .24;
     float3 base=Diffuse_Lambert(G.DiffuseColor);
@@ -325,6 +370,14 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
             float sheen=smoothstep(.57,.98,1.-nv);
             gloss=adj*(hide?.83:.37)+(float3(.034,.017,.012)*wax+float3(.030,.015,.014)*sheen)*(hide?1.:.40);
         }
+        if(c13)
+        {
+            // One large readable plane under the metal reflection and fabric weave.
+            light=smoothstep(.25,.76,light);
+            shadow*=lerp(float3(1.02,.90,1.19),float3(1.36,1.58,1.89),sky13);
+            bright*=lerp(float3(.865,.86,.956),float3(1.17,1.11,.99),sunward13);
+            if(weave)bright=lerp(bright,pigment*float3(1.03,.984,.89),.39);
+        }
         float border=4.*light*(1.-light);
         Result.Diffuse=lerp(shadow*reserve,bright,light)*lerp(1.xxx,float3(1.067,.910,.865),border);
         Result.Specular=gloss*light*(1.-.77*cavity);
@@ -367,6 +420,20 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
         float3 edgeColor=lerp(float3(1.105,.695,.705),float3(1.241,.757,.670),blendBody);
         wash*=lerp(1.xxx,edgeColor,transition);
         wash+=float3(.17,.075,.045)*smoothstep(.63,.98,edge)*saturate(nl)*light;
+        if(c13)
+        {
+            float joint=light;
+            float band=tint13?AsterTurn13(Pix13,G.Depth,tag,L,joint,Cast13):0.;
+            light=smoothstep(.28,.70,joint);
+            float3 halfshade=lerp(float3(.543,.189,.235),float3(.568,.267,.375),sky13);
+            float3 bleach=lerp(float3(.773,.582,.504),float3(.976,.883,.78),sunward13);
+            wash=lerp(halfshade*reserve,bleach,light);
+            wash*=lerp(1.xxx,float3(1.045,.904,.835),contour);
+            wash+=float3(.132,.058,.028)*smoothstep(.57,.99,edge)*saturate(nl)*light;
+            // Honey at the light lip, peach on its shaded side. Do not widen the lobe.
+            float3 seam=lerp(float3(.51,.14,.063),float3(1.23,.622,.229),light);
+            wash=lerp(wash,seam,band*lerp(.39,.75,light));
+        }
         Result.Diffuse=base*wash;
         float3 sumLV=V+L;
         float nh=saturate(dot(N,sumLV)*rsqrt(max(dot(sumLV,sumLV),.0001)));
@@ -389,6 +456,16 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
         float3 bright=float3(.745,.716,.765);
         float3 paint=lerp(shadow*reserve,bright,light);
         paint*=lerp(1.xxx,float3(1.04,.88,.923),4.*light*(1.-light));
+        if(c13)
+        {
+            float band=tint13?AsterTurn13(Pix13,G.Depth,tag,L,light,Cast13):0.;
+            light=smoothstep(.29,.65,light);
+            float3 under=lerp(float3(.248,.096,.244),float3(.524,.24,.491),sky13);
+            float3 sunlit=lerp(float3(.925,.701,.842),float3(1.185,1.036,.941),sunward13);
+            paint=lerp(under*reserve,sunlit,light);
+            paint*=lerp(1.xxx,float3(.76,.58,.70),band*(1.-.65*light));
+            paint+=float3(.193,.106,.049)*light*smoothstep(.56,.99,edge);
+        }
         Result.Diffuse=base*paint;
         Result.Specular*=.055*light;
         return;
@@ -406,6 +483,17 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
             paint=lerp(float3(.327,.099,.194)*reserve,float3(.755,.688,.653),light);
             paint*=lerp(1.xxx,float3(1.105,.695,.705),border);
             paint+=float3(.17,.075,.045)*smoothstep(.63,.98,edge)*saturate(nl)*light;
+        }
+        if(c13 && !features)
+        {
+            float band=tint13?AsterTurn13(Pix13,G.Depth,tag,L,light,Cast13):0.;
+            float lit13=smoothstep(.27,.69,light);
+            float3 shade13=lerp(float3(.57,.197,.242),float3(.601,.273,.341),sky13);
+            float3 key13=lerp(float3(.85,.674,.563),float3(1.05,.921,.818),sunward13);
+            paint=lerp(shade13*reserve,key13,lit13);
+            paint*=lerp(float3(1.,.929,.904),float3(1.,1.,1.04),sky13);
+            float3 seam=lerp(float3(.54,.176,.084),float3(1.26,.719,.25),lit13);
+            paint=lerp(paint,seam,band*lerp(.30,.77,lit13));
         }
         Result.Diffuse=base*paint;
         Result.Specular*=(features?.045:.032)*light;

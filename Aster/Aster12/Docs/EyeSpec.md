@@ -1,5 +1,7 @@
 # Aster Eye · 眼部默认规范
 
+**默认采用 Chroma、Silk 珍珠与 Aster Eye。常规启动按 P 切换整体画风，K 对照藏色，R 复位。**　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+
 [打开实机演示](../Review/Eye/index.html)　[新版视频](../Review/Eye/Laseta-Eyes.mp4)　[同步对照](../Review/Eye/Compare.mp4)　[返回制作手册](index.html)
 
 Aster 0.12 起，新角色与拉塞塔默认使用 Aster Eye。眼白、虹膜、瞳孔和反光分别受控。眉毛、睫毛、口腔继续使用原来的五官绘制方式。保持一套骨骼网格、同一曝光、同一场景光和现有的单层阴影合并规则。暗处仍可分辨眼神，完全关灯时眼睛随场景熄灭。
@@ -18,15 +20,15 @@ Aster 0.12 起，新角色与拉塞塔默认使用 Aster Eye。眼白、虹膜�
 - 默认母材质为 /Game/AsterEye/M_AsterEye。拉塞塔的 LS_Features 绑定 /Game/AsterEye/MI_AsterEye_Laseta。LS_Face 保持 MI_AO_Petal。E 键只切换新旧五官槽，复测时不要同时切换 B 键后期。
 - 拉塞塔采用 [专用遮罩](../Pipeline/AsterEye/LasetaEyeID.png)，1024²、线性 BC7、保留 Alpha、最近点采样、无 mip、Clamp。按已核对的 UV 岛编译，脚本在 [atlas_mask.py](../Pipeline/AsterEye/atlas_mask.py)。更换数据图后在编辑器中重导对应纹理。材质构建器只负责首次导入，重建时保留已有实例参数。
 - 新角色可使用 AsterEye.build 的独立图集、ID 图和描边图输入。省略 portrait_source 时直接保留自绘底色。拉塞塔接入 [PrismEye](../Pipeline/PrismEye.ush) 保留蓝青色纹理、虹膜细线和原有眉睫笔触。不同图集要重设 SplitU、LeftU、RightU、CenterV、RadiusU、RadiusV，并同步校准前发透显。
-- 头部朝前与侧向向量分别从 CPD 16 和 20 起写入。CPD 30、31 为角色左、右眼的闭合量，合并 Blink、SmileEye 和各自的单侧键。反射随闭合逐步减弱，闭合量达到 0.973 后仅裁掉眼内件。实际闭眼形状依靠骨骼网格形态键，旧有的前发透显仍单独受头发遮挡和眨眼控制。
+- 头部朝前与侧向向量分别从 CPD 16 和 20 起写入。CPD 30、31 存双眼闭合量。拉塞塔实测将右侧形态键写入 30、左侧形态键写入 31，合并 Blink、SmileEye 和各自的单侧键。反射随闭合逐步减弱，闭合量达到 0.973 后仅裁掉眼内件。实际闭眼形状依靠骨骼网格形态键，旧有的前发透显仍单独受头发遮挡和眨眼控制。
 - 使用经典延迟渲染的 Cloth 路径。GBuffer D 的 R/G 为 185/143，A 为 185、186、187、188 时分别代表眼白、虹膜、瞳孔、反光。只在可见眼区复用线宽字段。眼区不画屏幕描边，原画的深色虹膜边和睫毛直接保留，其他部位沿用原编码。
-- 现有 MI_Ink 在色彩处理之后、景深和时域重建之前调用眼部响应。通过深度和脸部标签筛选眼下及两侧的 12 个邻点，用真实 HDR 受光估计局部亮度和色相。弱光保护眼白和亮点，强光限制眼白和虹膜，给高光留出空间。采样不足时减弱修正。不追加全屏通道或重复乘阴影。该模块依赖 Aster 的 GBuffer 与后期接口。
+- 默认 MI_SilkInk 在色彩处理之后、景深和时域重建之前调用眼部响应。通过深度和脸部标签筛选眼下及两侧的 12 个邻点，用真实 HDR 受光估计局部亮度和色相。弱光保护眼白和亮点，强光限制眼白和虹膜，给高光留出空间。采样不足时减弱修正。不追加全屏通道或重复乘阴影。该模块依赖 Aster 的 GBuffer 与后期接口。
 
 ## 调整顺序
 
 1. 先核对 EyeID 与头部坐标。在全黑、单灯、正午和夕阳场景检查眼白与脸颊关系，再调整细节。所有线性增益都是相对起点。
 2. 五官实例的 WhiteLevel、IrisLevel、GlintLevel 均从 1 开始，PupilLevel 为 0.78，Sheen 为 0.82。先校准瞳孔与虹膜的明度差，再调点状高光和弱反射。UsePortraitArt 控制原有绘画层。
-3. MI_Ink 中 EyeBalance 和 EyeGlint 默认都是 1。前者混合环境修正，后者影响高光目标。要与完整旧版对照请使用 E。头发投影、角色受影与场景曝光独立调试。
+3. MI_SilkInk 中 EyeBalance 和 EyeGlint 默认都是 1。前者混合环境修正，后者影响高光目标。要与完整旧版对照请使用 E。头发投影、角色受影与场景曝光独立调试。
 
 ## 拉塞塔实测
 
@@ -40,6 +42,6 @@ Aster 0.12 起，新角色与拉塞塔默认使用 Aster Eye。眼白、虹膜�
 ## 复现
 
 - 运行 01-Play.cmd，V 切换近景，E 切换五官，M 按住闭眼笑，R 回到默认状态。
-- 修改 C++ 后运行 00-Build.cmd。更新眼部表面或接入逻辑后运行 22-EyeLab.cmd。仅修改环境响应可运行 20-PostLab.cmd。再用 05-Audit.cmd 重新载入并校验。
+- 修改 C++ 后运行 00-Build.cmd。更新眼部表面或接入逻辑后运行 22-EyeLab.cmd。仅修改环境响应可运行 20-PostLab.cmd。完成后执行 28-SilkLab.cmd，再用 05-Audit.cmd 与 32-SilkAudit.cmd 回读校验。
 - 23-EyeStills.cmd 复拍静帧，24-EyeMotion.cmd 采集并验证动画。已有原始帧可用 24-EyeMotion.cmd -EncodeOnly 重做编码。需要 Python、NumPy、Pillow 与 imageio-ffmpeg。录制输出在 Aster/Saved/Eye，审片页与验证结果在 Review/Eye。复拍会刷新对应文件。
 - [面部规范](FaceSpec.html)　[前发与眉眼](HairSpec.html)　[主光合并](ShadowStandard.html)　[后期处理](PostSpec.html)　[工程说明](../README.md)　[Epic EULA](../../../LICENSE.txt)

@@ -1,0 +1,39 @@
+// World-space window and leaf cookies for the test rig. The perforated mesh casts
+// into the regular Virtual Shadow Map. There is no access to the character atlas.
+float2 q=(Position-Anchor).yz;
+if(Rig<1.5)
+{
+    // Grouped openings in a crown. Cells have a long soft diagonal rhythm.
+    float2 uv=float2(.824*q.x-.567*q.y,.567*q.x+.824*q.y);
+    float2 atlas=uv/float2(12.6,11.5);
+    float2 cell=floor(atlas);
+    float2 p=(frac(atlas)-.5)*float2(12.6,11.5);
+    float seed=frac(sin(dot(cell,float2(14.71,17.35)))*832.14);
+    p+=float2(sin(31.*seed)*2.12,cos(seed*9.37)*1.37);
+    p.y+=.13*p.x*sin(seed*14.19)+.082*sin(3.34*p.x);
+    float2 blade=p/float2(2.12,1.31);
+    float shape=length(blade)+.108*abs(blade.x*blade.y)+.086*sin(4.9*p.x+2.4*p.y);
+    float flank=length((p-float2(2.7,1.05))/float2(.93,.66));
+    float slip=length((p+float2(2.0,1.90))/float2(1.12,.54));
+    float open=min(shape/(.61+seed*.59),min(flank,slip));
+    // A bough interrupts the row of smaller holes. A second set of angular
+    // gaps between adjacent leaves catches light higher on the crown.
+    float radial=length((q-float2(0.,-2.1))/float2(8.8,10.5));
+    open=max(open,1.9-radial);
+    float2 t=float2(q.x+.46*q.y,q.y-.26*q.x);
+    float aperture=length((t-float2(9.4,7.1))/float2(1.229,1.89));
+    float pearl=length((t-float2(11.2,5.3))/float2(.79,.81));
+    float dust=length((t-float2(6.8,7.2))/float2(.46,.51));
+    float bit=length((t-float2(7.82,4.75))/float2(.26,.353));
+    float bud=length((t-float2(-4.25,9.96))/float2(.43,.61));
+    float dapple=length((t-float2(2.64,11.2))/float2(.50,.34));
+    float fall=length((t-float2(7.4,-16.36))/float2(1.92,.88));
+    float side=length((t-float2(9.45,-16.91))/float2(.51,.43));
+    open=min(open,min(aperture,min(pearl,dust)));
+    open=min(open,min(min(bit,dapple),min(bud,min(fall,side))));
+    float part=q.x+.115*q.y+9.05+1.26*sin(q.y*.43)+.51*sin(q.x*2.31);
+    return min(open-1.,part)>0.?1.:0.;
+}
+if(Rig<2.5)return q.y+.494*q.x>-.5?1.:0.;
+if(Rig<3.5)return q.x+.36*q.y+6.8+.29*sin(q.y*.84)>0.?1.:0.;
+return q.y-.365*q.x> -3.25 ? 1.:0.;
