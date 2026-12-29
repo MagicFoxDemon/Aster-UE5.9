@@ -1,0 +1,37 @@
+From 945fa1fbca0c136db4d829d1540ca3de634d16ad Mon Sep 17 00:00:00 2001
+From: Aster Local <aster@localhost>
+Date: Mon, 28 Dec 2026 22:16:42 +0900
+Subject: [PATCH] Add Aster 0.4 head-space hair lighting and reserve a fringe
+ coverage channel
+
+---
+ Engine/Shaders/Private/AsterLighting.ush | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/Engine/Shaders/Private/AsterLighting.ush b/Engine/Shaders/Private/AsterLighting.ush
+index d2c9fec8a..a706ddcf1 100644
+--- a/Engine/Shaders/Private/AsterLighting.ush
++++ b/Engine/Shaders/Private/AsterLighting.ush
+@@ -1,4 +1,4 @@
+-// Aster 0.3 | PC deferred, classic GBuffer | UE 5.9.0
++// Aster 0.4 | PC deferred, classic GBuffer | UE 5.9.0
+ // Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
+ // R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
+ // Other shading models and all non-directional lights keep their standard paths.
+@@ -7,6 +7,16 @@ void AsterSun(inout FDirectLighting Result, FGBufferData G, float3 N, float3 V,
+ {
+     float3 bytes = round(saturate(G.CustomData.rgb) * 255.0);
+     float part = round((bytes.g - 19.0) / 31.0);
++    // Hair. G stores the broad head-space light shape. Blue is reserved for the masked brow pass.
++    if (bytes.r==197.0 && G.CustomData.a<0.001 && bytes.g>=32.0 && bytes.g<=223.0)
++    {
++        float k=saturate((bytes.g-32.0)/191.0);
++        float3 shade=lerp(float3(.22,.118,.254),float3(.53,.272,.356),smoothstep(.005,.45,k));
++        float3 weight=lerp(shade,float3(.745,.716,.765),smoothstep(.26,.91,k));
++        Result.Diffuse=Diffuse_Lambert(G.DiffuseColor)*weight;
++        Result.Specular*=.055;
++        return;
++    }
+     // 185 is reserved for portrait materials. Keep 173 available for A/B and body.
+     if(bytes.r == 185.0 && G.CustomData.a < 0.001 && (bytes.g == 19.0 || bytes.g == 143.0))
+     {
