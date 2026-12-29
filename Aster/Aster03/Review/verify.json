@@ -1,0 +1,90 @@
+{
+  "sha256": {
+    "Morning": "44bc511716e8d6b5d03ddb3b1db5e88cba8a252510b46371eb0ab6ea4f3baeea",
+    "Turn": "d2481b9b3d2ee9e8222aff8c4b6589cf723bfd73b6bedde52bcd04be7daa9c4b",
+    "Side": "388341e0c76d1ac724a2882bf7dc9f5831fdb1167a1326ab4712a3bc060ef702",
+    "Rose": "7a673d1d2c8b9016b2b07655bc161810ee677679c54606ce8108ce94d69669bc",
+    "Dusk": "07c33f3131b774f0cb1c472081780bc95eb176cfa4ea97c0b1678e7ce42f6fcb",
+    "Zenith": "8653e1fb79a83fc10e77581b49ba7ee623c02647df9df50d67cad9e491348286",
+    "Profile": "35f0f8bbc8404e0550e092005bf2f7112c9e106f6ccc9f03f5b2c21590cd8192",
+    "Portrait": "f74be81fab8e15625d82086cde8dd3058a4941999f8a09e33d1e8506396f9144",
+    "Smile": "7bc4c0f70ea138352fac594eae93755c6f4cecb42979562bd74662c42c6e1037",
+    "Eyes": "f4c7484b9771f8e6f9e78631cf1970191708c6e60c9c1a12846cb79d479be603",
+    "HalfBlink": "1eb5a44b40d8385ce0baa036f089baf1ddf7ebaf1022ea82a738b25b40ab2540",
+    "Before": "e2f50ba92e793facbafca5390da49aaf4bcb906b87a35a51bfc6ddc616f15db8",
+    "BeforeSide": "08bbc166e5f6646f3395c0d81e5ec5d67821c81dd72a984325256d70ee1a0f84",
+    "NoFringe": "a205d2465db8a9c811e91343aa765d62b47c1c9b7c0c7b1e23ebb30197665352",
+    "NoEye": "e1a2a5fcb1d2bdab3e761f9dd1ef5ce49d9940468e6212089129ddc15f175087",
+    "BeforeDusk": "c329127499f09c4ffcb6cc25ae55b679e746804a854e4b58095b1d6ea91fc063",
+    "BeforeTurn": "1569c81af4c150fb063490e57a4f5f9922ce59b3c80978e5ccb68dd4f2b0a6bc",
+    "NoFringeSide": "d6fefed5bbbc90ea888031ef6f3ba9ab478d2131ac75e2eea7c3cf3240c6119e",
+    "BeforeEyes": "ee389ad6faa39e2a13065caf6a25419953ea9abcf1ed83a144df51703674b00d",
+    "Reverse": "284196633f92fdd7c869d586c1dfab9311cebfdf56ec51d55a1bcf65b13bc5c6",
+    "ThreeQuarter": "452081751842cd02d6f397442d2c3807c9bbcb5af6ad0298b07b520438e7de6d",
+    "Gold": "9fb880e48d39660a6ff4295be60f22a39e152c78b6667155b638f2809865b820",
+    "Lowlens": "ef1446cb63f441c1bff11a8b58afc8f095dd19b04d88ca9bd0052da7759227bd",
+    "North": "4c55ecd721307326de02bbe8d63c38033b03f935916dc6ecea18f4d859e7e6a4",
+    "Twilight": "6a56fcd3d25c2fe35f7e30bb47c507e1105c6688842d9b8b22fde173c2d5b7f4",
+    "Shut": "5aadf0ac1d726ea3ad2fa51e8264c853268957370412d92f19107a6c4bbad530",
+    "BeforeRose": "a6ea7681858befc2ab17a299a6273e51bc3dcf875700abbb77ec1f655191b3fd",
+    "BeforeThree": "0a7bd69f004225ba9ac419b401d2fb926b811089c4862a99d5fbf69070622d7d",
+    "NoFringeR": "7793b8128900f0db4f52875746d9b643b9aea409bc5bef85818bc21075b598d6",
+    "NoFringeCenter": "b21fc4a0d784577eccddb032db6724e558e0c09ab2e48e8c7897f2af04d2e57d",
+    "OpenA": "ef538e08470e4c47ec446e15d4ff7c2b0c5a2b076da51da42bb1d24d48c8618f",
+    "Wink": "f49c6ea5b7fad41bf8af716267fe5e4367728a71aee1ef721b787df5203d4d77"
+  },
+  "comparisons": {
+    "Morning-Before": {
+      "changed_pixels": 232119,
+      "maximum": 189
+    },
+    "Turn-BeforeTurn": {
+      "changed_pixels": 277417,
+      "maximum": 226
+    },
+    "Side-BeforeSide": {
+      "changed_pixels": 340104,
+      "maximum": 222
+    },
+    "Dusk-BeforeDusk": {
+      "changed_pixels": 142413,
+      "maximum": 201
+    },
+    "ThreeQuarter-BeforeThree": {
+      "changed_pixels": 96372,
+      "maximum": 174
+    },
+    "Morning-NoFringe": {
+      "changed_pixels": 26257,
+      "maximum": 66
+    },
+    "Side-NoFringeSide": {
+      "changed_pixels": 23344,
+      "maximum": 98
+    },
+    "North-NoFringeCenter": {
+      "changed_pixels": 26124,
+      "maximum": 72
+    },
+    "Reverse-NoFringeR": {
+      "changed_pixels": 26710,
+      "maximum": 91
+    },
+    "Eyes-NoEye": {
+      "changed_pixels": 48530,
+      "maximum": 138
+    },
+    "Eyes-HalfBlink": {
+      "changed_pixels": 79471,
+      "maximum": 219
+    },
+    "Eyes-Shut": {
+      "changed_pixels": 110285,
+      "maximum": 219
+    },
+    "Morning-OpenA": {
+      "changed_pixels": 10313,
+      "maximum": 212
+    }
+  }
+}
