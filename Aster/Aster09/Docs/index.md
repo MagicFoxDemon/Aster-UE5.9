@@ -1,0 +1,81 @@
+# Aster　角色材质制作手册
+
+[本版工程说明](../README.md)　[实机对照](../Review/index.html)　[场景材质回读](../Review/Stats/editor.json)
+
+从 0.9 起，角色默认启用**可变宽度彩色描边（New）**。面部、身体、衣装和主光沿用 0.6 的规范。头发与角共用的槽按 0.7 设置，尾巴的三个槽按 0.8 设置。各版本的演示按键会复用，操作时以当前工程为准。
+
+## 0.9 · 角色描边
+
+[描边制作规范](InkSpec.html)　[默认效果](../Review/index.html#Portrait/Off/New/B)　[验收与限制](InkSpec.html#verify)　[线宽图与材质接入](../Pipeline/InkLab.py)　[描边着色器](../Pipeline/Ink09.ush)
+
+沿用角色原网格，各材质槽用线性灰度图调线宽，黑色禁画。只在角色可见轮廓内侧合成一次，不为描边复制模型或添加外壳。线色随材质与受光变化，发梢收细，保留眉眼、鼻尖、口腔和宝石的原有细节。
+
+**0.9 检查模式。** B 关闭描边，U 显示等宽黑线，C 显示等宽彩线，D 查看线宽遮罩。这四种模式只用于对照，再按同一个键返回 New。用左右方括号调整全局倍率。按 R 恢复默认设置后再验收。
+
+## 0.8 · 龙尾与尾饰
+
+[制作规范](TailSpec.html)　[卷尾背视](../../Aster08/Review/index.html#Curl)　[侧光红鳞](../../Aster08/Review/index.html#Scales/Flat/New/detail)　[逆光尾刃](../../Aster08/Review/index.html#Sunset/Off/New)　[局部 AO](../../Aster08/Review/index.html#Ridge/Dry/New/detail)
+
+[0.8 工程说明](../../Aster08/README.md)　[0.8 尾刃透光实验](../../Aster08/Review/light.html)
+
+先让直尾和卷尾时的红鳞与淡金腹甲都能看清分节，再调整背棘、尾刃、镶座和宝石。主光扫过红鳞时，微法线和逐片变化控制细碎高光。腹甲保留较宽、较轻的反光。透光仅给角质背棘和尾刃的薄处。
+
+**仅限 0.8 工程的实时预览。** 按 B 切换新旧尾部材质，U 关闭鳞片微法线和逐片变化，C 关闭薄边透光，D 关闭尾部局部 AO。这四项互斥。按 X 在卷尾和直尾间切换，J 检查主光投影，R 恢复默认机位和效果。详细说明见[预览和检查](TailSpec.html#controls)。
+
+## 按部位查阅
+
+| 制作项 | 本页可查 |
+| --- | --- |
+| [01　面部与眼睛](FaceSpec.html) | 分件、图集、两类 SDF、法线、面部 AO、五官和表情驱动 |
+| [02　身体皮肤](BodySpec.html) | 颈缝色、实时法线、局部血色、皮肤 AO、接缝验收 |
+| [03　头发与眉眼透显](HairSpec.html) | 发流四通道、发束分组、投影分区、透眉、天使环 |
+| [04　衣装与配饰](WardrobeSpec.html) | 六套图集、七类材质、金属与皮革、裙摆定位、宝石反光 |
+| [05　主光与自身 AO](ShadowStandard.html) | 默认配方、分界与环境分工、单层阴影、检查模式 |
+| [06　龙翼与龙角](index.html#drake) | 翼膜厚度、翼骨与翼爪、角质生长方向、背光遮挡 |
+| [07　龙尾与尾饰](TailSpec.html) | 鳞片高光、腹甲分节、背棘与尾刃透光、镶座与红宝石、卷尾姿态 |
+| [08　角色描边](InkSpec.html) | 线宽灰度图、禁线区、材质线色和同机位对照 |
+
+## 0.7 · 龙翼与龙角
+
+[龙翼和龙角制作说明](../../Aster07/README.md)　[翼膜数据](../Pipeline/DrakeMaps/Wing/README.md)　[角质数据](../Pipeline/DrakeMaps/Horn/README.md)　[0.7 挡光实验](../../Aster07/Review/index.html#Sail/Block/BlockFree)
+
+0.8 沿用 `/Game/Drake07/` 的两套实例。两张数据图均为 UV0、2048² 线性 RGBA，使用 BC7 和 Clamp，保留 mip 与 Alpha。R 为原模型 8 mm 内的自身可见度，A 为材质分区。表中的毫米数按关卡缩放之前的尺寸计算。
+
+| 部位与槽位 | 实例和数据 | 调整重点 |
+| --- | --- | --- |
+| 翼膜、翼骨和爪 · LD_Wings | MI_SunsetWing · [WingField](../Pipeline/DrakeMaps/Wing/WingField.png) | G × 3 为翼膜厚度，B 控制到翼指和前缘梁的距离。用 Density 和 Transmission 调整背光穿过翼膜的范围和亮度，红色翼骨与深色翼爪保持不透光 |
+| 头发、角和发绳 · LH_Hair | MI_EmberHorn · [HornField](../Pipeline/DrakeMaps/Horn/HornField.png) | G × 45 为截面直径，B 为从根到尖的弧长比例。用 TipGain 调角尖透光、HornGrain 调节细纹。更换图集时同时核对角区、发流图和 UV 边界，保留头发响应 |
+
+翼膜允许较宽的透光区域，角根保持厚实。主光从背面照射时，虚拟阴影贴图沿光线调整采样起点，以估计厚度之外的遮挡。网格仍写入原有深度。换模型、缩放或调整近处遮挡物时，应重查掠射角和贴近表面的漏光。
+
+**仅在 0.7 工程中**，B 切换 0.6 和 0.7 的翼角，U 关闭透射，C 检查均匀透光，D 关闭细纹，X 忽略透射遮挡。上方两个 0.7 历史链接依赖同级 Aster07 目录。
+
+## 新角色的交付顺序
+
+1. **导入前确认尺度。** 保存可编辑 Blender 源、A Pose 的 FBX、法线、蒙皮、UV0 和形态键。记录头骨名、局部轴、模型与关卡缩放、材质槽名、图集分区和左右镜像关系。
+2. **分开底色、数据与灯光。** 底色按 sRGB 读取，数据图用线性空间。底色里把强反光、固定的发影和换装接触影单独分层。形体影随光向变化，短距自身 AO 按活动范围烘焙。
+3. **一起校准临近表面。** 同时检查脸与颈、眼皮与睫毛、前发与眉眼、腰带与衣服。分界和投影相交时沿用同一暗面终点。衣物和身体之间不烘固定投影。
+4. **按默认描边验收。** 检查线宽图与各材质槽的对应关系。用 [D 模式](../Review/index.html#Bangs/Mask/New/detail)核对禁画区，回到 New，在正光、逆光与远景中检查侧脸、颈缝、发尖和细金属件。
+5. **保存并重新打开。** 确认材质实例、颜色图、分区图和控制参数均已保存。核对静止、转头、闭眼、极端视线、换装、扫光和远景。静态截图不能替代动作或平台验收。
+
+## 常见版本差异
+
+| 对象 | 旧入口 | 0.6 基线 |
+| --- | --- | --- |
+| 面部 | 0.3 的 M_Petal | /Game/AO051/MI_AO_Petal。眼睛与口腔仍由 MI_F03_LS_Features 控制 |
+| 头发 | 0.4 的 M_Silk | /Game/AO051/MI_AO_Silk。眉眼的局部叠加沿用 /Game/Hair04/MI_BrowInk |
+| 身体 | 0.5 的 MI_BlossomSkin | /Game/AO051/MI_AO_BlossomSkin。加入 BodyAO，继续用实时法线计算明暗 |
+| 衣装 | 0.5.1 及更早的通用材质 | /Game/Wardrobe06/MI_W06_ 加槽名。CPD 6 控制演示状态，0 为新版 |
+| B 键 | 0.3 脸部、0.4 头发、0.4.1 投影、0.5 皮肤、0.5.1 自身 AO | 0.6 切换新旧衣装。F5 / F9 控制自身 AO 的关与综合模式 |
+
+## 迁移和重建
+
+[运行时控制](../Aster/Source/Aster/Aster.cpp)　[材质构建](../Pipeline/AOLab.py)　[服装构建](../Pipeline/WardrobeLab.py)　[翼角构建](../Pipeline/DrakeLab.py)　[龙尾构建](../Pipeline/TailLab.py)　[场景校验](../Pipeline/audit.py)
+
+旧脚本有独立的目录和绑定目标。重跑 [FaceLab.py](../Pipeline/FaceLab.py)、[HairLab.py](../Pipeline/HairLab.py) 或 [SkinLab.py](../Pipeline/SkinLab.py) 会写回早期材质。更换实例前先另存美术调参。AOLab 会一起更新脸、发和身体三个槽，WardrobeLab 只更新六个衣装槽。如果重建了头发或整套材质，再用 `14-DrakeLab.cmd` 恢复翼角和头发的共用槽。尾部由 `15-TailLab.cmd` 单独构建。
+
+重建角色父材质后，最后执行 `16-InkLab.cmd` 恢复线宽图接入。按[描边制作规范](InkSpec.html#verify)检查禁画区和默认效果。
+
+参数缩写中，CPD 指 Custom Primitive Data，即随网格组件传入的运行时数据。0–2 存头心，4 用于检查皮肤细节，5 控制自身 AO，6 控制衣装对照，7 保留给翼角，8 控制龙尾对照。16–23 预留给头部朝向，24–29 覆盖调试与口型，30、31 记录闭眼量。专用区另查当前版本，新增控制前检查索引冲突。
+
+UE 5.9.0 的这套开发工程使用 DX12、SM6、经典延迟渲染、Lumen 和虚拟阴影贴图。着色器挂载仅针对开发环境。迁移到其他工程或打包前核对引擎版本、源补丁、材质数据编码和烹饪结果。
