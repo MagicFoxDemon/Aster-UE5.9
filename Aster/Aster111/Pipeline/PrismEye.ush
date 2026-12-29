@@ -1,0 +1,86 @@
+// Laseta facial atlas, including separate catchlights, sclera and lashes.
+// Use the fold for region detection only. The two irises use the same view direction.
+float3 old = Atlas.rgb;
+float3 c=old;
+float u=min(UV0.x,1.-UV0.x);
+float v=UV0.y;
+float3 ax=dot(AxisF,AxisF)>.01 ? normalize(AxisF) : float3(1,0,0);
+float3 rt=dot(AxisR,AxisR)>.01 ? normalize(AxisR) : float3(0,-1,0);
+float3 up=normalize(cross(rt,ax));
+float side=dot(rt,CameraRay);
+float elev=dot(up,CameraRay);
+float lv=dot(rt,SunDir);
+float front=saturate(dot(ax,SunDir)*.68+.48);
+float live=saturate(Details*(1.-EyeOff));
+float glow=0.;
+float2 p=(UV0-float2(UV0.x<.5?.088:.912,.108))/float2(.0757762,.0965);
+float rad=length(p);
+float phi=atan2(p.x,p.y+.00001);
+float subpixel=1.-smoothstep(.027,.075,fwidth(rad));
+float2 shift=float2(side,-elev)*Parallax;
+// Iris: oxide-dark rim, a twilight upper wash and a narrow sunlit lower crescent.
+if(u<.168 && v<.211)
+{
+    float2 q=p+shift;
+    float depth=smoothstep(-.62,.65,q.y);
+    float aa=1.-smoothstep(.836,.987,rad);
+    float low=exp2(-pow(abs(q.y-.51)*3.85,2.));
+    float sidelight=smoothstep(.20,.73,abs(p.x));
+    float3 midnight=float3(.020,.010,.068);
+    float3 pool=lerp(float3(.014,.052,.238),float3(.018,.414,.590),smoothstep(-.14,.77,q.y));
+    float lightY=smoothstep(-.31,.58,p.y);
+    float3 painted=pow(max(old,.0001),float3(1.09,1.04,.965));
+    float3 water=lerp(midnight,pool,depth);
+    c=lerp(painted,water,.19+.28*lightY);
+    c*=lerp(float3(.94,.62,.82),float3(.92,.89,1.06),smoothstep(-.63,.085,q.y));
+    // Broken wedges in the iris, attenuated near the limbus.
+    float rays=sin(22.*phi+1.1*sin(7.*phi)+rad*1.7)*.55+.45*sin(38.*phi-.8*rad);
+    float streak=smoothstep(.36,.970,rays)*smoothstep(.41,.71,rad)*(1.-smoothstep(.79,.97,rad));
+    c+=IrisThread*streak*subpixel*(.28+.72*lightY)*float3(.043,.119,.157);
+    float crescentLine=1.-smoothstep(.011,.032,abs(length(q-float2(0.,-.105))-.785));
+    float moon=crescentLine*smoothstep(.20,.55,q.y)*(.37+.63*sidelight)*(.65+.35*sin(10.*phi+.55));
+    float2 wave=float2((p.x+.3*side)*.90,p.y+.095);
+    float broken=1.-smoothstep(.01,.034,abs(length(wave)-.54));
+    float accent=broken*smoothstep(.025,.34,p.y)*smoothstep(-.25,.71,sin(phi*15.+.23))*subpixel;
+    float2 core=(q-float2(.17*lv-.19*side,.545))/float2(.54,.215);
+    float glow0=exp2(-dot(core,core)*1.6)*(.73+.27*front);
+    float2 fleck=(q-float2(.442+.14*lv-.19*side,.241))/float2(.091,.053);
+    float spark=(1.-smoothstep(.215,.955,abs(fleck.x)*1.39+abs(fleck.y)))*subpixel;
+    c+=accent*float3(.116,.189,.085);
+    c+=float3(.036,.012,.046)*exp2(-16.*abs(q.y+.21))*(1.-smoothstep(.76,.89,rad));
+    c+=IrisLight*(glow0*float3(.131,.258,.104)+moon*float3(.24,.26,.115)+spark*float3(.46,.65,.48));
+    c+=low*sidelight*float3(.022,.046,.061);
+    c=lerp(float3(.034,.016,.061),c,aa);
+    glow=(moon*.22+glow0*.16+spark*.28)*aa;
+}
+else if(u>.169 && u<.212 && v>.159 && v<.2206)
+{
+    float2 q=(float2(u,v)-float2(.19,.192))/float2(.0173478,.028);
+    float depth=smoothstep(.13,1.,q.y);
+    c=lerp(float3(.013,.005,.044),float3(.047,.121,.279),depth)*.58+old*.38;
+}
+else if(u>.18 && u<.319 && v<.125)
+{
+    // Preserve the painted upper lid occlusion without giving the white a specular lobe.
+    float lid = 1.-smoothstep(.019,.074,v);
+    c=lerp(old,float3(.615,.431,.565),.22*lid)*lerp(float3(1.,.89,.96),float3(.99,.964,.954),1.-lid);
+}
+else if(u>.214 && u<.301 && v>.145 && v<.170)
+{
+    bool lower=u>.278;
+    float3 flash=lower?float3(1.1,.677,.38):lerp(float3(.98,1.,1.1),float3(1.2,1.105,.993),front);
+    c=lerp(old,flash,.65);
+    glow=(lower?.36:(u<.235?1.18:.73)) * CatchLight;
+}
+else if(v>.2207 && v<.79)
+{
+    float3 wine=float3(.068,.011,.026);
+    float curl=smoothstep(.488,.59,v);
+    float softness=(u<.093 && v>.477 && v<.623)?lerp(.53,.32,curl):.29;
+    c=lerp(old*float3(.87,.805,.98),wine,softness*LashInk);
+    if (u>.021 && u<.041 && v>.329 && v<.456) c=old*float3(1.065,.94,1.);
+    if (u>.049 && u<.071 && v>.337 && v<.457) c=lerp(old,float3(.618,.219,.15),.37);
+}
+// Teeth and tongue are visible through the sub-millimeter lip gap at some angles.
+if (v>.817) return float4(lerp(old,float3(.061,.010,.023),ClosedLips),0.);
+return float4(lerp(old,max(c,.00005),live),glow*live);

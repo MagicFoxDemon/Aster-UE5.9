@@ -1,0 +1,22 @@
+float kind=floor(ST.x*8.);
+float key=saturate((frac(ST.x*8.)-.09)/.82);
+float3 coord=Point.xyz;
+float3 light=normalize(Solar.xyz+float3(.0001,0.,0.));
+float rim=smoothstep(.19,.74,dot(N,light));
+float sky=saturate(N.z*.5+.5);
+float ink=.5+.5*sin(coord.x*.029+coord.y*.037+coord.z*.043+sin(coord.y*.071+coord.z*.017)*1.5);
+if(kind<.5)
+{
+    float dry=sin(coord.x*.81+coord.y*.38+sin(coord.z*.06)+sin(coord.x*.37-coord.y*.24));
+    float3 bark=Bark.rgb*lerp(.49,1.36,key);
+    float grain=.12*smoothstep(.57,.89,dry)+.09*ink;
+    return bark*(.89+grain)+float3(.014,.018,.037)*(1.-rim);
+}
+if(kind>3.5)return lerp(float3(.96,.328,.046),float3(.99,.705,.094),key);
+if(kind>2.5)return lerp(float3(.53,.672,.81),float3(.989,.949,.788),smoothstep(.22,.79,key));
+float tone=saturate(.74*key+.097*ink+.128*sky+.11*rim);
+float broad=.73*smoothstep(.19,.64,tone)+.27*smoothstep(.431,.499,tone);
+float crown=.62*smoothstep(.57,.998,tone)+.38*smoothstep(.753,.83,tone);
+float3 pigment=lerp(Depth.rgb,Coast.rgb,broad);
+pigment=lerp(pigment,Fresh.rgb,crown);
+return saturate(pigment*lerp(.84,1.03,key));

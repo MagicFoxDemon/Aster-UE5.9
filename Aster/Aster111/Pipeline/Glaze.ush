@@ -1,0 +1,38 @@
+float3 pos=Position.xyz;
+float3 n=normalize(Normal.xyz);
+float3 L=normalize(LightDir.xyz);
+float night=Lantern;
+float3 direction=reflect(-ViewRay,n);
+float sky=smoothstep(-.4,.18,direction.z);
+float3 reflection=lerp(float3(.091,.261,.529),float3(.609,.234,.141),night);
+float3 solar=lerp(float3(1.,.853,.625),float3(1.,.406,.132),night);
+float facing=saturate(dot(direction,L));
+float d=length(pos.xy);
+float warm=0.;
+float3 radiance=0.;
+if(Kind==4.|| (Kind==1. && d>1750.))
+{
+    float u=abs(n.x)>abs(n.y)?pos.y:pos.x;
+    float pane=floor(u/168.);
+    float level=floor((pos.z+34.)/297.);
+    float panel=frac(sin(pane*5.731+level*1.846)*145.399);
+    float glass=(Kind==4.?1.:.57)*(1.-smoothstep(.48,.84,abs(n.z)));
+    solar=lerp(solar,float3(.305,.704,1.24),night*smoothstep(.53,.93,frac(pane*.315+level*.774)));
+    radiance=lerp(reflection,float3(.028,.071,.185),night)*(.091+.245*sky)*(.72+.63*panel)*glass;
+    warm=night*smoothstep(.875,.96,panel)*1.83*glass;
+    warm+=(1.-night)*pow(facing,82.)*(.465+.867*panel)*glass;
+}
+if(Kind==5.)
+{
+    float wave=.5+.5*sin(pos.x*.091+sin(pos.y*.041)*1.5)*sin(pos.y*.156+pos.x*.016);
+    float2 viewShear=float2(dot(pos.xy,normalize(ViewRay.xy+1.e-5)),dot(pos.xy,normalize(float2(-ViewRay.y,ViewRay.x)+1.e-5)));
+    float coherent=.5+.5*cos(pos.y*.039+1.93*sin(pos.x*.01))*cos(pos.x*.124+pos.y*.0128);
+    float band=.5+.5*cos(viewShear.x*.042+2.7*sin(pos.y*.004));
+    float calm=lerp(wave,.63*coherent+.37*band,.66);
+    float glitter=smoothstep(.711,.837,calm);
+    float sunPath=pow(saturate(dot(normalize(L.xy+1.e-4),normalize(direction.xy+1.e-4))),63.);
+    warm=(.36+.963*sunPath)*glitter*(1.-.76*night)+.19*pow(facing,34.)*calm;
+    radiance=lerp(.157*reflection,float3(.006,.014,.046),night)*(.58+.91*calm);
+}
+if(Kind==1. && d<1500.) radiance+=night*Pigment*float3(.013,.023,.06);
+return radiance+warm*solar;

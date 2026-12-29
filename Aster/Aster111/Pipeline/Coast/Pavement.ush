@@ -1,0 +1,51 @@
+float3 w=Position.xyz-float3(-23000.,0.,-1500.);
+float2 p=w.xy;
+float4 mixA=Texture2DSample(Mineral,MineralSampler,p/346.);
+float4 mixB=Texture2DSample(Grain,GrainSampler,p/185.);
+float4 broad=Texture2DSample(Mineral,MineralSampler,p/1543.+.231);
+float4 breakup=Texture2DSample(Mineral,MineralSampler,p*float2(.00187,.00113)+.637);
+float2 stripe=abs(frac((p-float2(493.,0.))/float2(342.,600.))-.5)*2.;
+float chips=mixB.a-.5;
+float aggregate=mixA.g-.5;
+float shade=broad.r-.5;
+float pool=breakup.a*.544+.302*broad.r+.095*mixA.a+.059*mixA.g;
+float edge=smoothstep(.608,.935,stripe.x);
+float poolHeight=pool+.057*edge-.037;
+float wicking=Wetness*smoothstep(.38,.63,poolHeight);
+float wet=Wetness*smoothstep(.514,.576,poolHeight);
+float curb=(1.-smoothstep(.0,33.,min(abs(w.x-489.),abs(w.x-1181.))))*step(487.,w.x)*step(w.x,1184.);
+float3 color=Swatch;
+float rough=Matte;
+float mask=0.;
+if(Style<2.)
+{
+    float wear=smoothstep(.04,.29,abs(stripe.x-.44));
+    float bitumen=1.+.315*aggregate+.173*chips+.247*shade+.125*(mixA.r-.5);
+    float3 bit=color*float3(.97,1.01,1.056)*(bitumen+.098*wear);
+    if(Style>.5)
+    {
+        float distress=smoothstep(.069,.214,mixA.g*.65+mixB.a*.35);
+        bit=lerp(float3(.071,.081,.098),bit,distress);
+    }
+    color=bit*(1.-.174*wicking-.228*wet-.31*curb);
+    mask=wet;
+    rough=lerp(rough+.097*aggregate-.157*wicking,.143+.039*shade,wet);
+}
+else
+{
+    float2 n=p/float2(52.,39.);
+    n.y+=.5*floor(frac(n.x*.5)*2.);
+    float2 local=frac(n);
+    float2 gap=min(local,1.-local)*float2(52.,39.);
+    float aa=clamp(length(fwidth(p)),.01,4.);
+    float edgeDist=min(gap.x,gap.y);
+    float joint=1.-smoothstep(.046,.219+.297*aa,edgeDist);
+    float rim=smoothstep(.125,.274,edgeDist)*(1.-smoothstep(.29,.61,edgeDist));
+    float tile=frac(52.982*frac(dot(floor(n),float2(.0621,.025417))));
+    float3 paper=lerp(float3(.793,.877,1.084),float3(1.116,1.028,.914),tile);
+    float ombre=.147*chips+.144*aggregate+.154*shade+.097*(mixB.z-.5);
+    color*=paper*(1.+ombre-.44*joint/(1.+aa)+.125*rim/(1.+aa));
+    mask=wet*.539;
+    rough=lerp(rough+.107*shade,.207,mask);
+}
+return float4(saturate(color),saturate(rough));

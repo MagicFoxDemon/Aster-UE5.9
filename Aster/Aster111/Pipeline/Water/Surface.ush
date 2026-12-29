@@ -1,0 +1,42 @@
+// World positions in metres. The same wave phase crosses every ocean tile.
+// RG = top-face normal slope, B = shelf coverage, A = breaking foam.
+float2 p=Position.xy*.01;
+float t=Pulse;
+float2 uv=float2(.955*p.x+.296*p.y,-.296*p.x+.955*p.y);
+float footprint=max(.0001,length(fwidth(p)));
+float fine=1.-smoothstep(.026,.232,footprint);
+float mid=1.-smoothstep(.174,1.744,footprint);
+float wide=1.-smoothstep(1.,6.,footprint);
+float4 broad=Texture2DSample(WindMap,WindMapSampler,uv*float2(.0092,.0046)+float2(-.0061,-.00057)*t);
+float4 chop=Texture2DSample(WindMap,WindMapSampler,uv*float2(.029,.0097)+float2(-.0094,.00064)*t+.305);
+float4 drift=Texture2DSample(WindMap,WindMapSampler,uv.yx*float2(.024,.047)+float2(.0023,-.0111)*t-.281);
+float2 swell=(broad.ba-.5);
+float2 gust=(chop.ba-.5);
+float2 cap=(drift.ba-.5);
+float phaseA=uv.x*.827+uv.y*.078-t*1.09+swell.x*1.79;
+float phaseB=p.x*1.347-p.y*.83-t*1.546+swell.x*.96+gust.x*.4;
+float phaseC=uv.x*4.863+uv.y*.675-t*2.55+swell.y*2.+cap.x*.775;
+float2 slope=float2(.038,.014)*cos(phaseA)*wide;
+slope+=float2(.023,-.017)*cos(phaseB)*mid+float2(.016,.007)*cos(phaseC)*fine;
+slope+=float2(.096*swell.y,.074*gust.x)*mid;
+slope+=float2(.094*gust.y+.071*cap.y,.077*cap.y-.036*gust.y)*fine;
+// Analytic distances to the concrete quay, breakwater and round lighthouse head.
+float2 dWall=max(abs(p-float2(-205.5,0.))-float2(24.5,78.),0.);
+float2 dPier=max(abs(p-float2(-271.,-61.))-float2(41.,2.15),0.);
+float shore=min(length(dWall),min(length(dPier),max(0.,length(p-float2(-312.,-61.))-5.3)));
+float depth=shore*(1.+.182*swell.x+.27*cap.x)+swell.x*4.1;
+float shelf=1.-smoothstep(.2,max(ShelfWidth,5.),depth);
+float wash=1.-smoothstep(2.25,5.9,shore);
+float current=shore+.081*sin(uv.y*1.83+t)+.074*sin(uv.x*2.7-t*.65);
+float volume=.5+.5*sin(t*1.416+1.78*swell.x+.115*uv.y+.061*uv.x);
+float froth=current-.21-.462*volume-.384*gust.x-.276*cap.y;
+float fringe=1.-smoothstep(-.106,.169+footprint, froth);
+float scallop=current+.476*gust.x+.225*cap.y;
+float breaker=.5+.5*cos(scallop*3.318+t*1.98+swell.x*1.06);
+float ribbon=smoothstep(.841,.983,breaker)*smoothstep(.248,.67,drift.a+.15*chop.a);
+float holes=smoothstep(.215,.59,cap.y+.51*chop.a+.28);
+float foam=fringe*lerp(.481,1.,holes)+.73*ribbon*exp2(-shore*.548);
+foam=saturate(FoamScale*foam*wash*(1.-smoothstep(.123,.89,footprint)));
+slope+=float2(.041,-.016)*sin(current*3.318+t*1.98)*wash*mid;
+slope*=clamp(WaveScale,.0,2.)*(1.-foam*.6);
+return float4(slope,shelf,foam);

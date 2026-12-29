@@ -1,0 +1,51 @@
+float3 pos=Position.xyz;
+float dist=length(pos.xy);
+float day=smoothstep(.11,.43,LightDir.z);
+float3 pigment=Pigment;
+float rough=0.;
+float2 cell=floor((pos.xy-float2(16.,13.))/81.+.5);
+float salt=frac(sin(dot(cell,float2(34.539,13.453)))*401.721);
+float3 wallHeading=abs(Normal.x)>abs(Normal.y)?float3(0,1,0):float3(1,0,0);
+float u=dot(pos,wallHeading);
+float pane=floor(u/168.);
+float level=floor((pos.z+34.)/297.);
+float panel=frac(sin(pane*5.731+level*1.846)*145.399);
+if(Kind==2. || (Kind==3. && dist<1550. && abs(pos.z)<3.))
+{
+    // Wet stone still catches the low sun, without turning every tile into a mirror.
+    float2 uv=frac((pos.xy-float2(16.,13.))/81.+.5);
+    float m=min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y));
+    float margin=1.-smoothstep(.003,.014,m);
+    float broad=.5+.5*sin(pos.x*.021+cos(pos.y*.04))*sin(pos.y*.026+sin(pos.x*.014));
+    float wet=smoothstep(.53,.97,broad);
+    pigment=lerp(float3(.247,.352,.452),float3(.42,.495,.532),salt*.38+.17*broad);
+    pigment*=1.-.079*margin;
+    rough=.049*(salt-.5)-.065*wet+.019*margin;
+    if(Kind==3.)rough-=.204;
+}
+else if(Kind==3.)
+{
+    float elevation=smoothstep(-1400.,820.,pos.z);
+    pigment*=lerp(float3(.613,.715,.861),float3(1.,1.,1.016),elevation);
+    pigment*=1.+.057*(panel-.5)*smoothstep(1500.,2400.,dist);
+}
+else if(Kind==4.)
+{
+    float2 uv=frac(float2(u/168.,pos.z/297.));
+    float mullion=1.-smoothstep(.004,.012+fwidth(uv.x)*.05,min(uv.x,1.-uv.x));
+    pigment*=lerp(float3(.36,.495,.684),float3(1.09,1.04,1.07),panel);
+    pigment*=1.-.36*mullion;
+    rough=.099*(panel-.5);
+}
+else if(Kind==1.)
+{
+    float farBuilding=smoothstep(1800.,3000.,dist);
+    pigment=lerp(pigment,pigment*float3(.78,1.19,1.22)*(.8+.52*panel),farBuilding);
+}
+if(Kind==5.)
+{
+    float coast=.5+.5*sin(pos.x*.005+sin(.004*pos.y)+1.6*sin(pos.y*.002));
+    pigment=lerp(float3(.025,.144,.294),float3(.029,.277,.377),coast);
+    rough=.022*coast;
+}
+return float4(saturate(pigment),rough);

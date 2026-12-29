@@ -1,0 +1,38 @@
+// A small stylized sky lobe for steel; retain Lumen reflections underneath.
+// Pure control is a reference with the exact same PBR parameter maps.
+float3 c=Packed.rgb;
+if(Mode==2. || Bypass>.5)return 0.xxx;
+float3 V=normalize(CameraRay),N=normalize(NormalWS);
+float3 R=reflect(-V,N);
+float3 L=normalize(SunDir+.00001);
+float id=round(Surface),e=1.-saturate(dot(V,N));
+float3 glow=c*.045;
+float3 up=float3(0,0,1);
+float3 front=normalize(float3(V.x,V.y,.0001));
+float3 right=cross(up,front);
+if(id==1. || id==2. || id==6.)
+{
+    float horizon=R.z-.06*dot(R,right);
+    float plate=.5+.5*smoothstep(-.08,.17,horizon);
+    float3 tint=id==6.?float3(1.,.63,.17):float3(.719,.834,1.);
+    float3 ink=(.011+.033*plate)*c;
+    float3 sky=tint*(.020*smoothstep(.02,.45,horizon)+.023*smoothstep(.64,.95,e));
+    float oblique=dot(R,right)-.49*R.z-.18*dot(L,right);
+    float sliver=1.-smoothstep(.015,.032+.028*Packed.a,abs(oblique-.28));
+    float reflected=(.021*exp2(-17.*(oblique-.28)*(oblique-.28))+.053*sliver)*smoothstep(-.3,.1,R.z);
+    glow=ink+(sky+reflected*tint)*Studio*(1.-.8*Cover);
+}
+else if(id==3.)glow=c*.060;
+else if(id==4.)glow=c*.099;
+else if(id==5.)
+{
+    float2 q=(UV0*1024.-float2(4.,306.))/float2(358.,344.);
+    float y=2.*q.y-1.;
+    float x=sin(6.283185*(q.x-.25))*sqrt(saturate(1.-y*y));
+    float2 p=float2(x,y)+.12*float2(V.y,V.z)-.20*float2(L.y,L.z);
+    float caustic=exp2(-dot(p+float2(-.071,.47),p+float2(-.071,.47))*11.);
+    float arc=1.-smoothstep(.016,.049,abs(length(p)-.731));
+    float spark=smoothstep(.59,.81,c.b);
+    glow=c*.115+Fire*(1.-Cover)*(.279*float3(1.,.326,.017)*caustic+.088*arc*float3(1.,.53,.056)*smoothstep(.12,.58,-p.y)+spark*float3(2.1,1.98,1.48));
+}
+return glow;
