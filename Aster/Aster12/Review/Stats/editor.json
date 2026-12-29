@@ -1,0 +1,639 @@
+{
+  "grade": {
+    "WorldGrade": 1.0,
+    "ArtistGrade": 1.0,
+    "AirColor": 1.0,
+    "Diffusion": 0.28999999165534973,
+    "SolarVeil": 1.0
+  },
+  "lightRooms": {
+    "Eaves": 238,
+    "Red": 39,
+    "Blue": 39,
+    "Green": 212,
+    "Window": 279,
+    "Neon": 200,
+    "Black": 9,
+    "Torch": 9
+  },
+  "coast": {
+    "Tide_Stone_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Stone",
+      "instances": 68
+    },
+    "Tide_Wall_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Wall",
+      "instances": 252
+    },
+    "Tide_Walk_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Walk",
+      "instances": 1
+    },
+    "Tide_Asphalt_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Asphalt",
+      "instances": 1
+    },
+    "Tide_Paver_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Paver",
+      "instances": 1
+    },
+    "Tide_Wall_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Wall",
+      "instances": 240
+    },
+    "Tide_Steel_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Steel",
+      "instances": 48
+    },
+    "Tide_Rubber_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Rubber",
+      "instances": 480
+    },
+    "Tide_Stripe_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Stripe",
+      "instances": 46
+    },
+    "Tide_GoldStripe_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_GoldStripe",
+      "instances": 37
+    },
+    "Tide_Yellow_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Yellow",
+      "instances": 102
+    },
+    "Tide_Ivory_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Ivory",
+      "instances": 212
+    },
+    "Tide_Indigo_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Indigo",
+      "instances": 542
+    },
+    "Tide_Zinc_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Zinc",
+      "instances": 485
+    },
+    "Tide_Salt_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Salt",
+      "instances": 61
+    },
+    "Tide_Teal_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Teal",
+      "instances": 19
+    },
+    "Tide_Indigo_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Indigo",
+      "instances": 120
+    },
+    "Tide_Zinc_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Zinc",
+      "instances": 108
+    },
+    "Tide_Zinc_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Zinc",
+      "instances": 137
+    },
+    "Tide_Stone_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Stone",
+      "instances": 99
+    },
+    "Tide_Tree_Grove_Sun": {
+      "mesh": "SM_GroveTree",
+      "material": "MI_GroveTree",
+      "instances": 33
+    },
+    "Tide_Bush_Grove_Sun": {
+      "mesh": "SM_GroveBush",
+      "material": "MI_GroveBush",
+      "instances": 138
+    },
+    "Tide_Grass_Grove_Fill": {
+      "mesh": "SM_GroveGrass",
+      "material": "MI_GroveGrass",
+      "instances": 367
+    },
+    "Tide_Steel_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Steel",
+      "instances": 138
+    },
+    "Tide_Teal_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Teal",
+      "instances": 230
+    },
+    "Tide_Wood_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Wood",
+      "instances": 234
+    },
+    "Tide_Yellow_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Yellow",
+      "instances": 44
+    },
+    "Tide_Steel_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Steel",
+      "instances": 59
+    },
+    "Tide_Lamp_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Lamp",
+      "instances": 20
+    },
+    "Tide_Ivory_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Ivory",
+      "instances": 42
+    },
+    "Tide_Ivory_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Ivory",
+      "instances": 31
+    },
+    "Tide_Blue_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Blue",
+      "instances": 8
+    },
+    "Tide_Ivory_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Ivory",
+      "instances": 170
+    },
+    "Tide_Blue_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Blue",
+      "instances": 4
+    },
+    "Tide_Glass_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Glass",
+      "instances": 91
+    },
+    "Tide_Steel_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Steel",
+      "instances": 44
+    },
+    "Tide_Lamp_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Lamp",
+      "instances": 38
+    },
+    "Tide_Zinc_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Zinc",
+      "instances": 176
+    },
+    "Tide_Coral_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Coral",
+      "instances": 29
+    },
+    "Tide_BlueGlass_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_BlueGlass",
+      "instances": 57
+    },
+    "Tide_Teal_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Teal",
+      "instances": 558
+    },
+    "Tide_Brick_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Brick",
+      "instances": 22
+    },
+    "Tide_Salt_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Salt",
+      "instances": 24
+    },
+    "Tide_Yellow_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Yellow",
+      "instances": 18
+    },
+    "Tide_Stone_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Stone",
+      "instances": 17
+    },
+    "Tide_Rubber_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Rubber",
+      "instances": 378
+    },
+    "Tide_Indigo_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Indigo",
+      "instances": 18
+    },
+    "Tide_Wall_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Wall",
+      "instances": 2
+    },
+    "Tide_Indigo_Cylinder_Fill": {
+      "mesh": "Cylinder",
+      "material": "MI_Indigo",
+      "instances": 39
+    },
+    "Tide_Coral_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Coral",
+      "instances": 27
+    },
+    "Tide_Glass_Cylinder_Sun": {
+      "mesh": "Cylinder",
+      "material": "MI_Glass",
+      "instances": 1
+    },
+    "Tide_Beam_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_Beam",
+      "instances": 12
+    },
+    "Tide_Coral_Sphere_Sun": {
+      "mesh": "Sphere",
+      "material": "MI_Coral",
+      "instances": 1
+    },
+    "Tide_Beam_Sphere_Sun": {
+      "mesh": "Sphere",
+      "material": "MI_Beam",
+      "instances": 1
+    },
+    "Tide_BlueGlass_Cube_Fill": {
+      "mesh": "Cube",
+      "material": "MI_BlueGlass",
+      "instances": 67
+    },
+    "Tide_Ceramic_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Ceramic",
+      "instances": 4
+    },
+    "Tide_Yellow_Cube_Sun": {
+      "mesh": "Cube",
+      "material": "MI_Yellow",
+      "instances": 8
+    }
+  },
+  "heroLocation": [
+    -22780.0,
+    0.0,
+    -1500.0
+  ],
+  "environment": {
+    "material": "MI_Sky10",
+    "data": {
+      "Tower": {
+        "path": "/Game/Sky10/Tower.Tower",
+        "linear": true,
+        "compression": "BC7",
+        "alpha": true
+      },
+      "SunLobes": {
+        "path": "/Game/Sky10/SunLobes.SunLobes",
+        "linear": true,
+        "compression": "BC7",
+        "alpha": true
+      },
+      "Cirrus": {
+        "path": "/Game/Sky10/Cirrus.Cirrus",
+        "linear": true,
+        "compression": "BC7",
+        "alpha": true
+      }
+    },
+    "skyLightRealtime": true,
+    "keys": 1,
+    "harbourGroups": 15
+  },
+  "outline": {
+    "post": "/Game/Ink09/MI_Ink.MI_Ink",
+    "stage": "<BlendableLocation.BL_SCENE_COLOR_BEFORE_DOF: 2>",
+    "widths": {
+      "LS_Face": {
+        "map": "/Game/Ink09/Widths/LS_Face.LS_Face",
+        "scale": 1.0
+      },
+      "LS_Nose": {
+        "map": "/Game/Ink09/Widths/LS_Nose.LS_Nose",
+        "scale": 1.0
+      },
+      "LS_Skin": {
+        "map": "/Game/Ink09/Widths/LS_Skin.LS_Skin",
+        "scale": 1.0
+      },
+      "LS_Features": {
+        "map": "/Game/Ink09/Widths/LS_Features.LS_Features",
+        "scale": 1.0
+      },
+      "LL_Gauntlet_Boot": {
+        "map": "/Game/Ink09/Widths/LL_Gauntlet_Boot.LL_Gauntlet_Boot",
+        "scale": 1.0
+      },
+      "LA_Breastplate": {
+        "map": "/Game/Ink09/Widths/LA_Breastplate.LA_Breastplate",
+        "scale": 1.0
+      },
+      "LH_Hair": {
+        "map": "/Game/Ink09/Widths/LH_Hair.LH_Hair",
+        "scale": 1.0
+      },
+      "LS_Lining": {
+        "map": "/Game/Ink09/Widths/LS_Lining.LS_Lining",
+        "scale": 1.0
+      },
+      "LA_Pauldron": {
+        "map": "/Game/Ink09/Widths/LA_Pauldron.LA_Pauldron",
+        "scale": 1.0
+      },
+      "LA_Pleats": {
+        "map": "/Game/Ink09/Widths/LA_Pleats.LA_Pleats",
+        "scale": 1.0
+      },
+      "LD_Scales": {
+        "map": "/Game/Ink09/Widths/LD_Scales.LD_Scales",
+        "scale": 1.0
+      },
+      "LD_Gold": {
+        "map": "/Game/Ink09/Widths/LD_Gold.LD_Gold",
+        "scale": 1.0
+      },
+      "LD_Ridge": {
+        "map": "/Game/Ink09/Widths/LD_Ridge.LD_Ridge",
+        "scale": 1.0
+      },
+      "LA_Trim": {
+        "map": "/Game/Ink09/Widths/LA_Trim.LA_Trim",
+        "scale": 1.0
+      },
+      "LD_Wings": {
+        "map": "/Game/Ink09/Widths/LD_Wings.LD_Wings",
+        "scale": 1.0
+      }
+    },
+    "actors": 1,
+    "customDepth": false
+  },
+  "tail": {
+    "LD_Scales": {
+      "maps": [
+        "ScaleField",
+        "LD_Scales",
+        "ScalesAO",
+        "LD_Scales"
+      ],
+      "parent": "M_LacquerScale",
+      "inst": "MI_LacquerScale",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "verifiedInputs": [
+        "BASE_COLOR",
+        "ROUGHNESS",
+        "METALLIC",
+        "SPECULAR",
+        "AMBIENT_OCCLUSION",
+        "EMISSIVE_COLOR",
+        "SUBSURFACE_COLOR",
+        "NORMAL"
+      ]
+    },
+    "LD_Ridge": {
+      "maps": [
+        "LD_Ridge",
+        "RidgeField",
+        "LD_Ridge"
+      ],
+      "parent": "M_HoneyRidge",
+      "inst": "MI_HoneyRidge",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "verifiedInputs": [
+        "BASE_COLOR",
+        "ROUGHNESS",
+        "METALLIC",
+        "SPECULAR",
+        "AMBIENT_OCCLUSION",
+        "EMISSIVE_COLOR",
+        "SUBSURFACE_COLOR"
+      ]
+    },
+    "LD_Gold": {
+      "maps": [
+        "LD_Gold",
+        "GoldField",
+        "LD_Gold"
+      ],
+      "parent": "M_GildedBlade",
+      "inst": "MI_GildedBlade",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "verifiedInputs": [
+        "BASE_COLOR",
+        "ROUGHNESS",
+        "METALLIC",
+        "SPECULAR",
+        "AMBIENT_OCCLUSION",
+        "EMISSIVE_COLOR",
+        "SUBSURFACE_COLOR"
+      ]
+    }
+  },
+  "drake": {
+    "LD_Wings": {
+      "maps": [
+        "LD_Wings",
+        "WingField",
+        "LD_Wings"
+      ],
+      "parent": "M_SunsetWing",
+      "inst": "MI_SunsetWing",
+      "mode": "<BlendMode.BLEND_OPAQUE: 0>"
+    },
+    "LH_Hair": {
+      "maps": [
+        "LH_Hair",
+        "HairAO",
+        "HairFlow",
+        "HornField",
+        "BangCaster",
+        "LH_Hair"
+      ],
+      "parent": "M_EmberHorn",
+      "inst": "MI_EmberHorn",
+      "mode": "<BlendMode.BLEND_MASKED: 1>"
+    }
+  },
+  "wardrobeMaps": {
+    "LA_Breastplate": {
+      "Paint": "LA_Breastplate",
+      "Regions": "LA_BreastplateID",
+      "SelfAO": "LA_BreastplateAO"
+    },
+    "LA_Pauldron": {
+      "Paint": "LA_Pauldron",
+      "Regions": "LA_PauldronID",
+      "SelfAO": "LA_PauldronAO"
+    },
+    "LA_Trim": {
+      "Paint": "LA_Trim",
+      "Regions": "LA_TrimID",
+      "SelfAO": "LA_TrimAO"
+    },
+    "LA_Pleats": {
+      "Paint": "LA_Pleats",
+      "Regions": "LA_PleatsID",
+      "SelfAO": "LA_PleatsAO"
+    },
+    "LL_Gauntlet_Boot": {
+      "Paint": "LL_Gauntlet_Boot",
+      "Regions": "LL_Gauntlet_BootID",
+      "SelfAO": "LL_Gauntlet_BootAO"
+    },
+    "LS_Lining": {
+      "Paint": "LS_Lining",
+      "Regions": "LS_LiningID",
+      "SelfAO": "LS_LiningAO"
+    }
+  },
+  "wardrobeInputs": {
+    "BASE_COLOR": "MaterialExpressionComponentMask_2",
+    "ROUGHNESS": "MaterialExpressionComponentMask_3",
+    "METALLIC": "MaterialExpressionCustom_16",
+    "SPECULAR": "MaterialExpressionCustom_17",
+    "NORMAL": "MaterialExpressionCustom_14",
+    "AMBIENT_OCCLUSION": "MaterialExpressionCustom_12",
+    "EMISSIVE_COLOR": "MaterialExpressionCustom_18",
+    "SUBSURFACE_COLOR": "MaterialExpressionCustom_19"
+  },
+  "aoSources": {
+    "M_AO_BlossomSkin": [
+      "BodyAO",
+      "LS_Skin"
+    ],
+    "M_AO_Silk": [
+      "LH_Hair",
+      "HairAO",
+      "HairFlow",
+      "BangCaster"
+    ],
+    "M_AO_Petal": [
+      "FaceAO",
+      "LS_Face",
+      "LS_FaceMask",
+      "LS_FaceSDF_16bit",
+      "LS_Bangs03_SDF",
+      "LS_Face"
+    ]
+  },
+  "skin": "M_AO_BlossomSkin",
+  "skinTextures": [
+    "BodyAO",
+    "LS_Skin"
+  ],
+  "hair": "M_EmberHorn",
+  "ink": "M_BrowInk",
+  "ink_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
+  "flow": "<TextureCompressionSettings.TC_BC7: 11>",
+  "engine": "C:/Drives/UE/UE_5.9/Engine/",
+  "version": "5.9.0-61469031+++UE5+Release-5.9",
+  "skinnedActors": 1,
+  "bones": 126,
+  "mesh": "Laseta_A",
+  "cameras": [
+    "View0",
+    "View1",
+    "View2"
+  ],
+  "sections": {
+    "LS_Face": false,
+    "LS_Nose": false,
+    "LS_Skin": true,
+    "LS_Features": false,
+    "LL_Gauntlet_Boot": true,
+    "LA_Breastplate": true,
+    "LH_Hair": true,
+    "LS_Lining": true,
+    "LA_Pauldron": true,
+    "LA_Pleats": true,
+    "LD_Scales": true,
+    "LD_Gold": true,
+    "LD_Ridge": true,
+    "LA_Trim": true,
+    "LD_Wings": true
+  },
+  "materials": [
+    "MI_AO_Petal",
+    "MI_F03_LS_Nose",
+    "MI_AO_BlossomSkin",
+    "MI_F03_LS_Features",
+    "MI_W06_LL_Gauntlet_Boot",
+    "MI_W06_LA_Breastplate",
+    "MI_EmberHorn",
+    "MI_W06_LS_Lining",
+    "MI_W06_LA_Pauldron",
+    "MI_W06_LA_Pleats",
+    "MI_LacquerScale",
+    "MI_GildedBlade",
+    "MI_HoneyRidge",
+    "MI_W06_LA_Trim",
+    "MI_SunsetWing"
+  ],
+  "morphs": [
+    "Blink",
+    "Blink_L",
+    "Blink_R",
+    "Smile",
+    "SmileEye",
+    "SmileEye_L",
+    "SmileEye_R",
+    "SmileMouth",
+    "Brow_Smile",
+    "Brow_Up",
+    "Brow_Down",
+    "Brow_Angry",
+    "Brow_Sad",
+    "Brow_Trouble",
+    "Brow_Straight",
+    "A",
+    "I",
+    "U",
+    "E",
+    "O",
+    "Gaze_Left",
+    "Gaze_Right",
+    "Gaze_Up",
+    "Gaze_Down"
+  ],
+  "r.DynamicGlobalIlluminationMethod": 1,
+  "r.ReflectionMethod": 1,
+  "r.Substrate": 0,
+  "r.Shadow.Virtual.Enable": 1,
+  "r.RayTracing": 0,
+  "r.GenerateMeshDistanceFields": 1,
+  "r.ForwardShading": 0
+}

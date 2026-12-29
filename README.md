@@ -6,6 +6,16 @@
 
 Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装材质与 Lumen 环境光放进同一套经典延迟渲染流程。引擎基线为 [5.9.0-release](https://github.com/UnrealEngine/UnrealEngine/commit/3eff67728f3af055923319b71972e86b39cc77bd)。
 
+## Aster 0.12 · 海岸余晖
+
+[运行与操作](Aster/Aster12/README.md) · [后期参数与测量](Aster/Aster12/Docs/PostSpec.md) · [20 秒同步实拍](Aster/Aster12/Review/Laseta-Afterlight12.mp4) · [40 组对照](Aster/Aster12/Review/index.html)
+
+| 0.11.1 · 落日近景 | 0.12 · 落日近景 |
+|---|---|
+| ![0.11.1](Aster/Aster12/Review/Images/Old_Sunset_Close.png) | ![0.12](Aster/Aster12/Review/Images/New_Sunset_Close.png) |
+
+## 0.11.1 基线与前期调研
+
 - [角色与海岸测试工程](Aster/Aster111/README.md) · [运行与版本索引](Aster/README.md)
 - [默认环境光规范](Aster/Aster111/Docs/LightSpec.md) · [主光与自身 AO](Aster/Aster111/Docs/ShadowStandard.md) · [制作手册](Aster/Aster111/Docs/index.md)
 - [风格与管线调研 PDF](Aster/Aster59/ArtDirection/Aster-Study.pdf) · [来源表](Aster/Aster59/ArtDirection/Sources.csv) · [第一版管线选型](Aster/Aster57/Pipeline/Design.md)

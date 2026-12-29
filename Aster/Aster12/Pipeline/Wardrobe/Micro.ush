@@ -1,0 +1,25 @@
+// Tangent-space detail attached to UV, with a pixel-footprint fade.
+// No view-locked screen noise. The hash is stable under animation.
+float i=round(Surface);
+float2 pitch=float2(369.,614.);
+if(i==1.||i==2.||i==6.) pitch=float2(82.,663.);
+if(i==4.)pitch=float2(852.,855.);
+float2 p=UV0*pitch;
+float2 footprint=fwidth(p);
+float fade=(1.-smoothstep(.16,.75,max(footprint.x,footprint.y)));
+float2 a=floor(p),t=frac(p);
+t=t*t*(3.-2.*t);
+float4 h=frac((a.x+float4(0.,1.,0.,1.))*.1031+(a.y+float4(0.,0.,1.,1.))*.1277);
+h=frac(71.19*h*h*(h+19.19));
+float val=lerp(lerp(h.x,h.y,t.x),lerp(h.z,h.w,t.x),t.y)-.5;
+float2 slope=float2(lerp(h.y-h.x,h.w-h.z,t.y),lerp(h.z-h.x,h.w-h.y,t.x));
+float wave=sin(6.283185*p.y+.35*sin(6.283185*p.x));
+float amp=i==3.?.067:.026;
+if(i==4.){
+    float2 silk=sin(6.283185*p.xy);
+    val=.29*(silk.x+silk.y)+.11*val;
+    slope=silk; amp=.037;
+}
+if(i==1.||i==2.||i==6.){slope=float2(.16*slope.x,slope.y+.29*wave); val+=.18*wave;}
+if(i==5.){amp=0.;val=0.;}
+return float4(slope*(amp*fade),val*fade,fade);
