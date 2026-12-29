@@ -117,6 +117,8 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
     float nl=dot(N,L);
     float edge=saturate(1.-abs(dot(N,V)));
     float sun=saturate(Visibility);
+    // Aster 0.11.1 | keep a little pigment in shade. Its main source is now GI.
+    float reserve=(View.PostVolumeUserFlags & 128) != 0 ? 1. : .24;
     float3 base=Diffuse_Lambert(G.DiffuseColor);
     Result.Transmission=0.;
 
@@ -191,7 +193,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
             spec+=float3(.17,.025,.033)*rim;
             cold=float3(.41,.13,.24);
         }
-        float3 tint=lerp(cold,bright*(.748+.252*facing),lit);
+        float3 tint=lerp(cold*reserve,bright*(.748+.252*facing),lit);
         tint*=lerp(1.xxx,float3(1.065,.869,.807),4.*lit*(1.-lit));
         Result.Diffuse=ink*tint+passLight;
         Result.Specular=spec*lit*(1.-.77*occ);
@@ -218,7 +220,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
         float3 ink=Diffuse_Lambert(G.BaseColor);
         float3 cold=sail?float3(.343,.194,.216):(horn?float3(.39,.203,.252):float3(.342,.179,.268));
         float3 warm=sail?float3(.812,.754,.628):(horn?float3(.864,.757,.709):float3(.743,.664,.684));
-        float3 paint=lerp(cold,warm*(.74+.26*facing),lit);
+        float3 paint=lerp(cold*reserve,warm*(.74+.26*facing),lit);
         paint*=lerp(1.xxx,float3(1.09,.812,.71),lit*(1.-lit)*4.);
         float rim=smoothstep(.45,.96,edge);
         float cap=sail?.115:(talon?.29:.405);
@@ -324,7 +326,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
             gloss=adj*(hide?.83:.37)+(float3(.034,.017,.012)*wax+float3(.030,.015,.014)*sheen)*(hide?1.:.40);
         }
         float border=4.*light*(1.-light);
-        Result.Diffuse=lerp(shadow,bright,light)*lerp(1.xxx,float3(1.067,.910,.865),border);
+        Result.Diffuse=lerp(shadow*reserve,bright,light)*lerp(1.xxx,float3(1.067,.910,.865),border);
         Result.Specular=gloss*light*(1.-.77*cavity);
         return;
     }
@@ -359,7 +361,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
         float lift=smoothstep(.17,.96,nl);
         pale*=lerp(1.xxx,lerp(float3(.841,.626,.638),float3(1.056,1.014,.996),lift),blendBody);
         // Peach near silhouettes and a low-contrast, live half tone in the light.
-        float3 wash=lerp(rose,pale,light);
+        float3 wash=lerp(rose*reserve,pale,light);
         float contour=smoothstep(.42,.96,edge)*blendBody;
         wash*=lerp(1.xxx,float3(1.018,.787,.806),contour);
         float3 edgeColor=lerp(float3(1.105,.695,.705),float3(1.241,.757,.670),blendBody);
@@ -385,7 +387,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
         float light=min(shape,sun);
         float3 shadow=float3(.302,.130,.239);
         float3 bright=float3(.745,.716,.765);
-        float3 paint=lerp(shadow,bright,light);
+        float3 paint=lerp(shadow*reserve,bright,light);
         paint*=lerp(1.xxx,float3(1.04,.88,.923),4.*light*(1.-light));
         Result.Diffuse=base*paint;
         Result.Specular*=.055*light;
@@ -397,11 +399,11 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
         float light=min(saturate(G.CustomData.b),sun);
         float3 paint;
         if(features)
-            paint=lerp(float3(.43,.34,.41),float3(.73,.70,.73),light);
+            paint=lerp(float3(.43,.34,.41)*reserve,float3(.73,.70,.73),light);
         else
         {
             float border=4.*light*(1.-light);
-            paint=lerp(float3(.327,.099,.194),float3(.755,.688,.653),light);
+            paint=lerp(float3(.327,.099,.194)*reserve,float3(.755,.688,.653),light);
             paint*=lerp(1.xxx,float3(1.105,.695,.705),border);
             paint+=float3(.17,.075,.045)*smoothstep(.63,.98,edge)*saturate(nl)*light;
         }
@@ -433,6 +435,6 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
     else spec*=alloy?.94:(scale?.81:(face?.07:(skin?.28:(eye?.58:.60))));
     // Keep the lit BRDF on armour but converge to a common matte endpoint.
     float3 lit=lerp(Result.Diffuse,lerp(bright,Result.Diffuse,brdf),mixK);
-    Result.Diffuse=lerp(shadow*mixK,lit,light);
+    Result.Diffuse=lerp(shadow*reserve*mixK,lit,light);
     Result.Specular=lerp(Result.Specular,spec+rim*.31831,mixK)*light;
 }
