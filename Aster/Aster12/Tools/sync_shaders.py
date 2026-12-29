@@ -10,12 +10,13 @@ repo=root.parents[1]
 folder=engine/'Shaders/Private'
 working=repo/'Engine/Shaders/Private'
 mirror=root/'ShaderMirror/Private'
-patched=('DeferredLightingCommon.ush','AsterLighting.ush','VirtualShadowMaps/VirtualShadowMapProjection.usf','VirtualShadowMaps/VirtualShadowMapPageMarking.usf','BasePassPixelShader.usf','GBufferHelpers.ush','DiffuseIndirectComposite.usf')
+patched=('DeferredLightingCommon.ush','AsterLighting.ush','VirtualShadowMaps/VirtualShadowMapProjection.usf','VirtualShadowMaps/VirtualShadowMapPageMarking.usf','BasePassPixelShader.usf','GBufferHelpers.ush','DiffuseIndirectComposite.usf','AsterNocturne.ush')
 pin='3eff67728f3af055923319b71972e86b39cc77bd'
 stock=subprocess.check_output(['git','-C',str(repo),'show',pin+':Engine/Shaders/Private/'+patched[0]])
 norm=lambda b:b.replace(b'\r\n',b'\n').lstrip(b'\xef\xbb\xbf')
 hashof=lambda b:hashlib.sha256(b).hexdigest()
 for vsm in patched[2:]:
+    if vsm=='AsterNocturne.ush':continue
     ref=subprocess.check_output(['git','-C',str(repo),'show',pin+':Engine/Shaders/Private/'+vsm])
     if norm((folder/vsm).read_bytes())!=norm(ref):raise SystemExit('Engine source drift '+vsm)
 if norm((folder/patched[0]).read_bytes())!=norm(stock):
@@ -49,7 +50,7 @@ for name in patched:
     data=(working/name).read_bytes()
     report['files'][name]=hashof(data)
     if dst.exists() and dst.read_bytes()==data:continue
-    if dst.exists() and old.get('files',{}).get(name)!=hashof(dst.read_bytes()) and norm(dst.read_bytes())!=norm((folder/name).read_bytes()):
+    if dst.exists() and old.get('files',{}).get(name)!=hashof(dst.read_bytes()) and (not (folder/name).exists() or norm(dst.read_bytes())!=norm((folder/name).read_bytes())):
         raise SystemExit('Copy the manual mirror edits to the source branch before resyncing '+name)
     temp=dst.with_suffix('.tmp-aster')
     with temp.open('xb') as out: out.write(data)

@@ -2429,6 +2429,15 @@ void FPixelShaderInOut_MainPS(
                 if(asterInput <= -1.0 && GBuffer.CustomData.r > .65)
                 {
                     GBuffer.CustomData.a = (160. + round(31. * saturate(-asterInput - 1.))) / 255.;
+                    // CPD12 is zero on unmetered assets. Preserve ink width and RGB paint.
+                    if (((uint)View.PostVolumeUserFlags & ((1u<<19)|128u))==(1u<<19))
+                    {
+                        float code = round(GetPrimitiveData(MaterialParameters).CustomPrimitiveData[3].x);
+                        float2 mark = round(saturate(GBuffer.CustomData.rg)*255.);
+                        float group = (mark.r==185. && mark.g==19.) ? 0. :
+                                    (mark.r==209. ? 40. : (mark.r==197. ? 80. : (mark.r==226. ? 120. : -1.)));
+                        if(code>=1. && code<=40. && group>=0.) GBuffer.CustomData.r=(group+code)/255.;
+                    }
                 }
             }
 #endif

@@ -3,7 +3,7 @@ import unreal as u
 
 HAIR='/Game/Silk/MI_Ribbon_Pearl'
 INK='/Game/Silk/MI_SilkInk'
-MASK=1<<29
+MASK=(1<<29)|(1<<19)  # Chroma + Nocturne, unless overridden by an archival camera.
 NO_EDGE=1<<30
 
 def install():

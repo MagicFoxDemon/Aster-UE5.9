@@ -17,6 +17,7 @@
 #include "LightData.ush"
 #if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED
 #include "AsterLighting.ush"
+#include "AsterNocturne.ush"
 #endif
 
 #if USE_LIGHT_FUNCTION_ATLAS
@@ -424,6 +425,7 @@ FLightAccumulator AccumulateDynamicLighting(
                     float CastVisibility = (LightData.ShadowedBits != 0 && (View.PostVolumeUserFlags & (1<<21)) == 0) ? Shadow.SurfaceShadow : 1.;
                     AsterJoinedSun(Lighting, GBuffer, N, V, L, CastVisibility, SVPos,
                         LightData.ShadowedBits!=0 && (View.PostVolumeUserFlags & (1<<21))==0);
+                    AsterNightKey(Lighting,GBuffer,MaskedLightColor);
                     DirectVisibility = 1.;
                 }
                 else
@@ -442,6 +444,7 @@ FLightAccumulator AccumulateDynamicLighting(
             // Aster 0.11.1 | Keep each real light's falloff, cookies and shadow.
             BRANCH if(LightData.bRadialLight && (View.PostVolumeUserFlags&128)==0 && AsterAcceptsUnion(GBuffer))
             {
+                float3 OriginalLamp=MaskedLightColor;
                 float2 id111=round(saturate(GBuffer.CustomData.rg)*255.);
                 bool face111=id111.x==185.;
                 bool skin111=id111.x==209. || id111.x==210.;
@@ -466,6 +469,7 @@ FLightAccumulator AccumulateDynamicLighting(
                         float3 paint111=Diffuse_Lambert(GBuffer.DiffuseColor)*fall111*LightData.DiffuseScale;
                         Lighting.Diffuse=lerp(paint111*(.83*soft111),Lighting.Diffuse,.72*blend111);
                     }
+                    AsterNightLocal(Lighting,MaskedLightColor,OriginalLamp,GBuffer,N,V,L,fall111,LightData.DiffuseScale);
                 }
                 Lighting.Specular*=(face111||skin111)?lerp(.035,.42,blend111):(id111.x==197.?.245:1.);
                 float3 glint111=Lighting.Specular*MaskedLightColor;

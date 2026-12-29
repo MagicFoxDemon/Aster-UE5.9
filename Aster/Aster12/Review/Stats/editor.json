@@ -2,7 +2,8 @@
   "defaults": {
     "chroma": true,
     "pigment": true,
-    "flags": 536870912,
+    "nocturne": true,
+    "flags": 537395200,
     "hair": "MI_Ribbon_Pearl",
     "post": "MI_SilkInk"
   },
@@ -24,7 +25,11 @@
     "ColorBody": 1.0,
     "HoneyRim": 1.0,
     "HoneyScatter": 1.0,
-    "ReflectedHue": 1.0
+    "ReflectedHue": 1.0,
+    "NightComplexion": 1.0,
+    "NightDensity": 1.0,
+    "NightFabric": 1.0,
+    "NightSilk": 1.0
   },
   "lightRooms": {
     "Eaves": 238,
@@ -579,7 +584,7 @@
   "ink": "M_BrowInk",
   "ink_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
   "flow": "<TextureCompressionSettings.TC_BC7: 11>",
-  "engine": "C:/Drives/UE/UE_5.9/Engine/",
+  "engine": "UE 5.9.0",
   "version": "5.9.0-61469031+++UE5+Release-5.9",
   "skinnedActors": 1,
   "bones": 126,

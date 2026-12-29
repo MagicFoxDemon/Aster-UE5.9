@@ -405,6 +405,15 @@ void GBufferPostDecode(inout FGBufferData Ret, bool bChecker, bool bGetNormalize
     BRANCH if(Ret.ShadingModelID==SHADINGMODELID_CLOTH && Ret.CustomData.a>159.5/255. && Ret.CustomData.a<191.5/255.)
     {
         float2 k=round(Ret.CustomData.rg*255.);
+        // Recover the integer ID. Only the float32 register copy carries
+        // a fractional code; the other ID consumers round to nearest.
+        if(k.x>=1. && k.x<=160. && ((uint)View.PostVolumeUserFlags&((1u<<19)|128u))==(1u<<19))
+        {
+            float bucket=floor((k.x-1.)/40.);
+            float amount=(k.x-1.-40.*bucket)/39.;
+            k.x=bucket==0.?185.:(bucket==1.?209.:(bucket==2.?197.:226.));
+            Ret.CustomData.r=(k.x+.08+.32*amount)/255.;
+        }
         bool portrait=(k.x==185. && (k.y==19. || k.y==143.)) || (k.x==173. && (k.y==50. || k.y==81. || k.y==143. || k.y==19.));
         bool skinHair=(k.x==197.||k.x==209.||k.x==210.) && k.y>=32. && k.y<=223.;
         bool gear=k.x==226. && k.y>=41. && k.y<=203. && 14.+round((k.y-14.)/27.)*27.==k.y;

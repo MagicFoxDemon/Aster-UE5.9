@@ -1,6 +1,10 @@
 # Aster 0.12 · 海岸余晖
 
-**新默认画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
+**默认启用 Nocturne 与自动测光。** 日照充足时保留原有画风。拉塞塔走进暗处后，脸颊和发束逐渐恢复底色，衣料在彩灯下仍有层次。常规模式按 N 依次切到关闭、仅昼夜、自动。
+
+[夜间着色与自动测光规范](Aster12/Docs/Nocturne.md) · [拉塞塔 12 组实拍](Aster12/Review/Nocturne/README.md) · [12 秒进出书屋](Aster12/Review/Nocturne/Crossing.mp4)
+
+**基础画风**　Chroma 处理角色受光与明暗交界，Silk 头发默认使用珍珠精修预设，保留 Aster Eye。普通启动即可使用。按 P 对照整体画风，K 单独切换藏色，R 恢复默认。
 
 [Chroma 规范](Aster12/Docs/Chroma.md) · [Silk 珍珠规范](Aster12/Docs/Silk.md) · [11 组光影实拍](Aster12/Review/Chroma/README.md) · [14 组发丝实拍](Aster12/Review/Silk/README.md) · [移动投影](Aster12/Review/Chroma/LightSweep.mp4) · [发丝动态演示](Aster12/Review/Silk/Silk.mp4)
 
@@ -24,7 +28,7 @@ git rev-parse HEAD
 git merge-base --is-ancestor 3eff67728f3af055923319b71972e86b39cc77bd HEAD
 ```
 
-运行示例使用官方 Windows 版 UE 5.9.0、Windows SDK、UE 支持的 Visual Studio C++ 工具链和 Python 3.12。只看最新实拍时，用浏览器打开 `Aster/Aster12/Review/Silk/index.html` 或 `Aster/Aster12/Review/Chroma/index.html`。为避免工具版本冲突，请使用单独的 Python 环境。
+运行示例使用官方 Windows 版 UE 5.9.0、Windows SDK、UE 支持的 Visual Studio C++ 工具链和 Python 3.12。只看最新实拍时，用浏览器打开 `Aster/Aster12/Review/Nocturne/index.html`。另有[发丝](Aster12/Review/Silk/index.html)与[插画光影](Aster12/Review/Chroma/index.html)专项对照。为避免工具版本冲突，请使用单独的 Python 环境。
 
 ```powershell
 Set-Location Aster/Aster12
@@ -33,12 +37,15 @@ python -m pip install numpy Pillow imageio-ffmpeg
 .\00-Build.cmd
 .\05-Audit.cmd
 .\32-SilkAudit.cmd
+.\37-NocturneAudit.cmd
 .\01-Play.cmd
 ```
 
 首次同步时，Git 可能需要联网读取官方标签的对象。离线工作前请先完成一次同步。把 ASTER_UE59 换成包含 Engine 子目录的实际安装路径。项目在本地生成被忽略的 ShaderMirror，复用官方编辑器。开发机的 UE_SDKS_ROOT 可通过本机环境指定。完整源码构建按[上游构建文档](../README.md)准备依赖，避免将安装版引擎与自编译编辑器的模块混用。源码版的独立分支标识位于编辑器标题与启动日志中。
 
 ## 默认验收
+
+运行 `36-NocturnePlay.cmd`。在正午书屋对照室外日照、跨过屋檐、原地开关阅读灯和返亮。换装时同步网格组件的 CPD 12，按[自动测光规范](Aster12/Docs/Nocturne.md)检查天空球、遮挡查询与暗室黑场。
 
 在 0.12 工程按 B 对比整套后期，V 切换机位，空格切换场景，D 单独切换近邻扩散和太阳柔光，C 单独切换角色接收太阳投影。以固定机位、时刻和曝光分别检查落日逆光、正午肤色、清晨街道、霓虹、熄灯与手电筒。详见[后期规范](Aster12/Docs/PostSpec.md)、[环境光规范](Aster12/Docs/LightSpec.md)和[主光与 AO](Aster12/Docs/ShadowStandard.md)。
 
@@ -53,7 +60,7 @@ python -m pip install numpy Pillow imageio-ffmpeg
 | [Aster09](Aster09/README.md) · [AsterToneLab](AsterToneLab/README.md) | 可变线宽描边与后期实验 |
 | [Aster10](Aster10/README.md) · [Aster11](Aster11/README.md) | 动态天空与海岸材质 |
 | [Aster111](Aster111/README.md) | 六类光照与十一景受光基线 |
-| [Aster12](Aster12/README.md) | 当前默认后期，六个时段和五种特殊照明 |
+| [Aster12](Aster12/README.md) | 默认后期、Nocturne 自动测光与日间进出书屋对照 |
 
 历史项目是制作记录。查看旧版时将相应目录加入稀疏检出。其启动器和烘焙脚本会引用原工作机路径、原始 Blender 工程或当时的工具链，重新生成前应核对输入与输出。旧补丁已按提交顺序合入引擎，不要在当前分支上重复应用。成品工程包含可编辑的 UE 网格、材质、贴图及地图。只需重放与审查画面时，无需重新烘焙角色。
 

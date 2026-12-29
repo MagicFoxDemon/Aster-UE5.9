@@ -61,11 +61,9 @@ if '-TuneOnly' not in u.SystemLibrary.get_command_line():
     post=clone('/Game/Ink09/M_Ink','M_SilkInk')
     original=A.load_asset('/Game/Ink09/M_Ink')
     hdr=M.get_material_property_input_node(original,u.MaterialProperty.MP_EMISSIVE_COLOR)
-    text=hdr.get_editor_property('code')
-    anchor='    float y13=dot(q13,weights);'
-    assert text.count(anchor)==1
-    body=text.replace(anchor,(here/'Silk/Honey.ush').read_text('utf8')+chr(10)+anchor)
-    patch(post,hdr.get_editor_property('description'),dict(HoneyScatter=1.,ReflectedHue=1.),body)
+    import Nocturne
+    patch(post,hdr.get_editor_property('description'),Nocturne.PARAMS,
+          Nocturne.compose(hdr.get_editor_property('code')))
     m.instance('SilkInk',post,dict(HoneyScatter=1.,ReflectedHue=1.),folder=D)
     import SilkDefaults
     SilkDefaults.install()

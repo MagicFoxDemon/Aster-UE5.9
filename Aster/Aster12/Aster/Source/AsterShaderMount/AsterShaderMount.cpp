@@ -13,6 +13,12 @@ class FAsterShaderMount final : public IModuleInterface
 public:
     virtual void StartupModule() override
     {
+        // Global shader registration also needs to resolve in stock comparison runs.
+        if (!FPlatformProperties::RequiresCookedData())
+        {
+            const FString MeterRoot=FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()/TEXT("Shaders"));
+            AddShaderSourceDirectoryMapping(TEXT("/Aster"),MeterRoot);
+        }
         if (FPlatformProperties::RequiresCookedData() || FParse::Param(FCommandLine::Get(), TEXT("AsterVanilla")))
         {
             return;
@@ -23,7 +29,7 @@ public:
         FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../ShaderMirror/Private"));
         FPaths::NormalizeDirectoryName(Dir);
         FPaths::CollapseRelativeDirectories(Dir);
-        if (!FPaths::FileExists(Dir / TEXT("AsterLighting.ush")) || !FPaths::FileExists(Dir / TEXT("DeferredLightingCommon.ush")))
+        if (!FPaths::FileExists(Dir / TEXT("AsterNocturne.ush")) || !FPaths::FileExists(Dir / TEXT("AsterLighting.ush")) || !FPaths::FileExists(Dir / TEXT("DeferredLightingCommon.ush")))
         {
             UE_LOG(LogTemp, Fatal, TEXT("Aster shader sources missing. Run Tools/sync_shaders.py first."));
         }
