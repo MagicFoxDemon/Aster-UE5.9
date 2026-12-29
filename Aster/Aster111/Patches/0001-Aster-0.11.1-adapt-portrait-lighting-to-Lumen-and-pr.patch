@@ -1,0 +1,207 @@
+From e89bac65cc0d683058c27b3d8643ddc4f7dccf93 Mon Sep 17 00:00:00 2001
+From: Aster Local <aster@localhost>
+Date: Tue, 29 Dec 2026 09:14:39 +0900
+Subject: [PATCH] Aster 0.11.1: adapt portrait lighting to Lumen and practical
+ lights with a single sun shadow
+
+---
+ Engine/Shaders/Private/AsterLighting.ush      | 18 ++++----
+ .../Shaders/Private/BasePassPixelShader.usf   |  6 +++
+ .../Private/DeferredLightingCommon.ush        | 34 +++++++++++++++
+ .../Private/DiffuseIndirectComposite.usf      | 41 +++++++++++++++++++
+ 4 files changed, 91 insertions(+), 8 deletions(-)
+
+diff --git a/Engine/Shaders/Private/AsterLighting.ush b/Engine/Shaders/Private/AsterLighting.ush
+index cdc340c9a..099409d5e 100644
+--- a/Engine/Shaders/Private/AsterLighting.ush
++++ b/Engine/Shaders/Private/AsterLighting.ush
+@@ -117,6 +117,8 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+     float nl=dot(N,L);
+     float edge=saturate(1.-abs(dot(N,V)));
+     float sun=saturate(Visibility);
++    // Aster 0.11.1 | keep a little pigment in shade. Its main source is now GI.
++    float reserve=(View.PostVolumeUserFlags & 128) != 0 ? 1. : .24;
+     float3 base=Diffuse_Lambert(G.DiffuseColor);
+     Result.Transmission=0.;
+ 
+@@ -191,7 +193,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+             spec+=float3(.17,.025,.033)*rim;
+             cold=float3(.41,.13,.24);
+         }
+-        float3 tint=lerp(cold,bright*(.748+.252*facing),lit);
++        float3 tint=lerp(cold*reserve,bright*(.748+.252*facing),lit);
+         tint*=lerp(1.xxx,float3(1.065,.869,.807),4.*lit*(1.-lit));
+         Result.Diffuse=ink*tint+passLight;
+         Result.Specular=spec*lit*(1.-.77*occ);
+@@ -218,7 +220,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+         float3 ink=Diffuse_Lambert(G.BaseColor);
+         float3 cold=sail?float3(.343,.194,.216):(horn?float3(.39,.203,.252):float3(.342,.179,.268));
+         float3 warm=sail?float3(.812,.754,.628):(horn?float3(.864,.757,.709):float3(.743,.664,.684));
+-        float3 paint=lerp(cold,warm*(.74+.26*facing),lit);
++        float3 paint=lerp(cold*reserve,warm*(.74+.26*facing),lit);
+         paint*=lerp(1.xxx,float3(1.09,.812,.71),lit*(1.-lit)*4.);
+         float rim=smoothstep(.45,.96,edge);
+         float cap=sail?.115:(talon?.29:.405);
+@@ -324,7 +326,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+             gloss=adj*(hide?.83:.37)+(float3(.034,.017,.012)*wax+float3(.030,.015,.014)*sheen)*(hide?1.:.40);
+         }
+         float border=4.*light*(1.-light);
+-        Result.Diffuse=lerp(shadow,bright,light)*lerp(1.xxx,float3(1.067,.910,.865),border);
++        Result.Diffuse=lerp(shadow*reserve,bright,light)*lerp(1.xxx,float3(1.067,.910,.865),border);
+         Result.Specular=gloss*light*(1.-.77*cavity);
+         return;
+     }
+@@ -359,7 +361,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+         float lift=smoothstep(.17,.96,nl);
+         pale*=lerp(1.xxx,lerp(float3(.841,.626,.638),float3(1.056,1.014,.996),lift),blendBody);
+         // Peach near silhouettes and a low-contrast, live half tone in the light.
+-        float3 wash=lerp(rose,pale,light);
++        float3 wash=lerp(rose*reserve,pale,light);
+         float contour=smoothstep(.42,.96,edge)*blendBody;
+         wash*=lerp(1.xxx,float3(1.018,.787,.806),contour);
+         float3 edgeColor=lerp(float3(1.105,.695,.705),float3(1.241,.757,.670),blendBody);
+@@ -385,7 +387,7 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+         float light=min(shape,sun);
+         float3 shadow=float3(.302,.130,.239);
+         float3 bright=float3(.745,.716,.765);
+-        float3 paint=lerp(shadow,bright,light);
++        float3 paint=lerp(shadow*reserve,bright,light);
+         paint*=lerp(1.xxx,float3(1.04,.88,.923),4.*light*(1.-light));
+         Result.Diffuse=base*paint;
+         Result.Specular*=.055*light;
+@@ -397,11 +399,11 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+         float light=min(saturate(G.CustomData.b),sun);
+         float3 paint;
+         if(features)
+-            paint=lerp(float3(.43,.34,.41),float3(.73,.70,.73),light);
++            paint=lerp(float3(.43,.34,.41)*reserve,float3(.73,.70,.73),light);
+         else
+         {
+             float border=4.*light*(1.-light);
+-            paint=lerp(float3(.327,.099,.194),float3(.755,.688,.653),light);
++            paint=lerp(float3(.327,.099,.194)*reserve,float3(.755,.688,.653),light);
+             paint*=lerp(1.xxx,float3(1.105,.695,.705),border);
+             paint+=float3(.17,.075,.045)*smoothstep(.63,.98,edge)*saturate(nl)*light;
+         }
+@@ -433,6 +435,6 @@ void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, floa
+     else spec*=alloy?.94:(scale?.81:(face?.07:(skin?.28:(eye?.58:.60))));
+     // Keep the lit BRDF on armour but converge to a common matte endpoint.
+     float3 lit=lerp(Result.Diffuse,lerp(bright,Result.Diffuse,brdf),mixK);
+-    Result.Diffuse=lerp(shadow*mixK,lit,light);
++    Result.Diffuse=lerp(shadow*reserve*mixK,lit,light);
+     Result.Specular=lerp(Result.Specular,spec+rim*.31831,mixK)*light;
+ }
+diff --git a/Engine/Shaders/Private/BasePassPixelShader.usf b/Engine/Shaders/Private/BasePassPixelShader.usf
+index 28ef593fb..6f94516c1 100644
+--- a/Engine/Shaders/Private/BasePassPixelShader.usf
++++ b/Engine/Shaders/Private/BasePassPixelShader.usf
+@@ -1660,6 +1660,12 @@ void FPixelShaderInOut_MainPS(
+ 	#endif
+ 
+ 	Emissive = GetMaterialEmissive(PixelMaterialInputs);
++#if USES_GBUFFER && MATERIAL_SHADINGMODEL_CLOTH && !SHADING_PATH_MOBILE
++    // Aster 0.11.1 | Tagged portrait materials use light-dependent fill.
++    if ((View.PostVolumeUserFlags & 128)==0 && GBuffer.ShadingModelID==SHADINGMODELID_CLOTH &&
++        GetMaterialCustomData0(PixelMaterialInputs)<=-1. && GBuffer.CustomData.r>.65)
++        Emissive = 0.xxx;
++#endif
+ 
+ #endif // !SUBSTRATE_ENABLED
+ 
+diff --git a/Engine/Shaders/Private/DeferredLightingCommon.ush b/Engine/Shaders/Private/DeferredLightingCommon.ush
+index 612f4cfd9..9fd0cb35d 100644
+--- a/Engine/Shaders/Private/DeferredLightingCommon.ush
++++ b/Engine/Shaders/Private/DeferredLightingCommon.ush
+@@ -437,6 +437,40 @@ FLightAccumulator AccumulateDynamicLighting(
+ 			MaskedLightColor *= GetLocalLightFunctionCommon(TranslatedWorldPosition, LightData.LightFunctionAtlasLightIndex);
+ 		#endif
+ 
++#if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED
++            // Aster 0.11.1 | Keep each real light's falloff, cookies and shadow.
++            BRANCH if(LightData.bRadialLight && (View.PostVolumeUserFlags&128)==0 && AsterAcceptsUnion(GBuffer))
++            {
++                float2 id111=round(saturate(GBuffer.CustomData.rg)*255.);
++                bool face111=id111.x==185.;
++                bool skin111=id111.x==209. || id111.x==210.;
++                float blend111=skin111?saturate(floor((id111.y-32.)/16.)*.20):0.;
++                float gray111=dot(MaskedLightColor,float3(.2126,.7152,.0722));
++                float sat111=(face111||skin111)?lerp(.39,.69,blend111):.89;
++                MaskedLightColor=lerp(gray111.xxx,MaskedLightColor,sat111);
++                // Compress the incoming source, never the painted darks. A per-pixel
++                // clamp after albedo would bleach the iris and lash lines.
++                if(!LightData.bRectLight)
++                {
++                    float fall111=LightData.bInverseSquared?rcp(1.+dot(ToLight,ToLight)):1.;
++                    float peak111=max(MaskedLightColor.r,max(MaskedLightColor.g,MaskedLightColor.b))*fall111;
++                    float knee111=face111?1.23:(skin111?1.82:2.25);
++                    float over111=max(0.,peak111-knee111);
++                    float curve111=min(peak111,knee111)+over111/(1.+over111*(face111?.49:.34));
++                    MaskedLightColor*=(1.+.14/(1.+peak111))*curve111/max(peak111,.00001);
++                    if(face111||skin111)
++                    {
++                        float wrap111=lerp(.695,.23,blend111);
++                        float soft111=smoothstep(-wrap111,1.,dot(N,L));
++                        float3 paint111=Diffuse_Lambert(GBuffer.DiffuseColor)*fall111*LightData.DiffuseScale;
++                        Lighting.Diffuse=lerp(paint111*(.83*soft111),Lighting.Diffuse,.72*blend111);
++                    }
++                }
++                Lighting.Specular*=(face111||skin111)?lerp(.035,.42,blend111):(id111.x==197.?.245:1.);
++                float3 glint111=Lighting.Specular*MaskedLightColor;
++                Lighting.Specular/=1.+1.31*max(glint111.r,max(glint111.g,glint111.b));
++            }
++#endif
+ 			LightAccumulator_AddSplit( LightAccumulator, Lighting.Diffuse, Lighting.Specular, Lighting.Diffuse, MaskedLightColor * DirectVisibility, bNeedsSeparateSubsurfaceLightAccumulation );
+ 			LightAccumulator_AddSplit( LightAccumulator, Lighting.Transmission, 0.0f, Lighting.Transmission, MaskedLightColor * Shadow.TransmissionShadow, bNeedsSeparateSubsurfaceLightAccumulation );
+ 
+diff --git a/Engine/Shaders/Private/DiffuseIndirectComposite.usf b/Engine/Shaders/Private/DiffuseIndirectComposite.usf
+index 09c34bb13..8f860c7ab 100644
+--- a/Engine/Shaders/Private/DiffuseIndirectComposite.usf
++++ b/Engine/Shaders/Private/DiffuseIndirectComposite.usf
+@@ -645,6 +645,47 @@ void MainPS(
+ 				float3 ShortRangeGI = GetShortRangeGI(PixelPos);
+ 
+ 				IndirectLighting.Diffuse = (DiffuseIndirectLighting * DiffuseColor + BackfaceDiffuseIndirectLighting) * Occlusion.DiffuseOcclusion * EnergyPreservationFactor + ShortRangeGI * DiffuseColor;
++#if DIM_APPLY_DIFFUSE_INDIRECT == DIM_APPLY_DIFFUSE_INDIRECT_SCREEN_PROBE_GATHER && !SUBSTRATE_ENABLED
++    // Aster 0.11.1 | Shape incident radiance *before* albedo. Preserve the
++    // native Lumen occlusion, short-range contribution and specular response.
++    BRANCH if (!bVisualizeDiffuseIndirect && (View.PostVolumeUserFlags & 128)==0 &&
++        GBuffer.ShadingModelID==SHADINGMODELID_CLOTH && GBuffer.CustomData.a<.001)
++    {
++    float2 id=round(saturate(GBuffer.CustomData.rg)*255.);
++    float part=round((id.g-19.)/31.);
++    float equip=round((id.y-14.)/27.);
++    bool drake=(id.x==238.||id.x==239.) &&
++        ((id.y>=10.&&id.y<=70.) || (id.y>=90.&&id.y<=160.) || id.y==172. || id.y==191.);
++    bool tail=(id.x==244. && (id.y==11.||id.y==22.||id.y==33.||id.y==44.||id.y==55.)) ||
++        ((id.x==245.||id.x==246.) && id.y>=90. && id.y<=160.);
++    bool isAster = tail || drake || (id.x==226. && equip>=1. && equip<=7. && id.y==14.+27.*equip) ||
++           ((id.x==209. || id.x==210.) && id.y>=32. && id.y<=223.) ||
++           (id.x==197. && id.y>=32. && id.y<=223.) ||
++           (id.x==185. && (id.y==19. || id.y==143.)) ||
++           (id.x==173. && part>=0. && part<=6. && id.y==19.+31.*part);
++        if(isAster)
++        {
++            bool face111=id.x==185.;
++            bool eye111=face111 && id.y==143.;
++            bool skin111=id.x==209. || id.x==210.;
++            float body111=skin111?saturate(floor((id.y-32.)/16.)*.20):0.;
++            float3 gi111=max(0.xxx,(DiffuseIndirectLighting*Occlusion.DiffuseOcclusion*EnergyPreservationFactor+ShortRangeGI)*View.OneOverPreExposure);
++            const float3 lw111=float3(.2126,.7152,.0722);
++            float y111=dot(gi111,lw111);
++            float color111=(face111||skin111)?(eye111?.15:lerp(.245,.495,body111)):(id.x==197.?.76:.90);
++            float3 hue111=lerp(1.xxx,clamp(gi111/max(y111,1.e-5),.35,1.84),color111);
++            if(face111||skin111) hue111*=float3(1.046,.981,.995);
++            float boost111=(face111||skin111)?(eye111?1.86:lerp(1.66,1.15,body111)):(id.x==197.?1.28:.82);
++            float dim111=(face111||skin111)?lerp(3.2,1.27,body111):(id.x==197.?1.12:.52);
++            // Faint, multi-bounce screen traces can see the previous portrait.
++            // Approach unity gain near zero so residual light decays instead of feeding back.
++            float toe111=smoothstep(.009,.053,y111);
++            float value111=y111*(1.+toe111*(boost111/(1.+4.6*y111)+dim111/(1.+36.*y111)));
++            value111/=(1.+.34*max(0.,value111-.72));
++            IndirectLighting.Diffuse=DiffuseColor*hue111*(value111*View.PreExposure/max(.001,dot(hue111,lw111)));
++        }
++    }
++#endif
+ 				IndirectLighting.Transmission = 0;
+ 
+ 				#if DIM_APPLY_DIFFUSE_INDIRECT == DIM_APPLY_DIFFUSE_INDIRECT_SCREEN_PROBE_GATHER

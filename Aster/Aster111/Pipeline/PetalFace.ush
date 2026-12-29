@@ -1,0 +1,83 @@
+// Face atlas in linear RGB. UV0 increases right and down in the frontal view.
+// Head space from the actual pose, +U = observer's right.  Calibrate by turning the sun.
+float3 ax = dot(AxisF,AxisF)>.01 ? normalize(AxisF) : float3(1,0,0);
+float3 rt = dot(AxisR,AxisR)>.01 ? normalize(AxisR) : float3(0,-1,0);
+float3 up = normalize(cross(rt,ax));
+float3 L0 = normalize(SunDir + 1.e-8);
+float2 sun = float2(dot(rt,L0),dot(ax,L0));
+float h = dot(up,L0);
+float span = length(sun);
+float2 horizon = sun/max(span,1e-4);
+float angle = acos(clamp(horizon.y,-1,1))*.318309886;
+float2 lookup = float2(sun.x<0 ? 1-UV0.x:UV0.x,UV0.y);
+float field = Texture2DSample(SdfTex,SdfTexSampler,lookup).r;
+float aa = min(.036,fwidth(field)*.6);
+float halfw = max(.006,Feather+aa);
+float litS = smoothstep(-halfw,halfw,field-angle+LightBias);
+float u = abs(UV0.x-.5);
+float v = UV0.y;
+float skin = saturate(SkinArea.r);
+// Remove the isolated triangular island in oblique light; retain the larger side plane.
+float2 noseCoord=float2(UV0.x-.5, v-.644);
+float bridge=(1.-smoothstep(.83,1.18,length(noseCoord/float2(.064,.028))))*(1.-smoothstep(.34,.461,angle));
+litS=lerp(litS,1.,bridge);
+float2 paintedWing=float2(UV0.x-.5+sun.x*.009,(v-.6365)-.14*sun.x*(UV0.x-.5));
+float wing=1.-smoothstep(.46,1.24,length(paintedWing/float2(.0105,.0054)));
+wing*=smoothstep(.04,.28,angle)*(1.-smoothstep(.348,.465,angle));
+float normalLight=smoothstep(-.085,.085,dot(NormalWS,L0));
+float tilt=1-smoothstep(.07,.51,span);
+float topLit=1-.49*smoothstep(.736,.82,v)-.22*(1-smoothstep(.44,.535,v));
+float lit = lerp(normalLight,lerp(litS,h>0?topLit:.17,tilt),skin*UseSDF*(1-SdfOff));
+// One smooth edge after signed-distance interpolation. Keep this UV independent of
+// facial mirroring so the asymmetry of the central fringe survives a light turn.
+float side = clamp(sun.x*1.25,-1.,1.);
+float2 offset = float2(0., FringeHeight+clamp(h,0.,1.)*.006);
+float3 fringeFields = Texture2DSample(Bangs,BangsSampler,saturate(UV0-offset)).rgb;
+float occ = lerp(fringeFields.g,side<0 ? fringeFields.r : fringeFields.b,abs(side));
+float feather=max(.025,FringeSoftness)+min(.04,fwidth(occ)*.45);
+float shade = smoothstep(.5-feather,.5+feather,occ);
+float bandLight=saturate(1.-abs(occ-.5)/max(.01,feather*1.75));
+float castAmt=FringeDepth*skin*(1-FringeOff)*(.5+.5*smoothstep(-.3,.6,sun.y));
+float coverage=shade*castAmt;
+// Lift the old fixed forehead ink in the atlas. Do not modify the source paint.
+float3 base=Atlas.rgb;
+float oldFringe = (1-smoothstep(.495,.565,v)) * (1.-smoothstep(.35,.73,base.g));
+base=lerp(base,float3(.974,.735,.676),skin*oldFringe*LiftBaked);
+float2 blushUV=(float2(u,v)-float2(.179,.613))/float2(.086,.038);
+float blush=exp2(-dot(blushUV,blushUV)*1.37);
+float2 eyeUV=(float2(u,v)-float2(.17,.526))/float2(.111,.062);
+float lids=exp2(-dot(eyeUV,eyeUV)*1.36);
+float2 ridgeUV=(float2(u,v)-float2(0,.629))/float2(.037,.020);
+float nose=exp2(-dot(ridgeUV,ridgeUV)*1.3);
+float2 lipUV=(float2(u,v)-float2(0,.720))/float2(.050,.014);
+float lip=exp2(-dot(lipUV,lipUV)*1.7);
+bool legacyShadow=(View.PostVolumeUserFlags & (1<<20)) != 0;
+float cheekShade = saturate(blush*Rose*(legacyShadow?lerp(.49,1.,lit):.87) + nose*.37 + lip*.48 + lids*.23);
+base *= lerp(1.,float3(1.,.639,.715),cheekShade*skin);
+// Keep the strokes short; reduce contrast below pixel footprint.
+float2 bc=float2(u-.183,v-.618);
+float across=bc.x-.39*bc.y;
+float strokes = abs(frac(across*76.+.5)-.5);
+float crisp = 1.-smoothstep(.19,.43,76.*fwidth(across));
+float arch = 1.-smoothstep(.003,.0098,abs(bc.y+bc.x*.10+bc.x*bc.x*3.5));
+float hatch = (1.-smoothstep(.042,.145,strokes))*arch*(1.-smoothstep(.016,.043,abs(bc.x)))*crisp;
+base *= (1.-float3(.017,.184,.15)*hatch*skin*Strokes);
+// A narrow, warm wash on the terminator, with a cooler occluded region.
+if(legacyShadow)
+{
+float edge = 4.*lit*(1.-lit);
+base *= lerp(1.,float3(1.0,.78,.72),edge*skin*Waterline);
+base *= lerp(float3(.955,.820,.906),float3(1.,.979,.963),lit*skin+(1.-skin));
+base *= lerp(1.,FringeTint,coverage);
+base *= 1.-float3(.036,.186,.148)*bandLight*castAmt;
+}
+base *= 1.-wing*skin*float3(.012,.24,.20);
+float2 p=float2(u,v);
+float2 pin=(p-float2(.004,.6202))/float2(.008,.0037);
+float2 gloss=(p-float2(.011,.732))/float2(.008,.0022);
+float2 gl=(p-float2(.188,.5975))/float2(.0043,.0026);
+base+= Highlights*skin*(float3(.40,.34,.21)*exp2(-dot(pin,pin)*2.)+float3(.16,.136,.106)*exp2(-dot(gloss,gloss))+float3(.18,.128,.114)*exp2(-dot(gl,gl)));
+float nv=saturate(dot(CameraRay,NormalWS));
+float softContour=smoothstep(.68,.97,1.-nv);
+base *= 1.-skin*softContour*float3(.062,.18,.137);
+return float4(max(base,.001),legacyShadow?saturate(lit*(1.-.46*coverage)):min(saturate(lit),1.-saturate(coverage)));

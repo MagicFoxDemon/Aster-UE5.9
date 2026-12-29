@@ -1,0 +1,60 @@
+// Exposed concrete, painted metal, lime render, brick, timber. Units in cm.
+float3 w=Position.xyz-float3(-23000,0,-1500);
+float3 v=abs(Normal.xyz);
+float2 axis=v.z>.6?w.xy:float2(v.x>.6?w.y:w.x,w.z);
+float4 stone=Texture2DSample(Mineral,MineralSampler,axis/263.);
+float4 finer=Texture2DSample(Grain,GrainSampler,axis/149.);
+float4 broad=Texture2DSample(Mineral,MineralSampler,axis/941.+.218);
+float3 c=Swatch.rgb;
+float rough=Matte;
+float fleck=stone.b-.5;
+float wisp=broad.r-.5;
+float wet=smoothstep(.51,.803,finer.z*.71+broad.a*.29);
+float h=axis.y;
+float wear=1.-smoothstep(-3.,52.,h);
+float isAbove=smoothstep(-52.,-6.,h);
+if(Style==1.||Style==2.)
+{
+    // Standard 1.8 x .9 m panels and staggered tie sleeves.
+    float2 p=(axis+float2(13.,0.))/float2(180.,90.);
+    float2 uv=frac(p);
+    float2 footprint=clamp(fwidth(p)*float2(180.,90.),.03,10.);
+    float2 panelEdge=min(uv,1.-uv)*float2(180.,90.);
+    float2 joint=1.-smoothstep(.055,.26+.59*footprint,panelEdge);
+    joint/=1.+.81*footprint;
+    float2 tie=frac(p*float2(4.,2.))-.5;
+    float dist=length(tie)*45.;
+    float aa=clamp(max(footprint.x,footprint.y),.03,4.);
+    float hole=1.-smoothstep(1.03-aa*.33,1.32+aa*.42,dist);
+    float bevel=(1.-smoothstep(.054,.257+aa*.75,abs(dist-1.32)))*(.89-.65*tie.y*17.);
+    float skip=1.-smoothstep(.53,3.21,aa);
+    float2 grid=floor(p);
+    float seed=frac(52.982*frac(.06711*grid.x+.005837*grid.y));
+    float streak=wet*(.15+.85*exp2(-panelEdge.y*.137));
+    c*=1.+.109*fleck+.119*wisp+.073*(seed-.5)+.041*(finer.a-.5)-.102*streak;
+    c*=1.-.166*wear*isAbove-.317*max(joint.x,joint.y);
+    c*=1.-(.388*hole+.189*bevel)*skip;
+    c+=float3(.051,.062,.091)*(.5+fleck)*saturate(wisp);
+    c*=lerp(float3(.62,.714,.764),1.xxx,smoothstep(-329.,-85.,h));
+    rough+=.089*fleck-.131*wet;
+}
+else if(Style==3.)
+{
+    float2 t=axis/float2(23.,7.8);
+    t.x+=.5*floor(frac(t.y*.5)*2.);
+    float2 f=frac(t);
+    float mortar=1.-smoothstep(.014,.052,min(min(f.x,1.-f.x)*2.,min(f.y,1.-f.y)));
+    c*=1.+.127*fleck+.14*(frac(dot(floor(t),float2(.237,.487)))-.5);
+    c=lerp(c,float3(.344,.389,.43),mortar*(1.-smoothstep(.08,.44,fwidth(t.y)))*.69);
+}
+else if(Style==4.)
+{
+    float wood=Texture2DSample(Grain,GrainSampler,axis.yx/float2(132.,381.)).b;
+    c*=.69+.58*wood+.143*wisp;
+}
+else
+{
+    c*=1.+.065*fleck+.049*wisp;
+    rough+=.059*fleck;
+}
+return float4(saturate(c),clamp(rough,.17,.89));
