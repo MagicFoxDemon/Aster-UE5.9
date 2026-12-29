@@ -1,0 +1,13 @@
+// UE linear visibility: 1 = open. Mode CPD5 defaults to 0 (Mix).
+// Return Material AO, threshold offset, highlight visibility, limited visibility.
+// The overlap protection max(L*V,min(L,V)) reduces to min(L,V), 0 <= L,V <= 1.
+// Nothing multiplies final scene colour or the shadow palette.
+float mode=clamp(round(4.-SwitchAO),0.,4.);
+float occ=saturate((1.-saturate(Map.r))*Strength);
+float mul=mode==1.?1.:0.;
+float band=mode==2.?1.:(mode==4.?MixBand:0.);
+float fill=mode==3.?1.:(mode==4.?MixFill:0.);
+float gi=saturate(1.-occ*fill*Indirect);
+float shift=occ*band*Threshold;
+float reflection=1.-smoothstep(.025,.92,occ)*fill*saturate(Glint);
+return float4(gi,shift,reflection,saturate(1.-occ*mul*Limit));

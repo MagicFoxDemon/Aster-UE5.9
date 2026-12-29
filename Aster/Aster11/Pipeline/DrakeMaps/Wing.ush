@@ -1,0 +1,64 @@
+// Opaque wing. Atlas V points down. D.r = visibility, D.g = mm/3,
+// D.b = distance gate, material class lives in the UNFILTERED atlas bounds.
+float3 old=Atlas.rgb;
+float u=UV0.x*4096.,v=UV0.y*4096.;
+float part=Kind;
+float3 N=normalize(NormalWS);
+float3 V=normalize(CameraRay);
+float3 L=normalize(SunDir+.0001);
+float3 h=normalize(L+V+.0001);
+float edge=1.-saturate(dot(N,V));
+float fine=Mode==5.?0.:Detail;
+float3 c=old;
+float rough=.42;
+float brightness=dot(old,float3(.28,.56,.16));
+float frontLight=saturate(dot(N,L)*.72+.30);
+float clearance=1.-Cavity;
+if(part==1.)
+{
+    // Four enclosed sails; address corresponding front and back panels identically.
+    float4 rect=(u<630.)?float4(10,10,610,4076):((u<1264.)?float4(640,10,614,4076):
+        (v<2900.?float4(1274,10,988,2880):float4(1274,2910,988,1176)));
+    float2 panel=saturate((UV0*4096.-rect.xy)/rect.zw);
+    float s=panel.x;
+    float t=1.-abs(2.*panel.y-1.);
+    float thick=saturate((Field.g*3.-1.22)/.94);
+    float openArea=saturate(Field.b);
+    float3 dye=lerp(float3(.581,.092,.042),float3(.918,.427,.127),smoothstep(.055,.91,openArea));
+    dye=lerp(dye,float3(.979,.554,.213),.43*(1.-thick)*openArea);
+    c=lerp(old,dye,.605);
+    // Slight curved, tapered capillaries, with screen footprint limiting.
+    float coord=s+.028*sin(t*6.2+6.*s)+.015*sin(t*11.+s*17.);
+    float stride=coord*7.+.075*sin(coord*40.);
+    float distanceUV=abs(frac(stride+.5)-.5);
+    float softness=clamp(.72*fwidth(stride),.009,.134);
+    float alive=1.-smoothstep(.052,.22,fwidth(stride));
+    float strands=(1.-smoothstep(.008,.022+softness,distanceUV))*alive;
+    float taper=smoothstep(.03,.32,t)*(1.-smoothstep(.65,.995,t));
+    float vein=strands*openArea*taper*fine*(.42+.58*pow(abs(sin(8.*s+1.1)),2.));
+    c*=1.-vein*float3(.075,.238,.181);
+    // Folds of the sheet catch a small warm, light-facing reflection.
+    float ndh=saturate(dot(N,h));
+    float sheen=smoothstep(.64,.93,ndh)*frontLight;
+    c+=float3(.025,.054,.055)*sheen*openArea;
+    float lineLight=(1.-smoothstep(.012,.058+softness,abs(distanceUV-.071)))*alive;
+    c+=float3(.034,.036,.019)*lineLight*fine*taper;
+    rough=.635+.072*thick-.081*openArea;
+}
+else
+{
+    bool claw=part==3.;
+    float lum=sqrt(saturate(brightness));
+    float3 pigment=claw?lerp(float3(.036,.009,.032),float3(.331,.135,.126),smoothstep(.108,.794,lum)):
+        lerp(float3(.243,.008,.045),float3(.897,.083,.121),smoothstep(.158,.716,lum));
+    c=lerp(old,pigment,claw?.41:.46);
+    float2 p=UV0*float2(427.,58.);
+    float atten=1.-smoothstep(.14,.64,max(fwidth(p.x),fwidth(p.y)));
+    float silk=sin(6.283185*(p.x+.37*sin(p.y+p.x*.15)));
+    c*=1.+.055*silk*fine*atten;
+    float catching=smoothstep(.33,.94,edge)*frontLight*clearance;
+    c+=float3(.079,.026,.014)*catching;
+    rough=claw?.266:.376;
+    rough+=.055*silk*fine*atten+.055*Cavity;
+}
+return float4(clamp(c,.0001,.999),saturate(rough));

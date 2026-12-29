@@ -1,0 +1,199 @@
+"""Read-only editor audit of the saved map. Run with -ExecutePythonScript."""
+from pathlib import Path
+import unreal as u, json
+A=u.EditorAssetLibrary
+E=u.get_editor_subsystem(u.EditorActorSubsystem)
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+sub=u.get_editor_subsystem(u.SkeletalMeshEditorSubsystem)
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+if w.get_name()!='Terrace':
+    assert L.load_level('/Game/Maps/Terrace')
+actors=E.get_all_level_actors()
+meshes=[o for o in actors if isinstance(o,u.SkeletalMeshActor)]
+assert len(meshes)==1
+comp=meshes[0].get_component_by_class(u.SkeletalMeshComponent)
+mesh=comp.get_skeletal_mesh_asset()
+slots=[str(m) for m in comp.get_material_slot_names()]
+mats=[o.get_name() for o in comp.get_materials()]
+portrait={'LS_Face','LS_Nose','LH_Hair','LS_Features'}
+prior=json.loads((Path(__file__).resolve().parents[1]/'Logs/before09.json').read_text(encoding='utf-8'))
+wardrobe=["LA_Breastplate","LA_Pauldron","LA_Trim","LA_Pleats","LL_Gauntlet_Boot","LS_Lining"]
+expected={'LH_Hair':'MI_EmberHorn','LD_Wings':'MI_SunsetWing','LD_Ridge':'MI_HoneyRidge','LD_Scales':'MI_LacquerScale','LD_Gold':'MI_GildedBlade'}
+assert len(mats)==15 and set(slots)==set(prior['sections'])
+assert [expected.get(name,prior['materials'][i]) for i,name in enumerate(slots)]==mats,mats
+for id in ('BangCaster','LS_Bangs03_SDF'):
+    tex=A.load_asset('/Game/Face03/'+id)
+    assert not tex.get_editor_property("srgb")
+assert A.load_asset('/Game/Face03/M_FringeCaster').get_editor_property("blend_mode")==u.BlendMode.BLEND_MASKED
+skin=A.load_asset('/Game/AO051/M_AO_BlossomSkin')
+assert skin.get_editor_property("blend_mode")==u.BlendMode.BLEND_OPAQUE
+assert skin.get_editor_property("shading_model")==u.MaterialShadingModel.MSM_CLOTH
+source=Path(__file__).resolve().parent
+assert 'Texture2D' not in (source/'BlossomSkin.ush').read_text()
+assert 'TextureSample' not in (source/'SkinLab.py').read_text()
+textures=[x.get_name() for x in u.MaterialEditingLibrary.get_used_textures(skin)]
+assert 'BodyAO' in textures and 'LS_Skin' in textures,textures
+sources={}
+for key,channel in [('M_AO_BlossomSkin','BodyAO'),('M_AO_Silk','HairAO'),('M_AO_Petal','FaceAO')]:
+    p=A.load_asset('/Game/AO051/'+key)
+    t=A.load_asset('/Game/AO051/'+channel)
+    assert not t.get_editor_property('srgb') and t.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_GRAYSCALE
+    sources[key]=[v.get_name() for v in u.MaterialEditingLibrary.get_used_textures(p)]
+    assert channel in sources[key]
+    assert u.MaterialEditingLibrary.get_material_property_input_node(p,u.MaterialProperty.MP_AMBIENT_OCCLUSION)
+assert prior['morphs']==[m.get_name() for m in mesh.get_editor_property('morph_targets')]
+assert prior['bones']==comp.get_num_bones()
+ink=A.load_asset('/Game/Hair04/M_BrowInk')
+silk=A.load_asset('/Game/Drake07/M_EmberHorn')
+drake={}
+for slot,parent,field,mat in [('LD_Wings','M_SunsetWing','WingField','LD_Wings'),('LH_Hair','M_EmberHorn','HornField','LH_Hair')]:
+    obj=comp.get_material(slots.index(slot))
+    p=A.load_asset('/Game/Drake07/'+parent)
+    assert obj.get_editor_property('parent')==p
+    t=A.load_asset('/Game/Drake07/'+field)
+    assert not t.get_editor_property('srgb') and t.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_BC7
+    assert not t.get_editor_property('compression_no_alpha')
+    assert p.get_editor_property('shading_model')==u.MaterialShadingModel.MSM_CLOTH
+    maps=[v.get_name() for v in u.MaterialEditingLibrary.get_used_textures(p)]
+    assert field in maps and mat in maps
+    if slot=='LD_Wings':
+        assert p.get_editor_property('blend_mode')==u.BlendMode.BLEND_OPAQUE and not p.get_editor_property('two_sided')
+    else:assert 'HairAO' in maps and 'HairFlow' in maps and 'BangCaster' in maps
+    drake[slot]=dict(maps=maps,parent=parent,inst=obj.get_name(),mode=str(p.get_editor_property('blend_mode')))
+
+flow=A.load_asset('/Game/Hair04/HairFlow')
+assert not flow.get_editor_property('srgb') and flow.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_BC7
+assert silk.get_editor_property("blend_mode")==u.BlendMode.BLEND_MASKED
+assert ink.get_editor_property("blend_mode")==u.BlendMode.BLEND_TRANSLUCENT and ink.get_editor_property("disable_depth_test")
+assert len(mats)==15 and len(mesh.get_editor_property('morph_targets'))==24
+cams=[o.get_actor_label() for o in actors if isinstance(o,u.CameraActor)]
+assert sorted(cams)==['View0','View1','View2']
+flags={slots[sub.get_lod_material_slot(mesh,0,i)]:sub.get_section_cast_shadow(mesh,0,i) for i in range(sub.get_num_sections(mesh,0))}
+assert sorted(k for k,v in flags.items() if not v)==['LS_Face','LS_Features','LS_Nose']
+physical=A.load_asset('/Game/Wardrobe06/M_Wardrobe')
+assert physical.get_editor_property('shading_model')==u.MaterialShadingModel.MSM_CLOTH
+shaderInputs={}
+for plug in ('BASE_COLOR','ROUGHNESS','METALLIC','SPECULAR','NORMAL','AMBIENT_OCCLUSION','EMISSIVE_COLOR','SUBSURFACE_COLOR'):
+    expr=u.MaterialEditingLibrary.get_material_property_input_node(physical,getattr(u.MaterialProperty,'MP_'+plug))
+    assert expr,plug
+    shaderInputs[plug]=expr.get_name()
+wardrobeMaps={}
+for i,key in enumerate(wardrobe):
+    inst=comp.get_material(slots.index(key))
+    assert inst.get_editor_property('parent')==physical,key
+    assert u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(inst,'Atlas')==float(i)
+    wardrobeMaps[key]={}
+    for param,suffix in [('Paint',''),('Regions','ID'),('SelfAO','AO')]:
+        tex=u.MaterialEditingLibrary.get_material_instance_texture_parameter_value(inst,param)
+        assert tex and tex.get_name()==key+suffix,(key,param)
+        if suffix:assert not tex.get_editor_property('srgb') and tex.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_GRAYSCALE
+        if suffix=='ID':assert tex.get_editor_property('filter')==u.TextureFilter.TF_NEAREST and tex.get_editor_property('mip_gen_settings')==u.TextureMipGenSettings.TMGS_NO_MIPMAPS
+        wardrobeMaps[key][param]=tex.get_name()
+assert prior['sections']==flags
+tail={}
+for slot,name,tex in [('LD_Scales','LacquerScale','ScaleField'),('LD_Ridge','HoneyRidge','RidgeField'),('LD_Gold','GildedBlade','GoldField')]:
+    obj=comp.get_material(slots.index(slot))
+    p=A.load_asset('/Game/Tail08/M_'+name)
+    assert obj.get_editor_property('parent')==p
+    assert p.get_editor_property('shading_model')==u.MaterialShadingModel.MSM_CLOTH
+    assert p.get_editor_property('blend_mode')==u.BlendMode.BLEND_OPAQUE and not p.get_editor_property('two_sided')
+    maps=[t.get_name() for t in u.MaterialEditingLibrary.get_used_textures(p)]
+    assert tex in maps and slot in maps
+    for field in ([tex,'ScalesAO'] if slot=='LD_Scales' else [tex]):
+        t=A.load_asset('/Game/Tail08/'+field)
+        assert field in maps
+        assert not t.get_editor_property('srgb')
+        assert t.get_editor_property('compression_settings')==(u.TextureCompressionSettings.TC_GRAYSCALE if field=='ScalesAO' else u.TextureCompressionSettings.TC_BC7)
+        if field!='ScalesAO':assert not t.get_editor_property('compression_no_alpha')
+    plugs=['BASE_COLOR','ROUGHNESS','METALLIC','SPECULAR','AMBIENT_OCCLUSION','EMISSIVE_COLOR','SUBSURFACE_COLOR']
+    if slot=='LD_Scales':plugs.append('NORMAL')
+    for plug in plugs:
+        assert u.MaterialEditingLibrary.get_material_property_input_node(p,getattr(u.MaterialProperty,'MP_'+plug)),plug
+    tail[slot]=dict(maps=maps,parent=p.get_name(),inst=obj.get_name(),mode=str(p.get_editor_property('blend_mode')),verifiedInputs=plugs)
+assert prior['materials']==mats
+plates=[v for v in actors if isinstance(v,u.PostProcessVolume) and 'AsterInk09' in [str(n) for n in v.tags]]
+assert len(plates)==1
+pp=plates[0]
+assert pp.get_editor_property('unbound')
+blend=pp.get_editor_property('settings').get_editor_property('weighted_blendables').get_editor_property('array')
+assert len(blend)==1 and blend[0].get_editor_property('weight')==1
+post=blend[0].get_editor_property('object')
+assert post.get_name()=='MI_Ink'
+parent=post.get_editor_property('parent')
+assert parent.get_editor_property('material_domain')==u.MaterialDomain.MD_POST_PROCESS
+where=str(parent.get_editor_property('blendable_location'))
+assert 'BEFOREDOF' in where.upper().replace('_','')
+assert u.MaterialEditingLibrary.get_material_property_input_node(parent,u.MaterialProperty.MP_EMISSIVE_COLOR)
+widths={}
+for i,key in enumerate(slots):
+    inst=comp.get_material(i)
+    tex=u.MaterialEditingLibrary.get_material_instance_texture_parameter_value(inst,'InkWidthMap')
+    assert tex and tex.get_path_name()=='/Game/Ink09/Widths/'+key+'.'+key,key
+    assert not tex.get_editor_property('srgb') and tex.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_GRAYSCALE
+    assert tex.get_editor_property('mip_gen_settings')==u.TextureMipGenSettings.TMGS_NO_MIPMAPS
+    assert tex.get_editor_property('filter')==u.TextureFilter.TF_BILINEAR
+    scale=u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(inst,'InkWidthScale')
+    assert scale>=0.
+    widths[key]=dict(map=tex.get_path_name(),scale=scale)
+assert len(widths)==15
+outline=dict(post=post.get_path_name(),stage=where,widths=widths,actors=len(plates),customDepth=comp.get_editor_property('render_custom_depth'))
+assert not outline['customDepth']
+
+pano=[obj for obj in actors if 'Cumulus' in [str(i) for i in obj.tags]]
+assert len(pano)==1
+env=pano[0].get_component_by_class(u.StaticMeshComponent)
+sky=env.get_material(0)
+assert sky.get_name()=='MI_Sky10'
+skyparent=sky.get_editor_property('parent')
+assert skyparent.get_editor_property('is_sky') and skyparent.get_editor_property('two_sided')
+assert skyparent.get_editor_property('shading_model')==u.MaterialShadingModel.MSM_UNLIT
+assert not env.get_editor_property('cast_shadow')
+clouds={}
+for n in ('Tower','SunLobes','Cirrus'):
+    t=u.MaterialEditingLibrary.get_material_instance_texture_parameter_value(sky,n)
+    assert t.get_path_name()=='/Game/Sky10/'+n+'.'+n
+    assert not t.get_editor_property('srgb') and not t.get_editor_property('compression_no_alpha')
+    assert t.get_editor_property('address_x')==u.TextureAddress.TA_WRAP
+    assert t.get_editor_property('address_y')==(u.TextureAddress.TA_WRAP if n=='Cirrus' else u.TextureAddress.TA_CLAMP)
+    assert t.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_BC7
+    clouds[n]=dict(path=t.get_path_name(),linear=True,compression='BC7',alpha=True)
+waterfront=[obj for obj in actors if 'Waterfront10' in [str(i) for i in obj.tags]]
+sunlight=[s for s in actors if s.get_component_by_class(u.DirectionalLightComponent)]
+dome=[s.get_component_by_class(u.SkyLightComponent) for s in actors if 'Sky' in [str(i) for i in s.tags]]
+assert len(sunlight)==1 and len(dome)==1 and dome[0].get_editor_property('real_time_capture')
+assert len(waterfront)==15
+assert (source/'Light.bin').stat().st_size==2048*256
+environment=dict(material=sky.get_name(),data=clouds,skyLightRealtime=True,keys=len(sunlight),harbourGroups=len(waterfront))
+coast={}
+for obj in actors:
+    if 'Tideway11' not in [str(t) for t in obj.tags]:continue
+    c=obj.get_component_by_class(u.InstancedStaticMeshComponent)
+    assert c,obj
+    m0=c.get_material(0)
+    assert m0.get_path_name().startswith('/Game/Coast11/'),m0
+    assert c.get_instance_count()>0
+    coast[obj.get_actor_label()]=dict(mesh=c.get_editor_property('static_mesh').get_name(),material=m0.get_name(),instances=c.get_instance_count())
+assert len(coast)==57,len(coast)
+assert sum(i['instances'] for i in coast.values())==6209
+assert len([a for a in actors if a.get_component_by_class(u.StaticMeshComponent) and a.get_component_by_class(u.StaticMeshComponent).get_material(0) and a.get_component_by_class(u.StaticMeshComponent).get_material(0).get_name()=='MI_Sea'])==2
+for key in ('Grain','Mineral'):
+    field=A.load_asset('/Game/Coast11/'+key)
+    assert not field.get_editor_property('srgb') and field.get_editor_property('compression_settings')==u.TextureCompressionSettings.TC_BC7
+for key in ('Tree','Grass','Bush'):
+    m0=A.load_asset('/Game/Coast11/SM_Grove'+key)
+    assert len(m0.get_editor_property('static_materials'))==1
+for key in ('M_Sea','M_Street','M_SeaGlass','M_Facade','M_Grove'):
+    m0=A.load_asset('/Game/Coast11/'+key)
+    assert m0 and m0.get_editor_property('used_with_instanced_static_meshes')
+    assert u.MaterialEditingLibrary.get_material_property_input_node(m0,u.MaterialProperty.MP_BASE_COLOR)
+    if key in ('M_Street','M_Sea','M_Grove'):assert u.MaterialEditingLibrary.get_material_property_input_node(m0,u.MaterialProperty.MP_NORMAL)
+pos=meshes[0].get_actor_location()
+assert abs(pos.x+22780.)<.1 and abs(pos.y)<.1 and abs(pos.z+1500.)<.1
+report=dict(coast=coast,heroLocation=[pos.x,pos.y,pos.z],environment=environment,outline=outline,tail=tail,drake=drake,wardrobeMaps=wardrobeMaps,wardrobeInputs=shaderInputs,aoSources=sources,skin=skin.get_name(),skinTextures=textures,hair=silk.get_name(),ink=ink.get_name(),ink_pass=str(ink.get_editor_property('translucency_pass')),flow=str(flow.get_editor_property('compression_settings')),engine=u.Paths.convert_relative_path_to_full(u.Paths.engine_dir()),version=u.SystemLibrary.get_engine_version(),
+    skinnedActors=len(meshes),bones=comp.get_num_bones(),mesh=mesh.get_name(),cameras=cams,sections=flags,materials=mats,
+    morphs=[m.get_name() for m in mesh.get_editor_property('morph_targets')])
+for k,v in {'r.DynamicGlobalIlluminationMethod':1,'r.ReflectionMethod':1,'r.Substrate':0,'r.Shadow.Virtual.Enable':1,'r.RayTracing':0,'r.GenerateMeshDistanceFields':1,'r.ForwardShading':0}.items():
+    report[k]=u.SystemLibrary.get_console_variable_int_value(k)
+    assert report[k]==v,(k,report[k])
+(Path(__file__).resolve().parents[1]/'Review/Stats/editor.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+u.log('ASTER_EDITOR_READBACK_OK')
