@@ -1,0 +1,31 @@
+# Aster 0.12　海岸余晖
+
+独立维护的 Unreal Engine 修改分支 · [Epic EULA](../../LICENSE.txt)
+
+[前后对比页](Review/index.html#Sunset/Wide)　[同步实机视频](Review/Laseta-Afterlight12.mp4)　[后期规范](Docs/PostSpec.html)　[制作手册](Docs/index.html)　[上一版](../Aster111/README.md)
+
+本版在 0.11.1 的 Lumen 环境光、单层阴影合并和随光描边之上，分开处理角色和场景的颜色，再用同一套景深、光晕和胶片曲线合成。主要调整位于 [Afterlight.ush](Pipeline/Coast/Afterlight.ush)、[后期材质生成脚本](Pipeline/CoastInk.py) 和 [相机设置](Aster/Source/Aster/Aster.cpp)。
+
+## 看画面
+
+先用浏览器打开 Review/index.html。左侧为 0.11.1，右侧为 0.12。拖动中线对比，双击放大，A、B 单看两侧，C 恢复对照，X 交换左右，F 展开画面。相机、太阳、曝光与表情在每对原图中保持一致。
+
+| 镜头 | 观察重点 |
+|---|---|
+| [05:40 灯塔](Review/index.html#Dawn/Bay) · [08:00 街道](Review/index.html#Morning/Street) | 云底与远山的分层、树荫里的斑马线和窗框 |
+| [12:00 面部](Review/index.html#Noon/Close) · [15:30 海面](Review/index.html#Afternoon/Water) | 脸颊与发梢的高光、波纹和水下亮斑 |
+| [18:28 全身](Review/index.html#Sunset/Wide) · [落日近景](Review/index.html#Sunset/Close) | 逆光肤色、眼睛和云边、低角度太阳的柔光 |
+| [21:30 街道](Review/index.html#Night/Street) · [霓虹](Review/index.html#Neon/Close) | 暖窗和路灯的亮度、发束与瞳孔的颜色 |
+| [屋檐](Review/index.html#Eaves/Close) · [冷窗暖灯](Review/index.html#Window/Wide) | 投影是否再次压暗已有阴影，窗户和台灯的冷暖是否清楚 |
+| [密闭暗室](Review/index.html#Black/Close) · [手电筒](Review/index.html#Torch/Close) | 两版熄灯均为全黑，开灯后眼白和睫毛仍能分开 |
+
+共 40 对、80 张 2560 × 1440 原图。视频为另外录制的 8 组匹配轨迹，左右分别保留 1920 × 1080，标注放在画面外。无音轨，无离线调色。
+
+## 运行
+
+- `01-Play.cmd` 进入落日全景。按 B 比较版本，V 轮换机位，空格或退格前后切场景，1 至 6 切换日照，方向键转动，按住 M 闭眼笑，R 复位。
+- D 开关短距离亮部扩散和太阳柔光，I 切换描边，C 切换太阳投影接收。网页和实机的快捷键不同。
+- `02-Editor.cmd` 打开编辑器。动态布光和镜头参数在 Play 时生效。用于调整颜色的材质实例位于 /Game/Ink09/MI_Ink。
+- 已保存材质，正常预览无需重建。完整源码检出和工具链参照[引擎内工程说明](../README.md)。设定 ASTER_UE59 为含 Engine 的 UE 5.9.0 安装目录，在本目录运行 `00-Build.cmd`。本机安装版使用兼容的 MSVC 环境。单改后期源码后执行 `20-PostLab.cmd`，再运行 `05-Audit.cmd`。
+- 复拍使用 `03-Capture.cmd`，性能记录使用 `04-Bench.cmd`，验证和发布原图使用 `21-Verify.cmd`，录制视频使用 `08-Reel.cmd`。如已录完 960 帧，可用 `08-Reel.cmd -EncodeOnly` 重新合成。编码、复核需 Python 3.12、numpy、Pillow 和 imageio-ffmpeg，可通过 ASTER_PYTHON 指定解释器。相应脚本会更新本版输出。
+- 验证环境为 Windows DX12、SM6、经典延迟渲染、软件 Lumen。详细采样结果、性能波动及适用限制见[后期规范](Docs/PostSpec.md)。

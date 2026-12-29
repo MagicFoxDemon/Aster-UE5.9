@@ -1,0 +1,179 @@
+// Aster 0.10 | linear HDR. Sky dome rays are shared with the real-time SkyLight.
+// The two cumulus textures are baked from the same density volume. Their optical
+// response is selected at runtime in the local tangent frame of each sky ray.
+float3 D=normalize(-CameraRay.xyz);
+float3 S=normalize(SolarAxis.xyz);
+float3 M=normalize(LunarAxis.xyz);
+float z=saturate(D.z);
+float az=atan2(-D.y,-D.x)*.15915494309+.5;
+float alt=degrees(asin(clamp(D.z,-1.,1.)));
+float phase=dot(D,S);
+float sun=saturate(phase);
+float moon=saturate(dot(D,M));
+float sunD=length(D-S),moonD=length(D-M);
+float day=smoothstep(.044,.421,S.z);
+float skyOn=smoothstep(-.225,.046,S.z);
+float night=1.-smoothstep(-.230,-.055,S.z);
+float ember=smoothstep(-.178,.002,S.z)*(1.-smoothstep(.035,.37,S.z));
+float dusk=smoothstep(-.233,-.075,S.z)*(1.-smoothstep(-.057,.07,S.z));
+float discOn=smoothstep(-.015,.021,S.z);
+float isPM=smoothstep(10.,14.,ClockHour)*(1.-smoothstep(22.,24.,ClockHour));
+float3 fire=lerp(float3(1.,.573,.205),float3(1.,.418,.116),isPM);
+float3 solar=lerp(fire,float3(1.,.909,.762),smoothstep(.018,.46,S.z));
+float h0=exp2(-z*13.);
+float up=1.-exp2(-z*3.91);
+float front=pow(sun,5.),aura=pow(sun,25.);
+float3 amber=lerp(float3(.825,.24,.195),float3(1.59,.529,.124),front);
+float3 dawnTop=lerp(float3(.019,.14,.414),float3(.045,.034,.21),isPM);
+float3 evening=lerp(dawnTop,lerp(float3(.356,.114,.194),float3(.862,.233,.111),front),exp2(-z*5.));
+evening=lerp(evening,amber,exp2(-z*9.7));
+evening+=float3(.149,.063,.072)*exp2(-abs(z-.134)*16.);
+float3 hyacinth=lerp(float3(.012,.037,.176),float3(.159,.207,.468),exp2(-z*6.));
+hyacinth+=float3(.47,.106,.113)*exp2(-abs(z-.047)*14.)*(.35+.65*front);
+float3 deep=lerp(float3(.0022,.006,.036),float3(.021,.058,.142),exp2(-z*7.9));
+float3 midday=lerp(float3(.0019,.046,.394),float3(.007,.378,.915),exp2(-z*5.22));
+midday+=float3(.001,.108,.207)*exp2(-abs(z-.22)*5.);
+midday=lerp(midday,float3(.697,1.21,1.56),exp2(-z*13.4));
+float3 air=lerp(deep,hyacinth,smoothstep(-.242,-.093,S.z));
+air=lerp(air,evening,smoothstep(-.11,.016,S.z));
+air=lerp(air,midday,day);
+air+=solar*(.083*front+.219*aura+1.33*exp2(-sunD*17.))*skyOn;
+air+=float3(1.16,.44,.126)*exp2(-z*18.)*pow(sun,11.)*dusk;
+air+=float3(.085,.18,.36)*exp2(-moonD*11.)*night;
+
+// Seam-correct derivatives, including the rear of the dome.
+float2 uv=float2(az+Advection,(40.-alt)/45.);
+float2 qx=ddx(uv),qy=ddy(uv);
+qx.x-=round(qx.x);qy.x-=round(qy.x);
+float4 cell=Texture2DSampleGrad(Tower,TowerSampler,uv,qx,qy);
+float4 lobes=Texture2DSampleGrad(Lobes,LobesSampler,uv,qx,qy);
+float cover=saturate(cell.r*Density)*(1.-smoothstep(37.,40.,alt));
+float glance=cell.g, passThrough=cell.b;
+float relief=cell.a-.5;
+float3 east=normalize(float3(-D.y,D.x,1.e-6));
+float3 zen=cross(D,east);
+float3 key=normalize(lerp(S,M,night));
+float3 local=float3(dot(key,east),dot(key,zen),dot(key,-D));
+float4 weight=max(float4(-local.x,local.x,local.y,local.z),0.);
+float fill=dot(lobes,weight)/(dot(weight,1.xxxx)+.0001);
+float exposed=smoothstep(.045,.59,dot(weight,1.xxxx));
+float lightSide=lerp(.075+.18*glance,fill,exposed);
+float rimDir=smoothstep(.46,.94,sun);
+float shell=passThrough*(.13+.87*rimDir);
+float scatter=saturate(.126+.479*lightSide+.397*glance+.079*relief+.18*shell);
+float body=smoothstep(.298,.747,scatter);
+float cap=smoothstep(.486,.849,scatter);
+float lip=saturate((1.-cover)*.79+passThrough*.91);
+float behind=smoothstep(.2,.95,phase);
+float iceNoise=.91+.143*glance+.11*relief;
+
+// Three broad value groups, plus an illuminated lip in optically thin areas.
+float3 noonUmber=lerp(float3(.053,.108,.324),float3(.166,.339,.695),saturate(glance+.144*relief));
+float3 cloudDay=lerp(noonUmber,float3(.596,.868,1.316),body);
+cloudDay=lerp(cloudDay,float3(1.82,1.765,1.687),cap);
+cloudDay+=float3(.387,.444,.561)*smoothstep(.52,.883,glance)*(.27+.73*lightSide);
+float3 cloudFire=lerp(float3(.081,.034,.137),float3(.523,.152,.177),saturate(body*.65+glance*.52));
+cloudFire=lerp(cloudFire,float3(2.08,.893,.287),saturate(cap+.17*body));
+cloudFire+=float3(.45,.104,.024)*smoothstep(.45,.86,glance)*(.28+.72*front);
+float3 cloudBlue=lerp(float3(.019,.023,.123),float3(.177,.169,.384),body);
+cloudBlue+=float3(.751,.158,.21)*pow(saturate(.37*body+.63*glance),2.)*(.23+.77*front);
+float3 cloudDark=lerp(float3(.003,.005,.022),float3(.067,.113,.228),body)*(.38+.62*moon);
+float3 puff=lerp(cloudDark,cloudBlue,smoothstep(-.236,-.054,S.z));
+puff=lerp(puff,cloudFire,smoothstep(-.086,.048,S.z));
+puff=lerp(puff,cloudDay,day)*iceNoise;
+puff+=solar*(.114+.443*front)*body*skyOn;
+puff+=solar*(.188+1.60*behind+1.40*aura)*lip*(.24+.76*glance)*skyOn;
+puff+=float3(.142,.232,.414)*night*lip*pow(moon,8.);
+puff+=float3(.553,.081,.063)*lip*(.2+.8*front)*dusk;
+puff=lerp(puff,air,.054+.27*exp2(-z*10.));
+
+// Sparse fixed stars. The footprints are clamped for subpixel stability.
+float2 pole=D.xy/max(D.z+.82,.60);
+float2 sp=pole*106.;
+float2 slot=floor(sp);
+float3 rnd=frac(float3(slot.xyx)*float3(.1031,.1030,.0973));
+rnd+=dot(rnd,rnd.yxz+33.33);
+float3 seeds=frac((rnd.xxy+rnd.yxx)*rnd.zyx);
+float2 ds=frac(sp)-(.19+.62*seeds.xy);
+float footprint=clamp(length(fwidth(sp)),.035,.288);
+float rStar=.037+.076*pow(seeds.y,9.);
+float sparkle=exp2(-dot(ds,ds)/max(.0005,rStar*rStar+.16*footprint*footprint));
+sparkle*=smoothstep(.849,.976,seeds.z)*min(1.,1.17*rStar/footprint);
+float dust=Texture2DSample(WindMap,WindMapSampler,pole*.741+.332).b;
+float ribbon=exp2(-abs(D.x*.62-D.y*.44+D.z*.528-.49)*22.);
+air+=night*smoothstep(.04,.23,z)*(sparkle*lerp(float3(.59,.822,1.),float3(1.,.794,.485),seeds.y)*1.38+
+        ribbon*dust*float3(.037,.041,.075));
+float3 me=normalize(float3(-M.y,M.x,.00001));
+float2 mc=float2(dot(D,me),dot(D,cross(M,me)))/.022;
+float moonMask=(1.-smoothstep(.946,1.021,length(mc)))*step(.99,moon);
+float moonLight=smoothstep(.928,1.024,length(mc-float2(.615,.182)));
+float moonGate=1.-smoothstep(-.024,.105,S.z);
+float3 lunarShadow=lerp(air,float3(.021,.043,.092),.68*night);
+air=lerp(air,lerp(lunarShadow,float3(3.72,3.86,3.48),moonLight),moonMask*moonGate);
+
+// High sheets shear along the prevailing wind, with a different rate from towers.
+float2 plane=D.xy/(max(D.z,.036)+.155);
+float2 sweep=float2(.65*plane.x+.76*plane.y,-.76*plane.x+.65*plane.y);
+float4 veilMap=Texture2DSample(WindMap,WindMapSampler,sweep*float2(.146,.156)+float2(.56-2.*Advection,.39));
+float4 scraps=Texture2DSample(WindMap,WindMapSampler,sweep*float2(.199,.276)+float2(.972-3.*Advection,.064));
+float wisp=(.275*veilMap.r+.109*scraps.g)*smoothstep(.09,.313,z)*(.52+.71*scraps.b);
+float3 highHue=lerp(float3(.093,.165,.281),lerp(float3(1.18,.367,.196),float3(1.24,1.43,1.598),day),skyOn);
+air=lerp(air,highHue,min(.68,wisp)*(.44+.56*skyOn)*Veil);
+float trailAlt=dot(D,normalize(float3(.242,.378,.897)))+.066;
+float uTrail=dot(D,normalize(float3(-.29,.929,-.315)));
+float gate=smoothstep(-.735,-.36,uTrail)*(1.-smoothstep(.20,.263,uTrail))*smoothstep(.14,.264,z);
+float strand=abs(trailAlt+.0027*(scraps.a-.5)+.0031*Advection);
+float aa=max(fwidth(trailAlt)*.55,.00024);
+float stroke=1.-smoothstep(.00033,.00085+aa,strand);
+air=lerp(air,highHue,stroke*gate*skyOn*.59*Trail);
+// A second low broken bank fills gaps between towers but leaves the light path clear.
+float2 loUV=float2(az-.158+Advection*1.32,(40.-alt*2.21+1.35)/45.);
+float4 low=Texture2DSampleGrad(Tower,TowerSampler,loUV,qx*float2(1.,2.21),qy*float2(1.,2.21));
+float broken=low.r*(1.-smoothstep(10.,16.,alt))*smoothstep(.042,.091,z);
+broken*=.92*(1.-smoothstep(.843,.992,phase));
+float3 mistColor=lerp(float3(.018,.051,.103),lerp(float3(.279,.124,.189),float3(.304,.598,.91),day),skyOn);
+float3 lowColor=mistColor+lerp(float3(.025,.049,.085),solar,skyOn)*(.156+.94*low.g)*low.g;
+float3 middleSky=lerp(air,lowColor,broken);
+float3 bank=lerp(middleSky,puff,cover);
+float foot=1.-smoothstep(4.6,13.6,alt);
+bank=lerp(bank,lerp(mistColor,air,.48),.325*foot*cover);
+// Short radiating fans conditioned on gaps in front of the sun.
+float2 angular=float2(dot(east,S),dot(zen,S));
+float rayAngle=atan2(angular.x,angular.y);
+float sectors=.46+.25*sin(rayAngle*14.+.44)+.108*sin(rayAngle*29.)+.136*sin(39.*rayAngle+.65);
+float shafts=smoothstep(.27,.923,sectors)*aura*(1.-cover)*smoothstep(.052,.205,sunD)*.146;
+bank+=solar*skyOn*shafts;
+
+// High dynamic range sun and aureole. Attenuate through the same visible tower.
+float openSun=(1.-cover)+cover*passThrough*.81;
+float disc=1.-smoothstep(.0102,.0113+max(.00016,fwidth(sunD)),sunD);
+float diffraction=exp2(-sunD*41.)*3.1+exp2(-sunD*123.)*2.21;
+bank+=solar*(disc*16.4+diffraction)*openSun*discOn;
+float glancing=abs(dot(D,normalize(float3(-S.y,S.x,.00001))));
+float flare=exp2(-abs(D.z-S.z)*690.)*exp2(-glancing*14.);
+bank+=solar*discOn*openSun*aura*flare*.427;
+
+// Layered coastal terrain at infinity with progressively softer valleys.
+float along=D.y*.92-D.x*.37;
+float orthoPart=D.y*.37+D.x*.92;
+float ripple=.00104*sin(along*246.+orthoPart*22.)+.00055*sin(along*572.);
+float farH=.082+.023*sin(along*13.4)+.011*sin(along*26.+.6)+.0064*sin(along*58.)+.004*sin(along*116.)+ripple;
+float midH=.050+.014*sin(along*18.+2.2)+.0031*sin(along*97.)+.0047*sin(along*43.)+ripple;
+float nearH=.019+.014*sin(along*22.)+.007*sin(along*70.)+.61*ripple;
+float notch=1.-.65*pow(sun,35.)*exp2(-abs(S.z)*9.);
+float3 horizon=lerp(float3(.027,.039,.117),lerp(float3(.517,.195,.262),float3(.382,.68,1.019),day),skyOn);
+horizon+=float3(.334,.105,.055)*dusk*front;
+float3 rock=lerp(float3(.003,.009,.037),lerp(float3(.083,.045,.132),float3(.032,.151,.351),day),skyOn);
+float3 haze=solar*(.049*front+.329*exp2(-sunD*11.))*skyOn;
+float fold=.43*sin(along*56.+.55)+.325*sin(along*128.)+.191*sin(along*217.);
+farH=(farH+.004*fold)*notch;
+midH*=notch;
+nearH*=notch;
+float3 farColor=lerp(rock,horizon,.612+.159*smoothstep(.004,.054,farH-D.z))+haze;
+float3 midColor=lerp(rock,horizon,.265+.164*smoothstep(.001,.041,midH-D.z))+.61*haze;
+float3 nearColor=lerp(rock,horizon,.034+.175*smoothstep(.002,.028,nearH-D.z))+.32*haze;
+bank=lerp(bank,farColor,1.-smoothstep(farH-.0010,farH+.0010,D.z));
+bank=lerp(bank,midColor,1.-smoothstep(midH-.00086,midH+.00086,D.z));
+bank=lerp(bank,nearColor,1.-smoothstep(nearH-.00067,nearH+.00067,D.z));
+float3 ground=lerp(float3(.009,.011,.029),lerp(float3(.107,.056,.073),float3(.112,.182,.282),day),skyOn);
+return max(0.xxx,lerp(ground,bank,smoothstep(-.129,.009,D.z)))*Exposure;

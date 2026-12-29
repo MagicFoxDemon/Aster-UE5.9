@@ -1,3 +1,9 @@
+# Aster 0.12 · 海岸余晖
+
+[当前版本运行说明](Aster12/README.md) · [后期规范](Aster12/Docs/PostSpec.md) · [20 秒前后对比](Aster12/Review/Laseta-Afterlight12.mp4)
+
+0.12 使用 Aster/Aster12。运行时保持主光、Lumen 间接光与曝光一致，按 B 对比两版后期。以下保留 0.11.1 基线和历史工程的使用方法。
+
 # Aster 0.11.1 · 角色渲染与海岸光照
 
 **Aster 是独立维护的 Unreal Engine 修改分支。** 引擎及其修改仅按 [Unreal Engine EULA](../LICENSE.txt) 授权使用。工程基于 Epic 5.9.0，适用 Windows DX12、SM6、经典延迟渲染、软件 Lumen 和 VSM。

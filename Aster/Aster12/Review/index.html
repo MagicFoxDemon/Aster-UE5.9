@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Aster 0.12 · 海岸余晖</title>
+<style>
+:root{
+ --ground:#10151f;--panel:#19212e;--border:#303c4c;--type:#edf1f7;--quiet:#a0aebf;
+ --orange:#ffc58d;--cyan:#a1dae9;--thin:#536074;--pad:clamp(14px,1.35vw,24px);
+ --rail:clamp(265px,20.7vw,328px);--gap:clamp(12px,1.25vw,23px);
+ --mono:'Cascadia Mono','SFMono-Regular',Consolas,monospace;
+ --sans:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',system-ui,sans-serif;
+ --serif:'Songti SC',STSong,SimSun,serif
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.55 var(--sans);color:var(--type);background:var(--ground)}
+main{width:min(calc(100% - 64px),1876px,max(1010px,calc(146vh + 114px)));margin:auto;padding:clamp(12px,1.7vh,26px) 0}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;color:inherit;text-decoration:none;font:inherit;line-height:1.35;border:0;padding:0;cursor:pointer;border-radius:6px;background:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+a:hover,button:hover:not(:disabled){color:white;background:#293547}
+button:disabled{opacity:.4;cursor:default}
+h1,h2,h3,p,figure{margin:0}
+small{font-size:inherit}
+svg{display:block;flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#art{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+header,header nav,.logo,.brand,.sectionTitle,.tools,.toolbar,.stepper,.versions,.byline,.choice,.shotTitle,.sources,.sceneHeader,.titleLine,.hint h3,footer,.resources,.camera,.entryLabels,.shotName{display:flex;align-items:center}
+header,footer,.toolbar,.byline,.shotTitle,.entryLabels,.titleLine{justify-content:space-between}
+header{gap:14px;margin-bottom:clamp(13px,1.6vh,22px)}
+.logo{gap:11px;color:#fff7ed;font:500 23px/1 'Georgia',serif;letter-spacing:.17em}
+.logo svg{width:52px;height:43px;stroke:none}
+.logo small{margin-left:-6px;color:var(--orange);font:13px/1 var(--mono);letter-spacing:.04em}
+h1{font:600 clamp(20px,1.65vw,28px)/1.32 var(--serif);letter-spacing:.11em;border-left:1px solid #465362;padding-left:23px;margin-left:22px}
+.brand .sub{color:var(--quiet);font-size:13px;letter-spacing:.08em;margin-left:13px}
+header nav{gap:4px}
+header nav a{font-size:13px;color:#c4cfdb;padding:9px 12px}
+header nav .video{margin-left:7px;padding:10px 16px;background:var(--orange);color:#2f2119;font-weight:600}
+header nav .video:hover{background:#ffdab6;color:#2f2119}
+.video svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:var(--gap)}
+.stage{min-width:0;align-self:start}
+figure{
+ --cut:50%;--zoom:1;--x:0%;--y:0%;background:#06080b;border-radius:12px;isolation:isolate;
+ aspect-ratio:16/9;position:relative;overflow:hidden;user-select:none;touch-action:pan-y;cursor:zoom-in;
+ box-shadow:0 9px 23px #0002
+}
+figure img,#clip,#status{display:block;position:absolute;inset:0;width:100%;height:100%}
+figure img{pointer-events:none;object-fit:contain;transform:translate(var(--x),var(--y)) scale(var(--zoom));transform-origin:0 0}
+#clip{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure[data-view="A"] #clip{clip-path:none}
+figure[data-view="A"] #photoB,figure[data-view="B"] #clip,figure[data-view="A"] #tagB,figure[data-view="B"] #tagA,figure:not([data-view="AB"]) .split{display:none}
+figure[data-view="AB"]{cursor:ew-resize}
+figure.enlarged{cursor:grab;touch-action:none}
+figure.moving{cursor:grabbing}
+.tag{position:absolute;display:flex;align-items:center;gap:8px;top:14px;padding:5px 10px 5px 6px;border-radius:7px;background:#091321d9;color:#fbfcff;font-size:13px;pointer-events:none;border:1px solid #fff3}
+#tagA{left:14px}#tagB{right:14px}
+.mark{display:inline-grid;place-items:center;color:#183145;background:var(--cyan);font:700 14px/1 var(--mono);border-radius:4px;width:23px;height:23px}
+.new .mark{color:#452812;background:var(--orange)}
+#line{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;transform:translateX(-50%);pointer-events:none;background:#fff;box-shadow:0 0 5px #10203388}
+#line span{position:absolute;top:79%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;aspect-ratio:1;border-radius:50%;background:#fff;color:#06182a;box-shadow:0 1px 7px #0004}
+#line svg{width:24px;height:24px;stroke-width:1.8}
+#handle{position:absolute;top:0;bottom:0;left:clamp(0px,calc(var(--cut) - 23px),calc(100% - 46px));width:46px;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#handle:focus-visible+#line span{outline:3px solid var(--orange);outline-offset:3px}
+#status{display:grid;place-items:center;padding:12px;color:var(--quiet);background:#131c27;text-align:center;overflow-wrap:anywhere}
+.toolbar{font-size:12px;color:var(--quiet);gap:9px;min-height:46px;padding-top:9px}
+.stepper,.tools{gap:4px;flex:none}
+.toolbar button,.byline button{min-width:32px;height:32px;color:#cbd6e2}
+#position{font:13px/1 var(--mono);letter-spacing:.035em;padding:0 6px;color:#dde6f0;white-space:nowrap}
+#viewTitle{font-size:14px;font-weight:500;color:#eef2f8;padding-left:11px;margin-left:3px;border-left:1px solid var(--border)}
+.tools button{border:1px solid var(--border)}
+#scale{min-width:44px;border:none;color:var(--orange);font:14px var(--mono)}
+#expand{margin-left:5px}
+.tools svg{width:16px;height:16px}
+#instruction{font-size:12px;white-space:nowrap}
+.panel{border:1px solid var(--border);border-radius:12px;background:var(--panel);min-width:0;padding:var(--pad);display:flex;flex-direction:column;gap:clamp(12px,1.7vh,22px)}
+.sceneHeader{position:relative;align-items:stretch;flex-direction:column;justify-content:center;gap:5px;padding-bottom:var(--pad);border-bottom:1px solid var(--border)}
+.titleLine{gap:6px}
+.titleLine h2{font:600 clamp(24px,1.95vw,32px)/1.35 var(--serif);letter-spacing:.075em;white-space:nowrap}
+#hour{color:var(--sun,var(--orange));font:400 clamp(19px,1.65vw,26px)/1.25 var(--mono);letter-spacing:.025em}
+#hour.indoor{font:12px var(--sans);letter-spacing:.1em}
+#sky{height:clamp(38px,5.65vh,66px);width:100%;margin-bottom:3px}
+#sky .sun{fill:var(--sun,var(--orange));stroke:none}
+#sky .trail{stroke:var(--sun,var(--orange))}
+.byline{margin-bottom:9px}
+.byline button{font-size:12px;gap:5px;min-width:0;height:27px;padding:0 6px;margin-right:-6px;color:#b7c5d6}
+.byline svg{width:16px}
+h3{font-size:14px;font-weight:500;letter-spacing:.045em}
+.choice{gap:2px;background:#101720;padding:4px;border-radius:8px}
+.choice button{flex:1;color:#bbc9d8;font-size:13px;padding:9px 0}
+.choice button[aria-pressed=true]{color:white;background:#354459;box-shadow:0 2px 4px #09111c80}
+.choice svg{width:15px;height:15px}
+.sources{margin-top:10px;gap:7px}
+.sources a{flex:1;padding:7px;gap:6px;justify-content:space-between;border:1px solid #394758;font-size:12px;color:#c5d2e1}
+.sources .mark{width:20px;height:20px;font-size:12px}
+.sources svg{width:14px;height:14px;color:#becbdb}
+.sources a span{font:13px var(--mono)}
+.shotTitle{margin-bottom:8px}
+.shotTitle span{font:12px var(--mono);letter-spacing:.04em;color:var(--quiet)}
+#cameras{display:grid;gap:4px}
+.camera{padding:clamp(6px,.98vh,12px) 11px;justify-content:flex-start;gap:10px;text-align:left;color:#becbdb;font-size:14px}
+.camera[aria-pressed=true]{color:#ffe0bf;background:#443831}
+.camera svg{width:17px;height:17px}
+.camera svg:last-child{margin-left:auto;visibility:hidden;width:13px}
+.camera[aria-pressed=true] svg:last-child{visibility:visible}
+.hint{margin-top:auto;color:#b6c3d3;padding-top:var(--pad);border-top:1px solid var(--border)}
+.hint h3{gap:7px;font-size:13px;color:var(--orange)}
+.hint h3 svg{width:16px;height:16px}
+.hint p{font-size:13px;line-height:1.74;margin-top:6px}
+.galleries{display:grid;grid-template-columns:6fr 5fr;gap:clamp(18px,1.9vw,34px);margin-top:clamp(9px,1.45vh,20px)}
+.sectionTitle{gap:9px;margin-bottom:11px}
+.sectionTitle h2{font-size:14px;font-weight:500;letter-spacing:.08em;color:#dde5f0}
+.sectionTitle span{color:var(--quiet);font-size:12px}
+.sectionTitle::after{content:"";height:1px;background:var(--border);flex:1;margin-left:4px}
+.strip{display:grid;gap:clamp(9px,.83vw,16px)}
+#day{grid-template-columns:repeat(6,minmax(0,1fr))}
+#lights{grid-template-columns:repeat(5,minmax(0,1fr))}
+.strip button{display:block;min-width:0;position:relative;text-align:left;color:#b6c4d6;white-space:normal;border-radius:7px}
+.strip button:hover:not(:disabled){background:none;color:white}
+.strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#252e3e}
+.strip button[aria-pressed=true] img{outline:2px solid var(--orange);outline-offset:2px}
+.strip button[aria-pressed=true]{font-weight:600;color:var(--orange)}
+.strip button:hover img{outline:2px solid var(--cyan);outline-offset:2px}
+.entryLabels{gap:4px;font-size:13px;margin:8px 1px 1px}
+.entryLabels small{font:12px var(--mono);color:#9eacbe}
+.strip button[aria-pressed=true] small{color:var(--orange)}
+.empty{position:absolute;top:25%;left:50%;transform:translateX(-50%);color:#8f9cae;font-size:11px;white-space:nowrap;pointer-events:none}
+footer{gap:10px;margin-top:clamp(11px,1.6vh,24px);padding-top:9px;border-top:1px solid var(--border);font-size:12px;color:var(--quiet);flex-wrap:wrap}
+footer small{font-size:11px}
+.resources a{padding:4px 7px}
+body.wide{overflow:hidden}
+body.wide .stage{position:fixed;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#090d14}
+body.wide .stage>*{width:min(100vw,calc((100dvh - 56px)*16/9))}
+body.wide figure{border-radius:0}
+body.wide .toolbar{padding:7px 10px}
+body.wide #expand{background:var(--orange);color:#422715}
+@media(min-width:1001px) and (max-height:940px){
+ main{padding-block:12px;width:min(calc(100% - 54px),max(1000px,calc(146vh + 100px)))}
+ header{margin-bottom:11px}.logo svg{height:37px;width:44px}
+ .panel{padding:15px;gap:13px}.sceneHeader{padding-bottom:12px;gap:1px}.hint{padding-top:12px}.camera{padding-block:8px}#cameras{gap:2px}
+ .choice button{padding:8px 0}.byline{margin-bottom:6px}.galleries{margin-top:8px}.sectionTitle{margin-bottom:9px}
+ footer{margin-top:11px;padding-top:6px}.toolbar{min-height:43px;padding-top:8px}
+}
+@media(min-width:1001px) and (max-height:820px),(min-width:1001px) and (max-width:1170px){
+ main{width:min(calc(100% - 40px),max(980px,calc(146vh + 85px)));padding-block:9px}
+ header{margin-bottom:10px}.logo svg{height:34px;width:42px}header nav .video{padding-block:8px}
+ .panel{padding:12px 14px;gap:10px}.sceneHeader{padding-bottom:8px}.titleLine h2{font-size:23px}#hour{font-size:19px}
+ #sky{height:32px}.byline{margin-bottom:5px}.shotTitle{margin-bottom:6px}.choice button{padding-block:7px}
+ .sources{margin-top:7px}.sources a{padding:6px}.camera{font-size:13px;padding-block:5px}.hint{padding-top:8px}.hint p{font-size:12px;margin-top:4px;line-height:1.55}
+ .galleries{margin-top:8px;gap:20px}.sectionTitle{margin-bottom:8px}.sectionTitle h2{font-size:13px}.entryLabels{font-size:12px;margin-top:6px}.entryLabels small{font-size:11px}
+ footer{font-size:11px;margin-top:9px;padding-top:5px}.toolbar{min-height:40px;padding-top:6px}
+}
+@media(max-width:1220px){#instruction,.brand .sub{display:none}.sources a{padding:6px}#viewTitle{font-size:13px}}
+@media(min-width:1001px) and (max-width:1110px){.entryLabels small{display:none}#sky{display:none}}
+@media(max-width:1000px){
+ main{width:min(94%,880px);padding-block:14px}
+ header{margin-bottom:12px}.logo{font-size:20px}.logo svg{width:41px;height:37px}h1{margin-left:13px;padding-left:16px;font-size:21px}
+ header nav a{font-size:12px;padding:8px}header nav .video{padding:9px 10px;margin-left:3px}
+ .layout{display:block}.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:10px 18px;margin-top:9px;padding:14px}
+ .sceneHeader{display:none}.versionsGroup{grid-column:1;grid-row:1}.hint{grid-column:1;grid-row:2;padding-top:8px}
+ .cameraGroup{grid-column:2;grid-row:1/3;align-self:start}.camera{padding:8px 10px;font-size:13px}.shotTitle{height:27px}
+ .hint p{font-size:12px;margin-top:2px}.hint h3{display:none}
+ .galleries{grid-template-columns:1fr;gap:15px;margin-top:17px}.entryLabels{margin-top:7px}
+ .strip{gap:13px}.sectionTitle{margin-bottom:10px}
+ footer{justify-content:center;gap:7px}footer>span{display:none}
+}
+@media(max-width:680px){
+ main{width:95%;padding-block:10px}header{margin-bottom:10px;gap:5px}.logo{font-size:17px;gap:7px;letter-spacing:.13em}.logo svg{width:34px;height:30px}
+ .logo small{margin-left:0;font-size:11px}h1{font-size:18px;margin-left:10px;padding-left:10px;letter-spacing:.06em}
+ header nav a:not(.video){display:none}header nav .video{font-size:12px;padding:7px 9px}
+ .tag{gap:4px;font-size:11px;padding:3px 6px 3px 4px;top:7px}#tagA{left:7px}#tagB{right:7px}.tag .mark{font-size:11px;width:16px;height:16px}
+ #line span{width:28px}#line svg{width:17px;height:17px}figure{border-radius:8px}
+ .toolbar{padding-top:7px;gap:3px;min-height:41px}#position{display:none}#viewTitle{font-size:13px;padding:0;border:0;margin-left:1px}
+ .stepper,.tools{gap:3px}.toolbar button{min-width:31px;height:33px}.tools svg{width:15px}#scale{min-width:34px;font-size:12px}#expand{margin-left:0}
+ .panel{display:flex;gap:10px;padding:11px 12px}.byline{display:none}.versionsGroup{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:9px}
+ .sources{margin:0;gap:6px}.sources a{padding:8px 5px;gap:4px}.sources .mark{display:none}.sources a span{font-size:12px}
+ .choice button{padding:8px 2px;font-size:12px}.choice svg{display:none}.shotTitle{display:none}
+ #cameras{display:flex;gap:4px}.cameraGroup{width:100%}.camera{padding:9px 2px;flex:1;justify-content:center;font-size:12px;gap:3px}.camera svg{display:none}
+ #cameras .camera{border:1px solid var(--border)}#cameras .camera[aria-pressed=true]{border-color:#946745}
+ .hint{padding-top:8px;width:100%}.hint p{margin-top:0;line-height:1.5}
+ .galleries{gap:15px;margin-top:14px}.sectionTitle{margin-bottom:9px}.sectionTitle h2{font-size:13px}
+ .strip{gap:10px}#day{grid-template-columns:repeat(3,minmax(0,1fr))}.entryLabels{font-size:12px;margin-top:6px}.entryLabels small{font-size:11px}
+ #lights .entryLabels{font-size:11px;justify-content:center}.empty{font-size:10px;top:18%}
+ footer{flex-direction:column-reverse;gap:4px;padding-top:7px;margin-top:12px}
+}
+@media(max-width:500px){
+ .logo small,.sources a svg{display:none}.versionsGroup{grid-template-columns:1.13fr 1fr}.sources a{justify-content:center}.sources .mark{display:grid;width:16px;height:16px;font-size:10px}
+ .choice{padding:3px;gap:2px}.choice button{font-size:12px}.sources a{font-size:11px}.sources a span{font-size:11px}
+ #lights{grid-template-columns:repeat(3,minmax(0,1fr))}#lights .entryLabels{justify-content:start;font-size:12px}.empty{top:25%;font-size:11px}
+ #viewTitle{font-size:12px}.toolbar button{min-width:29px}.panel{padding:10px}.stepper svg{width:14px}.tools{gap:3px}#scale{min-width:27px}
+ body.wide .toolbar{padding-inline:4px}
+}
+@media(max-width:390px){
+ .logo{font-size:15px;gap:3px}.logo svg{width:30px;height:28px}h1{font-size:16px;letter-spacing:.03em;padding-left:8px;margin-left:7px}
+ header nav .video{gap:4px;padding:7px}.sources .mark{display:none}.versionsGroup{grid-template-columns:1.1fr .9fr;gap:5px}
+ #reset{display:none}.camera{font-size:11px}#viewTitle{font-size:11px}.choice button{font-size:11px}
+}
+.brief{display:none}
+@media(max-width:680px){
+ .brief{display:inline}.shotName{display:none}
+ .camera{min-height:38px}.sources a{min-height:36px}
+}
+@media(min-width:1001px) and (max-height:740px){
+ #sky{display:none}.galleries{margin-top:5px}
+}
+@media(min-width:1001px) and (max-width:1300px){
+ footer>span{display:none}
+}
+@media(pointer:coarse){
+ .choice button,.camera,.sources a{min-height:40px}
+}
+</style>
+</head>
+<body>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.7 1.6-2.5 3-1.7l13 8a2 2 0 0 1 0 3.4L8 21.7C6.6 22.5 5 21.7 5 20Z"/></symbol>
+ <symbol id="previous" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="slide" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="return" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8 8 0 1 1 1 7"/></symbol>
+ <symbol id="large" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+ <symbol id="small" viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5"/></symbol>
+ <symbol id="compare" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></symbol>
+ <symbol id="exchange" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+ <symbol id="focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="4"/></symbol>
+ <symbol id="person" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="16.5" cy="9" r="1.7"/><path d="m3 17 6-7 5 6 3-3 4 4"/></symbol>
+ <symbol id="face" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="9.5" r="3.5"/><path d="M6.5 18a6 6 0 0 1 11 0"/></symbol>
+ <symbol id="street" viewBox="0 0 24 24"><path d="M3 20V8h6m0 12V4h8v16m0-11h4v11M2 20h20M12 8h2m-2 4h2m-2 4h2M6 11v1m0 3v1"/></symbol>
+ <symbol id="water" viewBox="0 0 24 24"><path d="M2 9c3 3 6-3 10 0s7-3 10 0M2 14c3 3 6-3 10 0s7-3 10 0M2 19c3 3 6-3 10 0s7-3 10 0M16 5l1-3 1 3"/></symbol>
+ <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 14h20M5 14a7 7 0 1 1 14 0M12 5V2M3 5l2 2m16-2-2 2M4 18h12m-7 3h10"/></symbol>
+</svg>
+<main>
+ <header>
+  <div class="brand">
+   <div class="logo">
+    <svg viewBox="0 0 56 47" aria-hidden="true">
+     <defs><linearGradient id="solar" x2="0" y2="1"><stop stop-color="#ffdf9a"/><stop offset="1" stop-color="#ff9366"/></linearGradient></defs>
+     <path d="M14 23a14 14 0 1 1 28 0" fill="url(#solar)"/>
+     <path d="M3 25h49M16 30h23m-17 5h12" fill="none" stroke="#ffd39d" stroke-width="1.9"/>
+     <path d="M3 28c8 5 13 4 20 4h14c6 0 10-3 16-4-6 6-9 7-14 8l-13 2c-10 1-16-3-23-10Z" fill="#72bdd6"/>
+     <path d="M16 39c14 4 16-3 26-1-8 6-19 7-26 1Z" fill="#5890bd"/>
+     <path d="M2 10q5-1 8 4 1-6 7-6M5 4q3-.5 5 2 1-3 4-3" fill="none" stroke="#e8f3fe" stroke-width="1.6"/>
+    </svg>
+    ASTER <small>0.12</small>
+   </div>
+   <h1>海岸余晖</h1><span class="sub">角色与场景的后期对照</span>
+  </div>
+  <nav aria-label="预览和说明">
+   <a href="../README.md">工程说明</a>
+   <a href="../Docs/PostSpec.html"><svg><use href="#book"/></svg>后期制作规范</a>
+   <a class="video" href="Laseta-Afterlight12.mp4" target="_blank" rel="noopener"><svg><use href="#play"/></svg>实机视频</a>
+  </nav>
+ </header>
+ <div class="layout">
+  <section class="stage" id="stage" aria-label="同机位对比">
+   <figure id="viewer" data-view="AB" aria-label="拖动分界线比较两个版本">
+    <img id="photoB" draggable="false" alt="新版" fetchpriority="high">
+    <div id="clip"><img id="photoA" draggable="false" alt="原版" fetchpriority="high"></div>
+    <div class="tag" id="tagA"><b class="mark">A</b><span id="labelA"></span></div>
+    <div class="tag new" id="tagB"><b class="mark">B</b><span id="labelB"></span></div>
+    <input class="split" id="handle" aria-label="左右画面分界线" type="range" min="0" max="100" step=".25" value="50">
+    <div class="split" id="line"><span><svg><use href="#slide"/></svg></span></div>
+    <p id="status" role="status">载入实机原图…</p>
+   </figure>
+   <div class="toolbar">
+    <div class="stepper">
+     <button id="prev" aria-label="上一场景" title="上一场景（←）"><svg><use href="#previous"/></svg></button>
+     <span id="position"></span>
+     <button id="next" aria-label="下一场景" title="下一场景（→）"><svg><use href="#forward"/></svg></button>
+     <span id="viewTitle" aria-live="polite"></span>
+    </div>
+    <span id="instruction"></span>
+    <div class="tools">
+     <button id="smaller" title="缩小（−）" aria-label="缩小"><svg><use href="#minus"/></svg></button>
+     <button id="scale" title="循环放大（Z）" aria-label="循环放大"></button>
+     <button id="bigger" title="放大（+）" aria-label="放大"><svg><use href="#plus"/></svg></button>
+     <button id="reset" title="恢复全图与中线（R）" aria-label="恢复全图与中线"><svg><use href="#return"/></svg></button>
+     <button id="expand" title="铺满窗口（F）" aria-label="铺满窗口"><svg><use id="expandIcon" href="#large"/></svg></button>
+    </div>
+   </div>
+  </section>
+  <aside class="panel" id="panel" aria-label="画面与机位">
+   <div class="sceneHeader">
+    <svg id="sky" viewBox="0 0 250 54" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+     <defs>
+      <linearGradient id="timeline">
+       <stop stop-color="#d28999"/><stop offset=".24" stop-color="#ffd0a0"/>
+       <stop offset=".47" stop-color="#bde7f3"/><stop offset=".73" stop-color="#ffb271"/><stop offset="1" stop-color="#9298d8"/>
+      </linearGradient>
+      <radialGradient id="halo"><stop stop-color="var(--sun)" stop-opacity=".31"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+     </defs>
+     <path d="M3 43h244M9 48h30m162 0h26" stroke="#394559" stroke-width="1"/>
+     <g id="dayArc">
+      <path d="M9 42Q125-21 241 42" stroke="url(#timeline)" stroke-width="1.6"/>
+      <g id="points" stroke="none" fill="#ccd4e4"></g>
+      <g id="orb" stroke="none"><circle r="25" fill="url(#halo)"/><circle class="sun" r="5.7"/></g>
+     </g>
+     <g id="lamps" hidden></g>
+    </svg>
+    <div class="titleLine"><h2 id="name"></h2><span id="hour"></span></div>
+   </div>
+   <section class="versionsGroup">
+    <div class="byline">
+     <h3>版本对照</h3>
+     <button id="swap" title="交换左右（X）"><svg><use href="#exchange"/></svg>交换左右</button>
+    </div>
+    <div class="choice" role="group" aria-label="显示方式">
+     <button id="showA" title="单看 A（A）">单看 A</button>
+     <button id="showAB" title="拖动分界线（C）"><svg><use href="#compare"/></svg>对照</button>
+     <button id="showB" title="单看 B（B）">单看 B</button>
+    </div>
+    <div class="sources">
+     <a id="fileA" target="_blank" rel="noopener"><b class="mark">A</b><span id="versionA"></span><svg><use href="#link"/></svg></a>
+     <a id="fileB" target="_blank" rel="noopener" class="new"><b class="mark">B</b><span id="versionB"></span><svg><use href="#link"/></svg></a>
+    </div>
+   </section>
+   <section class="cameraGroup">
+    <div class="shotTitle"><h3>机位</h3><span id="shotIndex"></span></div>
+    <div id="cameras" role="group" aria-label="切换相机"></div>
+   </section>
+   <section class="hint">
+    <h3><svg><use href="#focus"/></svg><span id="hintTitle">观察重点</span></h3>
+    <p id="hint"></p>
+   </section>
+  </aside>
+ </div>
+ <div class="galleries">
+  <section>
+   <div class="sectionTitle"><h2>海岸一日</h2><span id="dayView"></span></div>
+   <nav id="day" class="strip" aria-label="选择时段"></nav>
+  </section>
+  <section>
+   <div class="sectionTitle"><h2>特殊光照</h2><span id="labView"></span></div>
+   <nav id="lights" class="strip" aria-label="选择光照环境"></nav>
+  </section>
+ </div>
+ <footer>
+  <small>ASTER 0.12　/　独立维护的 Unreal Engine 分支</small>
+  <span>← → 场景　↑ ↓ 机位　A / B 单看　C 对照　X 交换　Z 缩放　F 铺满</span>
+  <div class="resources"><a href="../README.md">工程说明 ↗</a><a href="../Docs/PostSpec.html">后期规范 ↗</a><a href="Laseta-Afterlight12.mp4" target="_blank" rel="noopener">视频 ↗</a></div>
+ </footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const viewer=$('viewer'),handle=$('handle');
+const scenes=[
+ ['Dawn','拂晓','05:40','#f8afb2','留意天边第一层暖光与阴影的冷色，再看人物和远山能否分开。','检查眼白、下巴和发梢，比较微光里的肤色与天空色。'],
+ ['Morning','早晨','08:00','#ffda99','比较晨光里的地面反射和衣装高光，留意阴影中的颜色。','看晨光扫过额发和脸颊时，睫毛与眼睛里的小亮点是否分明。'],
+ ['Noon','正午','12:00','#b7e8fa','看阳光下的白云、浅色裙褶和金属亮面能否保留层次。','观察额头、鼻尖和银甲的亮部，留意浅色发丝之间的分界。'],
+ ['Afternoon','午后','15:30','#ffdbab','比较受光面和树影的冷暖，沿着人物轮廓观察与海面的明暗关系。','查看刘海下的肤色、眼睛和肩甲，比较暖光与阴影的色彩。'],
+ ['Sunset','落日','18:28','#ffb47c','比较天空亮部与人物暗部，留意余晖里发梢、翼膜和金属的边缘。','看夕阳下的脸颊和眼白，检查发丝边缘、睫毛与瞳孔高光。'],
+ ['Night','夜晚','21:30','#a8b4ff','留意街灯照到的角色与夜色的衔接，比较头发和铠甲暗部的细节。','比较瞳孔与发丝的亮点，观察暗部肤色和背后的冷光。'],
+ ['Eaves','屋檐','半遮光','#ffcc98','顺着地面的投影看向人物，比较檐下暗部与阳光照到的肩甲。','留意额发到脸颊的明暗交界，查看已有暗部是否保持干净。'],
+ ['Window','室内','冷窗暖灯','#f6c08b','观察窗外亮景、灯罩和书架暗部，比较人物在两种光色之间的位置。','对照窗边和台灯一侧的发辫，再看脸颊与眼睛的冷暖。'],
+ ['Neon','霓虹','双色灯光','#ecadcc','看霓虹灯形状与周围光晕，检查冷暖反光落在翼膜和铠甲上的效果。','观察头发上两种光色的交界，比较睫毛、腮红和眼白。'],
+ ['Black','暗室','全部熄灯','#acbdcf','这是熄灯场景。查看画面里的角色轮廓和装备是否仍有残光。','这是熄灯场景。检查鼻尖、刘海和眼睛，随后切到手电筒查看。'],
+ ['Torch','手电筒','单支聚光灯','#ffe7c1','对照光束中心与边缘的明暗，注意翼膜和胸甲上最亮的位置。','放大查看眼白与睫毛的分界、鼻尖和发丝的高光。']
+];
+const shots=[
+ ['Wide','人物全景','person','全景',[.5,.38]],
+ ['Close','面部特写','face','特写',[.5,.51]],
+ ['Street','海岸街景','street','街景',[.5,.51]],
+ ['Water','海面与倒影','water','水面',[.5,.58]],
+ ['Bay','海湾灯塔','sunset','灯塔',[.5,.46]]
+];
+const dayCount=6;
+const versions={Old:'0.11.1',New:'0.12'};
+const envTips={
+ Street:['比较朝阳下的立面与清晨街道，留意阴影内的细节。','观察玻璃亮斑、混凝土与树叶，比较晨光的层次。','检查建筑亮面和路面反光，与云层最亮处对照。','顺着路面看到远楼，比较街道阴影和玻璃反光的冷暖。','比较窗上的余晖与路面反射，观察楼体背光处的细节。','留意灯光周围的光晕范围，再看暗处的窗框与街道纹理。'],
+ Water:['比较晨曦、远山和海面微光之间的颜色过渡。','查看海面碎光的边缘，比较亮斑与波纹的细节。','比较阳光下的白色碎光、海水暗纹和远处的色彩层次。','顺着海面由近看远，观察波纹、天光反射和水色的变化。','沿着水面最亮的反射带观察高光宽度和边缘的颜色。','比较夜色下的水面暗纹和点状反光，留意光晕边界。'],
+ Bay:['观察灯塔轮廓与拂晓天空的明暗分层，留意冷暖过渡。','沿防波堤望向灯塔，比较清晨云朵和海面的距离感。','观察灯塔的白色受光面和云顶，检查高光的层次。','由防波堤看到灯塔，比较近岸暗部和远处天空的颜色。','对照落日附近的云层、灯塔与海面，检查暖色亮部。','观察深色天空、灯塔和防波堤轮廓的关系。']
+};
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pad=v=>String(v).padStart(2,'0');
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
+const match=(list,key)=>list.findIndex(o=>o[0].toLowerCase()===String(key).toLowerCase());
+const state={scene:4,preferred:0,view:'AB',swap:false,z:1,x:0,y:0,cut:50};
+const numShots=i=>i<dayCount?shots.length:2;
+const shotFor=i=>state.preferred<numShots(i)?state.preferred:0;
+const currentShot=()=>shotFor(state.scene);
+const zoomLevels=[1,1.5,2,3,4];
+let panning=null;
+const cards=scenes.map(([key,name,hour],i)=>{
+ const button=document.createElement('button');
+ const img=document.createElement('img');
+ img.draggable=false;img.alt='';
+ const info=document.createElement('span');
+ info.className='entryLabels';
+ info.innerHTML='<span>'+name+'</span>'+(i<dayCount?'<small>'+hour+'</small>':'');
+ button.append(img,info);
+ if(key==='Black'){
+  const off=document.createElement('span');
+  off.className='empty';off.textContent='熄灯';off.setAttribute('aria-hidden','true');button.append(off)
+ }
+ button.onclick=()=>select(i);
+ $(i<dayCount?'day':'lights').append(button);
+ return {button,img}
+});
+const cameras=shots.map(([key,name,symbol,short],i)=>{
+ const button=document.createElement('button');
+ button.className='camera';button.id='camera'+key;
+ button.innerHTML=icon(symbol)+'<span class="shotName">'+name+'</span><span class="brief">'+short+'</span>'+icon('forward');
+ button.setAttribute('aria-label',name);button.title=name;
+ button.onclick=()=>setShot(i);$('cameras').append(button);
+ return button
+});
+// This is a scrubber of available exposures, not a plot of astronomical elevation.
+const dayPoint=i=>{const p=i/(dayCount-1);return [9+232*p,42-126*p*(1-p)]};
+$('points').innerHTML=scenes.slice(0,dayCount).map((_,i)=>{
+ const [x,y]=dayPoint(i);return '<circle cx="'+x+'" cy="'+y+'" r="2.2"/>'
+}).join('');
+const hints={
+ Eaves:'<path d="M36 43V20h134l46 23M36 21h81l-22 21H36" fill="#344257" stroke="none"/><path d="M20 18h154l13 10M40 20v22M112 20l-25 23" stroke="#b8cbe0"/><circle class="sun" cx="190" cy="11" r="6"/><circle cx="190" cy="11" r="30" fill="url(#halo)" stroke="none"/>',
+ Window:'<g stroke="#a2d5f5"><path d="M26 43V12h68v31m-34 0V12M26 26h68"/><path d="M28 15l71 27h39L94 15" fill="#a2d5f51f" stroke="none"/></g><circle cx="184" cy="21" r="30" fill="url(#halo)" stroke="none"/><path d="M184 24v18m-9 0h18m-17-31h16l5 13h-26Z" class="trail"/>',
+ Neon:'<g stroke="#80d8fa"><circle cx="81" cy="24" r="16"/><path d="M70 24q5-4 11 0t11 0m-21 5q5-4 10 0t10 0"/></g><g class="trail"><circle cx="181" cy="19" r="12"/><path d="M168 35h26m-24 4h22"/></g>',
+ Torch:'<path d="M71 28l111-18v32L71 33" fill="url(#timeline)" opacity=".22" stroke="none"/><path d="M71 28l111-18m-137 18h17l9-4v14l-9-4H45Z" class="trail"/><ellipse class="sun" cx="182" cy="26" rx="4" ry="16"/>',
+ Black:'<path d="M69 40V11h112v29m-76-7 8-8m-8 0 8 8m21 0 8-8m-8 0 8 8" stroke="#6a8197"/>'
+};
+function updateSky(key,time,color,day){
+ $('panel').style.setProperty('--sun',color);
+ $('dayArc').toggleAttribute('hidden',!day);$('lamps').toggleAttribute('hidden',day);
+ if(day)$('orb').setAttribute('transform','translate('+dayPoint(state.scene).join(' ')+')');
+ else $('lamps').innerHTML=hints[key];
+ $('hour').textContent=time;$('hour').classList.toggle('indoor',!day)
+}
+function setCut(p){
+ state.cut=clamp(+p,0,100);handle.value=state.cut;
+ viewer.style.setProperty('--cut',state.cut+'%');
+ handle.setAttribute('aria-valuetext','A 占 '+Math.round(state.cut)+'%，B 占 '+Math.round(100-state.cut)+'%');
+ for(const side of ['A','B']){
+  const room=(side==='A'?state.cut:100-state.cut)*viewer.clientWidth/100,tag=$('tag'+side);
+  tag.style.visibility=state.view==='AB'&&room<tag.offsetWidth+18?'hidden':'visible'
+ }
+}
+function transform(){
+ state.x=clamp(state.x,1-state.z,0);state.y=clamp(state.y,1-state.z,0);
+ viewer.style.setProperty('--zoom',state.z);viewer.style.setProperty('--x',state.x*100+'%');viewer.style.setProperty('--y',state.y*100+'%');
+ viewer.classList.toggle('enlarged',state.z>1);
+ $('scale').textContent=state.z+'×';$('scale').title='当前 '+state.z+' 倍，循环放大（Z）';
+ $('smaller').disabled=state.z===1;$('bigger').disabled=state.z===zoomLevels.at(-1);
+ $('instruction').textContent=state.z>1?'拖动画面平移，双击恢复全图':state.view==='AB'?'拖动分界线，双击放大细节':'双击放大细节'
+}
+function zoom(z,where){
+ const [u,v]=where||(state.z===1?shots[currentShot()][4]:[(.5-state.x)/state.z,(.5-state.y)/state.z]);
+ state.z=z;state.x=.5-u*z;state.y=.5-v*z;transform()
+}
+function scale(dir,loop=false){
+ let index=zoomLevels.indexOf(state.z)+dir;
+ if(loop&&index===zoomLevels.length)index=0;
+ zoom(zoomLevels[clamp(index,0,zoomLevels.length-1)])
+}
+function checkImages(){
+ const imgs=Array.from(state.view,s=>$('photo'+s)),bad=imgs.find(i=>i.complete&&!i.naturalWidth);
+ $('status').hidden=!bad&&imgs.every(i=>i.complete);
+ $('status').textContent=bad?'未能载入 '+bad.getAttribute('src'):'载入实机原图…'
+}
+for(const side of ['A','B'])$('photo'+side).onload=$('photo'+side).onerror=checkImages;
+function view(which){
+ state.view=which;viewer.dataset.view=which;
+ for(const v of ['A','AB','B'])pressed($('show'+v),which===v);
+ setCut(which==='AB'&&(state.cut<=1||state.cut>=99)?50:state.cut);
+ checkImages();transform()
+}
+function writeHash(){
+ const hash='#'+scenes[state.scene][0]+'/'+shots[currentShot()][0];
+ if(location.hash===hash)return;
+ try{history.replaceState(null,'',hash)}catch{location.replace(hash)}
+}
+function render(){
+ const i=state.scene,j=currentShot(),now=scenes[i],day=i<dayCount;
+ const [key,name,time,color]=now,[shot,angle]=shots[j];
+ $('position').textContent=pad(i+1)+' / '+pad(scenes.length);
+ $('name').textContent=name;
+ $('viewTitle').textContent=name+' · '+angle;
+ $('hintTitle').textContent=key==='Black'?'熄灯检查':'观察重点';
+ $('hint').textContent=j<2?now[4+j]:envTips[shot][i];
+ $('dayView').textContent=shots[shotFor(0)][1];$('labView').textContent=shots[shotFor(dayCount)][1];
+ $('shotIndex').textContent=pad(j+1)+' / '+pad(numShots(i));
+ updateSky(key,time,color,day);
+ viewer.setAttribute('aria-label',name+' '+angle+'，A 与 B 同机位对照');
+ const sources=state.swap?['New','Old']:['Old','New'];
+ for(const [index,side] of ['A','B'].entries()){
+  const version=sources[index],n=versions[version],file='Images/'+version+'_'+key+'_'+shot+'.png';
+  const img=$('photo'+side),a=$('file'+side);
+  img.alt=name+' · '+angle+' · Aster '+n;
+  a.href=file;a.title='打开 '+img.alt+' 原图';a.setAttribute('aria-label',a.title);
+  $('version'+side).textContent=n;$('label'+side).textContent=n+(version==='New'?' 新版':' 原版');
+  if(img.getAttribute('src')!==file)img.src=file
+ }
+ cards.forEach(({button,img},k)=>{
+  const [s,title,hour]=scenes[k],[cam,place]=shots[shotFor(k)];
+  const thumb='Thumbs/'+s+'_'+cam+'.png';
+  if(img.getAttribute('src')!==thumb)img.src=thumb;
+  button.title=title+' · '+hour+' · '+place;button.setAttribute('aria-label',button.title);pressed(button,i===k)
+ });
+ cameras.forEach((button,k)=>{button.hidden=k>=numShots(i);pressed(button,j===k)});
+ view(state.view);writeHash()
+}
+function select(i){
+ if(i===state.scene)return;
+ const preserve=i<dayCount&&state.scene<dayCount;
+ state.scene=i;
+ if(!preserve)zoom(1);
+ render()
+}
+function setShot(index){
+ if(index<0||index>=numShots(state.scene)||index===state.preferred)return;
+ state.preferred=index;zoom(1);render()
+}
+function step(d){select((state.scene+d+scenes.length)%scenes.length)}
+function rotate(d){const n=numShots(state.scene);setShot((currentShot()+d+n)%n)}
+function reset(){state.swap=false;state.view='AB';zoom(1);setCut(50);render()}
+function restore(){
+ const [k,s]=location.hash.slice(1).split('/'),i=match(scenes,k),j=match(shots,s);
+ state.scene=i<0?4:i;state.preferred=j>=0&&j<numShots(state.scene)?j:0;reset()
+}
+function theater(){
+ const active=document.body.classList.toggle('wide');
+ $('expandIcon').setAttribute('href',active?'#small':'#large');
+ $('expand').title=active?'退出铺满（Esc）':'铺满窗口（F）';
+ $('expand').setAttribute('aria-label',$('expand').title);pressed($('expand'),active);
+ for(const item of document.querySelectorAll('header,aside,.galleries,footer'))item.inert=active;
+ setCut(state.cut)
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+for(const v of ['A','AB','B'])$('show'+v).onclick=()=>view(v);
+$('swap').onclick=()=>{state.swap=!state.swap;render()};
+$('smaller').onclick=()=>scale(-1);$('bigger').onclick=()=>scale(1);$('scale').onclick=()=>scale(1,true);
+$('expand').onclick=theater;$('reset').onclick=reset;
+handle.oninput=()=>setCut(handle.value);
+viewer.ondblclick=e=>{
+ const rect=viewer.getBoundingClientRect();
+ const pos=[(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height];
+ zoom(state.z===1?2:1,pos)
+};
+viewer.addEventListener('pointerdown',e=>{
+ if(e.button!==0||panning)return;
+ const rect=viewer.getBoundingClientRect(),p=(e.clientX-rect.left)/rect.width;
+ const movingCut=state.view==='AB'&&(state.z===1||e.target===handle||Math.abs(p-state.cut/100)*rect.width<23);
+ if(!movingCut&&state.z===1)return;
+ e.preventDefault();viewer.setPointerCapture(e.pointerId);
+ panning={pointer:e.pointerId,rect,movingCut,px:e.clientX,py:e.clientY,x:state.x,y:state.y};
+ if(movingCut)setCut(p*100);else viewer.classList.add('moving')
+});
+viewer.addEventListener('pointermove',e=>{
+ if(!panning||panning.pointer!==e.pointerId)return;
+ const {rect,movingCut,px,py,x,y}=panning;
+ if(movingCut)setCut(100*(e.clientX-rect.left)/rect.width);
+ else{state.x=x+(e.clientX-px)/rect.width;state.y=y+(e.clientY-py)/rect.height;transform()}
+});
+viewer.addEventListener('lostpointercapture',e=>{
+ if(panning&&panning.pointer===e.pointerId){panning=null;viewer.classList.remove('moving')}
+});
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+ if(e.target===handle&&e.key.startsWith('Arrow'))return;
+ if(e.key==='Escape'){
+  if(document.body.classList.contains('wide'))theater();
+  else if(state.z>1)zoom(1);
+  else if(state.view!=='AB')view('AB');else setCut(50);
+  return
+ }
+ if(e.key.startsWith('Arrow')){
+  e.preventDefault();
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowRight'?1:-1);
+  else rotate(e.key==='ArrowDown'?1:-1);
+  return
+ }
+ if(e.repeat)return;
+ if(e.code==='KeyA')view('A');
+ if(e.code==='KeyB')view('B');
+ if(e.code==='KeyC')view('AB');
+ if(e.code==='KeyX')$('swap').onclick();
+ if(e.code==='KeyZ')scale(1,true);
+ if(e.code==='KeyR')reset();
+ if(e.code==='KeyF')theater();
+ if(e.code==='Equal'||e.code==='NumpadAdd')scale(1);
+ if(e.code==='Minus'||e.code==='NumpadSubtract')scale(-1);
+ if(e.code==='Space'&&!['BUTTON','INPUT','A'].includes(e.target.tagName)){
+  e.preventDefault();view(state.view==='A'?'B':'A')
+ }
+});
+addEventListener('resize',()=>setCut(state.cut));
+addEventListener('hashchange',restore);
+restore();
+</script>
+</body>
+</html>

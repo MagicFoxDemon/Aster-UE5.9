@@ -1,0 +1,47 @@
+{
+  "Sunset_Close": {
+    "Old": {
+      "frames": 480,
+      "medianMs": 4.4758,
+      "p95Ms": 5.5049,
+      "medianDraws": 206.0
+    },
+    "New": {
+      "frames": 480,
+      "medianMs": 4.499,
+      "p95Ms": 5.2258,
+      "medianDraws": 207.0
+    },
+    "medianDeltaMs": 0.0232
+  },
+  "Morning_Street": {
+    "Old": {
+      "frames": 480,
+      "medianMs": 5.0068,
+      "p95Ms": 5.7076,
+      "medianDraws": 205.0
+    },
+    "New": {
+      "frames": 480,
+      "medianMs": 5.0779,
+      "p95Ms": 6.1264,
+      "medianDraws": 205.0
+    },
+    "medianDeltaMs": 0.0711
+  },
+  "Neon_Close": {
+    "Old": {
+      "frames": 480,
+      "medianMs": 5.7796,
+      "p95Ms": 6.2548,
+      "medianDraws": 166.0
+    },
+    "New": {
+      "frames": 480,
+      "medianMs": 5.6813,
+      "p95Ms": 6.2639,
+      "medianDraws": 166.0
+    },
+    "medianDeltaMs": -0.0983
+  }
+}
