@@ -68,7 +68,7 @@ static FAutoConsoleCommand ResizeMainFrameCommand(
 
 const FText StaticGetApplicationTitle( const bool bIncludeGameName )
 {
-	static const FText ApplicationTitle = NSLOCTEXT("UnrealEditor", "ApplicationTitle", "Unreal Editor");
+	static const FText ApplicationTitle = NSLOCTEXT("AsterFork", "IndependentEditorTitle", "Unreal Editor - Aster | Independently maintained Unreal Engine fork");
 
 	if (bIncludeGameName && FApp::HasProjectName())
 	{
@@ -289,11 +289,11 @@ FMainFrameWindowOverrides FProjectDialogProvider::GetDesiredWindowConfiguration(
 	ProjectDialogWindowConfig.bSupportsMinimize = true;
 	ProjectDialogWindowConfig.CenterRules = EAutoCenter::PreferredWorkArea;
 	// When opening the project dialog, show "Project Browser" in the window title
-	ProjectDialogWindowConfig.WindowTitle = LOCTEXT("ProjectBrowserDialogTitle", "Unreal Project Browser");
+	ProjectDialogWindowConfig.WindowTitle = LOCTEXT("AsterIndependentBrowserTitle", "Unreal Project Browser - Aster | Independently maintained Unreal Engine fork");
 	if (bIsHomeScreenEnabled)
 	{
 		const FString EngineVersionString = FEngineVersion::Current().ToString(EVersionComponent::Minor);
-		ProjectDialogWindowConfig.WindowTitle = FText::Format(LOCTEXT("HomeScreenDialogTitle", "Unreal Engine {0}"), FText::FromString(EngineVersionString));;
+		ProjectDialogWindowConfig.WindowTitle = FText::Format(LOCTEXT("AsterIndependentHomeTitle", "Unreal Engine {0} - Aster | Independently maintained Unreal Engine fork"), FText::FromString(EngineVersionString));;
 	}
 
 	return ProjectDialogWindowConfig;
