@@ -1,0 +1,434 @@
+{
+  "shots": {
+    "Horn": "bff999cd24e3b66b82832ff3a34f7db65171659ef808bb7a42c32e3c2def9d1f",
+    "PrevHorn": "f1445db62bc38109b9a79a6d5d1d76e77de3d6d551364a7400991b7c2da68d95",
+    "ShapeHorn": "e02b26ff763934995bc475f3b6c52675ec48e31e3e69956a3f2bd81c7694508b",
+    "Lateral": "e4533ebb4b924c3e12638ecf31d44e95fb6bcae8f6f3dbeb1cd7c4fd0f1f6423",
+    "PrevLateral": "afb0bd857214b0e8fd4dd8f54c7086033810098868ab792b902e315016963a9d",
+    "ShapeLateral": "7f5e8d9dc168f8939870bc4d09e7e940ffb32b51eae112be4644919f6211c0bc",
+    "Amber": "6ed5bcade17a2cf28f70eac00a274256b89982ad0ee3347e5e7d573962693a8b",
+    "PrevAmber": "7a29109c0fce3c53825f85d2c12a7bb81012e6aa9f3b98b48478bb7c907c1b4b",
+    "ShapeAmber": "03a271dbf8571c444b0562f32d949faff64cc5ab6c15df40767d4e11b6d8e794",
+    "Twist": "a6069afac4ea44d84dd909d7261ec359af50a1e0ca8991d0519f79502b2aad53",
+    "PrevTwist": "3bf9ea624d75428c9d747540017ff02fb932e6fd660efc7a400ee1a37d7197b1",
+    "ShapeTwist": "533c3e6ab2648b5cfe2df54b7c8d359038fa05190a4101e1574c87eeaa993236",
+    "Eighty": "ac7b3b01ddb6588aa4449d0655b2d312f792c483a21c4808aded42237dc353cc",
+    "PrevEighty": "6eda8e26bc5e1f874a833e0fd5763096ab54a5ca7d118482b9d3ef5f64beed85",
+    "ShapeEighty": "caf73ac30d36ed89f2c78247d6c45087f2b3330cac14c566fea31bd3b8eb2ca5",
+    "Low": "b4931ecf3affdc1f783bcbd2d0afd6ab0ba1f6c2597b0d50e93251cca2d38708",
+    "PrevLow": "4be89d27b07d32b98bc816906d22e050c45a266ecc5c2b4e9fb113101601be85",
+    "ShapeLow": "386ddd4a7284491d86f31cc0191f9a2aa3a3fc59cd7142b6077c76b56662d235",
+    "Height": "d72a1b2403731f8ced444fd54e58c18dc74c02fe8fad632a26297d613a0a6459",
+    "PrevHeight": "a61a95f7ffdeae9cef9053591285f725fc194b941d730966208221b73146738a",
+    "ShapeHeight": "9ef23c0268550b4ed1765de8cf996d3a0acc218488384bf4d05786dd0e162678",
+    "Tilt": "85a9a580cbe7e8d9eee971a087e64f6e4cb5fabe7677b390fcdec0669558e974",
+    "PrevTilt": "6150359ca2d5309b2353320e08c190c9a07d10ea5f3c7a70e1cc2705b86ad495",
+    "ShapeTilt": "ea16bbb6f808ce074d127b2084f4d02ffadee97f2c5fe7a355baba514cffc444",
+    "Sky": "0b07927deacfaf5d77552813a8eabd15c8b7b3d223afb20da9c5d00850a5cd07",
+    "PrevSky": "b1bc9fe53791646fe348a1715dbf64b4b0270ce79008d3b4b68a029f7652f89e",
+    "ShapeSky": "bae3f2daef0035208f0f353770b0f10045ac88d9bf68d24eee0c0ff0e5f29c71",
+    "Reverse": "5bef483047c725ef9b3b64b6206efb56bfbc45cb8ce04f6d432ed86b8c7fe5c2",
+    "PrevReverse": "f6f4b9191f3f3fd00e12a05fd95d17ebeb0b1d81eaf723440abe0605edf864a8",
+    "ShapeReverse": "69ca4fd78539c7f118ffdd32be58608b53929f9c77e8056b64d8b86b86795dad",
+    "Arm": "6d5b8258ded27b6aee5472ea7de9420630af776956d443d5986b0faa977d9c70",
+    "PrevArm": "3e4b56b816d763e37186bd3ef846087819c4b58999d86cd23d6e886e1c2385f9",
+    "ShapeArm": "8bfec569d5186f3b4aef7c6c5fadee9406844c2189bfb82fb6b466cd3d4acbf7",
+    "Chest": "e7a5137af94966967a43c53c7f25d483cf54599b8c595075731443ea2f48a02f",
+    "PrevChest": "7f96abc960f8ecd25e3d9a651167521ab59421edca1d592d9ab9fbc7962a88b0",
+    "ShapeChest": "62fa283e665b196a58278a26a3deb970d02ac52160691755766d010c2dabaf1e",
+    "Soft": "bef12455414c969538d050259db1dc74c205c7cc7f974098d298d16cce0913e4",
+    "PrevSoft": "ffbf410baf4958c9e2f3d5ffdf293731f0c3143dfd804faf34d72b4679735121",
+    "ShapeSoft": "d46c9b4a36e2c792ef871bbe630606da32913031f38ae1687b5b28968601a37d",
+    "Fire": "dde56fcc964af13e87dfddf5c23807541dd129b667072418b6d40b551629b22d",
+    "PrevFire": "6f7e6f33edb9da38c6bcc52e0647da1491c22c86649051c965ca24577a1045e4",
+    "ShapeFire": "e0e2682a60fd7be2254ba75ffe33108f80676574d42ee14743cb23b369803053",
+    "Half": "05b358245a267588d574aebcd14af72bb608976ede8a05b7693d932bc2dc68c6",
+    "PrevHalf": "050826f9493260e9e63e5ee8410d82ac70a3e92f23f828f003124b2bbbe53784",
+    "ShapeHalf": "2513ae8c9984ef17e80814275da5ae3e1e2b1642cb72fb677ee79ef7b0506785",
+    "Sunset": "40a367264bbba47286bd6ef8df629be30d787d89cfd1cd81b548991152c5cf33",
+    "PrevSunset": "02c71cadcc7df8f23ee5199b1ea62042e153a74921581eb779badac02db9e315",
+    "ShapeSunset": "945093ecce8cbdb91bdebbabcb4912e6bd944a23a07e6fbcb0818ecb5a0fe63b",
+    "Dusk": "298d5afd5c008f27a1666c3682c3ed41d0d6a2b14f8db87865946fdba5cd1d33",
+    "PrevDusk": "c5905a5645c3a07e86fe91a1fa7f4a40b852172a18625edfa6ce696939ba3997",
+    "ShapeDusk": "cfdc1e60daa19af4d64b2ec8f5ecd0b73f232e610b3809b262b758faac130844",
+    "Sweep": "59b66afb5992af1d1d444d2f0aa8e42e13517a6b9d85239f2b390a87b40c1a57",
+    "PrevSweep": "b21930fab469c7a69e901eee145e44847791bc39ac8c7700352767952fe80e23",
+    "ShapeSweep": "bb4efa6703401c1035b56b5fe112454c96ed6238dc7e2073b2a9d41bda981115",
+    "Noon": "52477ddaca39c588399791a9997e31f393dd2d477e99e9b4f28add6c99f96e79",
+    "PrevNoon": "a77a544749222b1a647210b30261a1cc1b745719ae9ff56782d7857ff5e5dfde",
+    "ShapeNoon": "f027a767d0112a968bc85e58c0ef61729c68f6f27721b7c65d3d6044cb18f713",
+    "Front": "1612c7bcbc50c5097c0a63259bc34569cc7173ea5e19913654bd54181ad72eae",
+    "PrevFront": "9005b844e806fa98825978ff7c02ff9dd21b5e22d57bb46473fe192c174ea51f",
+    "ShapeFront": "bc49d0a120bd193bea3e53a4c9bf07afcc50ff382a7bf1e1212f5665a93b4ab0",
+    "Braid": "2aabfeb9f60e954bb997bc0cd76cc19afec3c048ccd5295fb8006eed3c530961",
+    "PrevBraid": "0a2046ad7832f82d37573961167f4ef60b70f4ada5f6bbf1c22eb8847b6c6779",
+    "ShapeBraid": "83a4f5db28f8538a624a6b444e4e4eb94d1b5522ab7486904afe39f338c164aa",
+    "Armor": "4cd6e0437184dab45c37109b7b16999c2b2e096c21577e863cdef13fa5c90fe3",
+    "PrevArmor": "c77dd5faae58100ba461bc5a14ab7abcbf378aa637f877b215f9f184e30519e4",
+    "ShapeArmor": "958b17d8901437826be4a128a12d812193307a5e226a3711f87a9693d40aa973",
+    "Rear": "3f097ab8c5870e0d218365049a8982ef1c068766f8136975144f9a4dcc914775",
+    "PrevRear": "4ef83eb4057d0fc39a0b5d5b0b89a82d935bdc2b893dd5008b72df85b81150d2",
+    "ShapeRear": "fbb3b28c6dbcebe1d8853f8ba34118cd30a3f658b9d5129e656b43a1e1aaf32e"
+  },
+  "diffs": {
+    "Horn": {
+      "legacy": {
+        "above16": 338453,
+        "above48": 57660,
+        "peak": 100
+      },
+      "withoutCast": {
+        "above16": 106394,
+        "above48": 56095,
+        "peak": 228
+      }
+    },
+    "Lateral": {
+      "legacy": {
+        "above16": 308631,
+        "above48": 66458,
+        "peak": 110
+      },
+      "withoutCast": {
+        "above16": 102450,
+        "above48": 57774,
+        "peak": 222
+      }
+    },
+    "Amber": {
+      "legacy": {
+        "above16": 367322,
+        "above48": 79772,
+        "peak": 102
+      },
+      "withoutCast": {
+        "above16": 98194,
+        "above48": 40150,
+        "peak": 222
+      }
+    },
+    "Twist": {
+      "legacy": {
+        "above16": 383116,
+        "above48": 93018,
+        "peak": 101
+      },
+      "withoutCast": {
+        "above16": 87058,
+        "above48": 33598,
+        "peak": 222
+      }
+    },
+    "Eighty": {
+      "legacy": {
+        "above16": 293159,
+        "above48": 71215,
+        "peak": 104
+      },
+      "withoutCast": {
+        "above16": 111632,
+        "above48": 63953,
+        "peak": 223
+      }
+    },
+    "Low": {
+      "legacy": {
+        "above16": 359146,
+        "above48": 63938,
+        "peak": 101
+      },
+      "withoutCast": {
+        "above16": 46681,
+        "above48": 16037,
+        "peak": 216
+      }
+    },
+    "Height": {
+      "legacy": {
+        "above16": 340157,
+        "above48": 58039,
+        "peak": 105
+      },
+      "withoutCast": {
+        "above16": 118728,
+        "above48": 60368,
+        "peak": 214
+      }
+    },
+    "Tilt": {
+      "legacy": {
+        "above16": 357405,
+        "above48": 92366,
+        "peak": 105
+      },
+      "withoutCast": {
+        "above16": 118714,
+        "above48": 46333,
+        "peak": 212
+      }
+    },
+    "Sky": {
+      "legacy": {
+        "above16": 342685,
+        "above48": 67881,
+        "peak": 107
+      },
+      "withoutCast": {
+        "above16": 171380,
+        "above48": 89289,
+        "peak": 219
+      }
+    },
+    "Reverse": {
+      "legacy": {
+        "above16": 336109,
+        "above48": 77582,
+        "peak": 112
+      },
+      "withoutCast": {
+        "above16": 100328,
+        "above48": 36993,
+        "peak": 234
+      }
+    },
+    "Arm": {
+      "legacy": {
+        "above16": 353192,
+        "above48": 63139,
+        "peak": 107
+      },
+      "withoutCast": {
+        "above16": 130863,
+        "above48": 71172,
+        "peak": 224
+      }
+    },
+    "Chest": {
+      "legacy": {
+        "above16": 322876,
+        "above48": 54673,
+        "peak": 102
+      },
+      "withoutCast": {
+        "above16": 199889,
+        "above48": 128662,
+        "peak": 189
+      }
+    },
+    "Soft": {
+      "legacy": {
+        "above16": 127029,
+        "above48": 38992,
+        "peak": 108
+      },
+      "withoutCast": {
+        "above16": 123113,
+        "above48": 75847,
+        "peak": 179
+      }
+    },
+    "Fire": {
+      "legacy": {
+        "above16": 368643,
+        "above48": 74425,
+        "peak": 98
+      },
+      "withoutCast": {
+        "above16": 108871,
+        "above48": 51690,
+        "peak": 228
+      }
+    },
+    "Half": {
+      "legacy": {
+        "above16": 272581,
+        "above48": 66535,
+        "peak": 102
+      },
+      "withoutCast": {
+        "above16": 109755,
+        "above48": 66074,
+        "peak": 221
+      }
+    },
+    "Sunset": {
+      "legacy": {
+        "above16": 392987,
+        "above48": 91558,
+        "peak": 94
+      },
+      "withoutCast": {
+        "above16": 86084,
+        "above48": 39439,
+        "peak": 232
+      }
+    },
+    "Dusk": {
+      "legacy": {
+        "above16": 324614,
+        "above48": 91900,
+        "peak": 93
+      },
+      "withoutCast": {
+        "above16": 98156,
+        "above48": 54262,
+        "peak": 222
+      }
+    },
+    "Sweep": {
+      "legacy": {
+        "above16": 216824,
+        "above48": 51255,
+        "peak": 105
+      },
+      "withoutCast": {
+        "above16": 117650,
+        "above48": 88112,
+        "peak": 154
+      }
+    },
+    "Noon": {
+      "legacy": {
+        "above16": 312864,
+        "above48": 85343,
+        "peak": 107
+      },
+      "withoutCast": {
+        "above16": 284940,
+        "above48": 208239,
+        "peak": 193
+      }
+    },
+    "Front": {
+      "legacy": {
+        "above16": 190916,
+        "above48": 44041,
+        "peak": 102
+      },
+      "withoutCast": {
+        "above16": 88547,
+        "above48": 74972,
+        "peak": 132
+      }
+    },
+    "Braid": {
+      "legacy": {
+        "above16": 322654,
+        "above48": 92831,
+        "peak": 96
+      },
+      "withoutCast": {
+        "above16": 18753,
+        "above48": 10373,
+        "peak": 100
+      }
+    },
+    "Armor": {
+      "legacy": {
+        "above16": 92882,
+        "above48": 27214,
+        "peak": 141
+      },
+      "withoutCast": {
+        "above16": 56710,
+        "above48": 44021,
+        "peak": 149
+      }
+    },
+    "Rear": {
+      "legacy": {
+        "above16": 15582,
+        "above48": 4560,
+        "peak": 100
+      },
+      "withoutCast": {
+        "above16": 21783,
+        "above48": 9993,
+        "peak": 124
+      }
+    }
+  },
+  "patches": {
+    "(1277, 250)": {
+      "rgb": [
+        [
+          149.53,
+          102.08,
+          165.11
+        ],
+        [
+          220.32,
+          145.4,
+          187.03
+        ],
+        [
+          220.53,
+          145.6,
+          187.14
+        ]
+      ],
+      "mae": 0.32
+    },
+    "(1398, 456)": {
+      "rgb": [
+        [
+          174.49,
+          111.59,
+          163.41
+        ],
+        [
+          221.66,
+          141.92,
+          180.52
+        ],
+        [
+          221.66,
+          142.0,
+          180.52
+        ]
+      ],
+      "mae": 0.303
+    },
+    "(1480, 530)": {
+      "rgb": [
+        [
+          182.63,
+          113.89,
+          165.46
+        ],
+        [
+          221.98,
+          139.44,
+          179.62
+        ],
+        [
+          222.02,
+          139.51,
+          179.83
+        ]
+      ],
+      "mae": 0.295
+    },
+    "(1580, 558)": {
+      "rgb": [
+        [
+          160.88,
+          99.82,
+          147.16
+        ],
+        [
+          222.03,
+          138.97,
+          176.04
+        ],
+        [
+          237.07,
+          174.22,
+          192.12
+        ]
+      ],
+      "mae": 22.124
+    }
+  },
+  "maskPairs": 65536
+}
