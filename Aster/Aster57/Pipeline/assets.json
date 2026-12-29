@@ -1,0 +1,128 @@
+{
+  "/Game/Laseta/Laseta_A.Laseta_A": {
+    "type": "SkeletalMesh",
+    "skel": "<Object '/Game/Laseta/Laseta_A_Skeleton.Laseta_A_Skeleton' (0x0000027A3C24E600) Class 'Skeleton'>",
+    "slots": [
+      "LS_Face",
+      "LS_Nose",
+      "LS_Skin",
+      "LS_Features",
+      "LL_Gauntlet_Boot",
+      "LA_Breastplate",
+      "LH_Hair",
+      "LS_Lining",
+      "LA_Pauldron",
+      "LA_Pleats",
+      "LD_Scales",
+      "LD_Gold",
+      "LD_Ridge",
+      "LA_Trim",
+      "LD_Wings"
+    ],
+    "bounds": "<Struct 'BoxSphereBounds' (0x0000027AB56B8000) {origin: {x: 0.000000, y: -46.889087, z: 54.538925}, box_extent: {x: 41.187462, y: 56.226087, z: 54.538926}, sphere_radius: 88.500137}>",
+    "morphs": [
+      "Blink",
+      "Blink_L",
+      "Blink_R",
+      "Smile",
+      "SmileEye",
+      "SmileEye_L",
+      "SmileEye_R",
+      "SmileMouth",
+      "Brow_Smile",
+      "Brow_Up",
+      "Brow_Down",
+      "Brow_Angry",
+      "Brow_Sad",
+      "Brow_Trouble",
+      "Brow_Straight",
+      "A",
+      "I",
+      "U",
+      "E",
+      "O",
+      "Gaze_Left",
+      "Gaze_Right",
+      "Gaze_Up",
+      "Gaze_Down"
+    ]
+  },
+  "/Game/Laseta/Laseta_A_Skeleton.Laseta_A_Skeleton": {
+    "type": "Skeleton"
+  },
+  "/Game/Laseta/Textures/Body_BaseColor.Body_BaseColor": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LA_Breastplate.LA_Breastplate": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LA_Pauldron.LA_Pauldron": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LA_Pleats.LA_Pleats": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LA_Trim.LA_Trim": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LD_Gold.LD_Gold": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LD_Ridge.LD_Ridge": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LD_Scales.LD_Scales": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LD_Wings.LD_Wings": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LH_Hair.LH_Hair": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LL_Gauntlet_Boot.LL_Gauntlet_Boot": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LS_Face.LS_Face": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  },
+  "/Game/Laseta/Textures/LS_FaceMask.LS_FaceMask": {
+    "type": "Texture2D",
+    "srgb": false,
+    "mode": "<TextureCompressionSettings.TC_GRAYSCALE: 3>"
+  },
+  "/Game/Laseta/Textures/LS_FaceSDF_16bit.LS_FaceSDF_16bit": {
+    "type": "Texture2D",
+    "srgb": false,
+    "mode": "<TextureCompressionSettings.TC_GRAYSCALE: 3>"
+  },
+  "/Game/Laseta/Textures/LS_Lining.LS_Lining": {
+    "type": "Texture2D",
+    "srgb": true,
+    "mode": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+  }
+}

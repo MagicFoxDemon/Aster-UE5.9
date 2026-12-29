@@ -1,0 +1,31 @@
+"""Read-only editor audit of the saved map. Run with -ExecutePythonScript."""
+from pathlib import Path
+import unreal as u, json
+A=u.EditorAssetLibrary
+E=u.get_editor_subsystem(u.EditorActorSubsystem)
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+sub=u.get_editor_subsystem(u.SkeletalMeshEditorSubsystem)
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+if w.get_name()!='Terrace':
+    assert L.load_level('/Game/Maps/Terrace')
+actors=E.get_all_level_actors()
+meshes=[o for o in actors if isinstance(o,u.SkeletalMeshActor)]
+assert len(meshes)==1
+comp=meshes[0].get_component_by_class(u.SkeletalMeshComponent)
+mesh=comp.get_skeletal_mesh_asset()
+slots=[str(m) for m in comp.get_material_slot_names()]
+mats=[o.get_name() for o in comp.get_materials()]
+assert ['MI_'+name for name in slots]==mats
+assert len(mats)==15 and len(mesh.get_editor_property('morph_targets'))==24
+cams=[o.get_actor_label() for o in actors if isinstance(o,u.CameraActor)]
+assert sorted(cams)==['View0','View1','View2']
+flags={slots[sub.get_lod_material_slot(mesh,0,i)]:sub.get_section_cast_shadow(mesh,0,i) for i in range(sub.get_num_sections(mesh,0))}
+assert sorted(k for k,v in flags.items() if not v)==['LS_Face','LS_Features','LS_Nose']
+report=dict(engine=u.Paths.convert_relative_path_to_full(u.Paths.engine_dir()),version=u.SystemLibrary.get_engine_version(),
+    skinnedActors=len(meshes),bones=comp.get_num_bones(),mesh=mesh.get_name(),cameras=cams,sections=flags,materials=mats,
+    morphs=[m.get_name() for m in mesh.get_editor_property('morph_targets')])
+for k,v in {'r.DynamicGlobalIlluminationMethod':1,'r.ReflectionMethod':1,'r.Substrate':0,'r.Shadow.Virtual.Enable':1,'r.RayTracing':0,'r.GenerateMeshDistanceFields':1,'r.ForwardShading':0}.items():
+    report[k]=u.SystemLibrary.get_console_variable_int_value(k)
+    assert report[k]==v,(k,report[k])
+(Path(__file__).resolve().parents[1]/'Review/Stats/editor.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+u.log('ASTER_EDITOR_READBACK_OK')
