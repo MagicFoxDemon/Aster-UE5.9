@@ -1,0 +1,160 @@
+From b03ef500b8dcb13fd941664511074ced0ad11669 Mon Sep 17 00:00:00 2001
+From: Aster Local <aster@localhost>
+Date: Mon, 28 Dec 2026 22:53:36 +0900
+Subject: [PATCH] Union Aster shape and cast shadow visibility before
+ directional shading
+
+---
+ Engine/Shaders/Private/AsterLighting.ush      | 86 ++++++++++++++++++-
+ .../Private/DeferredLightingCommon.ush        | 21 ++++-
+ 2 files changed, 103 insertions(+), 4 deletions(-)
+
+diff --git a/Engine/Shaders/Private/AsterLighting.ush b/Engine/Shaders/Private/AsterLighting.ush
+index a706ddcf1..e4e785164 100644
+--- a/Engine/Shaders/Private/AsterLighting.ush
++++ b/Engine/Shaders/Private/AsterLighting.ush
+@@ -1,4 +1,4 @@
+-// Aster 0.4 | PC deferred, classic GBuffer | UE 5.9.0
++// Aster 0.4.1 | PC deferred, classic GBuffer | UE 5.9.0
+ // Artist data travels in existing Cloth Fuzz Color. Cloth strength is always zero.
+ // R8 = 173, G8 = 19 + 31 * part, B8 = mix (or sun visibility on the face).
+ // Other shading models and all non-directional lights keep their standard paths.
+@@ -88,3 +88,87 @@ void AsterSun(inout FDirectLighting Result, FGBufferData G, float3 N, float3 V,
+     Result.Diffuse = lerp(Result.Diffuse, diffuse, mixK);
+     Result.Specular = lerp(Result.Specular, spec + softEdge * 0.31831, mixK);
+ }
++
++// 0.4.1 | Only tagged deferred character pixels participate. Keep world surfaces,
++// local lights, Substrate and the untagged Cloth path untouched.
++bool AsterAcceptsUnion(FGBufferData G)
++{
++    if (G.ShadingModelID != SHADINGMODELID_CLOTH || G.CustomData.a > .001) return false;
++    float2 id=round(saturate(G.CustomData.rg)*255.);
++    float part=round((id.g-19.)/31.);
++    return (id.x==197. && id.y>=32. && id.y<=223.) ||
++           (id.x==185. && (id.y==19. || id.y==143.)) ||
++           (id.x==173. && part>=0. && part<=6. && id.y==19.+31.*part);
++}
++
++// One visibility, one palette lookup. min(a,b) is idempotent and symmetric.
++// A full shadow returns exactly the same direct response on either side of
++// the terminator. No later multiplication by the directional shadow mask.
++void AsterJoinedSun(inout FDirectLighting Result, FGBufferData G, float3 N, float3 V, float3 L, float Visibility)
++{
++    float3 tag = round(saturate(G.CustomData.rgb)*255.);
++    float nl=dot(N,L);
++    float edge=saturate(1.-abs(dot(N,V)));
++    float sun=saturate(Visibility);
++    float3 base=Diffuse_Lambert(G.DiffuseColor);
++    Result.Transmission=0.;
++
++    if(tag.r==197.)
++    {
++        // Silk encodes the previous secondary shade in [0,.26]. Collapse it so
++        // the first shadow, deep shadow and cast all share one rose shadow.
++        float shape=saturate((tag.g-82.)/141.);
++        float light=min(shape,sun);
++        float3 shadow=float3(.302,.130,.239);
++        float3 bright=float3(.745,.716,.765);
++        float3 paint=lerp(shadow,bright,light);
++        paint*=lerp(1.xxx,float3(1.04,.88,.923),4.*light*(1.-light));
++        Result.Diffuse=base*paint;
++        Result.Specular*=.055*light;
++        return;
++    }
++    if(tag.r==185.)
++    {
++        bool features=tag.g==143.;
++        float light=min(saturate(G.CustomData.b),sun);
++        float3 paint;
++        if(features)
++            paint=lerp(float3(.43,.34,.41),float3(.73,.70,.73),light);
++        else
++        {
++            float border=4.*light*(1.-light);
++            paint=lerp(float3(.327,.099,.194),float3(.755,.688,.653),light);
++            paint*=lerp(1.xxx,float3(1.105,.695,.705),border);
++            paint+=float3(.17,.075,.045)*smoothstep(.63,.98,edge)*saturate(nl)*light;
++        }
++        Result.Diffuse=base*paint;
++        Result.Specular*=(features?.045:.032)*light;
++        return;
++    }
++    float part=round((tag.g-19.)/31.);
++    bool face=part==0., skin=part==1., hair=part==2., alloy=part==3., eye=part==4., scale=part==6.;
++    float bias=(skin||hair)?.12:.22;
++    float width=hair?.048:(alloy?.165:.09);
++    float shape=face?saturate(G.CustomData.b):(eye?1.:smoothstep(bias-width,bias+width,nl));
++    float light=min(shape,sun);
++    float3 shade=(face||skin)?float3(.71,.38,.43):(hair?float3(.56,.35,.52):float3(.30,.34,.49));
++    float fill=(face||eye)?.64:(skin?.41:.26);
++    float facing=(face||eye)?.79:(.51+.32*saturate(nl));
++    float3 shadow=base*(shade*fill);
++    float3 bright=base*facing;
++    float mixK=face?1.:saturate(G.CustomData.b);
++    float brdf=alloy?.67:(scale?.30:0.);
++    float3 spec=Result.Specular;
++    float3 rim=smoothstep(.58,.96,edge)*smoothstep(.03,.52,nl)*(hair?.23:(alloy?.12:.06))*float3(.88,.91,1.);
++    if(hair)
++    {
++        float3 h0=V+L;
++        float nh=saturate(dot(N,h0)*rsqrt(max(dot(h0,h0),.0001)));
++        spec=spec*.34+smoothstep(.900,.937,nh)*smoothstep(.06,.40,nl)*(.035+.058*G.DiffuseColor);
++    }
++    else spec*=alloy?.94:(scale?.81:(face?.07:(skin?.28:(eye?.58:.60))));
++    // Keep the lit BRDF on armour but converge to a common matte endpoint.
++    float3 lit=lerp(Result.Diffuse,lerp(bright,Result.Diffuse,brdf),mixK);
++    Result.Diffuse=lerp(shadow*mixK,lit,light);
++    Result.Specular=lerp(Result.Specular,spec+rim*.31831,mixK)*light;
++}
+diff --git a/Engine/Shaders/Private/DeferredLightingCommon.ush b/Engine/Shaders/Private/DeferredLightingCommon.ush
+index 39fb66045..612f4cfd9 100644
+--- a/Engine/Shaders/Private/DeferredLightingCommon.ush
++++ b/Engine/Shaders/Private/DeferredLightingCommon.ush
+@@ -356,12 +356,20 @@ FLightAccumulator AccumulateDynamicLighting(
+ 			LightData, TranslatedWorldPosition, L, LightAttenuation, Dither, Shadow);
+ 		SurfaceShadow = Shadow.SurfaceShadow;
+ 
++        // Test before the zero-visibility fast path. Aster needs its shadow
++        // endpoint even when both surface and transmission are fully blocked.
++        bool bAsterUnion = false;
++        float DirectVisibility = Shadow.SurfaceShadow;
++#if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED && !NON_DIRECTIONAL_DIRECT_LIGHTING
++        bAsterUnion = !LightData.bRadialLight && ((View.PostVolumeUserFlags & (1<<20))==0) && AsterAcceptsUnion(GBuffer);
++#endif
++
+ 		LightAccumulator.EstimatedCost += 0.3f;		// add the cost of getting the shadow terms
+ 
+ 	#if !COMPILER_FXC // Work around "error X3524: duplicate attribute branch" in cases where this branch is constant
+ 		BRANCH
+ 	#endif
+-		if( Shadow.SurfaceShadow + Shadow.TransmissionShadow > 0 )
++		if( Shadow.SurfaceShadow + Shadow.TransmissionShadow > 0 || bAsterUnion )
+ 		{
+ 			const bool bNeedsSeparateSubsurfaceLightAccumulation = UseSubsurfaceProfile(GBuffer.ShadingModelID);
+ 
+@@ -411,7 +419,14 @@ FLightAccumulator AccumulateDynamicLighting(
+ #if !SHADING_PATH_MOBILE && !SUBSTRATE_ENABLED
+ 			BRANCH if (!LightData.bRadialLight && GBuffer.ShadingModelID == SHADINGMODELID_CLOTH)
+ 			{
+-				AsterSun(Lighting, GBuffer, N, V, L);
++				if (bAsterUnion)
++                {
++                    float CastVisibility = (LightData.ShadowedBits != 0 && (View.PostVolumeUserFlags & (1<<21)) == 0) ? Shadow.SurfaceShadow : 1.;
++                    AsterJoinedSun(Lighting, GBuffer, N, V, L, CastVisibility);
++                    DirectVisibility = 1.;
++                }
++                else
++                    AsterSun(Lighting, GBuffer, N, V, L);
+ 			}
+ #endif
+ 			Lighting.Specular *= LightData.SpecularScale;
+@@ -422,7 +437,7 @@ FLightAccumulator AccumulateDynamicLighting(
+ 			MaskedLightColor *= GetLocalLightFunctionCommon(TranslatedWorldPosition, LightData.LightFunctionAtlasLightIndex);
+ 		#endif
+ 
+-			LightAccumulator_AddSplit( LightAccumulator, Lighting.Diffuse, Lighting.Specular, Lighting.Diffuse, MaskedLightColor * Shadow.SurfaceShadow, bNeedsSeparateSubsurfaceLightAccumulation );
++			LightAccumulator_AddSplit( LightAccumulator, Lighting.Diffuse, Lighting.Specular, Lighting.Diffuse, MaskedLightColor * DirectVisibility, bNeedsSeparateSubsurfaceLightAccumulation );
+ 			LightAccumulator_AddSplit( LightAccumulator, Lighting.Transmission, 0.0f, Lighting.Transmission, MaskedLightColor * Shadow.TransmissionShadow, bNeedsSeparateSubsurfaceLightAccumulation );
+ 
+ 			LightAccumulator.EstimatedCost += 0.4f;		// add the cost of the lighting computations (should sum up to 1 form one light)
