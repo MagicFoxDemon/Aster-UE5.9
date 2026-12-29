@@ -1,0 +1,578 @@
+{
+  "BasePortrait": {
+    "mode": "Base",
+    "shot": "Portrait",
+    "light": [
+      "31.0",
+      "145.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "a85a9c9b38a69970f7a68663052f4bd65d47cb974a24ab38c9dd7893eb70295b",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 1127,
+    "floorY220": 84819
+  },
+  "GradePortrait": {
+    "mode": "Grade",
+    "shot": "Portrait",
+    "light": [
+      "31.0",
+      "145.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "dc45aad6d51dde35dfa8f8892e6f317e5a38841f41acb8b7987b31c4b6a44e81",
+    "meanAbsoluteDeltaVsBase": 4.533,
+    "floorY240": 1786,
+    "floorY220": 86539
+  },
+  "ScenePortrait": {
+    "mode": "Scene",
+    "shot": "Portrait",
+    "light": [
+      "31.0",
+      "145.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.741"
+    ],
+    "sha256": "ef9893d4e1854e2c738fdcb896f0e41be43af1dd4029eb58cd661342e81de062",
+    "meanAbsoluteDeltaVsBase": 27.519,
+    "floorY240": 1573,
+    "floorY220": 95066
+  },
+  "TogetherPortrait": {
+    "mode": "Together",
+    "shot": "Portrait",
+    "light": [
+      "31.0",
+      "145.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.741"
+    ],
+    "sha256": "c74a4a82caca2cc6f6ac238e865fbff73e8b44dc8c4c7d684977af7cca98849e",
+    "meanAbsoluteDeltaVsBase": 28.749,
+    "floorY240": 2227,
+    "floorY220": 95486
+  },
+  "BaseDay": {
+    "mode": "Base",
+    "shot": "Day",
+    "light": [
+      "29.0",
+      "151.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "5af2af6805df495ec3e8890b29248b46cc4918d1f9ff1f63d0f9cdece0515183",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 0,
+    "floorY220": 3418
+  },
+  "GradeDay": {
+    "mode": "Grade",
+    "shot": "Day",
+    "light": [
+      "29.0",
+      "151.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "1e53b822084cd6c68194673f38cbf0bfedfd891c3876c011fb41e9e25ead122e",
+    "meanAbsoluteDeltaVsBase": 2.27,
+    "floorY240": 4,
+    "floorY220": 3402
+  },
+  "SceneDay": {
+    "mode": "Scene",
+    "shot": "Day",
+    "light": [
+      "29.0",
+      "151.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.741"
+    ],
+    "sha256": "b2c399d5de407c6bf4f7ae77594561e4453f076536e49b0bd129a20b65b7bc00",
+    "meanAbsoluteDeltaVsBase": 24.555,
+    "floorY240": 2,
+    "floorY220": 3859
+  },
+  "TogetherDay": {
+    "mode": "Together",
+    "shot": "Day",
+    "light": [
+      "29.0",
+      "151.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.741"
+    ],
+    "sha256": "c11224a73794fed31775547bdc92bfb80583c63e1d78fa828b20c3c59706f545",
+    "meanAbsoluteDeltaVsBase": 24.991,
+    "floorY240": 8,
+    "floorY220": 3858
+  },
+  "BaseRim": {
+    "mode": "Base",
+    "shot": "Rim",
+    "light": [
+      "17.0",
+      "41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "96a48b89f207c4d004bdaf0a1679a27a45d6c728f67f24897143b01991fc6b40",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 82105,
+    "floorY220": 114668
+  },
+  "GradeRim": {
+    "mode": "Grade",
+    "shot": "Rim",
+    "light": [
+      "17.0",
+      "41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "f4d28fbc23c430d7e706ddbebb03c687cc498d200bedebcceed0c23a22413d1b",
+    "meanAbsoluteDeltaVsBase": 3.772,
+    "floorY240": 87901,
+    "floorY220": 120119
+  },
+  "SceneRim": {
+    "mode": "Scene",
+    "shot": "Rim",
+    "light": [
+      "17.0",
+      "41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.722"
+    ],
+    "sha256": "ec89a0f8602cd1bd8ea2ee0076f582c63d0e0aa1743a8420fc2b12596d9ab20e",
+    "meanAbsoluteDeltaVsBase": 26.674,
+    "floorY240": 56714,
+    "floorY220": 137342
+  },
+  "TogetherRim": {
+    "mode": "Together",
+    "shot": "Rim",
+    "light": [
+      "17.0",
+      "41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.722"
+    ],
+    "sha256": "d22aac99c7979247f6e6cca6a1b6a980c2da9fe81744b4185e4c2d52c1fb4c96",
+    "meanAbsoluteDeltaVsBase": 27.303,
+    "floorY240": 70783,
+    "floorY220": 141070
+  },
+  "BaseRoof": {
+    "mode": "Base",
+    "shot": "Roof",
+    "light": [
+      "24.0",
+      "115.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "e6b8e5d8fb75d710d1af292089e9815b7d43c434625c3d2d4290b146f2fac88e",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 0,
+    "floorY220": 0
+  },
+  "GradeRoof": {
+    "mode": "Grade",
+    "shot": "Roof",
+    "light": [
+      "24.0",
+      "115.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "37cb78a58f755b5c6f8140c1782701f34ccac5cf237aef0ba2d7b4624b980058",
+    "meanAbsoluteDeltaVsBase": 2.337,
+    "floorY240": 0,
+    "floorY220": 0
+  },
+  "SceneRoof": {
+    "mode": "Scene",
+    "shot": "Roof",
+    "light": [
+      "24.0",
+      "115.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.739"
+    ],
+    "sha256": "55828965d0a691b18f2be651f97a0943abb82f4fb491cc5d85e1b046bd30344b",
+    "meanAbsoluteDeltaVsBase": 28.309,
+    "floorY240": 0,
+    "floorY220": 0
+  },
+  "TogetherRoof": {
+    "mode": "Together",
+    "shot": "Roof",
+    "light": [
+      "24.0",
+      "115.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.739"
+    ],
+    "sha256": "cfb7b8b43c42c4aeec4f93b4cf9997e9f476631fd36cb3926562cf86c5012eb1",
+    "meanAbsoluteDeltaVsBase": 28.233,
+    "floorY240": 0,
+    "floorY220": 0
+  },
+  "BaseCloud": {
+    "mode": "Base",
+    "shot": "Cloud",
+    "light": [
+      "36.0",
+      "61.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "f0e5bd539a06e99d468b3c625fdbad2a54b7792607abf4bd84eedc2f4adb37b8",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 0,
+    "floorY220": 5283
+  },
+  "GradeCloud": {
+    "mode": "Grade",
+    "shot": "Cloud",
+    "light": [
+      "36.0",
+      "61.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "986c2dfb26dbdab9057c5377c1e2a0775dbaffe5bc6d6cd1d057eb2fa7e2dce0",
+    "meanAbsoluteDeltaVsBase": 2.234,
+    "floorY240": 0,
+    "floorY220": 5856
+  },
+  "SceneCloud": {
+    "mode": "Scene",
+    "shot": "Cloud",
+    "light": [
+      "36.0",
+      "61.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.741"
+    ],
+    "sha256": "0cd4974511d11c35a227490fdb59c89351630f66faaa447bc9ca02d753e31e60",
+    "meanAbsoluteDeltaVsBase": 26.582,
+    "floorY240": 0,
+    "floorY220": 6337
+  },
+  "TogetherCloud": {
+    "mode": "Together",
+    "shot": "Cloud",
+    "light": [
+      "36.0",
+      "61.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.741"
+    ],
+    "sha256": "96c7771ca708a8e6b8fe704903897ae3adea4f5aa4fd6cdf21afd8a9f5b85835",
+    "meanAbsoluteDeltaVsBase": 25.486,
+    "floorY240": 0,
+    "floorY220": 6758
+  },
+  "BaseGold": {
+    "mode": "Base",
+    "shot": "Gold",
+    "light": [
+      "11.0",
+      "-47.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "d6a30cdd6333b519c1f6a2b8873ddda14b75282415175bd860558db295f57223",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 67296,
+    "floorY220": 118170
+  },
+  "GradeGold": {
+    "mode": "Grade",
+    "shot": "Gold",
+    "light": [
+      "11.0",
+      "-47.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "56716bc62bde21207ac07f3e666208743a73cb98ef2f44602a5f4b8515663ba6",
+    "meanAbsoluteDeltaVsBase": 3.256,
+    "floorY240": 75264,
+    "floorY220": 121859
+  },
+  "SceneGold": {
+    "mode": "Scene",
+    "shot": "Gold",
+    "light": [
+      "11.0",
+      "-47.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.709"
+    ],
+    "sha256": "8a7f13913fd0b2c9419acc55f111718db53b23ee60d54a44e819396f5d19635d",
+    "meanAbsoluteDeltaVsBase": 28.763,
+    "floorY240": 79457,
+    "floorY220": 128974
+  },
+  "TogetherGold": {
+    "mode": "Together",
+    "shot": "Gold",
+    "light": [
+      "11.0",
+      "-47.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.709"
+    ],
+    "sha256": "fdac3f7fe694957c5b2b887aa664c1fbc0b45af639e46f18082cb6bad94e21b2",
+    "meanAbsoluteDeltaVsBase": 27.813,
+    "floorY240": 87114,
+    "floorY220": 132995
+  },
+  "BaseSunset": {
+    "mode": "Base",
+    "shot": "Sunset",
+    "light": [
+      "10.0",
+      "-41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "e7814748a2e44344d6532a0caf170029fab50f4e47056b804458972723931543",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 74261,
+    "floorY220": 98913
+  },
+  "GradeSunset": {
+    "mode": "Grade",
+    "shot": "Sunset",
+    "light": [
+      "10.0",
+      "-41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "80d51447b02adf1b6dd76e8565b3045f9de50ba1e0ae212fbb30df31f52a5881",
+    "meanAbsoluteDeltaVsBase": 3.528,
+    "floorY240": 76420,
+    "floorY220": 100891
+  },
+  "SceneSunset": {
+    "mode": "Scene",
+    "shot": "Sunset",
+    "light": [
+      "10.0",
+      "-41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.708"
+    ],
+    "sha256": "6f87ed1f6e42f91ade95001f6cba6aa56368af478b9d5708414aad47ae204210",
+    "meanAbsoluteDeltaVsBase": 29.353,
+    "floorY240": 33442,
+    "floorY220": 106298
+  },
+  "TogetherSunset": {
+    "mode": "Together",
+    "shot": "Sunset",
+    "light": [
+      "10.0",
+      "-41.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.708"
+    ],
+    "sha256": "dac0cff64e6b03b930625be6346a2b5791e7f76e2f9cade44673ef2e44329106",
+    "meanAbsoluteDeltaVsBase": 28.005,
+    "floorY240": 40847,
+    "floorY220": 108604
+  },
+  "BaseWide": {
+    "mode": "Base",
+    "shot": "Wide",
+    "light": [
+      "21.0",
+      "-12.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "5f942109f0ac37ffd9bd5f48d1b62ae3b24a86fdfc32231a80af800859d4660b",
+    "meanAbsoluteDeltaVsBase": 0.0,
+    "floorY240": 114917,
+    "floorY220": 172260
+  },
+  "GradeWide": {
+    "mode": "Grade",
+    "shot": "Wide",
+    "light": [
+      "21.0",
+      "-12.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0260",
+      "600",
+      "0",
+      "0.610"
+    ],
+    "sha256": "3b2563e832f5bab63c0aa2f645b0db83b52e642040c5ba2e85b3d798f943bd6f",
+    "meanAbsoluteDeltaVsBase": 2.105,
+    "floorY240": 121494,
+    "floorY220": 176900
+  },
+  "SceneWide": {
+    "mode": "Scene",
+    "shot": "Wide",
+    "light": [
+      "21.0",
+      "-12.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.732"
+    ],
+    "sha256": "92fbecc6ce34ea489d6852c77a0120d5ea43bac531010145e33f82b8922da9b5",
+    "meanAbsoluteDeltaVsBase": 23.12,
+    "floorY240": 106570,
+    "floorY220": 247723
+  },
+  "TogetherWide": {
+    "mode": "Together",
+    "shot": "Wide",
+    "light": [
+      "21.0",
+      "-12.0"
+    ],
+    "fogDensity_start_cutoff_sky": [
+      "0.0435",
+      "1130",
+      "62000",
+      "0.732"
+    ],
+    "sha256": "a0c315792540016e6c3594fce8aaa46f353eadf8dd13327d4e4899e9ecab5aca",
+    "meanAbsoluteDeltaVsBase": 23.005,
+    "floorY240": 127737,
+    "floorY220": 256025
+  }
+}
