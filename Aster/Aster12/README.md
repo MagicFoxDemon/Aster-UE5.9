@@ -1,5 +1,7 @@
 # Aster 0.12　海岸余晖
 
+**Silk 太阳逆光**　[实机对比](Review/Backlight/README.md) · [各部位颜色与强度](Docs/Silk.md) · [环绕镜头](Review/Backlight/Turn.mp4)。运行 46-BacklightCheck.cmd 复测日照遮挡、室内灯和开关。
+
 **Aster Liquid 瓶中水**　运行 `42-LiquidPlay.cmd`，按空格触发横移急停，A / D 翻转，W / S 调整水量。 [实机对照](Review/Liquid/Response.mp4) · [15 秒主片](Review/Liquid/Aster-Liquid.mp4) · [八组静帧](Review/Liquid/README.md) · [使用说明](Docs/Liquid.md)
 
 **默认启用 Nocturne 与自动测光。** 日照充足时保留原有画风。拉塞塔走进暗处后，脸颊和发束逐渐恢复底色，衣料在彩灯下仍有层次。常规模式按 N 依次切到关闭、仅昼夜、自动。

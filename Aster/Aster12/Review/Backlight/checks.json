@@ -1,0 +1,53 @@
+{
+  "shotSize": [
+    1920,
+    1080
+  ],
+  "threshold": 20,
+  "cropXYXY": [
+    735,
+    105,
+    850,
+    292
+  ],
+  "brighterPixels": {
+    "Halo": 7070,
+    "Noon": 0,
+    "Neon": 0,
+    "Canopy": 0,
+    "Lapis": 0,
+    "Side": 184,
+    "Wide": 415,
+    "InkOff": 6628,
+    "Bypass": 0,
+    "Black": 0,
+    "ExposedNoon": 1720,
+    "Shade": 0,
+    "SealedNoon": 0
+  },
+  "shadeGain": {
+    "Sun0": 15.42,
+    "Sun50": 8.67,
+    "Sun100": 0.22
+  },
+  "hornGreenBlue": 2174,
+  "fringeGreenBlue": 0,
+  "gpuMediansMs": {
+    "Halo": [
+      4.812,
+      4.8253
+    ],
+    "Noon": [
+      4.6144,
+      4.6243
+    ],
+    "Neon": [
+      5.6167,
+      5.6603
+    ]
+  },
+  "framesPerMedian": 180,
+  "orbitFrames": 90,
+  "meanAbsSecondDiff": 11.2051,
+  "darkAndLampChecks": true
+}

@@ -27,6 +27,13 @@ void AAsterMode::SilkApply()
         UE_LOG(LogTemp,Error,TEXT("SILK missing portrait post"));if(bCapture)FPlatformMisc::RequestExitWithStatus(false,7);
         return;
     }
+    if(SilkMode!=2)
+    {
+        Hero->SetCustomPrimitiveDataFloat(13,0.f);
+        Reading.SunReady=false;
+        for(TActorIterator<ACameraActor> It(GetWorld());It;++It)
+            if(It->ActorHasTag(TEXT("View1")))It->GetCameraComponent()->PostProcessSettings.UserFlags&=~(1<<18);
+    }
     InkVolume->Settings.WeightedBlendables.Array[0].Object=Screen;
     Hero->SetMaterial(Slot,Mat);
     UE_LOG(LogTemp,Display,TEXT("SILK applied %s"),*GetNameSafe(Hero->GetMaterial(Slot)));
