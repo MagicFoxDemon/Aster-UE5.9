@@ -1,5 +1,9 @@
 # Aster 0.12 · 海岸余晖
 
+**Lantern 与 Azure 已纳入角色默认光照。** Lantern 让脸和发束共用一个主灯方向，其余灯光补色。Azure 只在双色霓虹和弱月光下调整肤色与交界藏色。保留 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光和刘海影深度 1.15。
+
+[局部光规范](Aster12/Docs/Lantern.md) · [夜景肤色规范](Aster12/Docs/Azure.md) · [13 组局部光实拍](Aster12/Review/Lantern/README.md) · [16 组夜景与日照对照](Aster12/Review/Azure/README.md) · [双灯交接](Aster12/Review/Lantern/Handoff.mp4) · [连续转头](Aster12/Review/Azure/Turn.mp4)
+
 **默认启用 Nocturne 与自动测光。** 日照充足时保留原有画风。拉塞塔走进暗处后，脸颊和发束逐渐恢复底色，衣料在彩灯下仍有层次。常规模式按 N 依次切到关闭、仅昼夜、自动。
 
 [夜间着色与自动测光规范](Aster12/Docs/Nocturne.md) · [拉塞塔 12 组实拍](Aster12/Review/Nocturne/README.md) · [12 秒进出书屋](Aster12/Review/Nocturne/Crossing.mp4)

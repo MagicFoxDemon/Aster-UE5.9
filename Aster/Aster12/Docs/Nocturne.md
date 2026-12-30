@@ -1,5 +1,7 @@
 # Aster Nocturne · 夜间着色与自动环境光适配
 
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　N 只控制 Nocturne 的适配。J 切换局部主灯和随主灯生效的夜景肤色。下方 Nocturne 原图保留此前版本。
+
 [拉塞塔实拍索引](../Review/Nocturne/README.md) · [离线对照](../Review/Nocturne/index.html) · [正午进出书屋](../Review/Nocturne/Crossing.mp4) · [制作手册](index.md)
 
 **拉塞塔默认启用 Nocturne 自动模式。** 日照充足时沿用 Chroma、Silk 珍珠和 Aster Eye。走进屋檐阴影、暗室或彩灯区时，角色根据实际受光逐渐保留暗部肤色、发色与布料纹理。场景沿用原来的曝光和调色。
@@ -16,7 +18,7 @@
 
 ## 材质如何受光
 
-[延迟光照](../../../Engine/Shaders/Private/AsterNocturne.ush) 沿用 [主光与 AO](ShadowStandard.md) 的单层受影。主光先合并形体影和投影，再调整暗面反射色。点光和聚光各自保留距离衰减、锥角和遮挡，每盏只作用于自己的光照贡献。面部保留既有主光 SDF，局部灯使用较宽的明暗过渡。
+[延迟光照](../../../Engine/Shaders/Private/AsterNocturne.ush) 沿用 [主光与 AO](ShadowStandard.md) 的单层受影。主光先合并形体影和投影，再调整暗面反射色。点光和聚光各自保留距离衰减、锥角和遮挡，每盏只作用于自己的光照贡献。局部灯在延迟光照阶段保留宽过渡。最终由 Lantern 用主灯方向驱动脸部 SDF，辅助灯补色。
 
 [角色后期](../Pipeline/Nocturne.ush) 在已有的景深前 HDR 材质内接续 [Chroma](Chroma.md)。用实际亮度和底色估计受光，暗部校色随光能趋零。沿用一套网格、现有 GBuffer 和描边。测光另有一次稀疏计算与异步回读。
 
@@ -63,7 +65,7 @@
 | `36-NocturnePlay.cmd` | 在书屋实机控制轨迹与灯光 |
 | `37-NocturneAudit.cmd` | 复核发布结果 |
 
-完整重建可按 `20-PostLab.cmd -ChromaRig`、`28-SilkLab.cmd` 的顺序恢复当前绑定。`28-SilkLab.cmd` 已包含 Nocturne，单独改夜间调色后可直接用 `33-NocturneLab.cmd`。复拍会更新对应的预览输出。查看[静帧校验数据](../Review/Nocturne/capture.json)与[往返记录](../Review/Nocturne/motion.json)。保留原图、权重记录与灯光条件。检查日照下有无残留补色、站在门边有无闪动、眼睛和衣料是否归黑、天空球是否遮挡探针。遇到日景偏色，先看测光权重与遮挡记录，再检查材质底色和灯光。
+完整重建可按 `20-PostLab.cmd -ChromaRig`、`28-SilkLab.cmd` 和 48-LanternBuild.cmd 的顺序恢复当前绑定。`28-SilkLab.cmd` 已包含 Nocturne，单独改夜间调色后可直接用 `33-NocturneLab.cmd`。复拍会更新对应的预览输出。查看[静帧校验数据](../Review/Nocturne/capture.json)与[往返记录](../Review/Nocturne/motion.json)。保留原图、权重记录与灯光条件。检查日照下有无残留补色、站在门边有无闪动、眼睛和衣料是否归黑、天空球是否遮挡探针。遇到日景偏色，先看测光权重与遮挡记录，再检查材质底色和灯光。
 
 示例面向 UE 5.9.0、Windows DX12、SM6、经典延迟渲染、软件 Lumen 和 VSM。实机录制帧率不代表游戏帧率。多角色、多视图、打包、移动端和目标 GPU 的开销需另行验证。
 

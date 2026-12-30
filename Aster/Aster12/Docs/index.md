@@ -1,6 +1,8 @@
 # Aster 0.12　角色材质与场景制作手册
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye 和 Nocturne 自动测光。** 常规启动按 N 切换关闭、仅昼夜和自动，P 切换整体画风，K 对照藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　新角色先验证密闭暖灯和双灯交接，再核对霓虹分界与月光转头。见 [13 组局部光](../Review/Lantern/README.md) 和 [16 组夜景与日照](../Review/Azure/README.md)。
+
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　从拉塞塔正午进出书屋开始。观察进门、原地开关阅读灯、返回室外三个阶段，再检查霓虹和全黑机位。 [拉塞塔实拍](../Review/Nocturne/README.md) · [正午往返视频](../Review/Nocturne/Crossing.mp4)
 
@@ -18,7 +20,7 @@
 
 [后期处理和参数](PostSpec.md)　[40 组前后对照](../Review/index.html#Sunset/Wide)　[20 秒实机视频](../Review/Laseta-Afterlight12.mp4)
 
-以 0.11.1 受光规则为基础。重建完角色与环境后执行 20-PostLab.cmd -ChromaRig 和 28-SilkLab.cmd 恢复珍珠与 Chroma。只改夜间调色可用 33-NocturneLab.cmd 重建 Silk 后期，37-NocturneAudit.cmd 复核。B 切换版本，V 轮换镜头。以下各版按键说明对应各自的历史工程。
+以 0.11.1 受光规则为基础。重建完角色与环境后执行 20-PostLab.cmd -ChromaRig 和 28-SilkLab.cmd 恢复珍珠与 Chroma，再运行 48-LanternBuild.cmd 同步脸、发和后期。只改夜间调色可用 33-NocturneLab.cmd 重建 Silk 后期，37-NocturneAudit.cmd 复核。B 切换版本，V 轮换镜头。以下各版按键说明对应各自的历史工程。
 
 ## 0.11.1 · 环境光与受影
 
@@ -109,7 +111,8 @@
 3. **一起校准临近表面。** 同时检查脸与颈、眼皮与睫毛、前发与眉眼、腰带与衣服。普通投影与背光面重合时只取较深的一层。面部的 `FringeShadowDepth` 默认 1.15，让发梢轮廓在暗面仍可辨认。衣物和身体之间不烘固定投影。
 4. **按默认描边验收。** 检查线宽图与各材质槽的对应关系。对照 [0.9 线宽遮罩](../../Aster09/Review/index.html#Bangs/Mask/New/detail)核对禁画区。回到 0.11，保留 New，在日光、树荫和逆光下检查侧脸、颈缝、发尖和细金属件。
 5. **复核自动测光。** 固定正午时刻，测试角色进出暗室和原地开灯。检查出门后恢复日照、熄灯时没有残光，换装后所有组件同步更新。
-6. **保存并重新打开。** 确认材质实例、颜色图、分区图和控制参数均已保存。核对静止、转头、闭眼、极端视线、换装、扫光和远景。静态截图不能替代动作或平台验收。
+6. **复核局部光。** 用 47 号脚本看暖灯和双灯交接，用 50 号脚本检查霓虹分界、月光转头和日照回退。
+7. **保存并重新打开。** 确认材质实例、颜色图、分区图和控制参数均已保存。核对静止、转头、闭眼、极端视线、换装、扫光和远景。静态截图不能替代动作或平台验收。
 
 ## 常见版本差异
 
@@ -125,10 +128,10 @@
 
 [0.11.1 运行时控制](../Aster/Source/Aster/Aster.cpp)　[海岸构建](../Pipeline/CoastLab.py)　[材质构建](../Pipeline/AOLab.py)　[服装构建](../Pipeline/WardrobeLab.py)　[翼角构建](../Pipeline/DrakeLab.py)　[龙尾构建](../Pipeline/TailLab.py)　[场景校验](../Pipeline/audit.py)
 
-旧脚本有独立的目录和绑定目标。重跑 [FaceLab.py](../Pipeline/FaceLab.py)、[HairLab.py](../Pipeline/HairLab.py) 或 [SkinLab.py](../Pipeline/SkinLab.py) 会写回早期材质。更换实例前先另存美术调参。AOLab 会一起更新脸、发和身体三个槽，WardrobeLab 只更新六个衣装槽。如果重建了头发或整套材质，再用 `14-DrakeLab.cmd` 恢复翼角和头发的共用槽。尾部由 `15-TailLab.cmd` 单独构建。运行历史重建脚本之后请恢复描边、眼部和发丝绑定，按顺序执行 16-InkLab.cmd、22-EyeLab.cmd 和 28-SilkLab.cmd，最后一项同时恢复 Nocturne。
+旧脚本有独立的目录和绑定目标。重跑 [FaceLab.py](../Pipeline/FaceLab.py)、[HairLab.py](../Pipeline/HairLab.py) 或 [SkinLab.py](../Pipeline/SkinLab.py) 会写回早期材质。更换实例前先另存美术调参。AOLab 会一起更新脸、发和身体三个槽，WardrobeLab 只更新六个衣装槽。如果重建了头发或整套材质，再用 `14-DrakeLab.cmd` 恢复翼角和头发的共用槽。尾部由 `15-TailLab.cmd` 单独构建。运行历史重建脚本之后请恢复描边、眼部和发丝绑定，按顺序执行 16-InkLab.cmd、22-EyeLab.cmd、28-SilkLab.cmd 和 48-LanternBuild.cmd，恢复 Nocturne、Lantern 和 Azure。
 
 角色父材质重建后，用 `16-InkLab.cmd` 恢复线宽图接入。0.11 的海岸场景按[海岸制作规范](CoastSpec.html)重建，再按[描边制作规范](InkSpec.html#verify)检查禁画区和默认效果。0.10 的 `17-SkyLab.cmd` 会写入旧版的环境与角色合成，重现旧版时请在 [Aster10 工程](../../Aster10/README.md) 中操作。
 
-参数缩写中，CPD 指 Custom Primitive Data，即随网格组件传入的运行时数据。0–2 存头心，4 用于检查皮肤细节，5 控制自身 AO，6 控制衣装对照，7 保留给翼角，8 控制龙尾对照。12 写入 Nocturne 测光结果，0 保留给未接入的资产，1–40 表示权重 0–100%。16–23 预留给头部朝向，24–27 用于调试，28 控制闭口，29 控制发丝反光，30、31 记录闭眼量。专用区另查当前版本，新增控制前检查索引冲突。
+参数缩写中，CPD 指 Custom Primitive Data，即随网格组件传入的运行时数据。0–2 存头心，4 用于检查皮肤细节，5 控制自身 AO，6 控制衣装对照，7 保留给翼角，8 控制龙尾对照。9–11 写入指向主灯的世界空间方向。12 写入 Nocturne 测光结果，0 保留给未接入的资产，1–40 表示权重 0–100%。13 表示密闭遮光，14 为局部光形体权重，15 为霓虹分界弧度权重。16–23 预留给头部朝向，24–27 用于调试，28 控制闭口，29 控制发丝反光，30、31 记录闭眼量。专用区另查当前版本，新增控制前检查索引冲突。
 
 UE 5.9.0 的这套开发工程使用 DX12、SM6、经典延迟渲染、Lumen 和虚拟阴影贴图。着色器挂载仅针对开发环境。迁移到其他工程或打包前核对引擎版本、源补丁、材质数据编码和烹饪结果。

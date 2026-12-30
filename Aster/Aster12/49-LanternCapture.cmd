@@ -20,7 +20,7 @@ if not defined ASTER_PYTHON set "ASTER_PYTHON=python"
 "%ASTER_PYTHON%" "%~dp0Tools\lantern_review.py"
 exit /b %errorlevel%
 :shoot
-"%ASTER_UE59%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%~dp0Aster\Aster.uproject" /Game/Maps/Terrace -d3d12 -sm6 -NoP4 -NoSplash -NoSteam -NoLiveCoding -NoSound -NoCrashDialog -game -windowed -RenderOffscreen -unattended -ForceRes -ResX=1920 -ResY=1080 -NoScreenMessages -NoVSync -UseFixedTimeStep -FPS=60 -LampLab %2 %3 "-abslog=%~dp0Logs\lantern-%1.log"
+"%ASTER_UE59%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%~dp0Aster\Aster.uproject" /Game/Maps/Terrace -d3d12 -sm6 -NoP4 -NoSplash -NoSteam -NoLiveCoding -NoSound -NoCrashDialog -game -windowed -RenderOffscreen -unattended -ForceRes -ResX=1920 -ResY=1080 -NoScreenMessages -NoVSync -UseFixedTimeStep -FPS=60 -LampLab -AzureOff %2 %3 "-abslog=%~dp0Logs\lantern-%1.log"
 if errorlevel 1 exit /b 3
 findstr /C:"LAMP_FINISHED" "%~dp0Logs\lantern-%1.log" >nul || exit /b 5
 exit /b 0

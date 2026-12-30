@@ -1,6 +1,6 @@
 # Aster Eye · 眼部默认规范
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye 和 Nocturne 自动测光。** 常规启动按 N 切换关闭、仅昼夜和自动，P 切换整体画风，K 对照藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　眼白、虹膜、瞳孔与高光继续交给 Aster Eye。切换测光模式时，复核眼睑遮挡与全黑输出。
 

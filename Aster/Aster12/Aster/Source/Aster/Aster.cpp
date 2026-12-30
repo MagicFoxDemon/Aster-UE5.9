@@ -197,10 +197,9 @@ void AAsterMode::BeginPlay()
     // Normal play uses the serialized Pearl + SilkInk pair. Archival studies
     // explicitly restore the pre-Silk pair to keep the control frames comparable.
     const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
-    bAzureEnabled=!FParse::Param(FCommandLine::Get(),TEXT("AzureOff"));
+    RestoreLocalLighting();
     bAzureAudit=FParse::Param(FCommandLine::Get(),TEXT("AzureAudit"));
     bLampLab=FParse::Param(FCommandLine::Get(),TEXT("LampLab"));
-    bLocalKey=!FParse::Param(FCommandLine::Get(),TEXT("LampOff"));
     bAudit15=FParse::Param(FCommandLine::Get(),TEXT("Audit15"));
     bFringeStudy=bCapture && FParse::Param(FCommandLine::Get(),TEXT("FringeStudy"));
     bNightReview=bFringeStudy || FParse::Param(FCommandLine::Get(),TEXT("NocturneStudy"));
@@ -276,6 +275,8 @@ void AAsterMode::BeginPlay()
             const int32 Bits=Cam->GetCameraComponent()->PostProcessSettings.UserFlags;
             UE_LOG(LogTemp,Display,TEXT("ASTER_NOCTURNE_DEFAULT automatic=%d enabled=%d slot=12"),
                 int(bNightAvailable && NightMode==2),int((Bits&(1<<19))!=0));
+            UE_LOG(LogTemp,Display,TEXT("ASTER_LOCAL_DEFAULT lantern=%d azure=%d"),
+                int(bNightAvailable && bLocalKey),int(bNightAvailable && bLocalKey && bAzureEnabled));
             UE_LOG(LogTemp,Display,TEXT("ASTER_PLAY hair=%s post=%s chroma=%d edge=%d"),
                 *GetNameSafe(Hero->GetMaterial(Hero->GetMaterialIndex(TEXT("LH_Hair")))),
                 Stack.Num()==1?*GetNameSafe(Stack[0].Object.Get()):TEXT("invalid"),
@@ -756,6 +757,12 @@ void AAsterMode::Reel()
         ++ReelFrame; Repeats=0;
     }
 }
+// Startup and ordinary play reset must agree, including explicit comparison flags.
+void AAsterMode::RestoreLocalLighting()
+{
+    bLocalKey=!FParse::Param(FCommandLine::Get(),TEXT("LampOff"));
+    bAzureEnabled=!FParse::Param(FCommandLine::Get(),TEXT("AzureOff"));
+}
 void AAsterMode::Interactive(float DT)
 {
     APlayerController* PC=GetWorld()->GetFirstPlayerController();
@@ -804,6 +811,7 @@ void AAsterMode::Interactive(float DT)
     if(Posing.IsValid())Posing->Curl=FMath::FInterpConstantTo(Posing->Curl,Goal,DT,.49f);
     if(PC->WasInputKeyJustPressed(EKeys::R))
     {
+        RestoreLocalLighting();
         if(bNightAvailable)SelectNightMode(2);
         bChroma=!FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
         bPigment=true;SilkRecipe=0;SilkMode=bChroma?2:0;SilkApply();

@@ -9,7 +9,7 @@ if not exist "%~dp0Aster\Binaries\Win64\UnrealEditor-AsterShaderMount.dll" (
     if errorlevel 1 exit /b 3
 )
 if not exist "%~dp0Review\Stats" mkdir "%~dp0Review\Stats"
-"%AsterUE%\Binaries\Win64\UnrealEditor-Cmd.exe" "%~dp0Aster\Aster.uproject" /Game/Maps/Terrace -d3d12 -sm6 -NoP4 -NoSplash -NoLiveCoding -NoSteam -game -windowed -RenderOffscreen -unattended -ForceRes -ResX=1600 -ResY=900 -NoSound -NoCrashDialog -NoScreenMessages -NoVSync -AsterCapture -NocturneCrossing -UseFixedTimeStep -FPS=48 "-abslog=%~dp0Logs\nocturne-motion.log" %*
+"%AsterUE%\Binaries\Win64\UnrealEditor-Cmd.exe" "%~dp0Aster\Aster.uproject" /Game/Maps/Terrace -d3d12 -sm6 -NoP4 -NoSplash -NoLiveCoding -NoSteam -game -LampOff -windowed -RenderOffscreen -unattended -ForceRes -ResX=1600 -ResY=900 -NoSound -NoCrashDialog -NoScreenMessages -NoVSync -AsterCapture -NocturneCrossing -UseFixedTimeStep -FPS=48 "-abslog=%~dp0Logs\nocturne-motion.log" %*
 if errorlevel 1 exit /b 1
 if /i "%~1"=="-RenderOnly" exit /b 0
 if not defined ASTER_PYTHON if exist "%~dp0..\..\..\Aster03\Tools\.review\Scripts\python.exe" set "ASTER_PYTHON=%~dp0..\..\..\Aster03\Tools\.review\Scripts\python.exe"

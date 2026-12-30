@@ -1,8 +1,10 @@
 # Aster 0.12　海岸余晖
 
+**角色光照默认启用 Lantern 和 Azure。** 更新旧工程后先运行 00-Build.cmd。01-Play.cmd 中 J 切换整套局部光，N 独立切换 Nocturne，R 恢复启动设置。查看 GitHub 图集可直接打开 [Lantern](Review/Lantern/README.md) 和 [Azure](Review/Azure/README.md)。
+
 **Aster Azure**　[霓虹与月光的 16 组实拍](Review/Azure/index.html) · [转头对照](Review/Azure/Turn.mp4) · [分界特写](Review/Azure/Edge.jpg) · [参数与复测](Docs/Azure.md)。50-AzurePlay.cmd 中用左右键换机位，J 切换本次调整，空格启停转头。
 
-**Aster Lantern**　[局部主灯实拍](Review/Lantern/index.html) · [原暖灯镜头](Review/Lantern/Warm.jpg) · [技术说明](Docs/Lantern.md)。47-LanternPlay.cmd 可现场切换，J 比较前后，H 开关双灯交接。
+**Aster Lantern**　[局部主灯实拍](Review/Lantern/index.html) · [原暖灯镜头](Review/Lantern/Warm.jpg) · [技术说明](Docs/Lantern.md)。47-LanternPlay.cmd 固定关闭 Azure，单独对照 Lantern，J 比较前后，H 开关双灯交接。
 
 **Silk 太阳逆光**　[实机对比](Review/Backlight/README.md) · [各部位颜色与强度](Docs/Silk.md) · [环绕镜头](Review/Backlight/Turn.mp4)。运行 46-BacklightCheck.cmd 复测日照遮挡、室内灯和开关。
 
@@ -36,6 +38,9 @@
 
 ## 看画面
 
+- 先看 [45 lm 暖灯](Review/Lantern/Warm.jpg)，再看 [霓虹与月光的交界](Review/Azure/Edge.jpg)。[双灯交接](Review/Lantern/Handoff.mp4) 检查主灯切换，[转头对照](Review/Azure/Turn.mp4) 检查脸颊分界和月光方向。
+- 49-LanternCapture.cmd 单独复拍 Lantern，51-AzureCapture.cmd 在 Lantern 上对照 Azure。34、35、39 和 46 号历史复拍脚本关闭局部光扩展，保留对应时期的实验条件。
+
 - 打开[刘海影离线对照](Review/Fringe/index.html)。先看逆光下眉毛上方和两眼之间的发尖，再切到正光，确认亮面没有整体变暗。
 - 阅读 [Nocturne 审片记录](Review/Nocturne/README.md)。新旧两版都保留 Chroma、Silk 珍珠与 Aster Eye，单独比较 Nocturne 的影响。书屋演示里，5–7 秒是固定站位的开灯与关灯测试。
 - 下表是 0.12 后期基线，仍可复现旧版对照。
@@ -58,7 +63,7 @@
 - `01-Play.cmd` 进入落日全景。按 B 比较版本，V 轮换机位，空格或退格前后切场景，1 至 6 切换日照，方向键转动，按住 M 闭眼笑，R 复位。
 - D 开关短距离亮部扩散和太阳柔光，I 切换描边，C 切换太阳投影接收。网页和实机的快捷键不同。
 - `02-Editor.cmd` 打开编辑器。动态布光和镜头参数在 Play 时生效。默认发材质为 /Game/Silk/MI_Ribbon_Pearl，后期实例为 /Game/Silk/MI_SilkInk。
-- 已保存材质，正常预览无需重建。完整源码检出和工具链参照[引擎内工程说明](../README.md)。设定 ASTER_UE59 为含 Engine 的 UE 5.9.0 安装目录，在本目录运行 `00-Build.cmd`。本机安装版使用兼容的 MSVC 环境。改后期源码后执行 `20-PostLab.cmd -ChromaRig` 和 `28-SilkLab.cmd`，再运行 `05-Audit.cmd`、`32-SilkAudit.cmd` 与 `37-NocturneAudit.cmd`。只运行已保存的示例无须重建资产。
+- 已保存材质，正常预览无需重建。完整源码检出和工具链参照[引擎内工程说明](../README.md)。设定 ASTER_UE59 为含 Engine 的 UE 5.9.0 安装目录，在本目录运行 `00-Build.cmd`。本机安装版使用兼容的 MSVC 环境。改后期源码后执行 `20-PostLab.cmd -ChromaRig` 和 `28-SilkLab.cmd`。运行 48-LanternBuild.cmd 同步面部、发束及后期后，再运行 `05-Audit.cmd`、`32-SilkAudit.cmd` 与 `37-NocturneAudit.cmd`。只运行已保存的示例无须重建资产。
 - 历史后期对照与眼部专项对照保留当时的头发与后期，方便复测。后期复拍使用 `03-Capture.cmd`，性能记录使用 `04-Bench.cmd`，验证和发布原图使用 `21-Verify.cmd`，录制视频使用 `08-Reel.cmd`。如已录完 960 帧，可用 `08-Reel.cmd -EncodeOnly` 重新合成。编码、复核需 Python 3.12、numpy、Pillow 和 imageio-ffmpeg，可通过 ASTER_PYTHON 指定解释器。相应脚本会更新本版输出。
 - 验证环境为 Windows DX12、SM6、经典延迟渲染、软件 Lumen。详细采样结果、性能波动及适用限制见[后期规范](Docs/PostSpec.md)。
 - Chroma 用 `25-Chroma.cmd`、`27-LightSweep.cmd` 拍摄。Silk 用 `29-SilkStudy.cmd`、`31-SilkMotion.cmd` 拍摄。复拍会更新对应目录的实拍与校验记录。

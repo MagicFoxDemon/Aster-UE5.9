@@ -1,6 +1,8 @@
 # Aster 面部资产制作规范
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye 和 Nocturne 自动测光。** 常规启动按 N 切换关闭、仅昼夜和自动，P 切换整体画风，K 对照藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　为面部预留 CPD 9–11、14 和 15。按实际脸部 UV 校准下眼睑、鼻翼、嘴角与下颌，刘海影和形体影只合并一次。
+
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　头骨驱动测光中心，CPD 12 控制夜景权重，CPD 28 继续控制闭口。核对脸、颈和口腔的明暗连续性。
 

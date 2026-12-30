@@ -1,6 +1,8 @@
 # Aster 0.12　海岸余晖
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye 和 Nocturne 自动测光。** 常规启动按 N 切换关闭、仅昼夜和自动，P 切换整体画风，K 对照藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　沿用 MI_SilkInk 的单个景深前通道，在描边前完成局部光分色。核对室内亮灯、双灯交接与日照回退。
+
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　自动测光先读取主视图 HDR，再由 MI_SilkInk 在 Chroma 之后、描边之前调色。NightComplexion、NightDensity、NightSilk 和 NightFabric 默认均为 1。
 

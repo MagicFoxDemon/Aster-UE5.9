@@ -1,5 +1,7 @@
 # Lantern　局部光实拍
 
+本页记录 Lantern 单独接入时的效果。当前默认版本额外启用 [Azure 夜景肤色](../Azure/README.md)。47 和 49 号脚本固定关闭 Azure，便于复现本页对照。
+
 [滑动对照](index.html) · [暖灯近景](Warm.jpg) · [复杂灯光](Lighting.jpg) · [三版比较](Three.jpg) · [日照复测](Daylight.jpg) · [双灯交接视频](Handoff.mp4) · [实测数据](metrics.json) · [接入说明](../../Docs/Lantern.md)
 
 本次记录采用 UE 5.9.0，Windows DX12 SM6、Lumen、RTX 5080。图片均取自 1920 × 1080 游戏视口，拼图和视频只裁切对齐并加画面外标注。网页可切换左侧来源。Before 使用 56c6b1a 的原材质和引擎，搭配统一的采图驱动。Study 是 night-form 工作副本在测试时的材质、全局着色器及相同采图驱动。After 是 Lantern。三组均固定人物、灯光、相机与曝光设置。旧 night-form 缺少之后的密闭遮光处理，不能只用该组来判断局部灯的影响。

@@ -1,5 +1,7 @@
 # Aster 0.12 · 40 组实拍
 
+本页保留 0.12 初版后期样张。当前默认效果见[拉塞塔局部光对照](Aster12/Review/Lantern/README.md)与[霓虹和月光对照](Aster12/Review/Azure/README.md)。
+
 独立维护的 Unreal Engine 修改分支 · [Epic EULA](../LICENSE.txt)
 
 [20 秒双画面视频](Aster12/Review/Laseta-Afterlight12.mp4) · [后期默认规范](Aster12/Docs/PostSpec.md) · [制作手册](Aster12/Docs/index.md) · [相机与原图校验](Aster12/Review/Stats/post.json) · [性能记录](Aster12/Review/Stats/timing.json)

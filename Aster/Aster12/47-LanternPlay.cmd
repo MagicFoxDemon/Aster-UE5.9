@@ -7,5 +7,5 @@ if not exist "%~dp0Aster\Binaries\Win64\UnrealEditor-Aster.dll" (
     call ".\00-Build.cmd"
     if errorlevel 1 exit /b 3
 )
-"%ASTER_UE59%\Engine\Binaries\Win64\UnrealEditor.exe" "%~dp0Aster\Aster.uproject" /Game/Maps/Terrace -d3d12 -sm6 -NoP4 -NoSplash -NoSteam -NoLiveCoding -NoSound -NoCrashDialog -game -windowed -ResX=1600 -ResY=900 -NoScreenMessages -LampLab -LampLive "-abslog=%~dp0Logs\lantern-play.log" %*
+"%ASTER_UE59%\Engine\Binaries\Win64\UnrealEditor.exe" "%~dp0Aster\Aster.uproject" /Game/Maps/Terrace -d3d12 -sm6 -NoP4 -NoSplash -NoSteam -NoLiveCoding -NoSound -NoCrashDialog -game -windowed -ResX=1600 -ResY=900 -NoScreenMessages -LampLab -AzureOff -LampLive "-abslog=%~dp0Logs\lantern-play.log" %*
 exit /b %errorlevel%

@@ -75,6 +75,7 @@ private:
     void SilkView(int32 Index);
     void SilkCapture();
     void AuditBacklight();
+    void RestoreLocalLighting();
     void AuditLamps(float Dt);
     void AuditAzure(float Dt);
     bool bAzureAudit=false,bAzureEnabled=true;

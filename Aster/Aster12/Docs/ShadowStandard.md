@@ -1,6 +1,8 @@
 # Aster 主光与自身 AO 规范
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye 和 Nocturne 自动测光。** 常规启动按 N 切换关闭、仅昼夜和自动，P 切换整体画风，K 对照藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　一盏主灯控制分界，补光只参与光色和反射。沿用单层遮罩，避免明暗交界重复加深。
+
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　本章的主光与 AO 只合并一次。Nocturne 调整合并后的暗面反射色，保留每盏局部灯各自的遮挡。
 

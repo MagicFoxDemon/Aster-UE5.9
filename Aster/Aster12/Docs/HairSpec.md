@@ -1,6 +1,8 @@
 # Aster 头发与眉眼透显制作规范
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye 和 Nocturne 自动测光。** 常规启动按 N 切换关闭、仅昼夜和自动，P 切换整体画风，K 对照藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　脸与发束共用主灯方向，辅灯补色。用双灯交接检查发束亮带与眉眼透显。
+
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　自动适配保留珍珠预设。在低照度下检查发梢反光、刘海投影和眼睛透显的分界。
 

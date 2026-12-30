@@ -1,5 +1,7 @@
 # Aster Silk · 发丝默认规范与珍珠预设
 
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　发束与面部共用主灯方向，保留珍珠高光。双色霓虹下同时检查发色、脸颊和眼睛。
+
 **[Nocturne 默认规范](Nocturne.md)**　珍珠预设与 Nocturne 同时启用。调夜景发色先检查 NightSilk，保留 CPD 29 的发丝反光开关，测光使用 CPD 12。
 
 [本次逆光对照与测试](../Review/Backlight/README.md) · [原版 14 个机位索引](../Review/Silk/README.md) · [离线三版对照](../Review/Silk/index.html) · [三套预设实拍](../Review/Silk/recipes.html) · [移动投影与转头](../Review/Silk/Silk.mp4)
