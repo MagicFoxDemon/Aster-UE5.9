@@ -1,0 +1,4 @@
+interface:
+  display_name: "二次元角色 Tripo 制作流程"
+  short_description: "从选定并拆好的角色模型接手，在 Blender 中精修、换装、绑定并按目标导出"
+  default_prompt: "请用 $tripo-anime-character 从我已经选好、拆好的部件和参考图接手，按本次目标继续制作。"

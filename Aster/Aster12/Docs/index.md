@@ -1,6 +1,6 @@
 # Aster 0.12　角色材质与场景制作手册
 
-**[Bloom Skin 身体皮肤](BloomPaint.md)**　拉塞塔在常规 Play 与 Crowd 中默认加载重绘版。看[三版实拍](../Review/BloomPaint/README.md)和[默认版复测](../Review/BloomDefault/README.md)。制作新角色先按中性素体定位，再分六张图绘制并打包。[制作技能](../Skills/aster-bloom-skin/SKILL.md)
+**[Bloom Skin 身体皮肤](BloomPaint.md)**　拉塞塔在常规 Play 与 Crowd 中默认加载重绘版。看[三版实拍](../Review/BloomPaint/README.md)和[默认版复测](../Review/BloomDefault/README.md)。成品贴图优先保留原画，已有血色的区域减弱或关闭额外暖色。自制简化底图按需补画控制图。[皮肤贴图技能](../Skills/aster-bloom-skin/SKILL.md) · [Tripo 角色制作技能](../Skills/tripo-anime-character/SKILL.md)
 
 **[Crowd 多角色独立受光](Crowd.md)**　常规模式默认启用。使用 AsterCrowd 标签或注册接口为每名角色分配编号，共用一个后期通道。[多人实拍](../Review/Crowd/README.md) · [视频](../Review/Crowd/Laseta-Crowd.mp4) · [图板](../Review/Crowd/Scenes.jpg)
 

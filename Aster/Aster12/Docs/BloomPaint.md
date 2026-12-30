@@ -1,6 +1,6 @@
 # Aster Bloom Skin　身体皮肤默认规范
 
-**常规 Terrace Play 和 Crowd 中的拉塞塔默认使用重绘版。** 生效时机是进入游戏后。原始网格和关卡保留原来的绑定，编辑器里预览静态资产时可能仍显示旧材质。其他角色按下文制作本角色的图和实例。
+**常规 Terrace Play 和 Crowd 中的拉塞塔默认使用重绘版。** 生效时机是进入游戏后。原始网格和关卡保留原来的绑定，编辑器里预览静态资产时可能仍显示旧材质。其他角色先按身体规范检查原画。成品贴图可直接沿用，简化底图按需补画。
 
 [三版实拍](../Review/BloomPaint/README.md) · [离线同步放大](../Review/BloomPaint/index.html) · [默认版复测](../Review/BloomDefault/README.md) · [制作技能](../Skills/aster-bloom-skin/SKILL.md) · [身体规范](BodySpec.md)
 
@@ -31,11 +31,11 @@
 
 ## 六张分离图与两张运行图
 
-在 [Channels](../Pipeline/Bloom/Layers/Paint/Channels/) 中编辑五张单通道灰度图和一张 RGB 乘色图。随工程提供的 [SkinPaint](../Pipeline/Bloom/Layers/Paint/SkinPaint.png) 和 [PaintAndContact](../Pipeline/Bloom/Layers/Paint/PaintAndContact.png) 均为 UV0、2048 × 2048 的线性 RGBA 数据，导入时关 sRGB，使用 BC7、Clamp，保留 Alpha 和 mip。Alpha 承载数据，导出时不要预乘。两张运行图需要按通道查看。
+在 [Channels](../Pipeline/Bloom/Layers/Paint/Channels/) 中按需编辑五张灰度图和一张 RGB 乘色图。只在使用此格式时打包，未绘制的通道使用中性值。随工程提供的 [SkinPaint](../Pipeline/Bloom/Layers/Paint/SkinPaint.png) 和 [PaintAndContact](../Pipeline/Bloom/Layers/Paint/PaintAndContact.png) 均为 UV0、2048 × 2048 的线性 RGBA 数据，导入时关 sRGB，使用 BC7、Clamp，保留 Alpha 和 mip。Alpha 承载数据，导出时不要预乘。两张运行图需要按通道查看。
 
 | 分离图 | 运行图与通道 | 画法 |
 |---|---|---|
-| [Warmth](../Pipeline/Bloom/Layers/Paint/Channels/Warmth.png) | SkinPaint R | 局部血色。0 保持原色，肩肘和膝前的范围分别控制 |
+| [Warmth](../Pipeline/Bloom/Layers/Paint/Channels/Warmth.png) | SkinPaint R | 局部血色。已有红润时减弱，足够时置 0。衣缘暖色和 Pigment 需分别检查 |
 | [Form](../Pipeline/Bloom/Layers/Paint/Channels/Form.png) | SkinPaint G | 浅起伏。128 中性，低值凹、高值凸。避开固定光向与成对的肌肉线 |
 | [Lustre](../Pipeline/Bloom/Layers/Paint/Channels/Lustre.png) | SkinPaint B | 光泽许可。黑色禁亮，亮点强度还取决于主灯、视角和实际遮挡 |
 | [Feather](../Pipeline/Bloom/Layers/Paint/Channels/Feather.png) | SkinPaint A | 形体交界柔度。128 沿用基准，高值放软，保留真实投影的边缘 |
