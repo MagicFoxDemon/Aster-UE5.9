@@ -1,0 +1,28 @@
+// Only the foreground receiver can select a row. Zero keeps the existing solo controls.
+if(CrowdDebug>.5 && (flags&(1u<<31))!=0u)
+    return tagged && owner_data>0u ? .025+.8*frac(float(owner_data)*float3(.673,.349,.791)) : scene*.035;
+BRANCH if(!tagged)return scene;
+BRANCH if(owner_data>0u)
+{
+    int indexC=int(owner_data);
+    float4 keyC=CrowdBank.Load(int3(0,indexC,0));
+    float4 fillC=CrowdBank.Load(int3(1,indexC,0));
+    float4 directionC=CrowdBank.Load(int3(2,indexC,0));
+    float4 sunC=CrowdBank.Load(int3(5,indexC,0));
+    KeyRGB=keyC.rgb;
+    KeyLux=keyC.w;
+    FillRGB=fillC.rgb;
+    FillLux=fillC.w;
+    FormAxis=directionC.xyz;
+    LocalShare=directionC.w;
+    FillAxis=CrowdBank.Load(int3(3,indexC,0)).xyz;
+    AzureMasks=CrowdBank.Load(int3(4,indexC,0)).xyz;
+    SunAccess=sunC.x;
+    PartAccess=sunC.yzw;
+}
+else if((flags&(1u<<31))!=0u)
+{
+    LocalShare=0.;
+    SunAccess=0.;
+    PartAccess=0.xxx;
+}

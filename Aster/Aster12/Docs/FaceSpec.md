@@ -2,7 +2,7 @@
 
 **[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　为面部预留 CPD 9–11、14 和 15。按实际脸部 UV 校准下眼睑、鼻翼、嘴角与下颌，刘海影和形体影只合并一次。
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　头骨驱动测光中心，CPD 12 控制夜景权重，CPD 28 继续控制闭口。核对脸、颈和口腔的明暗连续性。
 
@@ -64,10 +64,11 @@
 2. **对齐材质槽。** 当前槽位 `LS_Face → M_AO_Petal`、`LS_Features → M_AsterEye`、`LS_Nose → M_AsterSurface`。这三槽在样本 LOD0 关闭 Cast Shadow，保留受影。逐个 LOD 检查。面部与五官沿用经典延迟渲染路径和 Cloth 自定义数据，Cloth 强度为零。使用 Aster 的着色器挂载，保留原有标记编码。
 3. **重新定位五官。** [PetalAO.ush](../Pipeline/AO/PetalAO.ush) 的鼻梁中心约为 (0.500, 0.644)，脸颊中心为 (0.500 ± 0.179, 0.613)，唇区为 (0.500, 0.720)。同时校准顶光、眼周、鼻翼、腮红短线和亮点。[PrismEye.ush](../Pipeline/PrismEye.ush) 在 U = 0.088、0.912 和 V = 0.108 处绘制虹膜，半径为 (0.0757762, 0.0965)。瞳孔、眼白、高光、睫毛与口腔按固定 UV 范围分流，V > 0.817 在样本中判为口腔。折叠横坐标为 `min(U,1−U)`，另校准鼻尖亮点 (0.004, 0.6202)、唇光 (0.011, 0.732) 和颊光 (0.188, 0.5975)。换图集必须更新这些条件。蓝青虹膜配色也是样本值，换瞳色需同步调整着色代码。
 4. **重烘刘海。** 按 [烘焙说明](../Pipeline/Fringe/README.md) 导出静止网格、划分投影组、烘焙并生成距离场。`export_data.py` 使用 `Head`、`LS Face SDF`、`LH_` 等名称。`caster.py` 假设各组 UV 包围框外扩 4 像素后仍隔离。若包围框交叉，改用逐三角形覆盖。`bake.py` 以 Blender −Y 朝前、米转毫米，并用 867、909、1004 mm 等世界高度判断额头区域，须按角色头部位置和尺寸重标。脸型、UV、前发摆放或发型变化均应重查。
-5. **接入头骨与口型。** [Aster.cpp](../Aster/Source/Aster/Aster.cpp) 的样本由 `Hero` 标签寻找角色，参考骨为 `J_Bip_C_Head`。起始朝向按世界 +X 正前、−Y 画面右方校准。新角色用中性姿势求头部坐标系，随骨骼逐帧更新。主光采用指向光源的方向。多人场景需为每个角色独立设置，检查镜头高度及聚焦点。
+5. **接入头骨与口型。** [Aster.cpp](../Aster/Source/Aster/Aster.cpp) 的样本由 `Hero` 标签寻找角色，参考骨为 `J_Bip_C_Head`。起始朝向按世界 +X 正前、−Y 画面右方校准。新角色用中性姿势求头部坐标系，随骨骼逐帧更新。主光采用指向光源的方向。多人场景通过 AsterCrowd 标签或注册接口接入，头心、朝向和表情都随各自的骨骼更新。
 
 | Custom Primitive Data 起始索引 | 面部驱动含义 |
 | --- | --- |
+| 3 | Crowd 编号，0 为单人兼容路径，1–4095 对应独立接收者。Nocturne 权重仍写入 CPD 12 |
 | 16、20 | 分别预留 16–19、20–23，写入头部前向和正面观察者右向的世界向量 |
 | 24、25、26、27 | 分别为关闭 Aster 直射分支、脸部 SDF、刘海贴图影、眼部细节的开关，0 为启用效果 |
 | 28 | 闭嘴修色权重。样本取五元音、Smile、SmileMouth 的最大权重，从 0.01 到 0.11 逐渐解除修色。若使用下颌骨或新口型驱动，需同步传入实际张口量 |

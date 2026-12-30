@@ -1,4 +1,6 @@
 #include "Aster.h"
+#include "Engine/Texture2D.h"
+#include "Components/MeshComponent.h"
 #include "DayMeter.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/PostProcessVolume.h"
@@ -48,6 +50,7 @@ struct FTailPreviewProxy final : public FAnimInstanceProxy
 {
     explicit FTailPreviewProxy(UAnimInstance* In): FAnimInstanceProxy(In) {}
     bool bHasTail=false;
+    TArray<TPair<int32,FTransform>> WalkBones;
     int32 Ids[12]{};
     FQuat Deltas[12];
     int32 TurnIds[2]={INDEX_NONE,INDEX_NONE};
@@ -57,6 +60,7 @@ struct FTailPreviewProxy final : public FAnimInstanceProxy
         FAnimInstanceProxy::PreUpdate(Instance,Dt);
         const auto* State=CastChecked<UTailPreviewAnim>(Instance);
         bHasTail=State->bTailValid;
+        WalkBones=State->WalkBones;
         for(int i=0;i<2;++i){ TurnIds[i]=State->TurnIds[i]; Turn[i]=State->Turn[i]; }
         if(bHasTail) for(int i=0;i<12;++i)
         {
@@ -82,6 +86,11 @@ struct FTailPreviewProxy final : public FAnimInstanceProxy
                 auto& Bone=Output.Pose[Index];
                 Bone.SetRotation((Deltas[i]*Bone.GetRotation()).GetNormalized());
             }
+        }
+        for(const auto& Entry:WalkBones)
+        {
+            const auto Id=Output.Pose.GetBoneContainer().MakeCompactPoseIndex(FMeshPoseBoneIndex(Entry.Key));
+            if(Id.GetInt()!=INDEX_NONE)Output.Pose[Id]=Entry.Value;
         }
         return true;
     }
@@ -216,6 +225,9 @@ void AAsterMode::BeginPlay()
     bChroma=bChromaStudio || !Archive || FParse::Param(FCommandLine::Get(),TEXT("Chroma"));
     if(Archive && Hero.IsValid()) {SilkMode=0;SilkApply();}
     bQuick=FParse::Param(FCommandLine::Get(),TEXT("AsterQuick"));
+    bCrowdDemo=FParse::Param(FCommandLine::Get(),TEXT("Crowd"));
+    if(bNightAvailable && !bNightReview && !bCrossing && !bAudit15)SetupCrowd();
+    if(bCrowdDemo){BeginCrowdPreview();return;}
     if(bNightReview || bCrossing)
     {
         if(!bNightAvailable || !Sun.IsValid() || !Dome.IsValid() || !Hero.IsValid() ||
@@ -671,7 +683,7 @@ void AAsterMode::SetView(int32 Index)
     if(Study>=6 && Lens>1)Lens=0;
     Stage=Port+FVector(220,0,0);
     if(Study>=6)Stage=FVector(32000.,4300.*double(Preset<8?Preset-2:Preset-3),1200.);
-    if(bNightAvailable || bSilk)Reading=FPortraitLight();
+    if(bNightAvailable || bSilk){Reading=FPortraitLight();ResetCrowd();}
     Hero->GetOwner()->SetActorLocation(Stage,false,nullptr,ETeleportType::TeleportPhysics);
     Pulse=2.f;
     Shot(1);
@@ -856,6 +868,7 @@ void AAsterMode::Tick(float DT)
         for(const auto& Vowel:Vowels) Opening=FMath::Max(Opening,Hero->GetMorphTarget(Vowel));
         Hero->SetCustomPrimitiveDataFloat(28,1.f-FMath::SmoothStep(.01f,.11f,Opening));
     }
+    if(bCrowdDemo){TickCrowdPreview(DT);return;}
     if(bAzureAudit){AuditAzure(DT);return;}
     if(bLampLab){AuditLamps(DT);return;}
     if(bAudit15){AuditBacklight();return;}
@@ -914,3 +927,7 @@ void AAsterMode::Tick(float DT)
 #include "SilkAudit15.inl"
 #include "LampAudit.inl"
 #include "AzureAudit.inl"
+
+#include "CrowdLighting.inl"
+#include "LasetaWalk.inl"
+#include "CrowdPreview.inl"

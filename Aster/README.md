@@ -1,5 +1,9 @@
 # Aster 0.12 · 海岸余晖
 
+**Crowd 默认启用。** 普通模式保留原按键。[52-CrowdPlay.cmd](Aster12/52-CrowdPlay.cmd) 打开拉塞塔多人演示。
+
+[多人独立受光规范](Aster12/Docs/Crowd.md) · [拉塞塔多人实拍](Aster12/Review/Crowd/README.md) · [同屏动态视频](Aster12/Review/Crowd/Laseta-Crowd.mp4) · [场景图板](Aster12/Review/Crowd/Scenes.jpg)
+
 **Lantern 与 Azure 已纳入角色默认光照。** Lantern 让脸和发束共用一个主灯方向，其余灯光补色。Azure 只在双色霓虹和弱月光下调整肤色与交界藏色。保留 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光和刘海影深度 1.15。
 
 [局部光规范](Aster12/Docs/Lantern.md) · [夜景肤色规范](Aster12/Docs/Azure.md) · [13 组局部光实拍](Aster12/Review/Lantern/README.md) · [16 组夜景与日照对照](Aster12/Review/Azure/README.md) · [双灯交接](Aster12/Review/Lantern/Handoff.mp4) · [连续转头](Aster12/Review/Azure/Turn.mp4)

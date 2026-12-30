@@ -19,12 +19,12 @@ public:
     BEGIN_SHADER_PARAMETER_STRUCT(FParameters, )
         SHADER_PARAMETER_STRUCT_REF(FViewUniformShaderParameters, View)
         SHADER_PARAMETER_RDG_TEXTURE(Texture2D, DayColor)
+        SHADER_PARAMETER_RDG_TEXTURE(Texture2D, DayNormal)
+        SHADER_PARAMETER_RDG_TEXTURE(Texture2D, DayModel)
         SHADER_PARAMETER_RDG_TEXTURE(Texture2D, DayPigment)
         SHADER_PARAMETER_RDG_TEXTURE(Texture2D, DayTag)
-        SHADER_PARAMETER_RDG_TEXTURE(Texture2D, DayDepth)
-        SHADER_PARAMETER(FVector3f, DayHeadA)
-        SHADER_PARAMETER(FVector3f, DayHeadB)
-        SHADER_PARAMETER_RDG_BUFFER_UAV(RWStructuredBuffer<float4>, DaySums)
+        SHADER_PARAMETER(uint32, DayCount)
+        SHADER_PARAMETER_RDG_BUFFER_UAV(RWStructuredBuffer<uint4>, DaySums)
     END_SHADER_PARAMETER_STRUCT()
     static bool ShouldCompilePermutation(const FGlobalShaderPermutationParameters& Parameters)
     {
@@ -36,21 +36,34 @@ IMPLEMENT_GLOBAL_SHADER(FAsterDayMeterCS, "/Aster/Private/DayMeter.usf", "DayMet
 namespace
 {
     constexpr int32 SlotCount = 4;
-    constexpr int32 Tiles = 32;
-    constexpr uint32 SampleBytes = 2 * Tiles * sizeof(FVector4f);
-
-    float FromDayTiles(const FVector4f* Data)
+    constexpr int32 MaxOwners = 4095;
+    struct FDayBin
     {
-        FVector4f T(0.f,0.f,0.f,0.f);
-        for (int32 I=0; I<Tiles; ++I) T+=Data[I];
-        if (T.Y+T.W < 28.f) return -1.f;
-        const float FaceWeight = 0.65f*FMath::Min(1.f,T.Y/45.f);
-        const float BodyWeight = 0.35f*FMath::Min(1.f,T.W/72.f);
-        const float Mean = (FaceWeight*T.X/FMath::Max(1.f,T.Y) + BodyWeight*T.Z/FMath::Max(1.f,T.W))
-                         / (FaceWeight+BodyWeight);
-        const float Value = 0.25f*(FMath::Exp2(Mean)-1.f);
+        uint32 FaceSum, FaceCount, SkinSum, SkinCount;
+    };
+    static_assert(sizeof(FDayBin) == 16);
+
+    float FromDayBin(const FDayBin& T)
+    {
+        if (T.FaceCount + T.SkinCount < 28u) return -1.f;
+        const float Faces = float(T.FaceCount);
+        const float Skin = float(T.SkinCount);
+        const float FaceWeight = .65f * FMath::Min(1.f, Faces/45.f);
+        const float SkinWeight = .35f * FMath::Min(1.f, Skin/72.f);
+        const float Mean = (FaceWeight * float(T.FaceSum)/FMath::Max(1.f, Faces)
+                          + SkinWeight * float(T.SkinSum)/FMath::Max(1.f, Skin))
+                         / (4096.f * (FaceWeight + SkinWeight));
+        const float Value = .25f * (FMath::Exp2(Mean)-1.f);
         return FMath::IsFinite(Value) ? Value : -1.f;
     }
+
+    struct FDaySlot
+    {
+        TUniquePtr<FRHIGPUBufferReadback> Readback;
+        uint32 Epoch = 0;
+        int32 Count = 0;
+        uint32 Bytes() const { return uint32(Count) * uint32(sizeof(FDayBin)); }
+    };
 
     class FDayMeterExtension final : public FWorldSceneViewExtension
     {
@@ -58,117 +71,140 @@ namespace
         FDayMeterExtension(const FAutoRegister& Register, UWorld* World)
             : FWorldSceneViewExtension(Register, World) {}
 
-        void UpdateOrigins(const FVector& A, const FVector& B)
+        void SetRosterRT(int32 Count, uint32 Epoch)
         {
-            HeadA=A;
-            HeadB=B;
-            bHasOrigins=true;
+            RenderCount = Count;
+            RenderEpoch = Epoch;
         }
 
-        bool Read(float& A,float& B)
+        bool Consume(TArray<float>& Out, int32 Count, uint32 Epoch)
         {
             FScopeLock Guard(&Mutex);
-            A=LatestA;
-            B=LatestB;
-            return A>=0.f || B>=0.f;
+            if (Latest.Num() != Count || LatestEpoch != Epoch || Count <= 0) return false;
+            Swap(Out, Latest);
+            Latest.Reset();
+            return true;
         }
 
         virtual void PrePostProcessPass_RenderThread(FRDGBuilder& GraphBuilder,
             const FSceneView& View, const FPostProcessingInputs&) override
         {
-            if(!View.bIsGameView || View.bIsSceneCapture || View.bIsReflectionCapture ||
-               View.bIsPlanarReflection || !View.Family || View.Family->Views.IsEmpty() ||
-               View.Family->Views[0]!=&View || !View.ViewUniformBuffer.IsValid() ||
-               View.GetFeatureLevel()<ERHIFeatureLevel::SM5) return;
+            if (!View.bIsGameView || View.bIsSceneCapture || View.bIsReflectionCapture ||
+                View.bIsPlanarReflection || !View.Family || View.Family->Views.IsEmpty() ||
+                View.Family->Views[0] != &View || !View.ViewUniformBuffer.IsValid() ||
+                View.GetFeatureLevel() < ERHIFeatureLevel::SM5) return;
 
-            // Consume in submission order. A saturated ring skips sampling
-            // instead of waiting on the GPU or flushing its command queue.
-            while(Pending>0 && Ring[Oldest]->IsReady())
+            // Every pending copy carries its own byte count and ID generation.
+            // The render thread never waits on a GPU fence or scans all pixels per actor.
+            while (Pending && Ring[Oldest].Readback->IsReady())
             {
-                const FVector4f* Data=static_cast<const FVector4f*>(Ring[Oldest]->Lock(SampleBytes));
-                if(Data)
+                FDaySlot& Slot = Ring[Oldest];
+                if (Slot.Epoch == RenderEpoch && Slot.Count == RenderCount)
                 {
-                    const float A=FromDayTiles(Data);
-                    const float B=FromDayTiles(Data+Tiles);
-                    Ring[Oldest]->Unlock();
-                    FScopeLock Guard(&Mutex);
-                    LatestA=A;
-                    LatestB=B;
+                    const FDayBin* Data = static_cast<const FDayBin*>(Slot.Readback->Lock(Slot.Bytes()));
+                    if (Data)
+                    {
+                        Scratch.SetNumUninitialized(Slot.Count);
+                        for (int32 I=0; I<Slot.Count; ++I) Scratch[I] = FromDayBin(Data[I]);
+                        Slot.Readback->Unlock();
+                        FScopeLock Guard(&Mutex);
+                        Swap(Scratch, Latest);
+                        LatestEpoch = Slot.Epoch;
+                    }
                 }
-                Oldest=(Oldest+1)%SlotCount;
+                Oldest = (Oldest+1) % SlotCount;
                 --Pending;
             }
-            if(Pending==SlotCount || !bHasOrigins) return;
-            const auto SceneUB=CreateSceneTextureUniformBuffer(GraphBuilder,View,
-                ESceneTextureSetupMode::SceneColor | ESceneTextureSetupMode::SceneDepth |
+            if (Pending == SlotCount || RenderCount == 0) return;
+            const auto SceneUB = CreateSceneTextureUniformBuffer(GraphBuilder, View,
+                ESceneTextureSetupMode::SceneColor | ESceneTextureSetupMode::GBufferA | ESceneTextureSetupMode::GBufferB |
                 ESceneTextureSetupMode::GBufferC | ESceneTextureSetupMode::GBufferD);
-            if(!SceneUB) return;
-            const auto* Inputs=SceneUB->GetContents();
-            if(!Inputs->SceneColorTexture || !Inputs->GBufferCTexture ||
-               !Inputs->GBufferDTexture || !Inputs->SceneDepthTexture) return;
-            FRDGBufferRef Result=GraphBuilder.CreateBuffer(
-                FRDGBufferDesc::CreateStructuredDesc(sizeof(FVector4f),2*Tiles),TEXT("Aster.DayMeterTiles"));
-            auto* P=GraphBuilder.AllocParameters<FAsterDayMeterCS::FParameters>();
-            P->View=View.ViewUniformBuffer;
-            P->DayColor=Inputs->SceneColorTexture;
-            P->DayPigment=Inputs->GBufferCTexture;
-            P->DayTag=Inputs->GBufferDTexture;
-            P->DayDepth=Inputs->SceneDepthTexture;
-            P->DayHeadA=FVector3f(HeadA+View.ViewMatrices.GetPreViewTranslation());
-            P->DayHeadB=FVector3f(HeadB+View.ViewMatrices.GetPreViewTranslation());
-            P->DaySums=GraphBuilder.CreateUAV(Result);
+            if (!SceneUB) return;
+            const auto* Inputs = SceneUB->GetContents();
+            if (!Inputs->SceneColorTexture || !Inputs->GBufferATexture || !Inputs->GBufferBTexture ||
+                !Inputs->GBufferDTexture || !Inputs->GBufferCTexture) return;
+
+            FRDGBufferRef Result = GraphBuilder.CreateBuffer(
+                FRDGBufferDesc::CreateStructuredDesc(sizeof(FDayBin), RenderCount), TEXT("Aster.DayMeterBins"));
+            auto* P = GraphBuilder.AllocParameters<FAsterDayMeterCS::FParameters>();
+            P->View = View.ViewUniformBuffer;
+            P->DayColor = Inputs->SceneColorTexture;
+            P->DayNormal = Inputs->GBufferATexture;
+            P->DayModel = Inputs->GBufferBTexture;
+            P->DayPigment = Inputs->GBufferCTexture;
+            P->DayTag = Inputs->GBufferDTexture;
+            P->DayCount = uint32(RenderCount);
+            P->DaySums = GraphBuilder.CreateUAV(Result);
+            AddClearUAVPass(GraphBuilder, P->DaySums, 0u);
             TShaderMapRef<FAsterDayMeterCS> Shader(GetGlobalShaderMap(View.GetFeatureLevel()));
-            FComputeShaderUtils::AddPass(GraphBuilder,RDG_EVENT_NAME("Aster.DayMeter"),Shader,P,FIntVector(4,4,2));
-            auto& Next=Ring[(Oldest+Pending)%SlotCount];
-            if(!Next) Next=MakeUnique<FRHIGPUBufferReadback>(FName(TEXT("Aster.DayMeterReadback")));
-            Next->ResetReady();
-            AddEnqueueCopyPass(GraphBuilder,Next.Get(),Result,SampleBytes);
+            FComputeShaderUtils::AddPass(GraphBuilder, RDG_EVENT_NAME("Aster.DayMeter"), Shader, P, FIntVector(16,16,1));
+
+            FDaySlot& Next = Ring[(Oldest+Pending) % SlotCount];
+            if (!Next.Readback)
+                Next.Readback = MakeUnique<FRHIGPUBufferReadback>(FName(TEXT("Aster.DayMeterReadback")));
+            Next.Epoch = RenderEpoch;
+            Next.Count = RenderCount;
+            Next.Readback->ResetReady();
+            AddEnqueueCopyPass(GraphBuilder, Next.Readback.Get(), Result, Next.Bytes());
             ++Pending;
         }
     private:
-        TUniquePtr<FRHIGPUBufferReadback> Ring[SlotCount];
-        int32 Oldest=0;
-        int32 Pending=0;
-        FVector HeadA=FVector::ZeroVector, HeadB=FVector::ZeroVector;
-        bool bHasOrigins=false;
+        FDaySlot Ring[SlotCount];
+        int32 Oldest = 0, Pending = 0, RenderCount = 0;
+        uint32 RenderEpoch = 0;
+        TArray<float> Scratch;
         FCriticalSection Mutex;
-        float LatestA=-1.f, LatestB=-1.f;
+        TArray<float> Latest;
+        uint32 LatestEpoch = 0;
     };
 
-    TSharedPtr<FDayMeterExtension,ESPMode::ThreadSafe> DayExtension;
+    TSharedPtr<FDayMeterExtension, ESPMode::ThreadSafe> DayExtension;
+    int32 GameCount = 0;
+    uint32 GameEpoch = 0;
 }
 
 void StartDayMeter(UWorld* World)
 {
     check(IsInGameThread());
-    DayExtension.Reset();
-    if(World && World->IsGameWorld())
-        DayExtension=FSceneViewExtensions::NewExtension<FDayMeterExtension>(World);
+    StopDayMeter();
+    if (World && World->IsGameWorld())
+        DayExtension = FSceneViewExtensions::NewExtension<FDayMeterExtension>(World);
 }
 
 void StopDayMeter()
 {
     check(IsInGameThread());
-    DayExtension.Reset();
-}
-
-void SetDayMeterOrigins(const FVector& A, const FVector& B)
-{
-    check(IsInGameThread());
-    if(!DayExtension) return;
-    // Queue each origin update before the matching world frame; a shared
-    // game/render-thread position can be a frame ahead at a fast doorway.
-    auto Extension=DayExtension;
-    ENQUEUE_RENDER_COMMAND(AsterDayMeterOriginUpdate)(
-        [Extension,A,B](FRHICommandListImmediate&)
+    GameCount = 0;
+    GameEpoch = 0;
+    if (!DayExtension) return;
+    // Keep pending graph copies alive through already queued render work.
+    auto Retiring = MoveTemp(DayExtension);
+    ENQUEUE_RENDER_COMMAND(AsterDayMeterStop)(
+        [Retiring](FRHICommandListImmediate&)
         {
-            Extension->UpdateOrigins(A,B);
+            Retiring->SetRosterRT(0, 0);
         });
 }
 
-bool ReadDayMeter(float& A,float& B)
+void SetDayMeterRoster(int32 Count, uint32 Epoch)
 {
     check(IsInGameThread());
-    A=B=-1.f;
-    return DayExtension.IsValid() && DayExtension->Read(A,B);
+    if (!DayExtension) return;
+    Count = FMath::Clamp(Count, 0, MaxOwners);
+    if (GameCount == Count && GameEpoch == Epoch) return;
+    GameCount = Count;
+    GameEpoch = Epoch;
+    auto Extension = DayExtension;
+    ENQUEUE_RENDER_COMMAND(AsterDayMeterRosterUpdate)(
+        [Extension, Count, Epoch](FRHICommandListImmediate&)
+        {
+            Extension->SetRosterRT(Count, Epoch);
+        });
+}
+
+bool ReadDayMeterRoster(TArray<float>& Out, uint32 Epoch)
+{
+    check(IsInGameThread());
+    Out.Reset();
+    return DayExtension.IsValid() && Epoch == GameEpoch && DayExtension->Consume(Out, GameCount, Epoch);
 }

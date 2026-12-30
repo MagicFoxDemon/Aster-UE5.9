@@ -1,0 +1,10 @@
+// Aster Crowd, classic SM6, r.GBufferFormat=1. Raw integer texel loads only.
+// Caller checks the Aster cloth marker (D.a in 64..127) and view mode.
+uint AsterReadOwner(float3 PackedA, float3 PackedB)
+{
+    uint3 aC = (uint3)round(saturate(PackedA) * 1023.);
+    uint3 bC = (uint3)round(saturate(PackedB) * 255.);
+    uint loC = (bC.x & 3u) | ((bC.y & 3u) << 2u) | ((bC.z & 3u) << 4u);
+    uint hiC = (aC.x & 3u) | ((aC.y & 3u) << 2u) | ((aC.z & 3u) << 4u);
+    return loC | (hiC << 6u);
+}

@@ -11,10 +11,17 @@ PARAMS=dict(HoneyScatter=1.,ReflectedHue=1.,NightComplexion=1.,NightSilk=1.,
             SunAccess=0.,PartAccess=(0.,0.,0.),LanternStrength=1.,
             LocalShare=0.,KeyLux=0.,FillLux=0.,KeyRGB=(1.,1.,1.),
             FillRGB=(1.,1.,1.),FormAxis=(1.,0.,0.),FillAxis=(0.,0.,0.),
-            AzureMasks=(0.,0.,0.),NeonArc=1.,NeonVeil=1.,MoonVeil=1.,AzureSeam=1.)
+            AzureMasks=(0.,0.,0.),NeonArc=1.,NeonVeil=1.,MoonVeil=1.,AzureSeam=1.,
+            CrowdBank='/Game/Hair04/HairFlow',CrowdSlots=0.,CrowdDebug=0.)
 
 def make_control(m,name,default,x,y):
-    if name in ('NeonArc','NeonVeil','MoonVeil','AzureSeam'):
+    if name=='CrowdBank':
+        import unreal as u
+        return m.node('TextureObjectParameter',x,y,parameter_name=name,texture=m.A.load_asset(default),
+                      sampler_type=u.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+    if name in ('CrowdSlots','CrowdDebug'):
+        group='Runtime | Crowd'
+    elif name in ('NeonArc','NeonVeil','MoonVeil','AzureSeam'):
         group='Lantern | Night portrait'
     elif name in ('AzureMasks','LocalShare','KeyLux','FillLux','FormAxis','FillAxis','KeyRGB','FillRGB'):
         group='Runtime | Local key'
@@ -33,7 +40,10 @@ def make_control(m,name,default,x,y):
 
 def verify(M,instance):
     for name,default in PARAMS.items():
-        if isinstance(default,tuple):
+        if name=='CrowdBank':
+            tex=M.get_material_instance_texture_parameter_value(instance,name)
+            assert tex and tex.get_name()=='HairFlow',name
+        elif isinstance(default,tuple):
             v=M.get_material_instance_vector_parameter_value(instance,name)
             assert max(abs(a-b) for a,b in zip((v.r,v.g,v.b),default))<.0002,name
         else:
@@ -54,12 +64,30 @@ def compose(original):
     src=src.replace(cover,'gain*=1.-.42*litPlane;\n'+cover)
     assert src.count('float litPlane=0.;')==1
     src=src.replace('float litPlane=0.;',(ROOT/'Lantern.ush').read_text('utf8')+'\nfloat litPlane=0.;')
+    # Bind one shared bank to the existing post node. Preserve the single-receiver path.
+    selector=(ROOT/'CrowdSelect.ush').read_text('utf8')
+    src=src.replace('BRANCH if(!tagged)return scene;',selector)
     # Decode all direct GBuffer reads, including neighbour taps in Eye, Honey and Ink.
     def decode(match):
         var=match.group(1)
         lead='float actorMeter=-1.;\n' if var=='data' else ''
         value='actorMeter=('+var+'.r-1.-40.*bucket)/39.;' if var=='data' else ''
+        xy=re.search(r'Load\(int3\((\w+),0\)',match.group(0))[1]
+        if var=='data':
+            body=(ROOT.parent/'Aster/Shaders/Private/CrowdOwner.ush').read_text('utf8')
+            lead+='struct FOwnerDecode {\n'+body+'};\nFOwnerDecode decoder;\n'
         return lead+match.group(0)+f"""
+        uint owner_{var}=0u;
+        BRANCH if((flags&(1u<<31))!=0u && {var}.a>=64. && {var}.a<=127.)
+        {{
+            float4 model_{var}=SceneTexturesStruct.GBufferBTexture.Load(int3({xy},0));
+            if((uint(model_{var}.a*255.+.5)&15u)==SHADINGMODELID_CLOTH)
+            {{
+                owner_{var}=decoder.AsterReadOwner(SceneTexturesStruct.GBufferATexture.Load(int3({xy},0)).xyz,model_{var}.rgb);
+                if(owner_{var}>0u && owner_{var}<=(uint)CrowdSlots) {var}.a+=96.;
+                else owner_{var}=0u;
+            }}
+        }}
         if((flags&(1u<<18))!=0u && {var}.a>=192. && {var}.a<=223.) {var}.a-=32.;
         if((flags&((1u<<19)|128u))==(1u<<19) && {var}.a>=160. && {var}.a<=191. && {var}.r>=1. && {var}.r<=160.)
         {{
@@ -70,6 +98,14 @@ def compose(original):
         """
     src,count=re.subn(r'float4 (\w+)=round\(saturate\(SceneTexturesStruct\.GBufferDTexture\.Load\([^\n;]*;',decode,src)
     assert count==6,count
+    # Prevent a visible neighbour from supplying another actor's face tone or hair highlights.
+    for var in ('other','adj13','t'):
+        needle='('+var+'.r=='
+        assert needle in src,needle
+        src=src.replace(needle,'(owner_'+var+'==owner_data && '+var+'.r==')
+    src=src.replace('bool tagged15=mass.a','bool tagged15=owner_mass==owner_data && mass.a')
+    src=src.replace('bool sameSkin=(face||skin)&&otherSkin;', 'bool sameSkin=owner_b==owner_data && (face||skin)&&otherSkin;')
+    src=src.replace('bool join=other && !sameSkin && (id!=b.r','bool join=other && !sameSkin && (owner_b!=owner_data || id!=b.r')
     return src
 
 def install():

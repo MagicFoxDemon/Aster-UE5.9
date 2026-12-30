@@ -2,7 +2,7 @@
 
 **[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　点光和聚光按头部可见度与能量选主灯。强日照优先，弱月光和双色霓虹分别计算肤色权重。
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　先按本章校准 Lumen 与局部灯，再核对 Nocturne 的逐角色权重。点光和聚光只遮挡各自的贡献，曝光沿用相机设置。
 

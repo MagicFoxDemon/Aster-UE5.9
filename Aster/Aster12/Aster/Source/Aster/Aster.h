@@ -17,6 +17,7 @@ class UTailPreviewAnim : public UAnimInstance
 public:
     float Curl=0.f;
     bool bTailValid=false;
+    TArray<TPair<int32,FTransform>> WalkBones;
     int32 MeshIds[12]{};
     FQuat Steps[12];
     int32 TurnIds[2]={INDEX_NONE,INDEX_NONE};
@@ -35,6 +36,11 @@ public:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void Tick(float DeltaSeconds) override;
+    // Laseta uses one receiver across all slots. Child meshes can share that receiver.
+    int32 RegisterCrowdCharacter(USkeletalMeshComponent* Mesh);
+    bool BindCrowdPart(USkeletalMeshComponent* Mesh,class UMeshComponent* Part);
+    void UnregisterCrowdCharacter(USkeletalMeshComponent* Mesh);
+    void RefreshMeter();
 private:
     TWeakObjectPtr<ADirectionalLight> Sun;
     TWeakObjectPtr<USkeletalMeshComponent> Hero;
@@ -161,6 +167,11 @@ private:
         float HeadSun=0.f;
         FVector3f PartSun=FVector3f::ZeroVector;
         bool SunReady=false;
+        int32 Lead=-1;
+        float Cover=0.f,DomeOpen=0.f;
+        FVector3f Visibility=FVector3f::ZeroVector;
+        bool Probed=false;
+        TArray<TWeakObjectPtr<class UPointLightComponent>,TInlineAllocator<8>> Nearby;
         // Tracked incident key. KeyPos is the real emitter; LocalDir is the
         // filtered head-centred direction, stable across a change of emitter.
         TWeakObjectPtr<class ULightComponent> LocalOwner;
@@ -171,13 +182,46 @@ private:
         bool Ready=false;
     };
     FPortraitLight Reading;
+    void ResolvePortrait(FPortraitLight& S,float Dt,uint32 Bits,const FVector& Point,
+        const FQuat& R,const FQuat& Root,TConstArrayView<TWeakObjectPtr<UPointLightComponent>> Lights,
+        TFunctionRef<float(const FVector&,const FVector&)> Visible,float Fraction);
+    static void ResolveExposure(FPortraitLight& S,float Dt,float Original);
+    struct FReceiver
+    {
+        TWeakObjectPtr<USkeletalMeshComponent> Mesh;
+        TArray<TWeakObjectPtr<UMeshComponent>> Parts;
+        FPortraitLight Light;
+        FVector Head=FVector::ZeroVector;
+    };
+    TArray<FReceiver> Receivers;
+    TMap<TWeakObjectPtr<USkeletalMeshComponent>,int32> SlotMap;
+    TArray<int32> FreeSlots;
+    TArray<FVector4f> BankData;
+    UPROPERTY(Transient) TObjectPtr<class UTexture2D> CrowdBank;
+    TWeakObjectPtr<class UMaterialInstanceDynamic> CrowdInstance;
+    int32 Cursor=0, LiveCount=0, TraceCount=0, VisibleReadbacks=0, ProbeFrame=0;
+    uint32 RosterEpoch=1;
+    bool bCrowdEnabled=false,bCrowdDemo=false,bOwners=false,bFull=false;
+    void SetupCrowd();
+    void ResetCrowd();
+    bool MeterCrowd(float Dt);
+    void ClearReceiver(class UMeshComponent* Mesh);
+    TArray<TWeakObjectPtr<USkeletalMeshComponent>> Walkers;
+    TWeakObjectPtr<class AStaticMeshActor> CrowdFlag;
+    int32 Scenario=0,ShotWarm=0,FrameInClip=0,PreviewCount=3,RigIndex=0;
+    bool bCrowdRoom=false,bRunFilm=false,bRunBench=false,bRunStills=false,bPaused=false,bSingleRig=false;
+    double CrowdTime=0.;
+    FString CrowdFolder,CrowdTrace;
+    void BeginCrowdPreview();
+    void StageCrowd(int32 Scene,int32 Count);
+    void MoveCrowd(float Seconds);
+    void TickCrowdPreview(float Dt);
     FString NightFolder,TraceCsv;
     void BuildDayroom(const FVector& Base);
     void BeginCrossing();
     void MoveCrossing(float Time);
     void TickCrossing(float Dt);
     void CaptureNight();
-    void RefreshMeter();
     void ApplyNocturne();
     void MeterHero(float Dt);
     void SelectNightMode(int32 Mode);

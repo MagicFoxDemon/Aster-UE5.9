@@ -1,6 +1,12 @@
 # Aster 0.12　海岸余晖
 
-**角色光照默认启用 Lantern 和 Azure。** 更新旧工程后先运行 00-Build.cmd。01-Play.cmd 中 J 切换整套局部光，N 独立切换 Nocturne，R 恢复启动设置。查看 GitHub 图集可直接打开 [Lantern](Review/Lantern/README.md) 和 [Azure](Review/Azure/README.md)。
+**默认启用 Aster Crowd、Lantern 和 Azure。** 01-Play.cmd 会收集带 `AsterCrowd` 标签的拉塞塔骨骼演员。动态生成的角色也可通过注册接口接入。
+
+[多人独立受光规范](Docs/Crowd.md) · [拉塞塔多人实拍](Review/Crowd/README.md) · [同屏动态视频](Review/Crowd/Laseta-Crowd.mp4) · [场景图板](Review/Crowd/Scenes.jpg)
+
+用 [52-CrowdPlay.cmd](52-CrowdPlay.cmd) 查看多人走位，用 [53-CrowdCapture.cmd](53-CrowdCapture.cmd) 复拍。下载工程后可打开[离线预览](Review/Crowd/index.html)。项目已有材质，更新旧检出时先用 [00-Build.cmd](00-Build.cmd) 编译。改动角色材质源后运行 [48-LanternBuild.cmd](48-LanternBuild.cmd)，再用 [32-SilkAudit.cmd](32-SilkAudit.cmd) 检查保存的后期和材质连接。
+
+**常规操作**　01-Play.cmd 中 J 切换整套局部光，N 独立切换 Nocturne，R 恢复启动设置。查看 GitHub 图集可直接打开 [Lantern](Review/Lantern/README.md) 和 [Azure](Review/Azure/README.md)。
 
 **Aster Azure**　[霓虹与月光的 16 组实拍](Review/Azure/index.html) · [转头对照](Review/Azure/Turn.mp4) · [分界特写](Review/Azure/Edge.jpg) · [参数与复测](Docs/Azure.md)。50-AzurePlay.cmd 中用左右键换机位，J 切换本次调整，空格启停转头。
 

@@ -1,76 +1,55 @@
 #include "/Engine/Public/Platform.ush"
-// Main view only. Sparse 128 x 128 samples over the tracked portraits.
-// Every tile can contribute to either subject. Assign using the visible point's
-// translated world distance to the tracked heads, not the camera framing.
+// One sample lattice for all visible characters. Read the same packed ID
+// that the portrait shader sees, including where two actors overlap.
 #include "/Engine/Private/Common.ush"
+#include "/Engine/Private/ShadingCommon.ush"
 
+#include "/Aster/Private/CrowdOwner.ush"
+Texture2D DayNormal;
 Texture2D DayColor;
+Texture2D DayModel;
 Texture2D DayTag;
 Texture2D DayPigment;
-Texture2D DayDepth;
-float3 DayHeadA;
-float3 DayHeadB;
-RWStructuredBuffer<float4> DaySums;
-groupshared float4 PartialA[64];
-groupshared float4 PartialB[64];
+uint DayCount;
+RWStructuredBuffer<uint4> DaySums;
 
 [numthreads(8,8,1)]
-void DayMeterCS(uint3 group : SV_GroupID, uint3 tid : SV_GroupThreadID, uint lane : SV_GroupIndex)
+void DayMeterCS(uint3 tid : SV_DispatchThreadID)
 {
     const uint2 origin = View.ViewRectMinAndSize.xy;
     const uint2 size = View.ViewRectMinAndSize.zw;
-    const uint2 start = uint2(16,32)*group.xy + tid.xy;
+    const float2 uv = (float2(tid.xy) + .5) / 128.;
+    int3 p = int3(origin + min(uint2(uv * size), size - 1), 0);
+    uint4 tag = uint4(round(saturate(DayTag.Load(p)) * 255.));
+    float4 packed = DayModel.Load(p);
+    if ((uint(round(saturate(packed.a)*255.)) & SHADINGMODELID_MASK)!=SHADINGMODELID_CLOTH) return;
+    uint owner=0;
+    if (((uint)View.PostVolumeUserFlags & (1u<<31))!=0u)
+    {
+        if(tag.a<64u || tag.a>127u)return;
+        owner=AsterReadOwner(DayNormal.Load(p).rgb,packed.rgb);
+    }
+    else if(DayCount==1 && tag.a>=160u && tag.a<=223u)owner=1u;
+    if(owner==0u || owner>DayCount)return;
+    bool face=(tag.r==185 || (tag.r>=1 && tag.r<=40)) && tag.g==19;
+    bool skin=(tag.r==209 || tag.r==210 || (tag.r>=41 && tag.r<=80)) && tag.g>=32 && tag.g<=223;
+    if(!face && !skin)return;
+
     const float3 luma = float3(.2126,.7152,.0722);
-    float4 tallyA=0, tallyB=0;
-    [unroll] for(uint y=0;y<4;y++)
-    [unroll] for(uint x=0;x<2;x++)
+    float albedo = dot(DayPigment.Load(p).rgb, luma);
+    if (albedo < .065) return;
+    float hdr = max(0., dot(DayColor.Load(p).rgb, luma) * View.OneOverPreExposure);
+    // Even the maximum 128^2 samples in one bin stay below 339 million.
+    uint value = uint(round(4096. * log2(1. + 4. * min(8., hdr/albedo))));
+    uint index = owner - 1u;
+    if (face)
     {
-        uint2 pointXY=start+uint2(8*x+64*group.z,8*y);
-        // Fixed subcell layout avoids introducing an unrelated flicker source.
-        float2 uv=(float2(pointXY)+.5)/128.;
-        int3 p=int3(origin+min(uint2(uv*size),size-1),0);
-        uint4 tag=uint4(round(saturate(DayTag.Load(p))*255.));
-        // Scene colour remains measurable with practical lights in a sealed room.
-        if((View.PostVolumeUserFlags & (1<<18))!=0 && tag.a>=192 && tag.a<=223)tag.a-=32;
-        bool face=(tag.r==185 || (tag.r>=1 && tag.r<=40)) && tag.g==19;
-        bool skin=(tag.r==209 || (tag.r>=41 && tag.r<=80)) && tag.g>=32 && tag.g<=223;
-        if(tag.a<160 || tag.a>191 || !(face || skin))continue;
-        float deviceZ=DayDepth.Load(p).r;
-        if(deviceZ<=0.)continue;
-        float3 world=SvPositionToTranslatedWorld(float4(float2(p.xy)+.5,deviceZ,1.));
-        float3 dA=world-DayHeadA, dB=world-DayHeadB;
-        // Coincident origins mean one subject; a second meter is optional.
-        bool single=all(DayHeadA==DayHeadB);
-        float da=dot(dA,dA), db=single?1.e12:dot(dB,dB);
-        float radius=face?24.:75.;
-        if(min(da,db)>radius*radius)continue;
-        // Reject the ambiguous band on touching shoulders and crossed arms.
-        if(abs(da-db)<.075*(da+db))continue;
-        float albedo=dot(DayPigment.Load(p).rgb,luma);
-        if(albedo<.065)continue;
-        float hdr=max(0.,dot(DayColor.Load(p).rgb,luma)*View.OneOverPreExposure);
-        // Robust mean: continuous at black, compress a bright glint's leverage.
-        float e=log2(1.+4.*min(8.,hdr/albedo));
-        float4 value=face ? float4(e,1.,0.,0.) : float4(0.,0.,e,1.);
-        if(da<db)tallyA+=value;
-        else tallyB+=value;
+        InterlockedAdd(DaySums[index].x, value);
+        InterlockedAdd(DaySums[index].y, 1u);
     }
-    PartialA[lane]=tallyA;
-    PartialB[lane]=tallyB;
-    GroupMemoryBarrierWithGroupSync();
-    [unroll] for(uint span=32;span>0;span>>=1)
+    else
     {
-        if(lane<span)
-        {
-            PartialA[lane]+=PartialA[lane+span];
-            PartialB[lane]+=PartialB[lane+span];
-        }
-        GroupMemoryBarrierWithGroupSync();
-    }
-    if(lane==0)
-    {
-        uint index=group.x+4*group.y+16*group.z;
-        DaySums[index]=PartialA[0];
-        DaySums[index+32]=PartialB[0];
+        InterlockedAdd(DaySums[index].z, value);
+        InterlockedAdd(DaySums[index].w, 1u);
     }
 }

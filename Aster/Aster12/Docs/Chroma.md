@@ -6,7 +6,7 @@
 
 [11 组原图索引](../Review/Chroma/README.md)　[离线同机位对照](../Review/Chroma/index.html)　[9 秒移动投影](../Review/Chroma/LightSweep.mp4)　[角色着色](../../../Engine/Shaders/Private/AsterLighting.ush)　[色彩调整](../Pipeline/Chroma/Polish.ush)
 
-**常规启动默认启用 Chroma、Aster Eye、Silk 珍珠、Nocturne 自动测光、Lantern 和 Azure。** 01-Play.cmd 和编辑器 Play 使用保存在 Terrace 中的设置。P 切换整套 Chroma 与 Silk，K 单独切换藏色，E 对照眼部，R 恢复默认。原角色 UV、底色、骨骼与合并阴影规则保持不变。
+**常规启动默认启用 Chroma、Aster Eye、Silk 珍珠、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** 01-Play.cmd 和编辑器 Play 使用保存在 Terrace 中的设置。P 切换整套 Chroma 与 Silk，K 单独切换藏色，E 对照眼部，R 恢复默认。原角色 UV、底色、骨骼与合并阴影规则保持不变。
 
 26-ChromaPlay.cmd 用原始发材质和 MI_Ink 单独隔离 Chroma，P 在这个模式里只切换 Chroma。空格与退格换景，M 按住闭眼笑，R 回到叶隙暖阳。单独比较发丝请运行 30-SilkPlay.cmd 或打开[珍珠实拍](../Review/Silk/README.md)。
 
@@ -44,7 +44,7 @@
 
 局部单像素抽样从关闭藏色到开启藏色，廊下皮肤 (1285,700) 由 (255,222,196) 变成 (255,219,180)，叶隙光发顶 (1049,296) 由 (255,249,241) 变成 (255,250,224)，正午发束暗边 (1249,494) 由 (236,118,136) 变成 (232,105,129)。时域重建与间接光会产生轻微帧间差异，比较时请同时看邻域。全黑机位两版 RGB 峰值为零。
 
-动态演示在引擎中移动遮光板并驱动头颈、眨眼，1920 × 1080，24 帧每秒，共 216 帧。运动时每个姿势保留 3 个引擎更新步，视频不代表实时性能。四邻点采样与强光内缘会增加像素成本。仍待验证多人重叠、极远 LOD、其他平台着色器变体与打包性能。已测试 Windows DX12、SM6、经典延迟渲染、Lumen、方向光虚拟阴影。未提供方向光衰减纹理的着色路径需要另测。
+动态演示在引擎中移动遮光板并驱动头颈、眨眼，1920 × 1080，24 帧每秒，共 216 帧。运动时每个姿势保留 3 个引擎更新步，视频不代表实时性能。四邻点采样与强光内缘会增加像素成本。多人交错见[Crowd 实拍说明](Crowd.md)。极远 LOD、其他平台着色器变体与打包性能仍需复测。已测试 Windows DX12、SM6、经典延迟渲染、Lumen、方向光虚拟阴影。未提供方向光衰减纹理的着色路径需要另测。
 
 ## 本机重建
 

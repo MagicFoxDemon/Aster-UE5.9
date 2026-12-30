@@ -9,7 +9,10 @@ void AAsterMode::AuditAzure(float Dt)
     const bool Live=FParse::Param(FCommandLine::Get(),TEXT("AzureLive"));
     const bool Motion=!Live && FParse::Param(FCommandLine::Get(),TEXT("AzureMotion"));
     const TCHAR* Track=bAzureEnabled?TEXT("After"):TEXT("Before");
-    const FString Out=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Azure")/Track/(Motion?TEXT("Motion"):TEXT("Frames")));
+    const bool Regression=FParse::Param(FCommandLine::Get(),TEXT("CrowdRegression"));
+    const FString Folder=Regression?FPaths::ProjectSavedDir()/TEXT("Crowd/Single")/(bCrowdEnabled?TEXT("Indexed"):TEXT("Legacy"))
+                                   :FPaths::ProjectSavedDir()/TEXT("Azure")/Track;
+    const FString Out=FPaths::ConvertRelativePathToFull(Folder/(Motion?TEXT("Motion"):TEXT("Frames")));
     enum { NeonA,NightA,NeonLeftA,NeonRightA,NeonProfileA,NeonWideA,NeonReverseA,
            MoonLeftA,MoonRightA,MoonHighA,MoonWideA,MoonShadeA,NoonA,CanopyA,HaloA,BlackA,CountA };
     struct FAzureShot {const TCHAR* Name;int32 Rig;float Yaw,Pitch,Height,Radius,Fov;};

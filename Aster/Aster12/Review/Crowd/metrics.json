@@ -1,0 +1,345 @@
+{
+  "shots": {
+    "Library": {
+      "actors": 3,
+      "minTravelCm": 103.41,
+      "dualKeyFrames": 26,
+      "separateShadowFrames": 0,
+      "maxRays": 56
+    },
+    "Neon": {
+      "actors": 3,
+      "minTravelCm": 193.73,
+      "dualKeyFrames": 90,
+      "separateShadowFrames": 0,
+      "maxRays": 108
+    },
+    "Moon": {
+      "actors": 3,
+      "minTravelCm": 171.57,
+      "dualKeyFrames": 0,
+      "separateShadowFrames": 31,
+      "maxRays": 102
+    },
+    "Cross": {
+      "actors": 6,
+      "minTravelCm": 192.05,
+      "dualKeyFrames": 90,
+      "separateShadowFrames": 0,
+      "maxRays": 66
+    },
+    "Day": {
+      "actors": 12,
+      "minTravelCm": 151.15,
+      "dualKeyFrames": 0,
+      "separateShadowFrames": 0,
+      "maxRays": 108
+    },
+    "Portrait": {
+      "actors": 2,
+      "minTravelCm": 129.15,
+      "dualKeyFrames": 90,
+      "separateShadowFrames": 0,
+      "maxRays": 72
+    }
+  },
+  "bench": {
+    "2": {
+      "Full": {
+        "gpu_ms": [
+          6.6018,
+          7.37985
+        ],
+        "game_ms": [
+          0.11595,
+          0.13635
+        ],
+        "meter_ms": [
+          0.07455,
+          0.08806
+        ],
+        "draws": [
+          219.5,
+          238.0
+        ],
+        "tris": [
+          1121209.0,
+          1123131.0
+        ],
+        "rays": [
+          72.0,
+          72.0
+        ],
+        "peakRays": 72
+      },
+      "Budget": {
+        "gpu_ms": [
+          6.64885,
+          7.57255
+        ],
+        "game_ms": [
+          0.12145,
+          0.16091
+        ],
+        "meter_ms": [
+          0.07775,
+          0.09971
+        ],
+        "draws": [
+          218.0,
+          239.0
+        ],
+        "tris": [
+          1121209.0,
+          1123137.6
+        ],
+        "rays": [
+          72.0,
+          72.0
+        ],
+        "peakRays": 72
+      }
+    },
+    "6": {
+      "Full": {
+        "gpu_ms": [
+          9.1389,
+          10.13603
+        ],
+        "game_ms": [
+          0.18775,
+          0.21883
+        ],
+        "meter_ms": [
+          0.13505,
+          0.1599
+        ],
+        "draws": [
+          496.0,
+          507.55
+        ],
+        "tris": [
+          3356757.0,
+          3358679.0
+        ],
+        "rays": [
+          216.0,
+          216.0
+        ],
+        "peakRays": 216
+      },
+      "Budget": {
+        "gpu_ms": [
+          9.1432,
+          10.0171
+        ],
+        "game_ms": [
+          0.1388,
+          0.1893
+        ],
+        "meter_ms": [
+          0.0829,
+          0.11567
+        ],
+        "draws": [
+          491.0,
+          509.0
+        ],
+        "tris": [
+          3356757.0,
+          3358679.0
+        ],
+        "rays": [
+          66.0,
+          66.0
+        ],
+        "peakRays": 66
+      }
+    },
+    "12": {
+      "Full": {
+        "gpu_ms": [
+          11.21805,
+          12.51487
+        ],
+        "game_ms": [
+          0.2935,
+          0.32769
+        ],
+        "meter_ms": [
+          0.2247,
+          0.24942
+        ],
+        "draws": [
+          889.0,
+          900.0
+        ],
+        "tris": [
+          6709953.0,
+          6711887.0
+        ],
+        "rays": [
+          428.0,
+          428.0
+        ],
+        "peakRays": 428
+      },
+      "Budget": {
+        "gpu_ms": [
+          11.26805,
+          12.60715
+        ],
+        "game_ms": [
+          0.18425,
+          0.22761
+        ],
+        "meter_ms": [
+          0.11395,
+          0.14388
+        ],
+        "draws": [
+          883.5,
+          898.55
+        ],
+        "tris": [
+          6709941.0,
+          6711864.2
+        ],
+        "rays": [
+          128.0,
+          128.0
+        ],
+        "peakRays": 128
+      }
+    },
+    "24": {
+      "Full": {
+        "gpu_ms": [
+          15.36245,
+          16.50939
+        ],
+        "game_ms": [
+          0.53975,
+          0.66099
+        ],
+        "meter_ms": [
+          0.42025,
+          0.50511
+        ],
+        "draws": [
+          1635.0,
+          1684.75
+        ],
+        "tris": [
+          13415973.0,
+          13418039.6
+        ],
+        "rays": [
+          852.0,
+          852.0
+        ],
+        "peakRays": 852
+      },
+      "Budget": {
+        "gpu_ms": [
+          15.348,
+          16.4935
+        ],
+        "game_ms": [
+          0.2491,
+          0.30172
+        ],
+        "meter_ms": [
+          0.1395,
+          0.17317
+        ],
+        "draws": [
+          1634.5,
+          1673.0
+        ],
+        "tris": [
+          13415925.0,
+          13417985.0
+        ],
+        "rays": [
+          137.0,
+          138.0
+        ],
+        "peakRays": 138
+      }
+    }
+  },
+  "single": {
+    "Black": {
+      "meanAbs8": 0.0,
+      "p99": 0
+    },
+    "Canopy": {
+      "meanAbs8": 0.5854,
+      "p99": 3
+    },
+    "Halo": {
+      "meanAbs8": 0.7085,
+      "p99": 5
+    },
+    "MoonHigh": {
+      "meanAbs8": 0.442,
+      "p99": 4
+    },
+    "MoonLeft": {
+      "meanAbs8": 0.1295,
+      "p99": 2
+    },
+    "MoonRight": {
+      "meanAbs8": 0.1653,
+      "p99": 2
+    },
+    "MoonShade": {
+      "meanAbs8": 0.2493,
+      "p99": 3
+    },
+    "MoonWide": {
+      "meanAbs8": 0.2396,
+      "p99": 3
+    },
+    "Neon": {
+      "meanAbs8": 0.2048,
+      "p99": 2
+    },
+    "NeonLeft": {
+      "meanAbs8": 0.1785,
+      "p99": 2
+    },
+    "NeonProfile": {
+      "meanAbs8": 0.1376,
+      "p99": 2
+    },
+    "NeonReverse": {
+      "meanAbs8": 0.1496,
+      "p99": 2
+    },
+    "NeonRight": {
+      "meanAbs8": 0.1578,
+      "p99": 2
+    },
+    "NeonWide": {
+      "meanAbs8": 0.1348,
+      "p99": 2
+    },
+    "Night": {
+      "meanAbs8": 0.2577,
+      "p99": 3
+    },
+    "Noon": {
+      "meanAbs8": 0.2785,
+      "p99": 2
+    }
+  },
+  "movie": {
+    "frames": 540,
+    "fps": 30,
+    "seconds": 18,
+    "minDelta8": 3.454,
+    "maxDelta8": 10.5727
+  }
+}

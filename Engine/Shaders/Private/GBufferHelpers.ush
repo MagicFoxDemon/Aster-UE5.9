@@ -402,9 +402,14 @@ void GBufferPostDecode(inout FGBufferData Ret, bool bChecker, bool bGetNormalize
     // Aster 0.9 | ink. The post material reads the raw data texture, but
     // lighting, reflection and virtual shadow receivers get the original value.
 #if !SUBSTRATE_ENABLED && !SHADING_PATH_MOBILE
+    // Aster Crowd keeps the original material IDs and controls in D.rgb.
+    // Restore the width band in a local only. Unregistered materials are unchanged.
+    bool crowdC = (((uint)View.PostVolumeUserFlags & ((1u<<31)|(1u<<29)|64u|128u)) == ((1u<<31)|(1u<<29))) &&
+                  Ret.CustomData.a > 63.5/255. && Ret.CustomData.a < 127.5/255.;
+    float widthC = Ret.CustomData.a + (crowdC ? 96./255. : 0.);
     bool enclosed15 = (View.PostVolumeUserFlags & (1<<18)) != 0 &&
-                      Ret.CustomData.a>191.5/255. && Ret.CustomData.a<223.5/255.;
-    BRANCH if(Ret.ShadingModelID==SHADINGMODELID_CLOTH && Ret.CustomData.a>159.5/255. && (Ret.CustomData.a<191.5/255. || enclosed15))
+                      widthC>191.5/255. && widthC<223.5/255.;
+    BRANCH if(Ret.ShadingModelID==SHADINGMODELID_CLOTH && widthC>159.5/255. && (widthC<191.5/255. || enclosed15))
     {
         float2 k=round(Ret.CustomData.rg*255.);
         // Recover the integer ID. Only the float32 register copy carries
@@ -424,6 +429,16 @@ void GBufferPostDecode(inout FGBufferData Ret, bool bChecker, bool bGetNormalize
             (k.x==244. && (k.y==11.||k.y==22.||k.y==33.||k.y==44.||k.y==55.));
         if(portrait || skinHair || gear || wing || tail)
         {
+            BRANCH if (crowdC)
+            {
+                // WorldNormal is linearly decoded here, before UE normalizes it below.
+                uint3 nC = (uint3)round(saturate(Ret.WorldNormal * .5 + .5) * 1023.);
+                Ret.WorldNormal = (float3(nC >> 2u) - 127.) / 127.;
+                uint3 pC = (uint3)round(saturate(float3(Ret.Metallic, Ret.Specular, Ret.Roughness)) * 255.);
+                Ret.Metallic  = float(pC.x >> 2u) / 63.;
+                Ret.Specular  = float(pC.y >> 2u) / 63.;
+                Ret.Roughness = float(pC.z >> 2u) / 63.;
+            }
             Ret.CustomData.a=0.;
             // Register-only fraction, like the Nocturne weight in R. All
             // categorical consumers still round to the same original ID.

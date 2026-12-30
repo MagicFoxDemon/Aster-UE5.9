@@ -8,6 +8,14 @@ Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装�
 
 ## Aster 0.12 · 海岸余晖
 
+### Crowd · 多角色独立受光
+
+**Aster Crowd 默认启用。** 同一镜头中的每个角色独立选择主灯、计算遮挡并保留自己的测光历史。角色交错时，脸、发束、翅膀、尾巴和衣装按可见像素读取所属角色的光照。
+
+[多人独立受光规范](Aster/Aster12/Docs/Crowd.md) · [拉塞塔多人实拍](Aster/Aster12/Review/Crowd/README.md) · [同屏动态视频](Aster/Aster12/Review/Crowd/Laseta-Crowd.mp4) · [场景图板](Aster/Aster12/Review/Crowd/Scenes.jpg)
+
+[![拉塞塔多人同屏实拍](Aster/Aster12/Review/Crowd/Scenes.jpg)](Aster/Aster12/Review/Crowd/README.md)
+
 ### Lantern 与 Azure · 角色局部光与夜景肤色
 
 **Lantern 与 Azure 已纳入角色默认光照。** Lantern 让脸和发束共用一个主灯方向，其余灯光补色。Azure 只在双色霓虹和弱月光下调整肤色与交界藏色。保留 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光和刘海影深度 1.15。

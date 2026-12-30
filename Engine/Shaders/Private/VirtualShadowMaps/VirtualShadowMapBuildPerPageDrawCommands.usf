@@ -88,7 +88,8 @@ bool WriteCmd(uint MipViewId, uint InstanceId, uint IndirectArgIndex, uint Culli
 }
 
 #define MAX_SINGLE_THREAD_MARKING_AREA (8U)
-#define MARKING_JOB_QUEUE_SIZE (NUM_THREADS_PER_GROUP * 2U)
+// Preserve the direct overflow path for unusually dense non-Nanite casts.
+#define MARKING_JOB_QUEUE_SIZE (NUM_THREADS_PER_GROUP * 8U)
 
 struct FSharedMarkingJob
 {

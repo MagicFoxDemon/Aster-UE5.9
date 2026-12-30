@@ -162,6 +162,9 @@
     "NeonArc": 1.0,
     "NeonVeil": 1.0,
     "MoonVeil": 1.0,
-    "AzureSeam": 1.0
+    "AzureSeam": 1.0,
+    "CrowdBank": "/Game/Hair04/HairFlow",
+    "CrowdSlots": 0.0,
+    "CrowdDebug": 0.0
   }
 }

@@ -2,7 +2,7 @@
 
 **[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　沿用 MI_SilkInk 的单个景深前通道，在描边前完成局部光分色。核对室内亮灯、双灯交接与日照回退。
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　自动测光先读取主视图 HDR，再由 MI_SilkInk 在 Chroma 之后、描边之前调色。NightComplexion、NightDensity、NightSilk 和 NightFabric 默认均为 1。
 
@@ -63,6 +63,6 @@ RTX 5080，1920 × 1080，DX12、SM6，开发版离屏运行。每个机位按�
 | 清晨街道 | 5.007 | 5.078 | 5.708 | 6.126 |
 | 霓虹面部 | 5.780 | 5.681 | 6.255 | 6.264 |
 
-三组的中位数差异均小于 0.10 毫秒，街道的 P95 增加约 0.42 毫秒。这是单机、同一着色器中切换分支的测量。出包、移动端、多人同屏和不同屏幕比例未验证。屏幕采样的光晕可能在小面积遮挡快速越过日轮时变化，当前太阳取样以主视口为准。远方城市和山体仍沿用原有简化轮廓。
+三组的中位数差异均小于 0.10 毫秒，街道的 P95 增加约 0.42 毫秒。这是单机、同一着色器中切换分支的测量。这组历史数据不含多人同屏、出包、移动端和不同屏幕比例。多人试验见[Crowd](Crowd.md)。屏幕采样的光晕可能在小面积遮挡快速越过日轮时变化，当前太阳取样以主视口为准。远方城市和山体仍沿用原有简化轮廓。
 
 [原始记录](../Review/Stats/timing.csv)　[统计](../Review/Stats/timing.json)　[曲线与光晕](../Pipeline/Coast/Afterlight.ush)　[相机代码](../Aster/Source/Aster/Aster.cpp)　[生成材质](../Pipeline/CoastInk.py)

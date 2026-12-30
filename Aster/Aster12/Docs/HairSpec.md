@@ -2,7 +2,7 @@
 
 **[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　脸与发束共用主灯方向，辅灯补色。用双灯交接检查发束亮带与眉眼透显。
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern 和 Azure。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　自动适配保留珍珠预设。在低照度下检查发梢反光、刘海投影和眼睛透显的分界。
 
@@ -70,5 +70,5 @@
 ## 验收
 
 - [ ] 偏转约 43°、俯拍约 15°，以高对比背景检查实际被挡住的眉尾与上眼线。0.6 中用 T 切换透显，Y 切换发丝亮带，H 切换脸部刘海影。
-- [ ] 单眼、半闭、全闭、闭眼笑时无眼神光残留。侧面和背面无远眼穿出。多人近脸需另外验证角色归属。
+- [ ] 单眼、半闭、全闭、闭眼笑时无眼神光残留。侧面和背面无远眼穿出。在多人近景中检查发梢、眉眼和相邻角色的受光归属。
 - [ ] 固定主光转动头骨，固定机位扫光，最后检查远景 mip 和发束物理。静态发影与 AO 在大幅动作下可能保留初始形态的印迹。

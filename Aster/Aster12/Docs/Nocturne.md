@@ -33,9 +33,9 @@
 
 ## 测光与过渡
 
-[测光着色器](../Aster/Shaders/Private/DayMeter.usf) 在主视图后期前稀疏采样，按真实深度与头骨位置筛选可见脸部和皮肤。用头心附近的脸部和身体样本估算角色受光，剔除远处背景、发色和衣料。覆盖充分时，脸部占 65%，身体皮肤占 35%。去掉预曝光的影响，再除以线性底色亮度，减小肤色差异和高光对读数的影响。[视图扩展](../Aster/Source/AsterShaderMount/Private/DayMeter.cpp) 异步回读统计量，避免逐帧等待 GPU。该读数包含真实投影和间接光，也会受到材质与可见面积影响。
+[测光着色器](../Aster/Shaders/Private/DayMeter.usf) 在主视图后期前稀疏采样。[Crowd](Crowd.md) 按可见像素上的编号归集脸部和身体样本，排除背景、发色和衣料。单人兼容路径保留原有测光。覆盖充分时，脸部占 65%，身体皮肤占 35%。去掉预曝光的影响，再除以线性底色亮度，减小肤色差异和高光对读数的影响。[视图扩展](../Aster/Source/AsterShaderMount/Private/DayMeter.cpp) 异步回读统计量，避免逐帧等待 GPU。该读数包含真实投影和间接光，也会受到材质与可见面积影响。
 
-[运行时控制](../Aster/Source/Aster/Nocturne.inl) 同时检查日光遮挡、天空开阔度与附近可见灯。屏幕样本不足时回到世界探针。下面的数值按本示例的相对光照标度给出。迁移关卡时请重新标定，不能直接代入照度计的 lux 或截图的 8 位亮度。
+[运行时控制](../Aster/Source/Aster/Nocturne.inl) 同时检查日光遮挡、天空开阔度与附近可见灯。屏幕样本不足时回到世界探针。下表记录单角色基线。多人模式按查询预算刷新遮挡。迁移关卡时请重新标定，不能直接代入照度计的 lux 或截图的 8 位亮度。
 
 | 项目 | 默认值 | 用途 |
 |---|---|---|
@@ -67,6 +67,6 @@
 
 完整重建可按 `20-PostLab.cmd -ChromaRig`、`28-SilkLab.cmd` 和 48-LanternBuild.cmd 的顺序恢复当前绑定。`28-SilkLab.cmd` 已包含 Nocturne，单独改夜间调色后可直接用 `33-NocturneLab.cmd`。复拍会更新对应的预览输出。查看[静帧校验数据](../Review/Nocturne/capture.json)与[往返记录](../Review/Nocturne/motion.json)。保留原图、权重记录与灯光条件。检查日照下有无残留补色、站在门边有无闪动、眼睛和衣料是否归黑、天空球是否遮挡探针。遇到日景偏色，先看测光权重与遮挡记录，再检查材质底色和灯光。
 
-示例面向 UE 5.9.0、Windows DX12、SM6、经典延迟渲染、软件 Lumen 和 VSM。实机录制帧率不代表游戏帧率。多角色、多视图、打包、移动端和目标 GPU 的开销需另行验证。
+示例面向 UE 5.9.0、Windows DX12、SM6、经典延迟渲染、软件 Lumen 和 VSM。实机录制帧率不代表游戏帧率。同屏复测见[多人受光规范](Crowd.md)。多视图、打包、移动端和目标 GPU 的开销仍需另行验证。
 
 [光照基线](LightSpec.md) · [后期规范](PostSpec.md) · [项目运行说明](../README.md) · [Epic EULA](../../../LICENSE.txt)

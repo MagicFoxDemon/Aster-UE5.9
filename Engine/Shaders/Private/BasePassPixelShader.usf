@@ -2423,6 +2423,7 @@ void FPixelShaderInOut_MainPS(
             // Aster 0.9 | ink. Negative custom data leaves the Cloth BRDF and
             // indirect diffuse unchanged. Only the final MRT carries line width.
 #if MATERIAL_SHADINGMODEL_CLOTH && !SUBSTRATE_ENABLED && !SHADING_PATH_MOBILE
+            uint asterOwnerC = 0u;
             if (GBuffer.ShadingModelID == SHADINGMODELID_CLOTH)
             {
                 float asterInput = GetMaterialCustomData0(PixelMaterialInputs);
@@ -2433,6 +2434,17 @@ void FPixelShaderInOut_MainPS(
                     bool enclosed15 = (View.PostVolumeUserFlags & (1<<18)) != 0 &&
                         GetPrimitiveData(MaterialParameters).CustomPrimitiveData[3].y>.5;
                     GBuffer.CustomData.a = ((enclosed15 ? 192. : 160.) + round(31. * saturate(-asterInput - 1.))) / 255.;
+                    // CPD3 is the unused fourth component of HeadCenter. 0 is the legacy path.
+                    // Require modern Chroma and the project's UNORM10 / UNORM8 layout.
+                    float slotC = GetPrimitiveData(MaterialParameters).CustomPrimitiveData[0].w;
+                    uint flagsC = (uint)View.PostVolumeUserFlags;
+                    if ((flagsC & ((1u<<31)|(1u<<29)|64u|128u)) == ((1u<<31)|(1u<<29)) &&
+                        slotC >= 1. && slotC <= 4095. && slotC == floor(slotC))
+                    {
+                        asterOwnerC = (uint)slotC;
+                        // Preserve D.rgb, all five stroke bits, enclosure, eye partition and Nocturne.
+                        GBuffer.CustomData.a -= 96./255.;
+                    }
                     // CPD12 is zero on unmetered assets. Preserve ink width and RGB paint.
                     if (((uint)View.PostVolumeUserFlags & ((1u<<19)|128u))==(1u<<19))
                     {
@@ -2446,6 +2458,22 @@ void FPixelShaderInOut_MainPS(
             }
 #endif
 			EncodeGBufferToMRT(Out, GBuffer, QuantizationBias);
+
+#if MATERIAL_SHADINGMODEL_CLOTH && !SUBSTRATE_ENABLED && !SHADING_PATH_MOBILE
+            BRANCH if (asterOwnerC != 0u)
+            {
+                // Render target A stores signed normals in the upper 8 bits per axis.
+                // Use symmetric rounding with an exact zero, no temporal dither.
+                // The low two bits of each B channel carry bits 0..5, A carries bits 6..11.
+                // Leave the alpha channels (primitive and shading model flags) alone.
+                uint3 highC = uint3(asterOwnerC >> 6u, asterOwnerC >> 8u, asterOwnerC >> 10u) & 3u;
+                uint3 lowC  = uint3(asterOwnerC, asterOwnerC >> 2u, asterOwnerC >> 4u) & 3u;
+                uint3 nC = (uint3)(round(clamp(GBuffer.WorldNormal, -1., 1.) * 127.) + 127.);
+                uint3 pC = (uint3)round(saturate(Out.MRT[2].rgb) * 63.);
+                Out.MRT[1].rgb = float3(4u * nC + highC) / 1023.;
+                Out.MRT[2].rgb = float3(4u * pC + lowC) / 255.;
+            }
+#endif
 
 			if (GBuffer.ShadingModelID == SHADINGMODELID_UNLIT && (!SUBSTRATE_ENABLED || SUBSTRATE_GBUFFER_FORMAT==0)) // Do not touch what Substrate outputs with Format=1
 			{
