@@ -1,0 +1,172 @@
+{
+  "binding": "skin=MI_BloomPaint face=MI_BloomPetal control=SkinPaint paint=PaintAndContact post=/Game/Bloom/Balance/MI_BloomInk.MI_BloomInk",
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "reference": "Review/BloomPaint/After",
+  "poses": {
+    "Wide": {
+      "mean_abs_rgb8": 0.19913,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Noon": {
+      "mean_abs_rgb8": 0.1672,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Side": {
+      "mean_abs_rgb8": 0.19298,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Neck": {
+      "mean_abs_rgb8": 0.2116,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Halo": {
+      "mean_abs_rgb8": 1.41964,
+      "night_weight": [
+        0.60302,
+        0.60565
+      ]
+    },
+    "Warm": {
+      "mean_abs_rgb8": 0.46976,
+      "night_weight": [
+        1.0,
+        1.0
+      ]
+    },
+    "Neon": {
+      "mean_abs_rgb8": 0.51551,
+      "night_weight": [
+        1.0,
+        1.0
+      ]
+    },
+    "NeonSide": {
+      "mean_abs_rgb8": 0.39083,
+      "night_weight": [
+        1.0,
+        1.0
+      ]
+    },
+    "Moon": {
+      "mean_abs_rgb8": 0.18551,
+      "night_weight": [
+        1.0,
+        1.0
+      ]
+    },
+    "Full": {
+      "mean_abs_rgb8": 0.1587,
+      "night_weight": [
+        1.0,
+        1.0
+      ]
+    },
+    "Black": {
+      "mean_abs_rgb8": 0.0,
+      "night_weight": [
+        1.0,
+        1.0
+      ]
+    },
+    "Waist": {
+      "mean_abs_rgb8": 0.24089,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Collar": {
+      "mean_abs_rgb8": 0.2339,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Arm": {
+      "mean_abs_rgb8": 0.15834,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Legs": {
+      "mean_abs_rgb8": 0.23959,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "Breeze": {
+      "mean_abs_rgb8": 0.18299,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    },
+    "LowSun": {
+      "mean_abs_rgb8": 0.16305,
+      "night_weight": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "crowd": {
+    "Library": {
+      "actors": 3,
+      "keys": [
+        0,
+        1
+      ]
+    },
+    "Neon": {
+      "actors": 3,
+      "keys": [
+        1,
+        2
+      ]
+    },
+    "Moon": {
+      "actors": 3,
+      "keys": [
+        -2
+      ]
+    },
+    "Cross": {
+      "actors": 6,
+      "keys": [
+        1,
+        2
+      ]
+    },
+    "Day": {
+      "actors": 12,
+      "keys": [
+        -1
+      ]
+    },
+    "Portrait": {
+      "actors": 2,
+      "keys": [
+        1,
+        2
+      ]
+    }
+  },
+  "black_peak": 0
+}

@@ -1,0 +1,23 @@
+// The existing single plane already contains receiver loss and AO. Do not
+// add a second shadow. Retain the warmth of a turn within the light plane.
+if(bodyAB>0.)
+{
+    float lambertAB=smoothstep(.46,.97,tiltK);
+    float3 litAB=lerp(float3(1.01,.892,.861),float3(1.073,1.039,1.021),lambertAB);
+    shadeK*=lerp(1.xxx,litAB,bodyAB*coreK);
+    shadeK+=bodyAB*energyK*paintK*float3(.069,.013,.018)*borderK;
+}
+// Keep the SDF, jaw and painted blood colour. Share the illuminant and limit
+// cool bleaching in the face; retain a small face-to-body value hierarchy.
+if(pairAB>.0001)
+{
+    float3 dualAB=lerp(keyK,fillK,shareK);
+    float coolAB=saturate(.5+.5*(dualAB.b-dualAB.r));
+    float3 familyAB=lerp(float3(1.015,.784,.807),float3(1.020,.848,.900),coolAB);
+    float3 bodyTintAB=lerp(float3(1.034,1.057,1.049),float3(1.027,.982,.985),coreK);
+    float3 cheekAB=lerp(familyAB,bodyTintAB,bloomBody);
+    shadeK*=lerp(1.xxx,cheekAB,pairAB);
+    // A shared coloured bounce for the dark plane, limited by the actor's
+    // own measured fill; no cross-pixel lookup or emission in black.
+    shadeK+=pairAB*energyK*paintK*float3(.068,.045,.057)*shareK*(1.-coreK)*bloomBody;
+}

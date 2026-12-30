@@ -31,7 +31,7 @@
 |---|---|---|
 | 面部和上颈 | `/Game/Bloom/MI_BloomPetal` | 面部 SDF、下颌影、刘海影深度 1.15 |
 | 身体 | `/Game/Bloom/Paint/MI_BloomPaint` | SkinControl 读 SkinPaint，OutfitTouch 读 PaintAndContact |
-| 后期 | `/Game/Bloom/Layers/MI_BloomInk` | 复用原有景深前通道，在描边前处理角色明暗与色彩 |
+| 后期 | `/Game/Bloom/Balance/MI_BloomInk` | 复用原有景深前通道，在描边前处理角色明暗与色彩 |
 
 - 颈缝的 62 个共享顶点用中性通道值。基础色参考为 sRGB 254、230、219，在线性空间约为 0.991、0.791、0.708。检查 UV 岛两侧的蒙皮权重和法线。躯干颈缝沿 V=0.010–0.056 过渡。新网格需重新标定 [身体分区](../Pipeline/Bloom/Layers/LayerPigment.ush)、[下颌影承接区](../Pipeline/Bloom/BloomJaw.ush) 与 [分界编码](../Pipeline/AOLab.py)。
 - GBuffer 的 Cloth 自定义通道解码后，身体常规标记为 209，G8 为 32–223，记录分界偏移和宽度，B8 记录光泽许可。仅乘法限深对照在需要约束亮度时使用 210，以 5 位编码 AO、3 位编码高光。按 [Crowd](Crowd.md) 保留角色编号与独立测光，勿占用其数据位。

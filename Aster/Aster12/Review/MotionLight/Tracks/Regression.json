@@ -1,0 +1,110 @@
+{
+  "poses": {
+    "Before/Noon": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "Before/Canopy": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "Before/Sunset": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "Before/Warm": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "Before/Neon": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "After/Noon": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "After/Canopy": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "After/Sunset": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.011289999999999911,
+      "meter_mae": 0.007753030303030307
+    },
+    "After/Warm": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    },
+    "After/Neon": {
+      "pose_max": 0.0,
+      "lighting_max": 0.0,
+      "meter_max": 0.0,
+      "meter_mae": 0.0
+    }
+  },
+  "day": {
+    "Noon": {
+      "mean": 0.23343140495050216,
+      "p95": 0.2573089535849952,
+      "max": 0.2652593779677113,
+      "peak_frame": 262
+    },
+    "Canopy": {
+      "mean": 0.32124717842599787,
+      "p95": 0.3498639304368471,
+      "max": 1.3691726020892687,
+      "peak_frame": 558
+    }
+  },
+  "color": {
+    "sunset_steel": {
+      "Before": 49.0,
+      "After": 76.65,
+      "frames": 118
+    },
+    "sunset_steel_span": {
+      "Before": 62.35,
+      "After": 84.85,
+      "frames": 118
+    },
+    "sunset_gloves_boots": {
+      "Before": 25.2,
+      "After": 28.25,
+      "frames": 118
+    },
+    "warm_body_span": {
+      "Before": 12.25,
+      "After": 31.95,
+      "frames": 118
+    },
+    "neon_face_body_gap": {
+      "Before": 18.15,
+      "After": 7.4,
+      "frames": 104
+    },
+    "neon_lit_gap": {
+      "Before": 14.15,
+      "After": 4.2,
+      "frames": 104
+    }
+  }
+}

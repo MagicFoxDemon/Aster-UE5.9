@@ -1,5 +1,7 @@
 # 拉塞塔的动作与受光测试
 
+[默认回归标准](../../Docs/Motion.md) · [64 号双版本采集](../../64-MotionRegression.cmd) · [最新对照](../../Review/MotionLight/index.html)。下方播放器保留最初的基准片。
+
 [可编辑动作工程](Laseta-Motion.blend) · [拉塞塔实拍](../../Review/MotionLab/README.md) · [观察记录](../../Review/MotionLab/Observations.md)
 
 本轮基准实拍以 Aster 0.12 工程里已启用的 Bloom Skin 重绘版、Silk 珍珠、Aster Eye、Crowd 和原有描边为起点。测试入口只在传入 `-MotionLab` 时接管镜头与动作。默认材质、角色母版和 Terrace 地图均保持原样。

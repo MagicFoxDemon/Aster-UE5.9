@@ -11,7 +11,12 @@ void AAsterMode::ApplyBloom(USkeletalMeshComponent* Body)
     const bool UseLayers=Repaint || BloomLook==EBloomLook::Layers;
     auto* Material=LoadObject<UMaterialInterface>(nullptr,Repaint?TEXT("/Game/Bloom/Paint/MI_BloomPaint.MI_BloomPaint"):
         UseLayers?TEXT("/Game/Bloom/Layers/MI_BloomLayers.MI_BloomLayers"):TEXT("/Game/Bloom/MI_BloomSkin.MI_BloomSkin"));
-    auto* BloomPost=LoadObject<UMaterialInterface>(nullptr,UseLayers?TEXT("/Game/Bloom/Layers/MI_BloomInk.MI_BloomInk"):TEXT("/Game/Bloom/MI_BloomInk.MI_BloomInk"));
+    // Historical comparisons keep their original post. Both variants share
+    // the same painted skin, SDF face, Crowd layout and single blendable.
+    const bool Balance=Repaint && !FParse::Param(FCommandLine::Get(),TEXT("BalanceOff"))
+        && !FParse::Param(FCommandLine::Get(),TEXT("BloomPaint"));
+    auto* BloomPost=LoadObject<UMaterialInterface>(nullptr,Balance?
+        TEXT("/Game/Bloom/Balance/MI_BloomInk.MI_BloomInk"):UseLayers?TEXT("/Game/Bloom/Layers/MI_BloomInk.MI_BloomInk"):TEXT("/Game/Bloom/MI_BloomInk.MI_BloomInk"));
     if(!Material || !BloomPost || !Petal || FaceSlot<0 || Slot<0 || !InkVolume.IsValid() || InkVolume->Settings.WeightedBlendables.Array.Num()!=1)
     {
         UE_LOG(LogTemp,Error,TEXT("BLOOM_FAILED missing materials or slot, rebuild Bloom first"));

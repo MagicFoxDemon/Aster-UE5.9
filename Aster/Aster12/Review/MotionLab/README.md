@@ -1,5 +1,7 @@
 # Aster Motion · 拉塞塔五场受光基准
 
+本页保留启用 Balance 前的实机基准。[当前版本前后对照](../MotionLight/README.md) · [默认回归规范](../../Docs/Motion.md)
+
 [两排宽景视频](Atlas.mp4) · [五列近景](Five.mp4) · [关键帧矩阵](Keyframes.jpg) · [观察记录](Observations.md) · [动作与采集说明](../../Pipeline/Motion/README.md)
 
 ![五场光照下的挥手和小跑](Motion.jpg)

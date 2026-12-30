@@ -4,7 +4,7 @@
 
 ## 新角色接入与验收
 
-1. 使用 Terrace 的 AAsterMode，绑定头骨和朝向。保留 AsterInk09 体积中唯一的 MI_SilkInk，权重 1。常规 Play 在同一位置换用 /Game/Bloom/Layers/MI_BloomInk。当前控制器按实例名创建动态实例，替换或改名时一并更新 [绑定检查](../Aster/Source/Aster/SunAccess.inl)。
+1. 使用 Terrace 的 AAsterMode，绑定头骨和朝向。保留 AsterInk09 体积中唯一的 MI_SilkInk，权重 1。常规 Play 在同一位置换用 /Game/Bloom/Balance/MI_BloomInk。当前控制器按实例名创建动态实例，替换或改名时一并更新 [绑定检查](../Aster/Source/Aster/SunAccess.inl)。
 2. 以 LanternStrength = 1 起步。对局部点光与聚光检查光锥、距离、半径和头部可见度。单一主灯决定脸与发束的大色面，其余灯光参与补色与反射。保留眼部分区、合并受影和刘海影深度 1.15，严禁把 AO 或投影再次乘入暗面。
 3. 先固定曝光看密闭暖灯，再看冷暖双灯交接、屏幕光和手电。验收鼻侧只有一道连贯分界，发束与脸受光方向一致。换装后检查脸、颈和肩部。正午、树影和落日基准镜头的 LocalShare 应为 0，所有灯熄灭时没有残光。
 4. 按 [Azure](Azure.md) 复核双色霓虹与弱月光。常规运行中的 J 关闭主灯时，依赖它的 Azure 也随之停用。N 控制独立的 Nocturne 适配。

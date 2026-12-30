@@ -40,7 +40,7 @@
 
 ## 调粗细与颜色
 
-常规 Play 调整 `/Game/Bloom/Layers/MI_BloomInk`，旧版对照使用 `/Game/Silk/MI_SilkInk`。在 0.9 中用 U 和 C 对比等宽黑线与彩线，先定线色。再切回 New 检查收笔。用 D 查黑色禁画区，用 B 对照原有线稿。
+常规 Play 调整 `/Game/Bloom/Balance/MI_BloomInk`，旧版对照使用 `/Game/Silk/MI_SilkInk`。在 0.9 中用 U 和 C 对比等宽黑线与彩线，先定线色。再切回 New 检查收笔。用 D 查黑色禁画区，用 B 对照原有线稿。
 
 | 参数 | 预设 | 用途 |
 | --- | --- | --- |

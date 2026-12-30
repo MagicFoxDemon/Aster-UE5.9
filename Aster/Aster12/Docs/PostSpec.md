@@ -29,7 +29,7 @@
 
 ## 调参入口
 
-在 /Game/Bloom/Layers/MI_BloomInk 调整以下标量。旧后期对照使用 /Game/Silk/MI_SilkInk。后期与线条共用该实例。若进行效果拆分，请用运行时开关，避免关闭整个后处理体积。
+在 /Game/Bloom/Balance/MI_BloomInk 调整以下标量。旧后期对照使用 /Game/Silk/MI_SilkInk。后期与线条共用该实例。若进行效果拆分，请用运行时开关，避免关闭整个后处理体积。
 
 | 参数 | 当前值 | 调整建议 |
 |---|---|---|

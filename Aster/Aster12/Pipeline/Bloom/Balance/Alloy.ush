@@ -1,0 +1,37 @@
+// Low-sun reflections on silver and steel. GBuffer D identifies the surface.
+// The shell's world normal and the actor's actual sun visibility are independent.
+BRANCH if (gear && (key==41. || key==68.) && LowSunAlloy>.0001 && mode<2u
+        && (flags&((1u<<29)|128u|64u))==(1u<<29))
+{
+    const float3 yAB=float3(.2126,.7152,.0722);
+    float3 solarAB=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+    float3 lightAB=normalize(SunDir.xyz+1.e-6);
+    float3 lightVAB=mul(float4(lightAB,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float lowAB=smoothstep(.16,.72,float(flags&63u)/63.)*(1.-smoothstep(.27,.59,lightAB.z));
+    float backAB=smoothstep(.12,.61,lightVAB.z)*smoothstep(.06,.64,dot(solarAB,yAB));
+    float sunAB=lowAB*backAB*saturate(PartAccess.r)*(1.-saturate(LocalShare));
+    BRANCH if(sunAB>.0001)
+    {
+        float3 metalAB=saturate(SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+        float3 nAB=normalize(NormalPort.xyz+1.e-6);
+        float3 vAB=mul(float4(nAB,0.),ResolvedView.TranslatedWorldToView).xyz;
+        float zAB=saturate(abs(vAB.z));
+        // Two painted reflection bands follow the horizon. Keep the sky
+        // response separate from the thin amber reflection facing the sun.
+        float hAB=2.*nAB.z*zAB;
+        float rollAB=smoothstep(-.13,.48,hAB);
+        float slopeAB=smoothstep(.06,.32,hAB)*(1.-smoothstep(.66,1.01,hAB));
+        float facingAB=dot(nAB,lightAB);
+        float edgeAB=smoothstep(-.31,.37,facingAB)*(1.-smoothstep(.21,.58,zAB));
+        float gleamAB=smoothstep(.28,.57,hAB)*(1.-smoothstep(.58,.74,hAB));
+        float3 warmAB=lerp(float3(1.,.54,.33),solarAB/max(.001,max(solarAB.x,max(solarAB.y,solarAB.z))),.38);
+        float3 topAB=lerp(float3(.47,.51,.94),float3(.91,.72,.98),slopeAB);
+        float3 lacquerAB=sqrt(metalAB)*(.021+.099*rollAB+.062*gleamAB)*topAB;
+        lacquerAB+=warmAB*(.192*edgeAB+.038*gleamAB*smoothstep(-.85,.08,facingAB));
+        float liveAB=dot(max(InputScene.rgb,0.xxx),yAB);
+        float receiveAB=smoothstep(.00015,.009,liveAB)*smoothstep(.0008,.033,liveAB/max(.04,dot(metalAB,yAB)));
+        float inkAB=smoothstep(.016,.23,dot(metalAB,yAB));
+        float weightAB=sunAB*receiveAB*inkAB*(1.-smoothstep(.06,.33,dot(scene,yAB)));
+        scene+=lacquerAB*weightAB*saturate(LowSunAlloy)*saturate(ArtistGrade);
+    }
+}

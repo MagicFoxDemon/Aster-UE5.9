@@ -1,0 +1,7 @@
+// Use the selected clean source colour, before the scene's specular peaks.
+// Reject magenta, neutral fills, moonlight and sunlight. LocalShare is
+// applied once by the enclosing Lantern mix.
+float warmAB=smoothstep(.09,.41,keyK.r-keyK.b)*smoothstep(.025,.155,keyK.g-keyK.b);
+warmAB*=saturate(1.-max(AzureMasks.r,AzureMasks.g))*saturate(LampShape)*smoothstep(.12,.82,KeyLux);
+float pairAB=saturate(AzureMasks.r*NeonVeil)*saturate(PairSkin);
+float bodyAB=warmAB*bloomBody;

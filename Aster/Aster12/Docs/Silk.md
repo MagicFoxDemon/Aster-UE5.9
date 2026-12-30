@@ -35,7 +35,7 @@
 
 ## 太阳受光与分材质边光
 
-常规 Play 在 /Game/Bloom/Layers/MI_BloomInk 内调节后期边光，专项对照使用 /Game/Silk/MI_SilkInk。先看 [同一挡板的三个档位](../Review/Backlight/Control.jpg)，再用 [龙角独立控色](../Review/Backlight/Colour.jpg) 检查部位隔离。
+常规 Play 在 /Game/Bloom/Balance/MI_BloomInk 内调节后期边光，专项对照使用 /Game/Silk/MI_SilkInk。先看 [同一挡板的三个档位](../Review/Backlight/Control.jpg)，再用 [龙角独立控色](../Review/Backlight/Colour.jpg) 检查部位隔离。
 
 - BackRim 控制总强度，默认 1。设为 0 可以单看发束材质。Rim 属于发丝自身的轮廓反光，两项相互独立。
 - RimSunResponse 默认 1，按测得的直射可见比例绘制边光。设为 0.5 时遮挡只削弱一半。0 可做宽松的风格化对照，仍保留太阳方向、能量和局部暗部保护。完全无光时不发光。

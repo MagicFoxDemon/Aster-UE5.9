@@ -1,12 +1,16 @@
 # Aster 0.12　海岸余晖
 
+**[Aster Balance](Docs/Balance.md) 已纳入默认规范。** 常规 Play、Crowd 和 Motion 使用重绘版 Bloom Skin 与 Balance 后期。低角度逆光金属、室内暖灯皮肤、双色灯肤色协调三项默认值均为 1。传入 -BalanceOff 可保留重绘贴图并回到 Layers 后期。 [实拍与结果](Review/MotionLight/README.md) · [基准录像](Review/MotionLab/README.md)
+
+**[Aster Motion 默认回归](Docs/Motion.md)**　角色着色和受光调整须跑 22 秒动作与五种光照，保留日光检查、多人和全黑验证。[播放前后对照](Review/MotionLight/index.html) · [结果](Review/MotionLight/README.md) · [64 号复测入口](64-MotionRegression.cmd)
+
 **Aster Bloom Skin 默认使用拉塞塔的重绘贴图。** [01-Play.cmd](01-Play.cmd) 和 [52-CrowdPlay.cmd](52-CrowdPlay.cmd) 在运行时选择重绘身体、上颈承影和精修后期。传入 `-BloomOff` 可切回接入前的 Crowd。已有检出先运行 [00-Build.cmd](00-Build.cmd)。
 
 [身体皮肤默认规范](Docs/BloomPaint.md) · [制作技能](Skills/aster-bloom-skin/SKILL.md) · [三版实拍](Review/BloomPaint/README.md) · [默认版复测](Review/BloomDefault/README.md) · [下载后打开同步对照](Review/BloomPaint/index.html)
 
 [59-BloomPaint.cmd](59-BloomPaint.cmd) 左右换机位，空格转头，日光机位按住 L 扫光。使用 [60-BloomPaintCapture.cmd](60-BloomPaintCapture.cmd) 重拍，使用 [61-BloomVerify.cmd](61-BloomVerify.cmd) 检查启动默认值。第一版与结构精修版分别保留在 [54](54-BloomPlay.cmd) 和 [57](57-BloomLayers.cmd) 号入口。
 
-**默认启用 Aster Crowd、Lantern 和 Azure。** 01-Play.cmd 会收集带 `AsterCrowd` 标签的拉塞塔骨骼演员。动态生成的角色也可通过注册接口接入。
+**默认启用 Aster Balance、Crowd、Lantern 和 Azure。** 01-Play.cmd 会收集带 `AsterCrowd` 标签的拉塞塔骨骼演员。动态生成的角色也可通过注册接口接入。
 
 [多人独立受光规范](Docs/Crowd.md) · [拉塞塔多人实拍](Review/Crowd/README.md) · [同屏动态视频](Review/Crowd/Laseta-Crowd.mp4) · [场景图板](Review/Crowd/Scenes.jpg)
 

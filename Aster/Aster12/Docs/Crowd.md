@@ -14,7 +14,7 @@
 
 ## 角色与资产接入
 
-1. 场景保留 AAsterMode 和 AsterInk09 体积中的单个后期实例，权重为 1。原始 MI_SilkInk 在默认 Play 中由 /Game/Bloom/Layers/MI_BloomInk 接管。新角色需具备本项目的材质分区、骨骼和头轴约定。当前参考头姿、偏移与朝向按拉塞塔校准，其他骨架和比例需重新校准。
+1. 场景保留 AAsterMode 和 AsterInk09 体积中的单个后期实例，权重为 1。原始 MI_SilkInk 在默认 Play 中由 /Game/Bloom/Balance/MI_BloomInk 接管。新角色需具备本项目的材质分区、骨骼和头轴约定。当前参考头姿、偏移与朝向按拉塞塔校准，其他骨架和比例需重新校准。
 2. 运行中生成角色后调用 RegisterCrowdCharacter，为主骨骼组件分配一个编号。分开的服装、发饰、武器等通过 BindCrowdPart 绑定到该角色。共用骨架和材质槽的头发、服装、翼角与尾巴无需再分配编号。不要将分离部件重复注册为另一名角色。
 3. 角色退场时调用 UnregisterCrowdCharacter，销毁的网格也会在下一次有效测光时回收。换装时重新绑定组件。新增或移除灯具后调用 RefreshMeter。静态场景遮挡体要响应 Visibility。
 4. 检查脸部 SDF 的横向、眨眼量与眉眼层。额外角色使用自己的形态键控制器写入眼睑和闭口数据。原角色脚本仍负责主角，演示中的 [骨骼动作](../Aster/Source/Aster/LasetaWalk.inl) 只用于试拍，未改写源模型、骨架或动画资产。

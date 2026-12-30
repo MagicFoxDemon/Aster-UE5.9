@@ -16,7 +16,7 @@
 
 ## 材质与数据
 
-在 /Game/Bloom/Layers/MI_BloomInk 的 Lantern | Night portrait 分组中调整。历史专项对照使用 MI_SilkInk。四项范围都是 0 到 1，当前实拍均为 1。比较旧版请直接用 -AzureOff 或预览里的 J，这也会恢复旧版月光方向计算。
+在 /Game/Bloom/Balance/MI_BloomInk 的 Lantern | Night portrait 分组中调整。历史专项对照使用 MI_SilkInk。四项范围都是 0 到 1，当前实拍均为 1。比较旧版请直接用 -AzureOff 或预览里的 J，这也会恢复旧版月光方向计算。
 
 | 参数 | 控制内容 | 调低时的变化 |
 |---|---|---|

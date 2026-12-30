@@ -1,12 +1,16 @@
 # Aster 0.12　角色材质与场景制作手册
 
+**[Aster Balance](Balance.md) 已纳入默认规范。** 常规 Play、Crowd 和 Motion 使用重绘版 Bloom Skin 与 Balance 后期。低角度逆光金属、室内暖灯皮肤、双色灯肤色协调三项默认值均为 1。传入 -BalanceOff 可保留重绘贴图并回到 Layers 后期。 [实拍与结果](../Review/MotionLight/README.md) · [基准录像](../Review/MotionLab/README.md)
+
+**[Aster Motion 默认回归](Motion.md)**　角色着色和受光调整须跑 22 秒动作与五种光照，保留日光检查、多人和全黑验证。[播放前后对照](../Review/MotionLight/index.html) · [结果](../Review/MotionLight/README.md) · [64 号复测入口](../64-MotionRegression.cmd)
+
 **[Bloom Skin 身体皮肤](BloomPaint.md)**　拉塞塔在常规 Play 与 Crowd 中默认加载重绘版。看[三版实拍](../Review/BloomPaint/README.md)和[默认版复测](../Review/BloomDefault/README.md)。成品贴图优先保留原画，已有血色的区域减弱或关闭额外暖色。自制简化底图按需补画控制图。[皮肤贴图技能](../Skills/aster-bloom-skin/SKILL.md) · [Tripo 角色制作技能](../Skills/tripo-anime-character/SKILL.md)
 
 **[Crowd 多角色独立受光](Crowd.md)**　常规模式默认启用。使用 AsterCrowd 标签或注册接口为每名角色分配编号，共用一个后期通道。[多人实拍](../Review/Crowd/README.md) · [视频](../Review/Crowd/Laseta-Crowd.mp4) · [图板](../Review/Crowd/Scenes.jpg)
 
 **[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　新角色先验证密闭暖灯和双灯交接，再核对霓虹分界与月光转头。见 [13 组局部光](../Review/Lantern/README.md) 和 [16 组夜景与日照](../Review/Azure/README.md)。
 
-**默认采用 Bloom Skin、Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**默认采用 Aster Balance、Bloom Skin、Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　从拉塞塔正午进出书屋开始。观察进门、原地开关阅读灯、返回室外三个阶段，再检查霓虹和全黑机位。 [拉塞塔实拍](../Review/Nocturne/README.md) · [正午往返视频](../Review/Nocturne/Crossing.mp4)
 
@@ -96,6 +100,8 @@
 | [18　Azure 夜景肤色](Azure.md) | 霓虹分界、暗部反射与月光 |
 | [19　Crowd 独立受光](Crowd.md) | 角色编号、独立测光、同屏走位与开销 |
 | [20　Bloom Skin](BloomPaint.md) | 重绘版默认绑定、六图绘制与打包、分区受影、三版实拍 |
+| [21　Motion 动作回归](Motion.md) | 八段动作、五组光照、日光检查、低角度金属反光与局部光肤色 |
+| [22　Balance 受光](Balance.md) | 钢银反光、暖灯皮肤和双色灯肤色协调 |
 
 ## 0.7 · 龙翼与龙角
 
