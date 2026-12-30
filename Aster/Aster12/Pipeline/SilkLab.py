@@ -34,13 +34,19 @@ if '-TuneOnly' not in u.SystemLibrary.get_command_line():
         return mat
     def patch(mat,label,inputs,newcode):
         m.mat=mat
+        name_is_post=mat.get_name()=='M_SilkInk'
         nodes=[v for v in M.get_material_expressions(mat) if isinstance(v,u.MaterialExpressionCustom) and v.get_editor_property('description')==label]
         assert len(nodes)==1,(label,nodes)
         node=nodes[0]
         pins={str(v.get_editor_property('input_name')) for v in node.get_editor_property('inputs')}
         for i,(key,default) in enumerate(inputs.items()):
             if key in pins:continue
-            value=m.node('TextureCoordinate',-2520,2590) if default is None else m.scalar(key,default,-2280,2680+i*150)
+            if default is None:
+                value=m.node('TextureCoordinate',-2520,2590)
+            elif name_is_post:
+                value=Nocturne.make_control(m,key,default,-2280,2680+i*215)
+            else:
+                value=m.scalar(key,default,-2280,2680+i*150)
             M.add_custom_input(node,key)
             m.wire(value,node,key)
         node.set_editor_property('code',newcode)

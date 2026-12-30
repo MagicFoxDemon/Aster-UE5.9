@@ -1,5 +1,7 @@
 # Aster Silk · 拉塞塔发丝对照
 
+此页保留原版摄影记录。当前版亮面、直射遮挡及新色光控制见 [Silk 逆光实拍](../Backlight/README.md)。
+
 [9 秒动态实拍](Silk.mp4) · [Silk 预设与接入规范](../../Docs/Silk.md) · [Chroma 光影实拍](../Chroma/README.md) · [工程说明](../../README.md)
 
 头发默认使用 **Silk 珍珠（Pearl）**。点击下方缩略图查看 2560 × 1440 原图，比较正面、侧面与斜后方的发束高光。

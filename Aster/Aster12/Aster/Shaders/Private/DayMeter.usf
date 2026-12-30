@@ -30,6 +30,8 @@ void DayMeterCS(uint3 group : SV_GroupID, uint3 tid : SV_GroupThreadID, uint lan
         float2 uv=(float2(pointXY)+.5)/128.;
         int3 p=int3(origin+min(uint2(uv*size),size-1),0);
         uint4 tag=uint4(round(saturate(DayTag.Load(p))*255.));
+        // Scene colour remains measurable with practical lights in a sealed room.
+        if((View.PostVolumeUserFlags & (1<<18))!=0 && tag.a>=192 && tag.a<=223)tag.a-=32;
         bool face=(tag.r==185 || (tag.r>=1 && tag.r<=40)) && tag.g==19;
         bool skin=(tag.r==209 || (tag.r>=41 && tag.r<=80)) && tag.g>=32 && tag.g<=223;
         if(tag.a<160 || tag.a>191 || !(face || skin))continue;

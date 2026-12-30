@@ -2428,7 +2428,11 @@ void FPixelShaderInOut_MainPS(
                 float asterInput = GetMaterialCustomData0(PixelMaterialInputs);
                 if(asterInput <= -1.0 && GBuffer.CustomData.r > .65)
                 {
-                    GBuffer.CustomData.a = (160. + round(31. * saturate(-asterInput - 1.))) / 255.;
+                    // Bit 18 + CPD13 opt this actor into the sealed-interior range.
+                    // Both routes keep all five low bits for stroke width.
+                    bool enclosed15 = (View.PostVolumeUserFlags & (1<<18)) != 0 &&
+                        GetPrimitiveData(MaterialParameters).CustomPrimitiveData[3].y>.5;
+                    GBuffer.CustomData.a = ((enclosed15 ? 192. : 160.) + round(31. * saturate(-asterInput - 1.))) / 255.;
                     // CPD12 is zero on unmetered assets. Preserve ink width and RGB paint.
                     if (((uint)View.PostVolumeUserFlags & ((1u<<19)|128u))==(1u<<19))
                     {

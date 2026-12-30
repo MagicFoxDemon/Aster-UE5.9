@@ -196,11 +196,13 @@ void AAsterMode::BeginPlay()
     // Normal play uses the serialized Pearl + SilkInk pair. Archival studies
     // explicitly restore the pre-Silk pair to keep the control frames comparable.
     const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
+    bAudit15=FParse::Param(FCommandLine::Get(),TEXT("Audit15"));
     bFringeStudy=bCapture && FParse::Param(FCommandLine::Get(),TEXT("FringeStudy"));
     bNightReview=bFringeStudy || FParse::Param(FCommandLine::Get(),TEXT("NocturneStudy"));
     bCrossing=FParse::Param(FCommandLine::Get(),TEXT("NocturneCrossing"));
     const bool Archive=(bCapture || bBench || bChromaStudio || Stock) && !bSilk && !bNightReview && !bCrossing;
     bNightAvailable=!Archive && !bSilk && !Stock;
+    if(bSilk)RefreshMeter();
     if(bNightAvailable && Hero.IsValid())
     {
         StartDayMeter(GetWorld());
@@ -663,7 +665,7 @@ void AAsterMode::SetView(int32 Index)
     if(Study>=6 && Lens>1)Lens=0;
     Stage=Port+FVector(220,0,0);
     if(Study>=6)Stage=FVector(32000.,4300.*double(Preset<8?Preset-2:Preset-3),1200.);
-    if(bNightAvailable)Reading=FPortraitLight();
+    if(bNightAvailable || bSilk)Reading=FPortraitLight();
     Hero->GetOwner()->SetActorLocation(Stage,false,nullptr,ETeleportType::TeleportPhysics);
     Pulse=2.f;
     Shot(1);
@@ -840,6 +842,8 @@ void AAsterMode::Tick(float DT)
         for(const auto& Vowel:Vowels) Opening=FMath::Max(Opening,Hero->GetMorphTarget(Vowel));
         Hero->SetCustomPrimitiveDataFloat(28,1.f-FMath::SmoothStep(.01f,.11f,Opening));
     }
+    if(bAudit15){AuditBacklight();return;}
+    if(bSilk && SilkMode==2)MeterHero(DT);
     if(bNightAvailable)
     {
 #if WITH_EDITOR
@@ -889,4 +893,6 @@ void AAsterMode::Tick(float DT)
 #include "ChromaReview.inl"
 #include "SilkReview.inl"
 #include "Dayroom.inl"
+#include "SunAccess.inl"
 #include "Nocturne.inl"
+#include "SilkAudit15.inl"

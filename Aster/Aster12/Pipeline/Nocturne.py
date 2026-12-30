@@ -4,7 +4,31 @@ import re
 
 ROOT=Path(__file__).resolve().parent
 PARAMS=dict(HoneyScatter=1.,ReflectedHue=1.,NightComplexion=1.,NightSilk=1.,
-            NightFabric=1.,NightDensity=1.,BackRim=1.)
+            NightFabric=1.,NightDensity=1.,BackRim=1.,RimSunResponse=1.,
+            RimHair=.96,RimSkin=.21,RimHorn=.36,RimWing=.28,RimTail=.24,
+            TintHair=(1.,.595,.555),TintSkin=(1.,.83,.7),TintHorn=(1.,.455,.135),
+            TintWing=(1.,.405,.255),TintTail=(1.,.495,.234),
+            SunAccess=0.,PartAccess=(0.,0.,0.))
+
+def make_control(m,name,default,x,y):
+    if name in ('SunAccess','PartAccess'):
+        group='Runtime | Sun visibility'
+    elif name=='BackRim' or name.startswith(('Rim','Tint')):
+        group='Silk | Backlight'
+    else:
+        return m.scalar(name,default,x,y)
+    if isinstance(default,tuple):
+        return m.vec(name,default,x,y,group=group)
+    ceiling=1. if name in ('SunAccess','RimSunResponse') else 2.
+    return m.scalar(name,default,x,y,group=group,slider_min=0.,slider_max=ceiling)
+
+def verify(M,instance):
+    for name,default in PARAMS.items():
+        if isinstance(default,tuple):
+            v=M.get_material_instance_vector_parameter_value(instance,name)
+            assert max(abs(a-b) for a,b in zip((v.r,v.g,v.b),default))<.0002,name
+        else:
+            assert abs(M.get_material_instance_scalar_parameter_value(instance,name)-default)<.0002,name
 
 def compose(original):
     anchor='    float y13=dot(q13,weights);'
@@ -14,10 +38,10 @@ def compose(original):
     night=(ROOT/'Nocturne.ush').read_text('utf8')
     src=original.replace(anchor,honey+'\n'+anchor).replace(lift,night+'\n'+lift)
     # Backlight sits between grading and ink. The lit contour carries a lighter line.
-    width='float width=saturate((data.a-160.)/31.);'
+    width='BRANCH if(!tagged || mode==1u) return scene;'
     cover='float coverage=1.-pow(saturate(1.-gain),1.38);'
     assert src.count(width)==src.count(cover)==1
-    src=src.replace(width,(ROOT/'Silk/Backlight.ush').read_text('utf8')+'\n'+width)
+    src=src.replace(width,'BRANCH if(!tagged)return scene;\n'+(ROOT/'Silk/Backlight.ush').read_text('utf8')+'\nBRANCH if(mode==1u)return scene;')
     src=src.replace(cover,'gain*=1.-.42*litPlane;\n'+cover)
     # Decode all direct GBuffer reads, including neighbour taps in Eye, Honey and Ink.
     def decode(match):
@@ -25,6 +49,7 @@ def compose(original):
         lead='float actorMeter=-1.;\n' if var=='data' else ''
         value='actorMeter=('+var+'.r-1.-40.*bucket)/39.;' if var=='data' else ''
         return lead+match.group(0)+f"""
+        if((flags&(1u<<18))!=0u && {var}.a>=192. && {var}.a<=223.) {var}.a-=32.;
         if((flags&((1u<<19)|128u))==(1u<<19) && {var}.a>=160. && {var}.a<=191. && {var}.r>=1. && {var}.r<=160.)
         {{
             float bucket=floor(({var}.r-1.)/40.);
@@ -50,7 +75,7 @@ def install():
     pins={str(v.get_editor_property('input_name')) for v in hdr.get_editor_property('inputs')}
     for i,(name,default) in enumerate(PARAMS.items()):
         if name in pins:continue
-        value=m.scalar(name,default,-2290,2650+i*158)
+        value=make_control(m,name,default,-2290,2650+i*215)
         M.add_custom_input(hdr,name)
         m.wire(value,hdr,name)
     hdr.set_editor_property('code',body)
@@ -59,8 +84,7 @@ def install():
     child=A.load_asset('/Game/Silk/MI_SilkInk')
     assert child and child.get_editor_property('parent')==post
     M.update_material_instance(child)
-    for key in PARAMS:
-        assert abs(M.get_material_instance_scalar_parameter_value(child,key)-1.)<.0002,key
+    verify(M,child)
     assert A.save_loaded_asset(child,False)
     import SilkDefaults
     SilkDefaults.install()
