@@ -84,5 +84,51 @@
     }
   },
   "post": "MI_SilkInk",
-  "sharedMapsVerified": true
+  "sharedMapsVerified": true,
+  "backlight": {
+    "HoneyScatter": 1.0,
+    "ReflectedHue": 1.0,
+    "NightComplexion": 1.0,
+    "NightSilk": 1.0,
+    "NightFabric": 1.0,
+    "NightDensity": 1.0,
+    "BackRim": 1.0,
+    "RimSunResponse": 1.0,
+    "RimHair": 0.96,
+    "RimSkin": 0.21,
+    "RimHorn": 0.36,
+    "RimWing": 0.28,
+    "RimTail": 0.24,
+    "TintHair": [
+      1.0,
+      0.595,
+      0.555
+    ],
+    "TintSkin": [
+      1.0,
+      0.83,
+      0.7
+    ],
+    "TintHorn": [
+      1.0,
+      0.455,
+      0.135
+    ],
+    "TintWing": [
+      1.0,
+      0.405,
+      0.255
+    ],
+    "TintTail": [
+      1.0,
+      0.495,
+      0.234
+    ],
+    "SunAccess": 0.0,
+    "PartAccess": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
 }

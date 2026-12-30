@@ -74,6 +74,8 @@ private:
     int32 SilkScene=0,SilkMode=2,SilkRecipe=0;
     void SilkView(int32 Index);
     void SilkCapture();
+    void AuditBacklight();
+    void UpdateRimSun(float Dt,float HeadCoverage,float OpenSky,const FVector& BeamDir,const struct FCollisionQueryParams& Query);
     void SilkApply();
     void ChromaView(int32 Index);
     void ChromaToggle();
@@ -136,7 +138,7 @@ private:
 
     // 0 = original Pearl, 1 = time of day only, 2 = adaptive.
     int32 NightMode=2, NightFrame=0, NightHeld=0, NightTrack=0;
-    bool bFringeStudy=false;
+    bool bFringeStudy=false,bAudit15=false;
     bool bNightReview=false,bCrossing=false,bNightAvailable=false,bMeterStarted=false;
     bool bDoorFreeze=false,bExtraLamp=false;
     float DoorTime=0.f, DoorY=0.f;
@@ -145,6 +147,9 @@ private:
     TArray<TWeakObjectPtr<class UPointLightComponent>> MeterLights;
     struct FPortraitLight {
         float Irradiance=0.f, Current=0.f, Target=0.f, Sky=0.f, Beam=0.f, Lamp=0.f, GPU=-1.f, GPUAge=1.f;
+        float HeadSun=0.f;
+        FVector3f PartSun=FVector3f::ZeroVector;
+        bool SunReady=false;
         int32 Step=0;
         bool Ready=false;
     };

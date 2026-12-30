@@ -426,7 +426,16 @@ FLightAccumulator AccumulateDynamicLighting(
                     AsterJoinedSun(Lighting, GBuffer, N, V, L, CastVisibility, SVPos,
                         LightData.ShadowedBits!=0 && (View.PostVolumeUserFlags & (1<<21))==0);
                     AsterNightKey(Lighting,GBuffer,MaskedLightColor);
+                    // Sealed interior: a hidden sun cannot finance the shadow
+                    // palette. This does not touch GI, local lights or other actors.
                     DirectVisibility = 1.;
+                    BRANCH if ((View.PostVolumeUserFlags & (1<<18)) != 0 &&
+                        frac(GBuffer.CustomData.g*255.+.06)>.18 &&
+                        dot(L,View.AtmosphereLightDirection[0].xyz)>.999)
+                    {
+                        DirectVisibility = 0.;
+                        Lighting.Transmission = 0.;
+                    }
                 }
                 else
                     AsterSun(Lighting, GBuffer, N, V, L);

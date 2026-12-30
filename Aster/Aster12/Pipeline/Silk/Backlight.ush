@@ -1,0 +1,71 @@
+// Aster Silk | directional colour planes. Actor visibility is measured in world
+// space. Neighbours only constrain the shape, never the amount of sunlight.
+float litPlane=0.;
+BRANCH if(mode<2u && BackRim>0. && (hair||skin||horn||wing||tail)
+          && (flags&((1u<<29)|64u|128u))==(1u<<29))
+{
+    const float3 rimY=float3(.2126,.7152,.0722);
+    float sunMask=(hair||horn)?SunAccess:(skin?PartAccess.r:(wing?PartAccess.g:PartAccess.b));
+    float amount=hair?RimHair:(skin?RimSkin:(horn?RimHorn:(wing?RimWing:RimTail)));
+    float3 tint=hair?TintHair.rgb:(skin?TintSkin.rgb:(horn?TintHorn.rgb:(wing?TintWing.rgb:TintTail.rgb)));
+    float3 sunV=mul(float4(SunDir.xyz,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float3 sunEnergy=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+    float sunY=dot(sunEnergy,rimY);
+    float contra=smoothstep(.18,.66,sunV.z)*smoothstep(.08,.48,sunY);
+    float2 toward=sunV.xy+float2(0.,.10);
+    float lean=length(toward);
+    toward/=max(lean,.0001);
+    float3 formV=mul(float4(normalize(NormalPort.xyz+.00001),0.),ResolvedView.TranslatedWorldToView).xyz;
+    float turn=dot(formV.xy,toward);
+    float exposure=lerp(1.,saturate(sunMask),saturate(RimSunResponse));
+    float gain15=contra*smoothstep(.018,.11,lean)*exposure*max(0.,amount)*BackRim;
+    BRANCH if(gain15>.001 && turn>.32)
+    {
+        float3 paint=saturate(SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+        float groove=dot(paint,rimY);
+        float lum15=dot(max(0.xxx,InputScene.rgb),rimY);
+        // Keep dark pigments usable while rejecting black or deeply occluded pixels.
+        float local15=smoothstep(.0003,.010,lum15)*smoothstep(.012,.24,lum15/max(.05,groove));
+        float lightSide=smoothstep(-.36,.19,dot(normalize(NormalPort.xyz+.00001),SunDir.xyz));
+        float bite=hair?.24*(groove-.30):(skin?0.:.15*(groove-.20));
+        float reach=turn+clamp(bite,-.13,.09);
+        float pxCm=.5*abs(View.ViewToClip[1][1])*View.ViewSizeAndInvSize.y/max(1.,DepthPort.r);
+        float2 stride=toward*float2(1.,-1.)*pxCm;
+        float inner15=0.,outer15=12.;
+        // Both passes use the very same class and depth test. A nearby wall,
+        // another material, or the screen boundary cannot masquerade as sky.
+        bool refining=false;
+        [loop]for(int e=1;e<=8;++e)
+        {
+            if(!refining && e>5)break;
+            float radius15=refining?.5*(inner15+outer15):2.2*float(e);
+            int2 q15=p+int2(round(stride*radius15));
+            if(any(q15<lo)||any(q15>hi)){inner15=outer15=12.;break;}
+            float4 mass=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(q15,0)))*255.);
+            bool tagged15=mass.a>=160. && mass.a<=191.;
+            bool same15=hair?(mass.r==197.):
+                skin?(mass.r==209.||mass.r==210.):
+                tail?(mass.r==244.||mass.r==245.||mass.r==246.):
+                ((mass.r==238.||mass.r==239.) && (horn?(mass.g>=90. && mass.g<=160.):mass.g<75.));
+            float gap15=CalcSceneDepth(uint2(q15))-DepthPort.r;
+            bool inside15=gap15< -14. || (tagged15 && same15 && abs(gap15)<32.);
+            if(inside15)inner15=radius15;
+            else {outer15=radius15;refining=true;}
+            if(refining && outer15-inner15<.30)break;
+        }
+        float border15=.5*(inner15+outer15);
+        float shut=smoothstep(.8,10.6,border15);
+        float edge=(hair?.698:(skin?.82:.765))+.185*shut;
+        float soft=clamp(.036+.15/max(pxCm,.5),.038,.091);
+        float power=saturate(gain15*local15*lightSide)*(1.-smoothstep(.54,1.,shut));
+        float mask15=smoothstep(edge-soft,edge+soft,reach);
+        litPlane=mask15*power;
+        float transition=smoothstep(edge-.134-soft,edge-.035,reach)*power*(1.-mask15);
+        float3 shade15=lerp(1.xxx,clamp(sunEnergy/max(.01,sunY),.56,1.46),.22);
+        float3 highlight15=lerp(paint,max(0.xxx,tint),hair?.74:.79)*shade15;
+        float source15=lerp(.60,1.03,smoothstep(.16,1.85,sunY));
+        scene=lerp(scene,max(scene,highlight15*source15),litPlane*.855);
+        float3 band15=lerp(paint,max(0.xxx,tint),.38);
+        scene+=band15*transition*(hair?float3(.35,.092,.061):float3(.19,.112,.084));
+    }
+}

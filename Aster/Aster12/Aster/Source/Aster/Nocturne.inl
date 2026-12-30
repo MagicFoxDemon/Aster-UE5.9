@@ -65,10 +65,10 @@ void AAsterMode::MeterHero(float Dt)
     if(!Hero.IsValid() || !Sun.IsValid() || !Dome.IsValid())return;
     const FQuat R=(Hero->GetSocketQuaternion(Head)*StartHead.Inverse()).GetNormalized();
     const FVector Center=Hero->GetSocketLocation(Head)+R.RotateVector(FVector(2.10,0,11.70));
-    SetDayMeterOrigins(Center,Center);
+    if(bMeterStarted)SetDayMeterOrigins(Center,Center);
     Dt=FMath::Clamp(Dt,.0001f,.1f);
     float HDR=-1.f,Unused=-1.f;
-    ReadDayMeter(HDR,Unused);
+    if(bMeterStarted)ReadDayMeter(HDR,Unused);
     const auto* MeterCam=Cast<ACameraActor>(GetWorld()->GetFirstPlayerController()->GetViewTarget());
     if(!MeterCam)return;
     const uint32 Bits=uint32(MeterCam->GetCameraComponent()->PostProcessSettings.UserFlags);
@@ -90,6 +90,7 @@ void AAsterMode::MeterHero(float Dt)
         const FVector Point=Center;
         if(HDR>=0.f){S.GPU=HDR;S.GPUAge=0.f;}else S.GPUAge+=Dt;
         S.Beam=0.f;
+        float HeadCoverage=0.f;
         if(Key->GetVisibleFlag() && Key->Intensity>.0001f)
         {
             float coverage=0.f;
@@ -98,10 +99,10 @@ void AAsterMode::MeterHero(float Dt)
                 const FVector P=Point+R.RotateVector(Offset);
                 coverage+=Visible(P,P+BeamDir*18000.);
             }
-            S.Beam=coverage/float(UE_ARRAY_COUNT(Clusters))*Key->Intensity*Value(Key->GetLightColor());
+            HeadCoverage=coverage/float(UE_ARRAY_COUNT(Clusters));
+            S.Beam=HeadCoverage*Key->Intensity*Value(Key->GetLightColor());
         }
         S.Sky=0.f;
-        if(Dome->GetVisibleFlag())
         {
             // Cosine-weighted upper hemisphere. The sequence stays fixed in world space.
             for(int j=0;j<16;j++)
@@ -111,7 +112,9 @@ void AAsterMode::MeterHero(float Dt)
                 const FVector Dir(Radius*FMath::Cos(A),Radius*FMath::Sin(A),Z);
                 S.Sky+=Visible(Point,Point+Dir*6400.);
             }
-            S.Sky*=Dome->Intensity*Value(Dome->GetLightColor())/16.f;
+            UpdateRimSun(Dt,HeadCoverage,S.Sky/16.f,BeamDir,Query);
+            if(!bNightAvailable)return;
+            S.Sky*=Dome->GetVisibleFlag()?Dome->Intensity*Value(Dome->GetLightColor())/16.f:0.f;
         }
         S.Lamp=0.f;
         for(const auto& Entry:MeterLights)
@@ -216,11 +219,14 @@ void AAsterMode::CaptureNight()
     const auto& P=Cam->GetCameraComponent()->PostProcessSettings;
     const auto* Key=Sun->FindComponentByClass<UDirectionalLightComponent>();
     const TCHAR* Track=NightTrack?TEXT("After"):TEXT("Before");
+    // Capture records identify the serialized material, not a transient MID name.
+    const auto* Post=InkVolume->Settings.WeightedBlendables.Array[0].Object.Get();
+    if(const auto* Runtime=Cast<UMaterialInstanceDynamic>(Post))Post=Runtime->Parent.Get();
     UE_LOG(LogTemp,Display,TEXT("NOCTURNE RIG %s %s camera=%s rotation=%s lens=%.3f focus=%.2f sun=%s lux=%.4f ev=%.4f bloom=%.4f hair=%s eye=%s post=%s"),
         Track,S.Slug,*Cam->GetActorLocation().ToString(),*Cam->GetActorRotation().ToString(),Cam->GetCameraComponent()->FieldOfView,
         P.DepthOfFieldFocalDistance,*Sun->GetActorRotation().ToString(),Key->Intensity,P.AutoExposureBias,P.BloomIntensity,
         *GetNameSafe(Hero->GetMaterial(Hero->GetMaterialIndex(TEXT("LH_Hair")))),*GetNameSafe(Hero->GetMaterial(InkIndex)),
-        *GetNameSafe(InkVolume->Settings.WeightedBlendables.Array[0].Object.Get()));
+        *GetNameSafe(Post));
     UE_LOG(LogTemp,Display,TEXT("NOCTURNE PLATE %s %s flags=%u weight=%.6f light=%.6f gpu=%.6f"),
         Track,S.Slug,uint32(P.UserFlags),(bFringeStudy || NightTrack)?float(Reading.Step)/39.f:0.f,Reading.Irradiance,Reading.GPU);
     FScreenshotRequest::RequestScreenshot(NightFolder/Track/(FString(S.Slug)+TEXT(".png")),false,false);
