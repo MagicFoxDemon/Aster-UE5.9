@@ -1,5 +1,7 @@
 # Aster 0.12　海岸余晖
 
+**Aster Liquid 瓶中水**　运行 `42-LiquidPlay.cmd`，按空格触发横移急停，A / D 翻转，W / S 调整水量。 [实机对照](Review/Liquid/Response.mp4) · [15 秒主片](Review/Liquid/Aster-Liquid.mp4) · [八组静帧](Review/Liquid/README.md) · [使用说明](Docs/Liquid.md)
+
 **默认启用 Nocturne 与自动测光。** 日照充足时保留原有画风。拉塞塔走进暗处后，脸颊和发束逐渐恢复底色，衣料在彩灯下仍有层次。常规模式按 N 依次切到关闭、仅昼夜、自动。
 
 [夜间着色与自动测光规范](Docs/Nocturne.md) · [拉塞塔 12 组实拍](Review/Nocturne/README.md) · [12 秒进出书屋](Review/Nocturne/Crossing.mp4) · [离线对照](Review/Nocturne/index.html)

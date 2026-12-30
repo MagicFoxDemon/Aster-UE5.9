@@ -123,6 +123,16 @@ private:
     void Aim(FVector Target,float Yaw,float Pitch,float Radius,float Fov,bool IsPortrait);
     void Interactive(float DT);
     void EndTest();
+    TWeakObjectPtr<class UAsterLiquidComponent> Flask;
+    bool bLiquidLab=false, bLiquidFilm=false, bLiquidStills=false, bLiquidManual=false;
+    float LiquidRoll=0.f, LiquidYaw=0.f, LiquidPitch=-8.f;
+    double LiquidTime=0., LiquidImpulse=10.;
+    int32 LiquidSample=0, LiquidTotal=0, LiquidWarm=0;
+    FVector LiquidOrigin=FVector::ZeroVector;
+    FString LiquidPath, LiquidTrace;
+    void StartLiquid();
+    void UpdateLiquid(float Dt);
+    void LiquidCamera(float Yaw,float Pitch,float Distance);
 
     // 0 = original Pearl, 1 = time of day only, 2 = adaptive.
     int32 NightMode=2, NightFrame=0, NightHeld=0, NightTrack=0;
