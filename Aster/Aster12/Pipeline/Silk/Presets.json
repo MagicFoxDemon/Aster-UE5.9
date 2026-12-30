@@ -1,11 +1,11 @@
 {
   "Pearl": {
     "RingLevel": 0.565,
-    "RingWidth": 0.053,
-    "Gloss": 1.26,
+    "RingWidth": 0.058,
+    "Gloss": 1.18,
     "Rim": 0.82,
-    "Lines": 1.18,
-    "PaintLift": 0.46,
+    "Lines": 0.34,
+    "PaintLift": 0.56,
     "Tips": 0.88
   },
   "Amber": {

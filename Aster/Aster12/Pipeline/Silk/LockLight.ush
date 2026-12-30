@@ -25,8 +25,6 @@ float pearl=smoothstep(-.22,.83,dot(N,halfWay));
 float lat=height-.056*plane+.068*side*side;
 float band=RingLevel + .166*(b-.43)-.152*a+.045*dot(L,R)*side;
 float drift=.047*sin(4.84*side+.73*sweep)+.031*sin(8.61*side-1.21*sweep);
-float d=lat-band+drift+.144*(sig-.5)-.063*tilt+.019*lock;
-float ang=.57+.43*cos(side*6.1+sig*3.47+2.04*sweep);
 float warmDiffuse=1.-.82*cool;
 float gradT=smoothstep(.15,.92,t);
 float edgeTaper=smoothstep(.05,.43,faceDot);
@@ -46,61 +44,39 @@ float taper=1.-smoothstep(.92,1.,t);
 float wear=glint*angle*(1.-.79*cap);
 float factor=wear*Gloss*taper*(.26+.74*pearl)*open;
 float ww=max(.0017,min(.084,fwidth(w)*.72));
-float aa=max(.003,min(.045,.69*fwidth(d)));
 float center=.24+.49*aux+.046*sweep+.037*sin(5.4*t+6.28*sig);
-float width=clamp(RingWidth*.87,.021,.139);
-float f=clamp((.89+.83*group)*(.8+.58*sig),.74,2.11);
-float sd=d/width;
-float response=0.;
-float lineResponse=0.;
-// An asymmetric central facet, a split crescent and a narrow displaced tine.
-// Their tips follow the fibre laterally as the reflection moves over the skull.
-[unroll]for(int i=0;i<3;i++)
-{
-    float x=i==0?0.:(i==1?-.224+.076*sig:.122+.046*aux);
-    float h=i==0?1.46:(i==1?.52+sig:.96);
-    float dy=i==0?0.:(i==1?2.55-4.58*sig:-2.11+3.52*aux);
-    float y=(sd+dy)/(f*h*(i==0?.85+.51*aux:1.));
-    float ay=abs(y);
-    float thick=(i==0?.174:(i==1?.057:.022))*(.57+.68*aux);
-    float vx=(w-center-x+(.086*sig-.057)*y+.013*lock);
-    y+=vx*(.83-1.98*sig);
-    float shape=saturate(1.-abs(y)*(y>.0?1.12:.46));
-    shape*=1.-.46*smoothstep(.05,.47,-y)*smoothstep(.15,.50,sin(2.71*phi+4.5*aux));
-    float halfSpan=thick*shape*(1.07-.238*shape);
-    float fin=1.-smoothstep(halfSpan-ww,halfSpan+ww,abs(vx));
-    fin*=1.-smoothstep(.81-aa/width,1.03+aa/width,ay);
-    float pressure=smoothstep(.005,.39,shape)*(.26+.74*shape)*(i==1?smoothstep(.14,.85,sig):1.);
-    pressure*=.896+.104*sin(phi*3.67+sig*4.3);
-    response=max(response,fin*pressure*(i==0?1.:(i==1?.87:.72)));
-    lineResponse=max(lineResponse,(1.-smoothstep(.005,.015+ww,abs(vx-.31*halfSpan)))*fin*pressure);
-}
-float broken=smoothstep(.28,.69,.62*group+.51*aux+.117*sin(phase+.54*phi));
-float core=exp2(-34.*d*d);
-float wash=exp2(-123.*d*d)*(.25+.75*broken);
-float brushTop=smoothstep(.40,1.09,trace+.09*lock)*fine;
-float3 peach=lerp(float3(1.,.487,.284),float3(1.,.68,.354),warmth);
-float3 nacre=lerp(peach,float3(.553,.661,1.),cool);
-float3 petal=lerp(float3(1.,.572,.314),float3(.842,.898,1.),cool);
-float amount=factor*(.48+.52*inner);
-float prim=response*(.19+.81*broken)*(.32+.68*fine)*guard;
-float spread=wash*(.45+.66*inner)+.27*core;
-float sweepShade=d+.141+.051*sin(phi*1.47+phase);
-color*=1.-.192*exp2(-81.*sweepShade*sweepShade)*inner*body*(.49+.51*broken);
-float2 cuts=float2(w-center+.051*sin(3.73*t+sig),sd*.29+.18*aux);
-float patch=saturate(1.-abs(cuts.y)-abs(cuts.x)*2.17)*(.69+.31*sin(phi*3.3+phase));
-color=lerp(color,nacre,saturate(.50*patch*broken*Petals*wear*inner));
-color=lerp(color,nacre,saturate(amount*(.34*spread+.31*prim)*Petals));
-color+=amount*Petals*((.334*prim+.122*lineResponse*fine+.075*core*brushTop)*petal+.045*spread*nacre);
-float stroke=saturate(amount*Petals*guard*fine*(.704*prim+.37*lineResponse));
-float sliver=exp2(-pow(abs(w-center+.144+.011*lock)*51.,2.))*exp2(-pow(abs(d+.111)*21.,2.));
-color=lerp(color,lerp(float3(1.,.784,.511),float3(.799,.928,1.),cool),stroke*.52);
-color+=petal*sliver*.42*amount*Petals*fine;
+// Painted spindles. Each lock carries one tall gleam drawn along the strand and,
+// on some locks, a shorter companion. Rounded at the top, drawn out to a point
+// below, resolved to a pixel at the edge: a shape, not a glaze. A quiet sheen in
+// the ambient hue sits under them and joins the locks into one ring.
+float quiet=lat-band+drift*.60+.150*(sig-.5)-.030*tilt;
+float tall=RingWidth*lerp(1.45,2.65,aux);
+float pull=quiet/(quiet>0.?tall*.84:tall*1.34);
+float swell=saturate(1.-pow(abs(pull),quiet>0.?2.05:1.62));
+float bow=.045*pull*(sig-.5)*2.;
+float girth=lerp(.085,.150,sig);
+float rimPx=max(.004,min(.06,.8*fwidth(w)));
+float plate=smoothstep(-rimPx,rimPx,girth*swell-abs(w-center-bow))*step(.02,swell);
+// The wider gleams are parted by one strand, as a brush would leave them.
+float part=1.-smoothstep(.007+rimPx*.4,.013+rimPx,abs(w-center-bow+girth*.42*pull-girth*.26));
+plate*=1.-.80*part*step(.5,sig)*fine;
+float next=(sig>.5?-1.:1.)*lerp(.21,.29,aux);
+float pull2=(quiet+tall*.22)/(tall*.72);
+float swell2=saturate(1.-pow(abs(pull2),1.6));
+float sliver=smoothstep(-rimPx,rimPx,girth*.34*swell2-abs(w-center-next-bow))*step(.02,swell2)*step(.34,aux);
+float sheen=exp2(-pow(abs(quiet)/(RingWidth*2.05),2.)*1.4)*(.45+.55*inner);
+float focus=saturate(exp2(-70.*quiet*quiet)+.8*tip);
+color*=1.+.95*inner*fine*brush*focus;
+float3 petal=lerp(float3(1.,.800,.765),float3(.76,.865,1.),cool);
+float3 veil=lerp(float3(1.,.56,.60),float3(.42,.56,1.),cool);
+float show=saturate(factor*1.75)*Petals*guard;
+color=lerp(color,veil,sheen*show*(.62+.38*group)*lerp(.20,.50,cool));
+color=lerp(color,petal,saturate(plate*show*.94));
+color=lerp(color,petal,saturate(sliver*show*.80));
 // Long counter-colour reflections. Keep value in the mauve stroke, let only
 // the narrow warm ridge sharpen. Tangent highlights fade below a pixel.
 float track=smoothstep(.14,.33,t)*(1.-smoothstep(.80,.969,t));
 float violetT=1.-smoothstep(.07,.318,abs(t-(.498+.215*sig)));
-float honeyT=1.-smoothstep(.066,.269,abs(t-(.411+.342*aux)));
 float k=saturate(.48+.5*sin(5.5*side+.45*sweep+4.7*t+sig*5.46));
 float ridge=sin(4.12*t+aux*6.28);
 float arc=.17+.144*sig+.089*ridge+.047*ridge*ridge;
@@ -108,19 +84,14 @@ float coolSide=sig>.49?w:1.-w;
 float gliss=coolSide-arc-.015*sweep;
 float wide=exp2(-248.*gliss*gliss)*(.64+.36*k);
 float thin=(1.-smoothstep(.007*violetT,.027*violetT+ww,abs(gliss)))*(.45+.55*k)*violetT;
-float other=1.-coolSide-(.278+.065*aux-.061*ridge+.018*sweep);
-float fire=(1.-smoothstep(.004*honeyT,.022*honeyT+ww,abs(other)))*smoothstep(.035,.61,1.-k)*honeyT;
 float vignette=track*wear*guard*(.13+.87*fine)*saturate(CounterLight)*(.42+.58*edgeTaper);
 float shade=saturate(.98-.38*l+.18*(1.-faceDot)+.13*tip);
 float3 reflected=lerp(float3(.271,.086,.512),float3(.105,.288,.82),cool);
-float3 liftTone=lerp(float3(1.,.624,.238),float3(.604,.751,1.),cool);
 float backlight=smoothstep(-.19,.87,-dot(V,L));
-float hueWeight=vignette*shade*smoothstep(.16,.56,aux)*smoothstep(.22,.76,sig+.32*aux);
+// Counter-colour is an accent on about a third of the locks.
+float hueWeight=vignette*shade*smoothstep(.55,.68,aux);
 color=lerp(color,reflected,saturate(hueWeight*(.31*wide+.89*thin)));
 color+=reflected*(.065*wide+.127*thin)*hueWeight;
-float ridgeGlint=vignette*fire*smoothstep(.26,.627,sig)*(.68+.32*ang);
-color=lerp(color,liftTone,.927*ridgeGlint);
-color+=liftTone*.494*ridgeGlint;
 float lower=tip*(.35+.65*backlight)*taper;
 float3 edgeTone=lerp(float3(1.,.56,.35),float3(.58,.754,1.),cool);
 float rim=smoothstep(.54,.92,1.-faceDot)*smoothstep(-.09,.66,roll);

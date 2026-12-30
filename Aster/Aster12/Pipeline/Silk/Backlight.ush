@@ -1,0 +1,83 @@
+// Aster Backlight | contre-jour planes, after grading and before the ink.
+// Read from the reference plates: no glowing line around the figure. The side of
+// each form that turns to the sun becomes one pale, hard-edged plane, a thin coral
+// step separates it from the dye, painted grooves cut through it, the far side
+// stays cool and the drawn outline survives, only lighter.
+// Five fixed taps look for open sky on the sun's side of the frame. Walls and dark
+// rooms have nothing to lend, so the sun cannot leak indoors.
+float litPlane=0.;
+BRANCH if(BackRim>0. && !eyes && !face && !gear && (flags&((1u<<29)|128u))==(1u<<29))
+{
+    const float3 rimY=float3(.2126,.7152,.0722);
+    float3 sunV=mul(float4(SunDir.xyz,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float3 sunE=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+    float contre=smoothstep(.18,.66,sunV.z)*smoothstep(.08,.42,dot(sunE,rimY));
+    // The sun as an artist cheats it: moved to the side it leans to, a little above.
+    float2 toward=sunV.xy+float2(0.,.10);
+    float lean=length(toward);
+    toward/=max(lean,.0001);
+    float3 formV=mul(float4(normalize(NormalPort.xyz+.00001),0.),ResolvedView.TranslatedWorldToView).xyz;
+    float turn=dot(formV.xy,toward);
+    BRANCH if(contre>.01 && turn>.30)
+    {
+        // Screen positions are fixed by the sun, not by the pixel, so the level is even.
+        float4 sunC=mul(float4(SunDir.xyz,0.),ResolvedView.TranslatedWorldToClip);
+        float2 sunP=clamp(.5+.5*float2(1.,-1.)*sunC.xy/max(.05,sunC.w),.07,.93);
+        float3 sky=0.;
+        float seen=0.;
+        [unroll]for(int o=0;o<5;++o)
+        {
+            float2 spot=clamp(sunP+float2(o==1?-.13:(o==2?.13:0.),o==3?-.16:(o==4?-.30:0.)),.05,.95);
+            int2 k=clamp(lo+int2(spot*View.ViewSizeAndInvSize.xy),lo,hi);
+            float gapS=CalcSceneDepth(uint2(k));
+            if(gapS<DepthPort.r+30.)continue; // The figure itself is no evidence.
+            float2 at=(float2(k)+.5)*View.BufferSizeAndInvSize.zw;
+            float3 open=max(0.xxx,SceneTextureLookup(Parameters,at,PPI_PostProcessInput0,false).rgb);
+            sky+=min(open,2.)*smoothstep(1800.,6000.,gapS);
+            seen+=1.;
+        }
+        sky/=max(1.,seen);
+        float openY=dot(sky,rimY);
+        float3 paint=saturate(SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+        // Dark painted grooves pull the edge back, light strands push it forward.
+        float groove=dot(paint,rimY);
+        float bite=hair?.27*(groove-.30):(skin?0.:.16*(groove-.20));
+        float edge=hair?.70:(skin?.82:.78);
+        float reachTo=turn+clamp(bite,-.16,.10);
+        // Distance to the sunward outline of the hair mass, horns and armour ignored.
+        // It narrows the plane to a point instead of cutting it.
+        float pxCm=.5*abs(View.ViewToClip[1][1])*View.ViewSizeAndInvSize.y/max(1.,DepthPort.r);
+        float2 stride=toward*float2(1.,-1.)*pxCm;
+        float inside=0.,outside=12.;
+        [loop]for(int e=1;e<=5;++e)
+        {
+            int2 q=p+int2(round(stride*2.2*float(e)));
+            if(any(q<lo)||any(q>hi)){outside=2.2*float(e);break;}
+            float4 mass=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(q,0)))*255.);
+            bool body=mass.a>=160. && mass.a<=191. && (mass.r==197.||mass.r==185.||mass.r==209.||mass.r==210.);
+            if(!body && CalcSceneDepth(uint2(q))>DepthPort.r-14.){outside=2.2*float(e);break;}
+            inside=2.2*float(e);
+        }
+        float far13=.5*(inside+outside);
+        if(outside<12.)
+        {
+            [unroll]for(int h=0;h<3;++h)
+            {
+                int2 q=clamp(p+int2(round(stride*far13)),lo,hi);
+                uint model=uint(SceneTexturesStruct.GBufferBTexture.Load(int3(q,0)).a*255.+.5)&15u;
+                if(model!=SHADINGMODELID_CLOTH)outside=far13;else inside=far13;
+                far13=.5*(inside+outside);
+            }
+        }
+        float shut=smoothstep(1.5,10.5,far13);
+        edge+=.21*shut;
+        float soft=clamp(.020+.12/max(pxCm,.5),.022,.070); // About a pixel, without derivatives in a branch.
+        float power=saturate(contre*(1.-smoothstep(.86,1.,shut))*smoothstep(.10,.30,openY)*BackRim)*(hair?1.:(skin?.62:.55));
+        litPlane=smoothstep(edge-soft,edge+soft,reachTo)*power;
+        float coral=smoothstep(edge-.13-soft*2.,edge-.03,reachTo)*power*(1.-smoothstep(edge-soft,edge+soft,reachTo));
+        float level=min(.98,.31+1.50*openY);
+        float3 pearl=hair?lerp(paint,float3(.97,.47,.47),.70):(skin?lerp(paint,float3(1.,.90,.80),.50):lerp(paint,sqrt(paint),.55));
+        scene=lerp(scene,max(scene,pearl*level),litPlane*.86);
+        scene=lerp(scene,scene*float3(1.22,1.02,.93)+paint*float3(.20,.045,.02)*level,coral*.80);
+    }
+}

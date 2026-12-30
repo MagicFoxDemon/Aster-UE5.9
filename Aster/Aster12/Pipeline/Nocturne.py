@@ -4,7 +4,7 @@ import re
 
 ROOT=Path(__file__).resolve().parent
 PARAMS=dict(HoneyScatter=1.,ReflectedHue=1.,NightComplexion=1.,NightSilk=1.,
-            NightFabric=1.,NightDensity=1.)
+            NightFabric=1.,NightDensity=1.,BackRim=1.)
 
 def compose(original):
     anchor='    float y13=dot(q13,weights);'
@@ -13,6 +13,12 @@ def compose(original):
     honey=(ROOT/'Silk/Honey.ush').read_text('utf8')
     night=(ROOT/'Nocturne.ush').read_text('utf8')
     src=original.replace(anchor,honey+'\n'+anchor).replace(lift,night+'\n'+lift)
+    # Backlight sits between grading and ink. The lit contour carries a lighter line.
+    width='float width=saturate((data.a-160.)/31.);'
+    cover='float coverage=1.-pow(saturate(1.-gain),1.38);'
+    assert src.count(width)==src.count(cover)==1
+    src=src.replace(width,(ROOT/'Silk/Backlight.ush').read_text('utf8')+'\n'+width)
+    src=src.replace(cover,'gain*=1.-.42*litPlane;\n'+cover)
     # Decode all direct GBuffer reads, including neighbour taps in Eye, Honey and Ink.
     def decode(match):
         var=match.group(1)
@@ -27,7 +33,7 @@ def compose(original):
         }}
         """
     src,count=re.subn(r'float4 (\w+)=round\(saturate\(SceneTexturesStruct\.GBufferDTexture\.Load\([^\n;]*;',decode,src)
-    assert count==5,count
+    assert count==6,count
     return src
 
 def install():
