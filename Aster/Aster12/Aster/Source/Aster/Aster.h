@@ -89,6 +89,9 @@ private:
     bool bBloomAudit=false;
     void ApplyBloom(USkeletalMeshComponent* Body);
     void AuditBloom(float Dt);
+    bool bMotionLab=false;
+    TSharedPtr<struct FAsterMotionClip> MotionClip;
+    void TickMotion(float Dt);
     bool bAzureAudit=false,bAzureEnabled=true;
     FQuat AzureRest=FQuat::Identity;
     int32 LampChoice=0;

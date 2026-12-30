@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拉塞塔 · 材质色彩观察</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c121f;color:#eef3fb;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}main{max-width:1490px;margin:auto;padding:28px 4vw}header,.right,.read,nav,.seek,.tone{display:flex;align-items:center;gap:12px}header,.seek{justify-content:space-between;flex-wrap:wrap}small{font:bold 12px Consolas,monospace;color:#94efda;letter-spacing:.17em}h1{margin:5px 0 0;font-size:24px}a,button{font:inherit;font-size:14px;background:#172334;color:#d7e1ff;border:1px solid #33445f;padding:8px 13px;border-radius:6px;cursor:pointer;text-decoration:none}a:hover,button:hover{background:#293e55}nav{flex-wrap:wrap;gap:6px;margin:21px 0}button[aria-pressed=true]{background:#9af2db;color:#0d2430;font-weight:600}p,footer{color:#b6c5da;font-size:14px;line-height:1.75}footer{font-size:13px;border-top:1px solid #25314a;margin-top:18px;padding-top:12px}.read{color:#ffbbaa}.read span{font:bold 17px Consolas,monospace;color:#e8edf5}.row{display:grid;grid-template-columns:92px minmax(120px,1fr) 242px;gap:24px;align-items:center;border-top:1px solid #25314a;padding:11px 0}.row a{border:0;padding:6px 0;background:none;color:#d7e7fc;white-space:nowrap;font-weight:600}.row a:hover{color:#94efda}.ruler,.axis{position:relative;width:100%;height:67px}.ruler{cursor:crosshair;touch-action:pan-y;outline:1px solid #233247}.axis{height:16px;font:12px Consolas,monospace;color:#a8b6cc}.axis span{position:absolute;transform:translateX(-50%)}.legend{color:#b4c3d8;font-size:12px}.ruler:after{content:'';position:absolute;left:var(--cursor);height:calc(100% + 8px);top:-4px;width:2px;background:#fff;box-shadow:0 0 0 1px #10223680;pointer-events:none;transform:translateX(-1px)}canvas{width:100%;height:100%;display:block}.tone{justify-content:space-around;text-align:center;font:13px Consolas,monospace;color:#dce7fa}.tone i{font-style:normal;flex:1}.tone b{height:27px;display:block;border-radius:3px;margin:0 auto 6px}input{width:100%;accent-color:#94efda}.row.first{border-top:0;padding:10px 0}.row.last{padding:6px 0;border:0}#part{min-width:7em}.lead{color:#f2f6fe}.bottom{display:flex;justify-content:space-between;gap:12px}#jump{white-space:nowrap}@media(max-width:800px){main{padding:15px}.row{grid-template-columns:76px minmax(110px,1fr);gap:8px}.row>div:last-child{grid-column:2}.row.first .tone{display:none}.tone{font-size:11px}.tone b{height:10px}.ruler{height:46px}.axis span:nth-child(even){display:none}footer{margin:6px 0}h1{font-size:21px}nav{margin:12px 0}button,a{font-size:13px;padding:6px 8px}.read{gap:8px}.read span{font-size:14px}.right{gap:5px}.row a{font-size:13px}}
+</style>
+<main><header><div><small>ASTER　 /　 MOTION</small><h1>拉塞塔 · 材质色彩观察</h1></div>
+<div class="right"><a href="index.html">动作播放器</a><a id="jump">五场对照 ↗</a></div></header>
+<p>选择部位后，沿色带移动鼠标或拖动滑块。<span class="lead">每条色带从上到下依次显示偏亮、中间、偏暗的颜色。</span> 点击灯光名称，回到对应实机帧。</p>
+<nav id="tabs" aria-label="采样部位"></nav>
+<div class="seek"><div class="read"><span id="secs"></span><span id="frame"></span><strong id="part"></strong></div><div class="right"><button id="prev">← 上一采样</button><button id="next">下一采样 →</button></div></div>
+<div class="row first"><div class="legend">时间（秒）</div><div class="axis" id="axis"></div><div class="tone"><i>偏亮</i><i>中间</i><i>偏暗</i></div></div>
+<div id="tracks"></div><div class="row last"><div class="legend">同步定位</div><input type="range" aria-label="选择采样帧" id="seek" step="1" min="0"><div></div></div>
+<footer>色彩取自 UE 5.9 输出的原始 PNG。按 0.2 秒间隔及若干动作关键帧采样，使用 Blender 几何与 UE 相机估计可见区域，向内收一圈以避开描边。按画面亮度排序，分别取 85%、50%、15% 分位附近样本的平均 sRGB。灰色斜纹表示可见点不足。<br>转身和遮挡会改变参与采样的表面。比如铠甲包含肩甲和胸甲，尾巴含尾尖。色带适合定位画面变化，不能直接当作材质底色、光源照度或明暗分区。</footer></main>
+<script>
+const data=/*DATA*/;
+const names=["面部","身体皮肤","头发","铠甲","裙摆","手套与靴子","龙翼","尾巴"];
+const rigs=["Noon","Canopy","Sunset","Warm","Neon"],cn=["正午阳光","树影","夕阳逆光","室内暖灯","双色霓虹"];
+const chapters=[0,60,135,216,318,399,480,570];
+const moves=["重心转移","单手挥动","双臂伸展","前伸与交叉","转身侧弯","下蹲起身","行走","跑动与急停"];
+const $=s=>document.getElementById(s),frames=data.frames,columns=[];
+let idx=frames.indexOf(108),mat=1;
+const tabs=names.map((name,i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{mat=i;plot()};$("tabs").append(b);return b});
+for(let n=0;n<=22;n+=2){
+ const e=document.createElement("span");e.style.left=n/22*100+"%";e.textContent=n;$("axis").append(e);
+}
+function select(i){
+ idx=Math.max(0,Math.min(frames.length-1,i));const frame=frames[idx];$("seek").value=idx;
+ document.documentElement.style.setProperty("--cursor",frame/660*100+"%");
+ $("secs").textContent=(frame/30).toFixed(2)+" s";$("frame").textContent="F "+String(frame).padStart(3,"0");
+ $("part").textContent=moves[chapters.reduce((a,b,i)=>b<=frame?i:a,0)];$("jump").href="index.html#frame="+frame;
+ columns.forEach(([key,a,cv,tone])=>{
+   const d=data.shots[key][idx][mat];a.href="index.html#shot="+key+"&frame="+frame;
+   tone.replaceChildren();
+   for(const p of [2,1,0]){const z=document.createElement("i"),v=document.createElement("b");v.style.background=d?d[p]:"#2b394d";z.append(v,document.createTextNode(d?d[p].toUpperCase():"—"));tone.append(z)}
+ })
+}
+rigs.forEach((key,i)=>{
+ const row=document.createElement("div");row.className="row";
+ const a=document.createElement("a");a.textContent=cn[i]+" ↗";
+ const ruler=document.createElement("div");ruler.className="ruler";
+ const cv=document.createElement("canvas");cv.width=1980;cv.height=135;ruler.append(cv);
+ function move(e){const rect=cv.getBoundingClientRect(),f=660*(e.clientX-rect.left)/rect.width;
+ select(frames.reduce((j,v,k)=>Math.abs(v-f)<Math.abs(frames[j]-f)?k:j,0))}
+ ruler.onpointermove=move;ruler.onpointerdown=move;
+ const tone=document.createElement("div");tone.className="tone";row.append(a,ruler,tone);$("tracks").append(row);columns.push([key,a,cv,tone]);
+});
+function plot(){
+ tabs.forEach((b,i)=>b.setAttribute("aria-pressed",i===mat));
+ for(const [key,a,cv] of columns){const ctx=cv.getContext("2d");
+ frames.forEach((f,k)=>{
+   const d=data.shots[key][k][mat],l=k?Math.round((f+frames[k-1])*1.5):0,r=k===frames.length-1?1980:Math.round((f+frames[k+1])*1.5);
+   for(const t of [0,1,2]){ctx.fillStyle=d?d[2-t]:"#293448";ctx.fillRect(l,t*45,r-l,45)}
+   if(!d){ctx.fillStyle="#566175";for(let x=l;x<r;x++) for(let y=0;y<135;y+=20)ctx.fillRect(x,y+x%20,1,3)}
+ });
+ for(const f of chapters.slice(1)){ctx.fillStyle="#0a122b70";ctx.fillRect(f*3,0,3,135)}
+ }
+ select(idx);
+}
+$("seek").max=frames.length-1;$("seek").oninput=e=>select(+e.target.value);
+$("prev").onclick=()=>select(idx-1);$("next").onclick=()=>select(idx+1);
+document.onkeydown=e=>{if(e.target===$("seek"))return;if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();select(idx+(e.key==="ArrowLeft"?-1:1))}};
+plot();
+</script></html>

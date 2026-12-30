@@ -209,6 +209,7 @@ void AAsterMode::BeginPlay()
     RestoreLocalLighting();
     // Resolve the preset once, before registering Laseta and any Crowd copies.
     const TCHAR* BloomArgs=FCommandLine::Get();
+    bMotionLab=FParse::Param(BloomArgs,TEXT("MotionLab"));
     bBloomAudit=FParse::Param(FCommandLine::Get(),TEXT("BloomAudit"));
     bAzureAudit=FParse::Param(FCommandLine::Get(),TEXT("AzureAudit"));
     bLampLab=FParse::Param(FCommandLine::Get(),TEXT("LampLab"));
@@ -881,6 +882,7 @@ void AAsterMode::Tick(float DT)
         for(const auto& Vowel:Vowels) Opening=FMath::Max(Opening,Hero->GetMorphTarget(Vowel));
         Hero->SetCustomPrimitiveDataFloat(28,1.f-FMath::SmoothStep(.01f,.11f,Opening));
     }
+    if(bMotionLab){TickMotion(DT);return;}
     if(bCrowdDemo){TickCrowdPreview(DT);return;}
     if(bBloomAudit){AuditBloom(DT);return;}
     if(bAzureAudit){AuditAzure(DT);return;}
@@ -946,3 +948,4 @@ void AAsterMode::Tick(float DT)
 #include "CrowdLighting.inl"
 #include "LasetaWalk.inl"
 #include "CrowdPreview.inl"
+#include "MotionLab.inl"

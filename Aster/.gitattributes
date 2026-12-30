@@ -16,3 +16,7 @@
 *.mp4 binary
 *.png binary
 *.zip binary
+*.blend binary
+*.mot binary
+Aster12/Review/Motion*/Tracks/*.csv text eol=lf
+Aster12/Review/Motion*/Tracks/*.json text eol=lf
