@@ -15,9 +15,13 @@
         // Permit the warm highlights to turn gold in the lit strand, not milky grey.
         float pale14=smoothstep(.357,.732,base13.g)*smoothstep(.011,.25,value13);
         float warm14=(1.-ocean13)*pale14*ReflectedHue;
-        q13*=lerp(1.xxx,float3(1.265,1.049,.813),saturate(warm14));
+        q13*=lerp(1.xxx,float3(1.10,1.012,.965),saturate(warm14));
         float thread14=smoothstep(.01,.29,base13.g-base13.b)*smoothstep(.21,.64,base13.g);
-        q13+=thread14*float3(.87,.463,.14)*min(.61,ev13)*warm14;
+        q13+=thread14*float3(.21,.12,.075)*min(.61,ev13)*warm14;
+        // A sun highlight has no business inside the sun's own shadow. Under a hard
+        // key, sink the painted plane back into the dye and let real leaf light win.
+        float idle14=pale14*(1.-lit13)*sunPower13*(1.-ocean13);
+        q13*=lerp(1.xxx,float3(.90,.46,.62),.92*idle14);
         float flip14=smoothstep(.035,.157,base13.b-base13.r)*smoothstep(.20,.48,base13.b);
         q13+=float3(.082,.118,.186)*(1.-lit13)*value13*flip14;
         BRANCH if(sunWash13>.025 && HoneyScatter>.001)
@@ -49,6 +53,6 @@
             float shadowLine=1.-smoothstep(.24,.615,ref13);
             q13*=lerp(1.xxx,float3(1.018,1.051,.958)*lerp(1.xxx,detail,.15),factor*highlight);
             q13*=1.-factor*highlight*shadowLine*.218;
-            q13+=float3(1.575,.978,.227)*factor*spill*max(.0,ev13)*(.67+.33*nearPeak);
+            q13+=float3(1.22,.62,.36)*factor*spill*max(.0,ev13)*(.67+.33*nearPeak);
         }
     }
