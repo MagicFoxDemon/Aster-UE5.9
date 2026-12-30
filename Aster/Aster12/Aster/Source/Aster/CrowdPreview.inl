@@ -25,7 +25,8 @@ void AAsterMode::BeginCrowdPreview()
     Scenario=FMath::Clamp(Scenario,0,CrowdStage::Count-1);
     PreviewCount=CrowdStage::Sizes[Scenario];
     FParse::Value(FCommandLine::Get(),TEXT("CrowdCount="),PreviewCount);
-    CrowdFolder=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Crowd"));
+    const bool VerifySkin=FParse::Param(FCommandLine::Get(),TEXT("BloomVerify"));
+    CrowdFolder=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(VerifySkin?TEXT("BloomDefault/Crowd"):TEXT("Crowd")));
     if(bCapture)IFileManager::Get().MakeDirectory(*CrowdFolder,true);
     if(bRunBench){Scenario=1;PreviewCount=CrowdStage::Load[0];bFull=false;}
     SetInk(0);SetAO(4);ShadowMode(0);

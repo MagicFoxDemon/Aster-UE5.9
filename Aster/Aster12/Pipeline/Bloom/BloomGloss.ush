@@ -1,0 +1,23 @@
+if(skin)
+        {
+            float coverageB=(id==210.?fmod(data.b,8.)/7.:data.b/255.)*bloomBody;
+            float3 eyeB=normalize(-View.ViewForward.xyz+.00001);
+            float nhB=saturate(dot(normalK,normalize(eyeB+dirK+.00001)));
+            float rollB=smoothstep(.16,.85,tiltK);
+            float3 bounceB=lerp(float3(1.051,.974,.963),float3(.997,1.024,1.069),smoothstep(-.33,.66,normalK.z));
+            shadeK*=lerp(1.xxx,bounceB,(1.-coreK)*bloomBody);
+            shadeK*=lerp(1.xxx,float3(1.024,.921,.887),bloomBody*coreK*(1.-rollB));
+            float velvetB=.094*exp2(25.*(nhB-1.));
+            float glintB=(.15*smoothstep(.975,.999,nhB)+.31*smoothstep(.997,.99994,nhB))
+                       *smoothstep(.28,.51,coverageB);
+            glintB+=.16*smoothstep(.55,.82,coverageB)*smoothstep(.47,.90,nhB);
+            // Restrict the short painted cores to planes facing the current key.
+            // Two symmetric brush marks should not both pop under weak fill.
+            float inkB=smoothstep(.82,.975,coverageB)*smoothstep(.605,.96,nhB);
+            float keyB=smoothstep(.24,.82,tiltK)*lerp(.48,1.,smoothstep(.5,2.80,KeyLux));
+            glintB+=.38*inkB*keyB;
+            float farB=smoothstep(.016,.105,DepthPort.r/max(1.,View.ViewSizeAndInvSize.y*View.ViewToClip[1][1]));
+            shadeK*=lerp(1.xxx,float3(1.014,.925,.948),smoothstep(.20,.87,grazeK)*bloomBody);
+            shadeK+=lerp(float3(1.,.875,.85),brightK,.39)*coverageB*energyK*coreK*BloomLustre*
+                    (velvetB+glintB*(1.-.72*farB));
+        }

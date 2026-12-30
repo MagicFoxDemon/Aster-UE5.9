@@ -1,0 +1,74 @@
+// Laseta skin, UV0. R warmth, G shallow relief, B sheen, A local terminator width.
+// Only the two existing Bloom texture reads are needed. No light direction in the atlas.
+float x=abs(UV0.x-.5);
+float v=UV0.y;
+float limb=step(.26,x);
+float arm=limb*step(v,.40);
+float leg=limb-arm;
+float body=1.-limb;
+float clean=1.-saturate(DetailOff);
+float neck=lerp(smoothstep(.010,.056,v),1.,limb);
+float3 color=lerp(float3(.9911,.7913,.7084),Tint.rgb,neck);
+float localMix=smoothstep(0.,.82,GetPrimitiveData(Parameters).CustomPrimitiveData[3].z);
+float3 lamp=GetPrimitiveData(Parameters).CustomPrimitiveData[2].yzw;
+float3 L=normalize(lerp(Solar0.xyz,lamp,localMix)+.000001);
+float3 N=normalize(PlaneNormal.xyz+float3(.00001,0,0));
+float tiltN=dot(N,L);
+float turn=smoothstep(-.32,.85,tiltN);
+float lit=smoothstep(.024,.565,tiltN);
+float up=smoothstep(-.52,.68,N.z);
+float night=float((uint(View.PostVolumeUserFlags)>>10)&255u)/255.;
+float dist=saturate(1.-smoothstep(.00086,.0031,max(fwidth(UV0.x),fwidth(v))));
+float relief=clamp(ControlMap.g-128./255.,-.31,.31)*clean;
+float crest=max(0.,relief);
+float hollow=max(0.,-relief);
+float strength=lerp(ShadeDetail,1.12,turn)*lerp(.80,1.,dist)*(1.-.19*night);
+// Across-light response in the deformed tangent frame. The extra detail
+// fades to zero before a UV split. No camera-space left/right convention.
+float crossLight=clamp(dot(L,Parameters.TangentToWorld[0]),-1.,1.);
+float facingX=clamp((UV0.x-.5)*37.,-1.,1.)*crossLight;
+float ribField=body*(1.-smoothstep(.082,.12,x))*smoothstep(.213,.273,v)*(1.-smoothstep(.316,.381,v));
+float clavField=body*(1.-smoothstep(.083,.115,x))*smoothstep(.034,.063,v)*(1.-smoothstep(.104,.16,v));
+float insideLight=smoothstep(-.78,.52,facingX);
+strength*=1.-(.62*ribField+.34*clavField)*(1.-insideLight);
+strength*=1.+leg*.22;
+float contactB=saturate(OutfitTouch.r*GarmentWarmth)*neck*clean;
+float warmth=saturate(ControlMap.r*Rose*clean);
+float heat=max(warmth,.72*contactB)+.18*min(warmth,contactB);
+heat*=1.-.24*ribField*(1.-insideLight);
+// A broad cool return and a short peach recession share one bounded pigment value.
+// On the shadow plane the recess hue stays warm but the value interval contracts.
+float3 warmB=lerp(float3(1.02,.63,.69),float3(1.03,.545,.518),turn);
+float3 tint=lerp(1.xxx,warmB,heat);
+float valley=min(.335,hollow*Anatomy*strength);
+float summit=min(.39,crest*Anatomy*strength);
+float3 tintFold=float3(.415,.834,.773);
+float3 foldB=1.-tintFold*valley;
+float3 returnB=1.+summit*lerp(float3(.32,.59,.69),float3(.45,.78,.81),up);
+// Keep the short recessed accents separate from the anatomical plane.
+float nib=smoothstep(.105,.28,hollow)*dist*Lines*lerp(.42,1.,lit);
+float3 layer=tint*returnB*foldB;
+layer.gb*=1.-nib*float2(.086,.058);
+float warmArc=4.*up*(1.-up);
+layer*=1.+float3(.006,-.047,-.054)*warmArc*turn*(1.-lit)*neck;
+color*=layer;
+float foot=body*.32*smoothstep(.29,.55,v)+leg*(.32+.68*smoothstep(.445,.65,v));
+float lower=foot*LowerTone*smoothstep(-.48,.06,L.z);
+color*=1.-lower*float3(1.,.96,.69);
+// The upper lip of the small navel crease is sharp. The lower half diffuses
+// into a wider return, with a narrow break on the side facing the active key.
+float2 o=float2((UV0.x-.49991)/.00396,(v-.39045)/.0109);
+o.x-=(o.y+.18)*.13;
+float w=max(.16,1.-.41*o.y);
+float2 pin=float2((o.x-.065*o.y*o.y)/w,(o.y+.109)/1.27);
+float2 roll=float2((o.x-.32*crossLight)/1.11,(o.y-.76+.19*o.x*o.x)/.305);
+float pinCore=1.-smoothstep(.008,.287,dot(pin,pin));
+float full=exp2(-dot(o,o)*.75);
+float underside=exp2(-dot(roll,roll)*1.23);
+float edgeAA=1.-smoothstep(.32,1.35,fwidth(o.x));
+float focus=body*Details*clean;
+color*=1.-focus*(float3(.067,.135,.109)*full+float3(.503,.641,.553)*pinCore*edgeAA);
+color+=focus*underside*lit*edgeAA*float3(.089,.226,.214);
+float sheen=saturate(ControlMap.b*Sheen*clean*(1.-contactB*.47));
+sheen*=1.-.18*clavField*(1.-insideLight);
+return float4(clamp(color,.0001,1.),sheen);

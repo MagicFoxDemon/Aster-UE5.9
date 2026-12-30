@@ -35,7 +35,7 @@
 
 ## 太阳受光与分材质边光
 
-在 /Game/Silk/MI_SilkInk 内调节后期边光。先看 [同一挡板的三个档位](../Review/Backlight/Control.jpg)，再用 [龙角独立控色](../Review/Backlight/Colour.jpg) 检查部位隔离。
+常规 Play 在 /Game/Bloom/Layers/MI_BloomInk 内调节后期边光，专项对照使用 /Game/Silk/MI_SilkInk。先看 [同一挡板的三个档位](../Review/Backlight/Control.jpg)，再用 [龙角独立控色](../Review/Backlight/Colour.jpg) 检查部位隔离。
 
 - BackRim 控制总强度，默认 1。设为 0 可以单看发束材质。Rim 属于发丝自身的轮廓反光，两项相互独立。
 - RimSunResponse 默认 1，按测得的直射可见比例绘制边光。设为 0.5 时遮挡只削弱一半。0 可做宽松的风格化对照，仍保留太阳方向、能量和局部暗部保护。完全无光时不发光。
@@ -54,7 +54,7 @@
 ## 默认绑定与迁移
 
 1. 将 LH_Hair 绑定到 `/Game/Silk/MI_Ribbon_Pearl`。可选变体为 MI_Ribbon_Amber 与 MI_Ribbon_Violet。MI_Tune_Pearl 仅用于比较旧管线的参数调整。
-2. AsterInk09 体积只保留 `/Game/Silk/MI_SilkInk` 一项，权重为 1。通过后期体积和实际相机启用 PostVolumeUserFlags 第 29 位，第 30 位保持关闭。曝光、阴影、描边和 Aster Eye 与 Chroma 共用现有路径。
+2. AsterInk09 体积只保留 `/Game/Silk/MI_SilkInk` 一项，权重为 1。常规 Play 在同一位置使用 [Bloom Skin 后期](BloomPaint.md)。通过后期体积和实际相机启用 PostVolumeUserFlags 第 29 位，第 30 位保持关闭。曝光、阴影、描边和 Aster Eye 与 Chroma 共用现有路径。
 3. 暗部反射偏重时先减 CounterLight，再减 ReflectedHue。光斑周围过柔时将 HoneyScatter 从 1 降到 0.6，HoneyRim 调整亮侧窄暖边。迁移时保留 LH_Hair 上双角和两个发绳的排除区。
 4. [主光探针](../Aster/Source/Aster/SunAccess.inl) 复用头部 8 点，增加身体 3 点、双翼 4 点、尾部 3 点。运行时写入动态后期实例的 SunAccess（头发与角）及 PartAccess（RGB 对应身体、翼、尾），时间常数 62 ms。换骨架时映射对应骨骼。缺失部位回退到头部。遮挡物需阻挡 Visibility 射线。分区探测结合入射能量与局部明度，不能精确还原每根发丝的光程。
 5. 仅在直射和 16 个天空方向均被挡时启用密闭状态。视图位 18 允许解码，CPD 13 选择接收者。GBufferD.a 的 160–191 为常规描边，192–223 为密闭标记，均保留五位线宽。后期和 GPU 测光还原线宽，延迟光照只撤去该接收者的主太阳项，保留局部灯和 GI。CPD 12 仍用于 Nocturne。

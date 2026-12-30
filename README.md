@@ -8,6 +8,14 @@ Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装�
 
 ## Aster 0.12 · 海岸余晖
 
+### Bloom Skin · 拉塞塔皮肤重绘
+
+**普通 Play 和 Crowd 默认使用重绘版。** 身体读取 SkinPaint 与 PaintAndContact。按素体地标绘制的肤色和起伏可与衣缘接触分开更新。使用 `-BloomOff` 可回到加入 Bloom Skin 之前的材质。
+
+[默认规范](Aster/Aster12/Docs/BloomPaint.md) · [16 组实拍与三版对照](Aster/Aster12/Review/BloomPaint/README.md) · [多人复验](Aster/Aster12/Review/BloomDefault/README.md) · [制作技能](Aster/Aster12/Skills/aster-bloom-skin/SKILL.md) · [六张源图](Aster/Aster12/Pipeline/Bloom/Layers/Paint/Channels/)
+
+[![拉塞塔 · 上一轮与默认重绘版](Aster/Aster12/Review/BloomPaint/Highlights.jpg)](Aster/Aster12/Review/BloomPaint/README.md)
+
 ### Crowd · 多角色独立受光
 
 **Aster Crowd 默认启用。** 同一镜头中的每个角色独立选择主灯、计算遮挡并保留自己的测光历史。角色交错时，脸、发束、翅膀、尾巴和衣装按可见像素读取所属角色的光照。

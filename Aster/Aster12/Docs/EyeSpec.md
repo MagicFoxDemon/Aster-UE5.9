@@ -19,18 +19,18 @@ Aster 0.12 起，新角色与拉塞塔默认使用 Aster Eye。眼白、虹膜�
 
 [独立材质构建](../Pipeline/AsterEye/__init__.py)　[表面着色](../Pipeline/AsterEye/Surface.ush)　[环境响应](../Pipeline/AsterEye/Resolve.ush)　[角色接入](../Pipeline/EyeLab.py)
 
-- 默认母材质为 /Game/AsterEye/M_AsterEye。拉塞塔的 LS_Features 绑定 /Game/AsterEye/MI_AsterEye_Laseta。LS_Face 保持 MI_AO_Petal。E 键只切换新旧五官槽，复测时不要同时切换 B 键后期。
+- 默认母材质为 /Game/AsterEye/M_AsterEye。拉塞塔的 LS_Features 绑定 /Game/AsterEye/MI_AsterEye_Laseta。常规 Play 的 LS_Face 使用 MI_BloomPetal，历史对照保留 MI_AO_Petal。E 键只切换新旧五官槽，复测时不要同时切换 B 键后期。
 - 拉塞塔采用 [专用遮罩](../Pipeline/AsterEye/LasetaEyeID.png)，1024²、线性 BC7、保留 Alpha、最近点采样、无 mip、Clamp。按已核对的 UV 岛编译，脚本在 [atlas_mask.py](../Pipeline/AsterEye/atlas_mask.py)。更换数据图后在编辑器中重导对应纹理。材质构建器只负责首次导入，重建时保留已有实例参数。
 - 新角色可使用 AsterEye.build 的独立图集、ID 图和描边图输入。省略 portrait_source 时直接保留自绘底色。拉塞塔接入 [PrismEye](../Pipeline/PrismEye.ush) 保留蓝青色纹理、虹膜细线和原有眉睫笔触。不同图集要重设 SplitU、LeftU、RightU、CenterV、RadiusU、RadiusV，并同步校准前发透显。
 - 头部朝前与侧向向量分别从 CPD 16 和 20 起写入。CPD 30、31 存双眼闭合量。拉塞塔实测将右侧形态键写入 30、左侧形态键写入 31，合并 Blink、SmileEye 和各自的单侧键。反射随闭合逐步减弱，闭合量达到 0.973 后仅裁掉眼内件。实际闭眼形状依靠骨骼网格形态键，旧有的前发透显仍单独受头发遮挡和眨眼控制。
 - 使用经典延迟渲染的 Cloth 路径。GBuffer D 的 R/G 为 185/143，A 为 185、186、187、188 时分别代表眼白、虹膜、瞳孔、反光。只在可见眼区复用线宽字段。眼区不画屏幕描边，原画的深色虹膜边和睫毛直接保留，其他部位沿用原编码。
-- 默认 MI_SilkInk 在色彩处理之后、景深和时域重建之前调用眼部响应。通过深度和脸部标签筛选眼下及两侧的 12 个邻点，用真实 HDR 受光估计局部亮度和色相。弱光保护眼白和亮点，强光限制眼白和虹膜，给高光留出空间。采样不足时减弱修正。不追加全屏通道或重复乘阴影。该模块依赖 Aster 的 GBuffer 与后期接口。
+- 当前 /Game/Bloom/Layers/MI_BloomInk 沿用 MI_SilkInk 的眼部响应，执行顺序在色彩处理之后、景深和时域重建之前。通过深度和脸部标签筛选眼下及两侧的 12 个邻点，用真实 HDR 受光估计局部亮度和色相。弱光保护眼白和亮点，强光限制眼白和虹膜，给高光留出空间。采样不足时减弱修正。不追加全屏通道或重复乘阴影。该模块依赖 Aster 的 GBuffer 与后期接口。
 
 ## 调整顺序
 
 1. 先核对 EyeID 与头部坐标。在全黑、单灯、正午和夕阳场景检查眼白与脸颊关系，再调整细节。所有线性增益都是相对起点。
 2. 五官实例的 WhiteLevel、IrisLevel、GlintLevel 均从 1 开始，PupilLevel 为 0.78，Sheen 为 0.82。先校准瞳孔与虹膜的明度差，再调点状高光和弱反射。UsePortraitArt 控制原有绘画层。
-3. MI_SilkInk 中 EyeBalance 和 EyeGlint 默认都是 1。前者混合环境修正，后者影响高光目标。要与完整旧版对照请使用 E。头发投影、角色受影与场景曝光独立调试。
+3. 当前 MI_BloomInk 与历史 MI_SilkInk 的 EyeBalance 和 EyeGlint 默认都是 1。前者混合环境修正，后者影响高光目标。要与完整旧版对照请使用 E。头发投影、角色受影与场景曝光独立调试。
 
 ## 拉塞塔实测
 

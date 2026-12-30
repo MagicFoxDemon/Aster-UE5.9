@@ -1,10 +1,12 @@
 # Aster 0.12　角色材质与场景制作手册
 
+**[Bloom Skin 身体皮肤](BloomPaint.md)**　拉塞塔在常规 Play 与 Crowd 中默认加载重绘版。看[三版实拍](../Review/BloomPaint/README.md)和[默认版复测](../Review/BloomDefault/README.md)。制作新角色先按中性素体定位，再分六张图绘制并打包。[制作技能](../Skills/aster-bloom-skin/SKILL.md)
+
 **[Crowd 多角色独立受光](Crowd.md)**　常规模式默认启用。使用 AsterCrowd 标签或注册接口为每名角色分配编号，共用一个后期通道。[多人实拍](../Review/Crowd/README.md) · [视频](../Review/Crowd/Laseta-Crowd.mp4) · [图板](../Review/Crowd/Scenes.jpg)
 
 **[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　新角色先验证密闭暖灯和双灯交接，再核对霓虹分界与月光转头。见 [13 组局部光](../Review/Lantern/README.md) 和 [16 组夜景与日照](../Review/Azure/README.md)。
 
-**默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
+**默认采用 Bloom Skin、Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
 **[Nocturne 默认规范](Nocturne.md)**　从拉塞塔正午进出书屋开始。观察进门、原地开关阅读灯、返回室外三个阶段，再检查霓虹和全黑机位。 [拉塞塔实拍](../Review/Nocturne/README.md) · [正午往返视频](../Review/Nocturne/Crossing.mp4)
 
@@ -50,7 +52,7 @@
 
 **0.10 角色对照。** 保持默认彩色描边开启。先比较[全身在落日和正午下的轮廓](../../Aster10/Review/index.html#Sunset/Hero/Noon)，再比较[晴夜与午后的脸部近景](../../Aster10/Review/index.html#Night/Portrait/Afternoon)。检查发梢能否从亮云中辨认，面部暗侧和眼睛高光能否保留层次，肩甲能否反映环境的冷暖。
 
-从 0.9 起，角色默认启用**可变宽度彩色描边（New）**。面部、身体、衣装和主光沿用 0.6 的规范。头发与角共用的槽按 0.7 设置，尾巴的三个槽按 0.8 设置。各版本的演示按键会复用，操作时以当前工程为准。
+从 0.9 起，角色默认启用**可变宽度彩色描边（New）**。历史 0.9 演示的面部、身体、衣装和主光沿用 0.6 的规范。头发与角共用的槽按 0.7 设置，尾巴的三个槽按 0.8 设置。各版本的演示按键会复用，操作时以当前工程为准。
 
 ## 0.9 · 角色描边
 
@@ -75,7 +77,7 @@
 | 制作项 | 本页可查 |
 | --- | --- |
 | [01　面部与眼睛](FaceSpec.html) | 分件、图集、两类 SDF、法线、面部 AO、五官和表情驱动。刘海影深度默认 1.15，见[九组实拍](../Review/Fringe/README.md) |
-| [02　身体皮肤](BodySpec.html) | 颈缝色、实时法线、局部血色、皮肤 AO、接缝验收 |
+| [02　身体皮肤](BodySpec.html) | Bloom Skin、身体分区、皮肤 AO、换装与接缝验收 |
 | [03　头发与眉眼透显](HairSpec.html) | 发流四通道、发束分组、投影分区、透眉、天使环 |
 | [04　衣装与配饰](WardrobeSpec.html) | 六套图集、七类材质、金属与皮革、裙摆定位、宝石反光 |
 | [05　主光与自身 AO](ShadowStandard.html) | 默认配方、分界与环境分工、单层阴影、检查模式 |
@@ -93,6 +95,7 @@
 | [17　Lantern 局部光](Lantern.md) | 主灯选择、补光与双灯交接 |
 | [18　Azure 夜景肤色](Azure.md) | 霓虹分界、暗部反射与月光 |
 | [19　Crowd 独立受光](Crowd.md) | 角色编号、独立测光、同屏走位与开销 |
+| [20　Bloom Skin](BloomPaint.md) | 重绘版默认绑定、六图绘制与打包、分区受影、三版实拍 |
 
 ## 0.7 · 龙翼与龙角
 
@@ -123,17 +126,17 @@
 
 | 对象 | 旧入口 | 当前槽位 |
 | --- | --- | --- |
-| 面部 | 0.3 的 M_Petal | /Game/AO051/MI_AO_Petal。五官使用 MI_AsterEye_Laseta，口腔跳过眼部响应 |
+| 面部 | 0.3 的 M_Petal | /Game/Bloom/MI_BloomPetal。五官使用 MI_AsterEye_Laseta，口腔跳过眼部响应 |
 | 头发 | 0.4 的 M_Silk | /Game/Silk/MI_Ribbon_Pearl。眉眼的局部叠加沿用 /Game/Hair04/MI_BrowInk |
-| 身体 | 0.5 的 MI_BlossomSkin | /Game/AO051/MI_AO_BlossomSkin。加入 BodyAO，继续用实时法线计算明暗 |
+| 身体 | 0.5 的 MI_BlossomSkin | /Game/Bloom/Paint/MI_BloomPaint。读取两张控制图，保留 BodyAO 和蒙皮法线受光 |
 | 衣装 | 0.5.1 及更早的通用材质 | /Game/Wardrobe06/MI_W06_ 加槽名。CPD 6 控制演示状态，0 为新版 |
-| B 键 | 0.3 脸部、0.4 头发、0.4.1 投影、0.5 皮肤、0.5.1 自身 AO | 0.6 切换新旧衣装。F5 / F9 控制自身 AO 的关与综合模式 |
+| B 键 | 0.3 脸部、0.4 头发、0.4.1 投影、0.5 皮肤、0.5.1 自身 AO | 0.12 常规 Play 比较后期版本。0.6 中切换衣装，F5 / F9 控制自身 AO 的关与综合模式 |
 
 ## 迁移和重建
 
 [0.11.1 运行时控制](../Aster/Source/Aster/Aster.cpp)　[海岸构建](../Pipeline/CoastLab.py)　[材质构建](../Pipeline/AOLab.py)　[服装构建](../Pipeline/WardrobeLab.py)　[翼角构建](../Pipeline/DrakeLab.py)　[龙尾构建](../Pipeline/TailLab.py)　[场景校验](../Pipeline/audit.py)
 
-旧脚本有独立的目录和绑定目标。重跑 [FaceLab.py](../Pipeline/FaceLab.py)、[HairLab.py](../Pipeline/HairLab.py) 或 [SkinLab.py](../Pipeline/SkinLab.py) 会写回早期材质。更换实例前先另存美术调参。AOLab 会一起更新脸、发和身体三个槽，WardrobeLab 只更新六个衣装槽。如果重建了头发或整套材质，再用 `14-DrakeLab.cmd` 恢复翼角和头发的共用槽。尾部由 `15-TailLab.cmd` 单独构建。运行历史重建脚本之后请恢复描边、眼部和发丝绑定，按顺序执行 16-InkLab.cmd、22-EyeLab.cmd、28-SilkLab.cmd 和 48-LanternBuild.cmd，恢复 Nocturne、Lantern、Azure 和 Crowd，再运行 32-SilkAudit.cmd 回读检查。
+旧脚本有独立的目录和绑定目标。重跑 [FaceLab.py](../Pipeline/FaceLab.py)、[HairLab.py](../Pipeline/HairLab.py) 或 [SkinLab.py](../Pipeline/SkinLab.py) 会写回早期材质。更换实例前先另存美术调参。AOLab 会一起更新脸、发和身体三个槽，WardrobeLab 只更新六个衣装槽。如果重建了头发或整套材质，再用 `14-DrakeLab.cmd` 恢复翼角和头发的共用槽。尾部由 `15-TailLab.cmd` 单独构建。运行历史重建脚本之后请恢复描边、眼部和发丝绑定，按顺序执行 16-InkLab.cmd、22-EyeLab.cmd、28-SilkLab.cmd 和 48-LanternBuild.cmd，恢复 Nocturne、Lantern、Azure 和 Crowd，再运行 32-SilkAudit.cmd 回读检查。按 [Bloom 重建顺序](BloomPaint.md) 同步皮肤并运行 61-BloomVerify.cmd。
 
 角色父材质重建后，用 `16-InkLab.cmd` 恢复线宽图接入。0.11 的海岸场景按[海岸制作规范](CoastSpec.html)重建，再按[描边制作规范](InkSpec.html#verify)检查禁画区和默认效果。0.10 的 `17-SkyLab.cmd` 会写入旧版的环境与角色合成，重现旧版时请在 [Aster10 工程](../../Aster10/README.md) 中操作。
 

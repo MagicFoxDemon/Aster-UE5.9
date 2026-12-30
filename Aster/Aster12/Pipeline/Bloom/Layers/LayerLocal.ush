@@ -1,0 +1,15 @@
+// Protect the shadow plane from repeated warm washes. Preserve the
+// independently selected key, its existing cast gate and the shared seam.
+if(skin)
+{
+    float3 ret=lerp(float3(1.048,.984,.987),float3(.981,1.022,1.046),smoothstep(-.30,.61,normalK.z));
+    float unfold=1.-smoothstep(.07,.66,coreK);
+    float3 pen=shadeK*ret;
+    float3 darkChroma=paintK*lerp(1.xxx,penumbraK,.46);
+    darkChroma*=dot(pen,lumK)/max(.007,dot(darkChroma,lumK));
+    pen=lerp(pen,darkChroma,.13);
+    shadeK=lerp(shadeK,pen,unfold*bloomBody);
+    float facing=smoothstep(.21,.90,tiltK);
+    float3 sunTint=lerp(float3(1.041,.947,.926),float3(1.035,1.021,1.016),facing);
+    shadeK*=lerp(1.xxx,sunTint,coreK*bloomBody);
+}

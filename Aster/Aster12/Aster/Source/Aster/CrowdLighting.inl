@@ -19,6 +19,7 @@ int32 AAsterMode::RegisterCrowdCharacter(USkeletalMeshComponent* Mesh)
     const int32 I=FreeSlots.IsEmpty()?Receivers.AddDefaulted():FreeSlots.Pop();
     Receivers[I].Mesh=Mesh;
     SlotMap.Add(Mesh,I+1);
+    if(BloomLook!=EBloomLook::Off && Mesh!=Hero.Get())ApplyBloom(Mesh);
     Mesh->SetCustomPrimitiveDataFloat(3,float(I+1));
     ++LiveCount;++RosterEpoch;
     return I+1;
@@ -94,7 +95,7 @@ bool AAsterMode::MeterCrowd(float Dt)
     if(!Mid)
     {
         auto* Parent=Cast<UMaterialInterface>(Stack[0].Object.Get());
-        if(!Parent || Parent->GetName()!=TEXT("MI_SilkInk"))return Fallback();
+        if(!Parent || (Parent->GetName()!=TEXT("MI_SilkInk") && Parent->GetName()!=TEXT("MI_BloomInk")))return Fallback();
         Mid=UMaterialInstanceDynamic::Create(Parent,InkVolume.Get());
         Stack[0].Object=Mid;
     }

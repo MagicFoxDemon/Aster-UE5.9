@@ -1,0 +1,16 @@
+// One evaluated boundary for both the cel plane and the inside edge tint.
+// relativeK carries received scene energy. It is not an individual VSM sample.
+if(skin)
+{
+    float bIndex=floor((data.g-32.)/16.);
+    float bandB=.055+.010*(data.g-32.-16.*bIndex);
+    // Keep the authored offset near the neck. Limit quantised AO changes on
+    // shallow concavities so a grazing light cannot draw stair steps there.
+    float midB=.02*bIndex+.041*bloomBody-.015*max(0.,bIndex-6.);
+    float formB=smoothstep(midB-bandB,midB+bandB,tiltK);
+    float receiveB=smoothstep(.012,.105,relativeK);
+    mK=min(formB,lerp(1.,receiveB,bloomBody));
+    if(id==210.)mK=min(mK,floor(data.b/8.)/31.);
+    coreK=smoothstep(.28,.70,mK);
+    borderK=4.*coreK*(1.-coreK);
+}

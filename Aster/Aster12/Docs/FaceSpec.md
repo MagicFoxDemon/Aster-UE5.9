@@ -18,7 +18,7 @@
 
 本页沿用 0.3 的资产布局，按 0.6 的实际材质路径修订。实测样本为拉塞塔「龙翼直尾精修版」与 UE 5.9 的 `Laseta_A`。表内尺寸和坐标是这套资产的基准，角色比例、瞳色与分辨率可以另定。
 
-**先找对实例。** 0.5.1 起，脸部用 `/Game/AO051/MI_AO_Petal`。五官用 `/Game/AsterEye/MI_AsterEye_Laseta`，鼻尖用 `/Game/Face03/MI_F03_LS_Nose`。预览运行时还要在五官槽接入 `/Game/Hair04/MI_BrowInk`。若当前版本为混合分区更换父材质，请先在[场景回读](../Review/Stats/editor.json)中对照槽位。
+**先找对实例。** 常规 Play 中脸部与上颈使用 `/Game/Bloom/MI_BloomPetal`，见 [Bloom Skin](BloomPaint.md)。原始网格保留 `/Game/AO051/MI_AO_Petal`。五官用 `/Game/AsterEye/MI_AsterEye_Laseta`，鼻尖用 `/Game/Face03/MI_F03_LS_Nose`。预览运行时还要在五官槽接入 `/Game/Hair04/MI_BrowInk`。若当前版本为混合分区更换父材质，请先在[场景回读](../Review/Stats/editor.json)中对照槽位。
 
 ## 1　下一位角色要交什么
 
@@ -75,7 +75,7 @@
 
 **0.4 的接口补充。** [头发数据图](../Pipeline/Flow/README.md) 需要独立标记允许透眉眼的前发。五官形状仍用现有网格和形态键，新增 [Ink.ush](../Pipeline/Ink.ush) 按五官图集的位置限制覆盖范围。调整五官 UV 时同步更新它和 PrismEye。角色的 CPD 0–2 存头心，29 关闭发丝反光，30、31 存双眼闭合量，拉塞塔右键写入 30、左键写入 31。如使用单眼闭眼笑、动画蓝图曲线或骨骼眨眼，要把实际闭合量接入 30、31。当前预览由 Blink、SmileEye、Blink_L、Blink_R 驱动。
 
-**调色入口。** 在 `MI_AO_Petal` 中，`FringeShadowDepth` 控制刘海影的暗端深度，默认 `1.15`，范围 1.00–1.25。调至 `1.00` 可恢复原来的合并效果，亮面仍保留刘海影。若要完全关闭，设置 CPD 26 为 1。
+**调色入口。** 在 `MI_BloomPetal` 中，`FringeShadowDepth` 控制刘海影的暗端深度，默认 `1.15`，范围 1.00–1.25。调至 `1.00` 可恢复原来的合并效果，亮面仍保留刘海影。若要完全关闭，设置 CPD 26 为 1。
 
 正光下应接近原版。转入暗面后，在眉毛上方和两眼之间仍可辨认发尖的轮廓。对照[九组实拍](../Review/Fringe/README.md)，先只改 `FringeShadowDepth`，保持光照、曝光和相机一致。
 

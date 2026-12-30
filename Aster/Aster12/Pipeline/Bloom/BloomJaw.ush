@@ -1,0 +1,13 @@
+// The upper neck is a separate island of LS_Face. Do not use the facial SDF mask there.
+// Coordinates below follow the actual upper neck UV chart. Stop short of the material seam.
+float jawU=UV0.x-.5;
+float jawV=UV0.y;
+float jawKey=smoothstep(-.24,.27,h)*smoothstep(-.58,.41,sun.y);
+float jawDrop=.076+.042*smoothstep(-.08,.80,h)-.034*clamp(ax.z,-.45,.58);
+float jawSide=abs(jawU+.032*sun.x);
+float jawCurve=jawSide*(.23+3.1*jawSide);
+float jawEnd=min(jawDrop-jawCurve,.121-.009*smoothstep(.036,.079,u));
+float jawFeather=.00155+min(.0035,fwidth(jawV)*.7);
+float jawShape=(1.-smoothstep(jawEnd-jawFeather,jawEnd+jawFeather,jawV))
+               *smoothstep(.028,.058,jawV)*(1.-smoothstep(.056,.076,u));
+joint=max(joint,saturate(JawShadow*jawShape*jawKey));

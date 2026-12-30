@@ -1,10 +1,10 @@
 # Aster 0.12　海岸余晖
 
-**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　沿用 MI_SilkInk 的单个景深前通道，在描边前完成局部光分色。核对室内亮灯、双灯交接与日照回退。
+**[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　在单个景深前通道中使用 [Bloom Skin](BloomPaint.md) 后期，在描边前完成局部光分色。核对室内亮灯、双灯交接与日照回退。
 
 **默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
-**[Nocturne 默认规范](Nocturne.md)**　自动测光先读取主视图 HDR，再由 MI_SilkInk 在 Chroma 之后、描边之前调色。NightComplexion、NightDensity、NightSilk 和 NightFabric 默认均为 1。
+**[Nocturne 默认规范](Nocturne.md)**　自动测光先读取主视图 HDR，再由 MI_BloomInk 在 Chroma 之后、描边之前调色。NightComplexion、NightDensity、NightSilk 和 NightFabric 默认均为 1。
 
 **Aster Eye 默认规范**　新角色按眼白、虹膜、瞳孔、高光分区交付 EyeID，沿用单层受影和面部环境光保护。拉塞塔已接入，E 键对照旧版。 [眼部材质与验收](EyeSpec.md)　[12 秒实拍与逐帧对照](../Review/Eye/index.html)
 
@@ -29,7 +29,7 @@
 
 ## 调参入口
 
-在 /Game/Silk/MI_SilkInk 调整以下标量。后期与线条共用该实例。若进行效果拆分，请用运行时开关，避免关闭整个后处理体积。
+在 /Game/Bloom/Layers/MI_BloomInk 调整以下标量。旧后期对照使用 /Game/Silk/MI_SilkInk。后期与线条共用该实例。若进行效果拆分，请用运行时开关，避免关闭整个后处理体积。
 
 | 参数 | 当前值 | 调整建议 |
 |---|---|---|

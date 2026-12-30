@@ -1,0 +1,28 @@
+// Preserve chromatic volume inside the cel planes. The lifted shoulder of
+// the film curve must not wipe out the quiet geometry below the specular peak.
+if (skin && bloomBody>0.)
+{
+    float3 dye=base13/max(.06,ref13);
+    float hueKey=saturate((base13.r-base13.g-.115)*2.28);
+    float modelB=smoothstep(.25,.86,orient13);
+    float3 colourB=lerp(float3(1.021,.96,.964),float3(.989,1.015,1.037),sky13);
+    float3 softB=lerp(1.xxx,colourB,(1.-lit13)*.71);
+    float3 peachB=lerp(float3(1.005,.87,.862),float3(1.03,.992,.977),modelB);
+    float3 splitB=lerp(softB,peachB,brightB);
+    float maskB=smoothstep(.008,.138,ev13)*bloomBody;
+    toneB*=lerp(1.xxx,splitB,maskB);
+    // A local tint separates a high ridge from the warm hollow beside it.
+    float colourWeight=brightB*maskB*(.13+.24*hotB);
+    toneB=lerp(toneB,dot(toneB,weights)*dye*float3(1.073,.97,.936),colourWeight);
+    toneB*=1.-maskB*brightB*hueKey*float3(.017,.053,.054);
+    // Restore a slight peach shift in the sun without darkening the cast side.
+    float transitionB=smoothstep(.09,.53,glossB)*brightB;
+    toneB*=1.-bloomBody*brightB*(1.-transitionB)*float3(.022,.061,.071);
+    float broad=smoothstep(.22,.58,glossB)*smoothstep(.65,.958,nhB);
+    float sparkle=smoothstep(.68,.95,glossB)*smoothstep(.63,.92,nhB);
+    float edgeFade=1.-.63*farB;
+    float glow=gateB*BloomLustre*min(1.48,valueB);
+    float softStroke=glow*(.10*broad+.103*patchB+.34*sparkle);
+    float pinStroke=glow*(.49*dabB+.112*allowedB*specB+.28*allowedB*pinB);
+    q13=toneB+edgeFade*(float3(1.,.814,.672)*softStroke+float3(1.,.949,.86)*pinStroke);
+}

@@ -84,6 +84,11 @@ private:
     void RestoreLocalLighting();
     void AuditLamps(float Dt);
     void AuditAzure(float Dt);
+    enum class EBloomLook : uint8 { Off, First, Layers, Paint };
+    EBloomLook BloomLook=EBloomLook::Off;
+    bool bBloomAudit=false;
+    void ApplyBloom(USkeletalMeshComponent* Body);
+    void AuditBloom(float Dt);
     bool bAzureAudit=false,bAzureEnabled=true;
     FQuat AzureRest=FQuat::Identity;
     int32 LampChoice=0;

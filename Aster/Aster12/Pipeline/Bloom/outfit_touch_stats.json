@@ -1,0 +1,20 @@
+{
+  "size": 2048,
+  "objects": [
+    "LA_Breastplate",
+    "LA_Pauldron",
+    "LA_Trim",
+    "LA_Pleats",
+    "LL_Gaunt.L",
+    "LL_Gaunt.R",
+    "LL_Boot.L",
+    "LL_Boot.R"
+  ],
+  "valid": 2580650,
+  "padding": 18,
+  "tight_mm": 2.8,
+  "fade_mm": 13.0,
+  "neck_max": 0.0,
+  "percent_positive": 52.12,
+  "percent_tight": 24.58
+}

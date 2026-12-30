@@ -1,0 +1,45 @@
+// Aster Bloom Skin | shoulder roll-off in scene-linear light, inside Chroma.
+// Keep saturation through the film curve. The broad and narrow lobes are
+// modulated by incident energy, including real cast shadows.
+if(face || skin)
+{
+    float3 Vb=normalize(-View.ViewForward.xyz+float3(.00001,0.,0.));
+    float3 Lb=normalize(SunDir.xyz+.00001);
+    float3 Hb=normalize(Vb+Lb+.00001);
+    float glossB=(id==210.?fmod(data.b,8.)/7.:data.b/255.)*bloomBody;
+    float brightB=smoothstep(.52,1.55,ev13);
+    float nhB=saturate(dot(n13,Hb));
+    float specB=smoothstep(.985,.999,nhB);
+    float pinB=smoothstep(.998,.99992,nhB);
+    float gateB=smoothstep(.06,.43,dot(n13,Lb))*brightB*visibility13;
+    float allowedB=smoothstep(.27,.62,glossB);
+    float patchB=smoothstep(.57,.84,glossB)*smoothstep(.48,.92,nhB);
+    float dabB=smoothstep(.825,.965,glossB)*smoothstep(.52,.93,nhB);
+    float accentB=gateB*BloomLustre*(allowedB*(.15*specB+.44*pinB)+.24*patchB+.84*dabB);
+    float3 washB=lerp(float3(1.064,.955,.952),float3(1.019,1.005,1.045),sky13);
+    float3 reflectedB=lerp(q13,q13*washB,(1.-lit13)*.62*bloomBody);
+    // A narrow pink turn. Saturation changes inside each plane, not a second shadow.
+    float3 bendB=lerp(float3(1.008,.845,.823),float3(1.,1.009,1.009),smoothstep(.51,.98,orient13));
+    float3 toneB=reflectedB*lerp(1.xxx,bendB,brightB*bloomBody);
+    float grazingB=1.-saturate(abs(dot(n13,Vb)));
+    float turnB=lerp(.045,.112,lit13)*smoothstep(.07,.86,grazingB)*bloomBody;
+    toneB*=1.-turnB*float3(.25,1.04,1.);
+    float valueB=dot(weights,toneB);
+    float wearB=lerp(.32,1.,bloomBody)*BloomRolloff;
+    float excessB=max(0.,valueB-.70);
+    float kneeB=.70+excessB/(1.+excessB*.82);
+    float compressedB=min(valueB,kneeB);
+    toneB*=lerp(1.,compressedB/max(.001,valueB),saturate(wearB));
+    float3 hueB=base13/max(.055,ref13);
+    float3 tintB=hueB*float3(1.103,.984,.928);
+    float hotB=smoothstep(.76,1.8,valueB);
+    toneB=lerp(toneB,dot(toneB,weights)*tintB,hotB*wearB*.73);
+    float glowB=smoothstep(.25,.91,orient13);
+    float3 tintRollB=lerp(float3(1.016,.863,.895),float3(1.02,1.028,1.03),glowB);
+    toneB*=lerp(1.xxx,tintRollB,bloomBody*brightB);
+    // The light should still read as sunlight after soft compression.
+    toneB*=1.+bloomBody*brightB*hotB*(.046+.095*glowB);
+    // A glint survives only on the lit side and becomes quiet at long range.
+    float farB=smoothstep(.010,.073,DepthPort.r/max(1.,View.ViewSizeAndInvSize.y*View.ViewToClip[1][1]));
+    q13=toneB+float3(1.,.913,.809)*accentB*min(1.52,valueB)*(1.-.61*farB);
+}

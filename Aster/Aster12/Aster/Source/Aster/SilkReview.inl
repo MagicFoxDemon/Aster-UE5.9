@@ -36,6 +36,19 @@ void AAsterMode::SilkApply()
     }
     InkVolume->Settings.WeightedBlendables.Array[0].Object=Screen;
     Hero->SetMaterial(Slot,Mat);
+    if(BloomLook!=EBloomLook::Off)
+    {
+        if(SilkMode==2)ApplyBloom(Hero.Get());
+        else
+        {
+            // P restores both of the sample mesh's archived surfaces as well as the post.
+            for(const FName SlotName:{FName(TEXT("LS_Skin")),FName(TEXT("LS_Face"))})
+            {
+                const int32 BodySlot=Hero->GetMaterialIndex(SlotName);
+                if(BodySlot!=INDEX_NONE)Hero->SetMaterial(BodySlot,Hero->GetSkeletalMeshAsset()->GetMaterials()[BodySlot].MaterialInterface);
+            }
+        }
+    }
     UE_LOG(LogTemp,Display,TEXT("SILK applied %s"),*GetNameSafe(Hero->GetMaterial(Slot)));
 }
 

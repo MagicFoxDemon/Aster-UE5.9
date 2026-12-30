@@ -207,6 +207,9 @@ void AAsterMode::BeginPlay()
     // explicitly restore the pre-Silk pair to keep the control frames comparable.
     const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
     RestoreLocalLighting();
+    // Resolve the preset once, before registering Laseta and any Crowd copies.
+    const TCHAR* BloomArgs=FCommandLine::Get();
+    bBloomAudit=FParse::Param(FCommandLine::Get(),TEXT("BloomAudit"));
     bAzureAudit=FParse::Param(FCommandLine::Get(),TEXT("AzureAudit"));
     bLampLab=FParse::Param(FCommandLine::Get(),TEXT("LampLab"));
     bAudit15=FParse::Param(FCommandLine::Get(),TEXT("Audit15"));
@@ -215,6 +218,14 @@ void AAsterMode::BeginPlay()
     bCrossing=FParse::Param(FCommandLine::Get(),TEXT("NocturneCrossing"));
     const bool Archive=(bCapture || bBench || bChromaStudio || Stock) && !bSilk && !bNightReview && !bCrossing;
     bNightAvailable=!Archive && !bSilk && !Stock;
+    const bool OldStudy=Archive || bSilk || bNightReview || bCrossing || bAudit15 || bLampLab || bAzureAudit;
+    if(!Stock && !FParse::Param(BloomArgs,TEXT("BloomOff")))
+    {
+        if(FParse::Param(BloomArgs,TEXT("BloomPaint"))) BloomLook=EBloomLook::Paint;
+        else if(FParse::Param(BloomArgs,TEXT("BloomLayers"))) BloomLook=EBloomLook::Layers;
+        else if(FParse::Param(BloomArgs,TEXT("BloomCompare")) || FParse::Param(BloomArgs,TEXT("BloomSkin"))) BloomLook=EBloomLook::First;
+        else if(!OldStudy) BloomLook=EBloomLook::Paint;
+    }
     if(bSilk)RefreshMeter();
     if(bNightAvailable && Hero.IsValid())
     {
@@ -227,6 +238,8 @@ void AAsterMode::BeginPlay()
     bQuick=FParse::Param(FCommandLine::Get(),TEXT("AsterQuick"));
     bCrowdDemo=FParse::Param(FCommandLine::Get(),TEXT("Crowd"));
     if(bNightAvailable && !bNightReview && !bCrossing && !bAudit15)SetupCrowd();
+    if(BloomLook!=EBloomLook::Off)ApplyBloom(Hero.Get());
+    else UE_LOG(LogTemp,Display,TEXT("BLOOM_OFF"));
     if(bCrowdDemo){BeginCrowdPreview();return;}
     if(bNightReview || bCrossing)
     {
@@ -869,6 +882,7 @@ void AAsterMode::Tick(float DT)
         Hero->SetCustomPrimitiveDataFloat(28,1.f-FMath::SmoothStep(.01f,.11f,Opening));
     }
     if(bCrowdDemo){TickCrowdPreview(DT);return;}
+    if(bBloomAudit){AuditBloom(DT);return;}
     if(bAzureAudit){AuditAzure(DT);return;}
     if(bLampLab){AuditLamps(DT);return;}
     if(bAudit15){AuditBacklight();return;}
@@ -927,6 +941,7 @@ void AAsterMode::Tick(float DT)
 #include "SilkAudit15.inl"
 #include "LampAudit.inl"
 #include "AzureAudit.inl"
+#include "BloomAudit.inl"
 
 #include "CrowdLighting.inl"
 #include "LasetaWalk.inl"

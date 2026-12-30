@@ -1,6 +1,6 @@
 # Aster 0.12 · 40 组实拍
 
-本页保留 0.12 初版后期样张。当前默认效果见[拉塞塔局部光对照](Aster12/Review/Lantern/README.md)与[霓虹和月光对照](Aster12/Review/Azure/README.md)。
+本页保留 0.12 初版后期样张。当前皮肤默认效果见 [Bloom Skin 重绘版](Aster12/Review/BloomPaint/README.md)。局部光与夜景的早期对照见[拉塞塔局部光对照](Aster12/Review/Lantern/README.md)与[霓虹和月光对照](Aster12/Review/Azure/README.md)。
 
 独立维护的 Unreal Engine 修改分支 · [Epic EULA](../LICENSE.txt)
 

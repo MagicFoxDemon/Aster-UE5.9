@@ -1,0 +1,39 @@
+// Linear control field baked in bind space. The paint never contains a shadow.
+float x=abs(UV0.x-.5);
+float v=UV0.y;
+float limb=step(.26,x);
+float arm=limb*step(v,.40);
+float leg=limb-arm;
+float body=1.-limb;
+float clean=1.-saturate(DetailOff);
+float neck=lerp(smoothstep(.010,.056,v),1.,limb);
+float3 color=lerp(float3(.9911,.7913,.7084),Tint.rgb,neck);
+float heat=saturate(ControlMap.r*Rose*clean);
+float lift=(ControlMap.g-128./255.)*Anatomy*clean;
+color*=lerp(1.xxx,float3(1.008,.601,.608),heat);
+// Low-contrast cues under the midtone. Avoid clipping a red channel already at one.
+color*=1.+float3(.337,.754,.786)*lift;
+// A separate wardrobe field, zero for an unrelated outfit. This is a blush,
+// never a second cast shadow. Do not use a multiply of light, AO and cloth.
+float contactB=saturate(OutfitTouch.r*GarmentWarmth)*neck*clean;
+color*=lerp(1.xxx,float3(1.,.736,.727),contactB);
+
+float4 k3=GetPrimitiveData(Parameters).CustomPrimitiveData[3];
+float3 local=GetPrimitiveData(Parameters).CustomPrimitiveData[2].yzw;
+float3 L=normalize(lerp(Solar0.xyz,local,smoothstep(0.,.82,k3.z))+.000001);
+float foot=body*.32*smoothstep(.29,.55,v)+leg*(.32+.68*smoothstep(.445,.65,v));
+float lower=foot*LowerTone*smoothstep(-.48,.06,L.z);
+color*=1.-lower*float3(1.,.96,.69);
+// Keep the original Laseta navel and sparse short strokes at close range.
+float2 mark=float2((UV0.x-.4999)/.0028,(UV0.y-.3906)/.0080);
+float ink=exp2(-dot(mark,mark)*1.25);
+float2 creaseUV=float2((UV0.x-.5000)/.00125,(UV0.y-.391)/.0041);
+float groove=exp2(-dot(creaseUV,creaseUV))*saturate(2.-fwidth(UV0.x)*530.);
+color*=1.-Details*body*(float3(.255,.457,.385)*ink+float3(.208,.306,.254)*groove);
+float h=arm*(v-.218)+leg*(v-.681);
+float stripe=(x-.369)*201.+h*38.;
+float thin=saturate(1.-fwidth(stripe)*2.);
+float strokes=(1.-smoothstep(.026,.137,abs(frac(stripe+.5)-.5)))*thin;
+float strokesArea=limb*exp2(-pow(abs(h)/.008,2.)-pow(abs(x-.369)/.018,2.));
+color*=1.-float3(.017,.089,.084)*strokesArea*strokes*Lines*clean;
+return float4(max(.0001,color),saturate(ControlMap.b*Sheen*clean*(1.-contactB*.50)));

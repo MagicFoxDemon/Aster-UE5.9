@@ -1,5 +1,7 @@
 # Aster Crowd · 多角色独立受光默认规范
 
+**[Bloom Skin 默认绑定](BloomPaint.md)**　常规多人预览里的拉塞塔使用重绘版。检查[当前默认版](../Review/BloomDefault/README.md)时同时核对皮肤与角色编号。下方 18 秒影片保留最初的 Crowd 画面。
+
 [拉塞塔多人实拍](../Review/Crowd/README.md) · [18 秒动态](../Review/Crowd/Laseta-Crowd.mp4) · [离线交互页](../Review/Crowd/index.html) · [实测记录](../Review/Crowd/metrics.json)
 
 **常规 Terrace Play 默认启用 Crowd。** 每名角色独立测光、选主灯、保存遮挡和时间滤波状态。继续使用 [Lantern](Lantern.md)、[Azure](Azure.md)、[Nocturne](Nocturne.md)、[Aster Eye](EyeSpec.md)、Silk 珍珠与单层受影。刘海阴影深度沿用 1.15。本文约定适用于本分支的 Windows、UE 5.9.0、DX12 SM6、经典延迟渲染与默认 GBuffer 精度。
@@ -12,7 +14,7 @@
 
 ## 角色与资产接入
 
-1. 场景使用现有 AAsterMode、AsterInk09 后期体积和唯一的 MI_SilkInk，权重为 1。新角色需具备本项目的材质分区、骨骼和头轴约定。当前参考头姿、偏移与朝向按拉塞塔校准，其他骨架和比例需重新校准。
+1. 场景保留 AAsterMode 和 AsterInk09 体积中的单个后期实例，权重为 1。原始 MI_SilkInk 在默认 Play 中由 /Game/Bloom/Layers/MI_BloomInk 接管。新角色需具备本项目的材质分区、骨骼和头轴约定。当前参考头姿、偏移与朝向按拉塞塔校准，其他骨架和比例需重新校准。
 2. 运行中生成角色后调用 RegisterCrowdCharacter，为主骨骼组件分配一个编号。分开的服装、发饰、武器等通过 BindCrowdPart 绑定到该角色。共用骨架和材质槽的头发、服装、翼角与尾巴无需再分配编号。不要将分离部件重复注册为另一名角色。
 3. 角色退场时调用 UnregisterCrowdCharacter，销毁的网格也会在下一次有效测光时回收。换装时重新绑定组件。新增或移除灯具后调用 RefreshMeter。静态场景遮挡体要响应 Visibility。
 4. 检查脸部 SDF 的横向、眨眼量与眉眼层。额外角色使用自己的形态键控制器写入眼睑和闭口数据。原角色脚本仍负责主角，演示中的 [骨骼动作](../Aster/Source/Aster/LasetaWalk.inl) 只用于试拍，未改写源模型、骨架或动画资产。
@@ -48,5 +50,5 @@
 
 - 看双人特写与三人霓虹。相同材质在画面两侧应能选择不同的主灯。切到编号图，核对眼白、虹膜、发束、甲片、翼骨和尾尖归属一致。
 - 观察月光段中间角色的面部进入遮挡，确认两侧没有同步失去月光。日照广场中检查地面投影，强日照应关闭局部光修正。检查角色进出、灯具增删与交错，避免复用槽继承上一名角色的颜色。
-- 完整重建后运行 48-LanternBuild.cmd 同步母材质，05-Audit.cmd 与 32-SilkAudit.cmd 回读资产。改变材质编码需同步检查基础通道、延迟、测光和 [后期组装](../Pipeline/Nocturne.py)。历史镜头仍可通过各自的命令复核。
+- 完整重建后运行 48-LanternBuild.cmd 同步母材质，05-Audit.cmd 与 32-SilkAudit.cmd 回读资产。改变材质编码需同步检查基础通道、延迟、测光和 [后期组装](../Pipeline/Nocturne.py)。重建 Bloom 后用 61-BloomVerify.cmd 检查默认绑定。历史镜头仍可通过各自的命令复核。
 - 已验证单主视图和同骨架实例。多人演示使用程序化骨架步态，未包含导航、避障或脚底 IK。多人分屏、多世界并行、不同骨架、VR、移动端和打包性能需要另测。

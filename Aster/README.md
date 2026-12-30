@@ -1,5 +1,13 @@
 # Aster 0.12 · 海岸余晖
 
+### Bloom Skin · 拉塞塔皮肤重绘
+
+**普通 Play 和 Crowd 默认使用重绘版。** 身体读取 SkinPaint 与 PaintAndContact。按素体地标绘制的肤色和起伏可与衣缘接触分开更新。使用 `-BloomOff` 可回到加入 Bloom Skin 之前的材质。
+
+[默认规范](Aster12/Docs/BloomPaint.md) · [16 组实拍与三版对照](Aster12/Review/BloomPaint/README.md) · [多人复验](Aster12/Review/BloomDefault/README.md) · [制作技能](Aster12/Skills/aster-bloom-skin/SKILL.md) · [六张源图](Aster12/Pipeline/Bloom/Layers/Paint/Channels/)
+
+### 多人、环境光与其他默认效果
+
 **Crowd 默认启用。** 普通模式保留原按键。[52-CrowdPlay.cmd](Aster12/52-CrowdPlay.cmd) 打开拉塞塔多人演示。
 
 [多人独立受光规范](Aster12/Docs/Crowd.md) · [拉塞塔多人实拍](Aster12/Review/Crowd/README.md) · [同屏动态视频](Aster12/Review/Crowd/Laseta-Crowd.mp4) · [场景图板](Aster12/Review/Crowd/Scenes.jpg)

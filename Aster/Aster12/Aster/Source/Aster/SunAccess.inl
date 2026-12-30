@@ -14,7 +14,7 @@ void AAsterMode::UpdateRimSun(float Dt,float HeadCoverage,float OpenSky,const FV
     if(!Instance)
     {
         auto* ParentMaterial=Cast<UMaterialInterface>(Bound.Get());
-        if(!ParentMaterial || ParentMaterial->GetName()!=TEXT("MI_SilkInk")){ClearAccess();return;}
+        if(!ParentMaterial || (ParentMaterial->GetName()!=TEXT("MI_SilkInk") && ParentMaterial->GetName()!=TEXT("MI_BloomInk"))){ClearAccess();return;}
         Instance=UMaterialInstanceDynamic::Create(ParentMaterial,InkVolume.Get());
         Bound=Instance;
     }
