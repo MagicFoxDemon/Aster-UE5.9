@@ -129,6 +129,30 @@
       0.0,
       0.0,
       0.0
+    ],
+    "LanternStrength": 1.0,
+    "LocalShare": 0.0,
+    "KeyLux": 0.0,
+    "FillLux": 0.0,
+    "KeyRGB": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "FillRGB": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "FormAxis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "FillAxis": [
+      0.0,
+      0.0,
+      0.0
     ]
   }
 }

@@ -196,6 +196,8 @@ void AAsterMode::BeginPlay()
     // Normal play uses the serialized Pearl + SilkInk pair. Archival studies
     // explicitly restore the pre-Silk pair to keep the control frames comparable.
     const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
+    bLampLab=FParse::Param(FCommandLine::Get(),TEXT("LampLab"));
+    bLocalKey=!FParse::Param(FCommandLine::Get(),TEXT("LampOff"));
     bAudit15=FParse::Param(FCommandLine::Get(),TEXT("Audit15"));
     bFringeStudy=bCapture && FParse::Param(FCommandLine::Get(),TEXT("FringeStudy"));
     bNightReview=bFringeStudy || FParse::Param(FCommandLine::Get(),TEXT("NocturneStudy"));
@@ -768,6 +770,7 @@ void AAsterMode::Interactive(float DT)
         if(PC->WasInputKeyJustReleased(EKeys::M))SilkView(SilkScene);
         return;
     }
+    if(bNightAvailable && PC->WasInputKeyJustPressed(EKeys::J))bLocalKey=!bLocalKey;
     if(bNightAvailable && PC->WasInputKeyJustPressed(EKeys::N))SelectNightMode((NightMode+1)%3);
     if(PC->WasInputKeyJustPressed(EKeys::P))
     {
@@ -842,6 +845,7 @@ void AAsterMode::Tick(float DT)
         for(const auto& Vowel:Vowels) Opening=FMath::Max(Opening,Hero->GetMorphTarget(Vowel));
         Hero->SetCustomPrimitiveDataFloat(28,1.f-FMath::SmoothStep(.01f,.11f,Opening));
     }
+    if(bLampLab){AuditLamps(DT);return;}
     if(bAudit15){AuditBacklight();return;}
     if(bSilk && SilkMode==2)MeterHero(DT);
     if(bNightAvailable)
@@ -896,3 +900,4 @@ void AAsterMode::Tick(float DT)
 #include "SunAccess.inl"
 #include "Nocturne.inl"
 #include "SilkAudit15.inl"
+#include "LampAudit.inl"

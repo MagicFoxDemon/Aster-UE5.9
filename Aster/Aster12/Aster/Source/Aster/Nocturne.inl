@@ -74,7 +74,7 @@ void AAsterMode::MeterHero(float Dt)
     const uint32 Bits=uint32(MeterCam->GetCameraComponent()->PostProcessSettings.UserFlags);
     const float Original=FMath::Max(FMath::SmoothStep(.025f,.86f,float((Bits>>10)&255u)/255.f),
                                      .34f*FMath::SmoothStep(.56f,1.f,float(Bits&63u)/63.f));
-    const auto* Key=Sun->FindComponentByClass<UDirectionalLightComponent>();
+    auto* Key=Sun->FindComponentByClass<UDirectionalLightComponent>();
     const FVector BeamDir=-Sun->GetActorForwardVector();
     FCollisionQueryParams Query(SCENE_QUERY_STAT(AsterPortraitMeter),false);
     Query.AddIgnoredActor(Hero->GetOwner());
@@ -117,6 +117,12 @@ void AAsterMode::MeterHero(float Dt)
             S.Sky*=Dome->GetVisibleFlag()?Dome->Intensity*Value(Dome->GetLightColor())/16.f:0.f;
         }
         S.Lamp=0.f;
+        // Select one form light before measuring the adaptation weight. A
+        // strong nearby practical can drive the dark adaptation weight to zero.
+        TWeakObjectPtr<ULightComponent> Winner;
+        FVector ToWinner=FVector::ForwardVector, DirectionSum=FVector::ZeroVector;
+        FLinearColor WinnerTint=FLinearColor::White, SumTint=FLinearColor::Black;
+        float WinnerRank=0.f, WinnerPower=0.f, SumPower=0.f;
         for(const auto& Entry:MeterLights)
         {
             const auto* Lamp=Entry.Get();
@@ -140,7 +146,127 @@ void AAsterMode::MeterHero(float Dt)
             const float Incident=Lamp->Intensity*Value(Lamp->GetLightColor())*Angle*Tail*FluxToIntensity;
             const float Facing=float(FVector::DotProduct(R.RotateVector(FVector::ForwardVector),Delta.GetSafeNormal()));
             S.Lamp+=Incident*float(10000./FMath::Max(Dist2,1600.))*(.34f+.66f*FMath::Max(0.f,Facing));
+            // Reuse the measured cone, range and visibility. A side light is
+            // allowed to win, but reserve the back light for softer accents.
+            if(Incident>0.f)
+            {
+                const float Energy=Incident*float(10000./FMath::Max(Dist2,1600.));
+                const FLinearColor Colour=Lamp->GetLightColor();
+                const float Peak=FMath::Max3(Colour.R,Colour.G,Colour.B);
+                const FLinearColor Hue=Colour/FMath::Max(.00001f,Peak);
+                const float Rank=Energy*(.36f+.64f*FMath::SmoothStep(-.60f,.80f,Facing))
+                    *(S.LocalOwner.Get()==Lamp?1.23f:1.f);
+                SumTint+=Hue*Energy;
+                DirectionSum+=Delta.GetSafeNormal()*Energy;
+                SumPower+=Energy;
+                if(Rank>WinnerRank)
+                {
+                    Winner=Entry;
+                    WinnerRank=Rank;
+                    WinnerPower=Energy;
+                    ToWinner=Delta.GetSafeNormal();
+                    WinnerTint=Hue;
+                }
+            }
         }
+        // Use the directional beam directly for the daylight veto. A moonlit
+        // night still admits a warm key; bright open daylight is unchanged.
+        const float SunKey=S.Beam*FMath::SmoothStep(-4.9f,.5f,SunAlt);
+        // A very weak harbour lamp must not supplant visible moonlight.
+        // Never promote the moon through a roof or in the daytime.
+        const float MoonRank=SunAlt< -4.9f ? S.Beam*.90f : 0.f;
+        if(MoonRank>.01f)
+        {
+            const auto MoonHue=Key->GetLightColor();
+            if(MoonRank*(S.LocalOwner.Get()==Key?1.20f:1.f)>WinnerRank)
+            {
+                Winner=Key;
+                WinnerPower=MoonRank;
+                WinnerTint=MoonHue;
+                // Borrow night-form's three-quarter treatment only for
+                // back-facing moonlight, keeping the actual key on all lamps.
+                const FVector Front=R.RotateVector(FVector::ForwardVector);
+                const FVector Right=R.RotateVector(FVector::RightVector);
+                const float Back=FMath::SmoothStep(.04f,.66f,float(-FVector::DotProduct(BeamDir,Front)));
+                const float Side=float(FVector::DotProduct(BeamDir,Right));
+                const float SideBias=FMath::Clamp(Side/.20f,-1.f,1.f);
+                FVector Bounced=(Front*.47+Right*SideBias+FVector::UpVector*.29).GetSafeNormal();
+                ToWinner=FMath::Lerp(BeamDir,Bounced,double(Back)).GetSafeNormal();
+                WinnerPower+=.36f*S.Sky;
+            }
+            const float MoonPower=Winner.Get()==Key?WinnerPower:MoonRank;
+            SumTint+=MoonHue*MoonPower;
+            DirectionSum+=(Winner.Get()==Key?ToWinner:BeamDir)*MoonPower;
+            SumPower+=MoonPower;
+        }
+        const bool Eligible=Winner.IsValid() && WinnerPower>.0001f && SunKey<1.25f
+            && bLocalKey && bChroma && !bLegacy && SilkMode==2 && !(Bits&128u);
+        if(!Eligible)
+        {
+            S.LocalOwner.Reset();
+            S.LocalMix=S.LocalPower=S.FillPower=0.f;
+            S.LocalTint=S.FillTint=FLinearColor::White;
+            S.LocalDir=FVector::ForwardVector;
+            S.LocalTarget=S.LocalDir;
+            S.FillDir=FVector::ZeroVector;
+        }
+        else
+        {
+            const bool ContinueKey=S.LocalOwner.IsValid();
+            const float Remaining=FMath::Max(0.f,SumPower-WinnerPower);
+            const FLinearColor Fill=Remaining>.0001f
+                ?(SumTint-WinnerTint*WinnerPower)/Remaining:FLinearColor::White;
+            const float Share=SumPower/FMath::Max(.0001f,SumPower+S.Sky*.4f+SunKey*.90f);
+            const float Strength=FMath::SmoothStep(.023f,.32f,WinnerPower)
+                *FMath::SmoothStep(.18f,.70f,Share)*(1.f-FMath::SmoothStep(.22f,1.25f,SunKey));
+            const float Ease=ContinueKey?1.f-FMath::Exp(-Dt/.085f):1.f;
+            const float EaseMix=S.Ready?1.f-FMath::Exp(-Dt/.072f):1.f;
+            // Geodesic interpolation keeps two opposite lamps from cancelling.
+            // Two unit-vector filters with a turn-rate limit. A change of
+            // emitter cannot swing a sharp cheek edge across the face in a tick.
+            auto Follow=[&](const FVector& From,const FVector& To,double MaxRadians)
+            {
+                if(!ContinueKey)return To;
+                const FQuat Arc=FQuat::FindBetweenNormals(From,To);
+                const double Alpha=FMath::Min(double(Ease),MaxRadians/FMath::Max(double(Arc.GetAngle()),1.e-6));
+                return FQuat::Slerp(FQuat::Identity,Arc,Alpha).RotateVector(From).GetSafeNormal();
+            };
+            S.LocalTarget=Follow(S.LocalTarget,ToWinner,12.*Dt);
+            S.LocalDir=Follow(S.LocalDir,S.LocalTarget,5.55*Dt);
+            S.LocalTint=FMath::Lerp(S.LocalTint,WinnerTint,Ease);
+            S.FillTint=FMath::Lerp(S.FillTint,Fill,Ease);
+            // The residual field is a colour direction, not a second terminator.
+            // Cancellation fades opposite fills rather than inventing a new key.
+            FVector Residual=(DirectionSum-ToWinner*WinnerPower)/FMath::Max(.0001f,Remaining);
+            S.FillDir=FMath::Lerp(S.FillDir,Residual.GetClampedToMaxSize(1.),double(Ease));
+            S.LocalTint.A=S.FillTint.A=1.f;
+            S.LocalPower=FMath::Lerp(S.LocalPower,WinnerPower,Ease);
+            S.FillPower=FMath::Lerp(S.FillPower,Remaining,Ease);
+            S.LocalMix=FMath::Lerp(S.LocalMix,Strength,EaseMix);
+            S.LocalOwner=Winner;
+        }
+
+        // Store a single, visible form direction on this mesh. Keep the light
+        // classifier independent of the low-light compensation on CPD12.
+        Hero->SetCustomPrimitiveDataVector3(9,S.LocalDir);
+        float FormWeight=0.f;
+        if(InkVolume.IsValid() && InkVolume->Settings.WeightedBlendables.Array.Num()==1)
+        {
+            auto* Mid=Cast<UMaterialInstanceDynamic>(InkVolume->Settings.WeightedBlendables.Array[0].Object.Get());
+            if(Mid)
+            {
+                if(S.LocalMix>0.f)
+                    FormWeight=S.LocalMix*FMath::Clamp(Mid->K2_GetScalarParameterValue(TEXT("LanternStrength")),0.f,1.f);
+                Mid->SetScalarParameterValue(TEXT("LocalShare"),S.LocalMix);
+                Mid->SetScalarParameterValue(TEXT("KeyLux"),S.LocalPower);
+                Mid->SetScalarParameterValue(TEXT("FillLux"),S.FillPower);
+                Mid->SetVectorParameterValue(TEXT("KeyRGB"),S.LocalTint);
+                Mid->SetVectorParameterValue(TEXT("FillRGB"),S.FillTint);
+                Mid->SetVectorParameterValue(TEXT("FillAxis"),FLinearColor(S.FillDir.X,S.FillDir.Y,S.FillDir.Z));
+                Mid->SetVectorParameterValue(TEXT("FormAxis"),FLinearColor(S.LocalDir.X,S.LocalDir.Y,S.LocalDir.Z));
+            }
+        }
+        Hero->SetCustomPrimitiveDataFloat(14,FormWeight);
         // Scene-relative illumination. A clipped surface estimate includes real GI,
         // normal response and shadows. Bound it to keep the lighting feedback stable.
         const float Probe=S.Beam+.92f*S.Sky+FMath::Min(5.f,S.Lamp);

@@ -75,6 +75,12 @@ private:
     void SilkView(int32 Index);
     void SilkCapture();
     void AuditBacklight();
+    void AuditLamps(float Dt);
+    int32 LampChoice=0;
+    bool bLampCycle=false;
+    float LampTime=0.f;
+    TArray<TWeakObjectPtr<AActor>> LampWalls;
+    bool bLampLab=false,bLocalKey=true;
     void UpdateRimSun(float Dt,float HeadCoverage,float OpenSky,const FVector& BeamDir,const struct FCollisionQueryParams& Query);
     void SilkApply();
     void ChromaView(int32 Index);
@@ -150,6 +156,12 @@ private:
         float HeadSun=0.f;
         FVector3f PartSun=FVector3f::ZeroVector;
         bool SunReady=false;
+        // Tracked incident key. KeyPos is the real emitter; LocalDir is the
+        // filtered head-centred direction, stable across a change of emitter.
+        TWeakObjectPtr<class ULightComponent> LocalOwner;
+        FVector LocalDir=FVector::ForwardVector, LocalTarget=FVector::ForwardVector, FillDir=FVector::ZeroVector;
+        FLinearColor LocalTint=FLinearColor::White, FillTint=FLinearColor::White;
+        float LocalMix=0.f, LocalPower=0.f, FillPower=0.f;
         int32 Step=0;
         bool Ready=false;
     };

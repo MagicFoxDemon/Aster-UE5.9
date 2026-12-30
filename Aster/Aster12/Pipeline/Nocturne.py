@@ -8,10 +8,16 @@ PARAMS=dict(HoneyScatter=1.,ReflectedHue=1.,NightComplexion=1.,NightSilk=1.,
             RimHair=.96,RimSkin=.21,RimHorn=.36,RimWing=.28,RimTail=.24,
             TintHair=(1.,.595,.555),TintSkin=(1.,.83,.7),TintHorn=(1.,.455,.135),
             TintWing=(1.,.405,.255),TintTail=(1.,.495,.234),
-            SunAccess=0.,PartAccess=(0.,0.,0.))
+            SunAccess=0.,PartAccess=(0.,0.,0.),LanternStrength=1.,
+            LocalShare=0.,KeyLux=0.,FillLux=0.,KeyRGB=(1.,1.,1.),
+            FillRGB=(1.,1.,1.),FormAxis=(1.,0.,0.),FillAxis=(0.,0.,0.))
 
 def make_control(m,name,default,x,y):
-    if name in ('SunAccess','PartAccess'):
+    if name in ('LocalShare','KeyLux','FillLux','FormAxis','FillAxis','KeyRGB','FillRGB'):
+        group='Runtime | Local key'
+    elif name=='LanternStrength':
+        group='Lantern | Local colour'
+    elif name in ('SunAccess','PartAccess'):
         group='Runtime | Sun visibility'
     elif name=='BackRim' or name.startswith(('Rim','Tint')):
         group='Silk | Backlight'
@@ -43,6 +49,8 @@ def compose(original):
     assert src.count(width)==src.count(cover)==1
     src=src.replace(width,'BRANCH if(!tagged)return scene;\n'+(ROOT/'Silk/Backlight.ush').read_text('utf8')+'\nBRANCH if(mode==1u)return scene;')
     src=src.replace(cover,'gain*=1.-.42*litPlane;\n'+cover)
+    assert src.count('float litPlane=0.;')==1
+    src=src.replace('float litPlane=0.;',(ROOT/'Lantern.ush').read_text('utf8')+'\nfloat litPlane=0.;')
     # Decode all direct GBuffer reads, including neighbour taps in Eye, Honey and Ink.
     def decode(match):
         var=match.group(1)

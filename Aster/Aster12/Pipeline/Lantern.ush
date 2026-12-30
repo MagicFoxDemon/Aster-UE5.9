@@ -1,0 +1,99 @@
+// Lantern | One painted form and a separate, continuous incident energy envelope.
+// Called after Nocturne, before ink. Foreground only, no off-surface lookup.
+BRANCH if(LocalShare>.0001 && KeyLux>.00001 && LanternStrength>.0001 && (flags&((1u<<29)|128u|64u))==(1u<<29)
+          && mode<2u && (face || hair || skin || horn || wing || tail || gear))
+{
+    const float3 lumK=float3(.2126,.7152,.0722);
+    float3 paintK=max(0.xxx,SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+    float3 normalK=normalize(NormalPort.xyz+.000001);
+    float3 dirK=normalize(FormAxis.xyz+.000001);
+    float3 keyK=saturate(KeyRGB.rgb);
+    float3 fillK=saturate(FillRGB.rgb);
+    float shareK=saturate(FillLux/max(.001,FillLux+KeyLux));
+    float nightK=float((flags>>10)&255u)/255.;
+    float3 viewK=mul(float4(normalK,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float3 lampK=mul(float4(dirK,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float tiltK=dot(normalK,dirK);
+    float qK=dot(viewK.xy,normalize(lampK.xy+.00001));
+    float sideK=smoothstep(.02,.75,length(lampK.xy));
+    float grazeK=1.-saturate(abs(viewK.z));
+    float coolK=smoothstep(-.20,.60,keyK.b-keyK.r);
+    float3 localK=max(0.xxx,InputScene.rgb);
+    float inK=dot(localK,lumK);
+    float lumaK=max(.026,dot(paintK,lumK));
+    float relativeK=inK/lumaK;
+    float uniformK=KeyLux+.52*FillLux;
+    float baseK=uniformK/(uniformK+.98);
+    float energyK=baseK*(.954-.136*nightK);
+    // Cool light keeps its sky-blue bias. Pink strands still read as pink.
+    float cyanK=coolK*smoothstep(.08,.57,keyK.g-keyK.r);
+    float amountK=saturate(LocalShare*LanternStrength);
+    // Preserve only a bounded trace of the original HDR falloff on face and hair.
+    // Direct shape, AO and the painted fringe already share one mask in D.
+    float mK=face?data.b/255.:(hair?saturate((key-82.)/141.):smoothstep(.155,.36,tiltK));
+    float coreK=smoothstep(.28,.68,mK);
+    if(skin && id==210.)coreK=min(coreK,smoothstep(.12,.64,floor(data.b/8.)/31.));
+    float3 brightK=lerp(1.xxx,keyK,face?.39:skin?.47:.54);
+    brightK*=lerp(1.xxx,float3(.90,1.12,1.16),cyanK);
+    brightK*=lerp(float3(1.095,.98,.90),float3(.91,1.02,1.14),coolK);
+    float3 ambientK=lerp(float3(.44,.33,.68),fillK,shareK*1.10);
+    float3 roseK=lerp(float3(.66,.365,.517),float3(.496,.443,.728),coolK);
+    float3 silkK=lerp(float3(.451,.257,.546),float3(.354,.231,.581),coolK);
+    float3 penumbraK=lerp((face||skin)?roseK:silkK,ambientK,shareK*.66);
+    float rimLocal=smoothstep(.75,.88,qK)*smoothstep(.14,.48,grazeK)*sideK;
+    float3 fillView=mul(float4(FillAxis.xyz,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float qOther=dot(viewK.xy,normalize(fillView.xy+.00001));
+    float sideFill=smoothstep(.04,.65,length(fillView.xy));
+    float otherK=smoothstep(.54,.82,qOther)*smoothstep(.14,.55,grazeK)*sideFill;
+    float poolK=smoothstep(-.28,.90,dot(normalK,FillAxis.xyz))*saturate(length(FillAxis.xyz));
+    float borderK=4.*coreK*(1.-coreK);
+    // Keep self-occlusion and light loss on the torso without multiplying
+    // a second shadow into an already shaded area.
+    if(skin)coreK=min(coreK,smoothstep(.012,.105,relativeK));
+    float3 toneK=lerp(penumbraK,brightK,coreK);
+    float glossK=smoothstep(.63,1.68,relativeK);
+    // The falloff belongs to the broad plane, not to every change of cheek normal.
+    float bodyRoll=smoothstep(-.62,.83,tiltK);
+    float3 shadeK=paintK*toneK*energyK;
+    float3 finishK=scene;
+    if(face || skin)
+    {
+        // One warm seam on the lit side, no second nose shadow from a fill.
+        float directK=face?.039:.19;
+        float variationK=lerp(.90,1.075,smoothstep(.05,1.02,relativeK));
+        variationK*=lerp(.935,1.065,bodyRoll);
+        shadeK*=variationK*(face?1.:.935);
+        if(face)
+        {
+            float tint15=saturate(paintK.r-paintK.g)*(.32+.26*coolK);
+            shadeK.gb+=shadeK.r*float2(.134,.10)*tint15*(1.-.62*coreK);
+            shadeK+=paintK*energyK*cyanK*float3(.00,.060,.079)*coreK;
+        }
+        shadeK*=lerp(1.xxx,float3(1.042,.871,.817),borderK*.76);
+        shadeK+=paintK*energyK*(brightK*rimLocal*.21+fillK*(otherK*.31+poolK*.135)*shareK);
+        finishK=lerp(shadeK,scene,directK);
+    }
+    else if(hair)
+    {
+        shadeK*=lerp(.69,1.13,smoothstep(.025,.94,relativeK))*lerp(.89,1.10,bodyRoll);
+        shadeK*=lerp(1.xxx,float3(.852,.713,.842),borderK*.68);
+        float3 shineK=sqrt(paintK+.002);
+        shadeK+=energyK*shineK*(brightK*rimLocal*.64 + fillK*otherK*(.037+shareK*1.37));
+        shadeK+=energyK*((.145+.25*cyanK)*sideK*pow(saturate(qK),4.)*keyK+shareK*(.29*sideFill*pow(saturate(qOther),3.)+.044*poolK)*fillK);
+        shadeK+=shineK*keyK*glossK*.092*baseK;
+        finishK=lerp(shadeK,scene,.12);
+    }
+    else
+    {
+        // Reserve the small native glints and the specular response on lacquer,
+        // armour and scales. No complete second plane on the same silhouette.
+        float3 materialK=lerp(paintK,sqrt(paintK+.001),.15);
+        float3 bodyK=energyK*materialK*lerp(penumbraK*.78,brightK,coreK);
+        bodyK+=energyK*sqrt(paintK+.001)*(keyK*rimLocal*.19+fillK*otherK*.38*shareK);
+        finishK=lerp(scene,bodyK,gear?.17:.43);
+    }
+    // The face and locks share one painted shadow colour for an illuminated
+    // portrait. A distant boot outside a spotlight cannot borrow that energy.
+    if(!(face||hair))amountK*=smoothstep(.00005,.004,relativeK);
+    scene=lerp(scene,max(0.xxx,finishK),amountK);
+}

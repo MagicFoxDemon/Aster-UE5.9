@@ -7,7 +7,11 @@ float w=Flow.g;
 float3 F=dot(AxisF,AxisF)>.1?normalize(AxisF):float3(1,0,0);
 float3 R=dot(AxisR,AxisR)>.1?normalize(AxisR):float3(0,-1,0);
 float3 U=normalize(cross(R,F));
+// Head-centred dominant local direction, never tied to the adaptation scalar.
+float localK=saturate(GetPrimitiveData(Parameters).CustomPrimitiveData[3].z);
+float3 axisK=GetPrimitiveData(Parameters).CustomPrimitiveData[2].yzw;
 float3 L=normalize(SunDir+.00001);
+if(localK>.0001)L=normalize(lerp(L,axisK,smoothstep(0.,.82,localK))+.000001);
 float3 V=normalize(CameraRay);
 float3 N=normalize(NormalWS);
 float3 C=dot(Center,Center)>.1?Center:float3(0,0,140.475);

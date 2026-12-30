@@ -3,16 +3,38 @@
 float3 ax = dot(AxisF,AxisF)>.01 ? normalize(AxisF) : float3(1,0,0);
 float3 rt = dot(AxisR,AxisR)>.01 ? normalize(AxisR) : float3(0,-1,0);
 float3 up = normalize(cross(rt,ax));
+// Head-centred dominant local direction, never tied to the adaptation scalar.
+float localK=saturate(GetPrimitiveData(Parameters).CustomPrimitiveData[3].z);
+float3 axisK=GetPrimitiveData(Parameters).CustomPrimitiveData[2].yzw;
 float3 L0 = normalize(SunDir + 1.e-8);
+if(localK>.0001)L0=normalize(lerp(L0,axisK,smoothstep(0.,.82,localK))+1.e-6);
 float2 sun = float2(dot(rt,L0),dot(ax,L0));
 float h = dot(up,L0);
 float span = length(sun);
 float2 horizon = sun/max(span,1e-4);
 float angle = acos(clamp(horizon.y,-1,1))*.318309886;
 float2 lookup = float2(sun.x<0 ? 1-UV0.x:UV0.x,UV0.y);
+// Use the real SDF rather than modifying the normal for every light.
+// A frontal key opens the cheek. Side lights share a clean three-quarter arc.
 float field = Texture2DSample(SdfTex,SdfTexSampler,lookup).r;
+BRANCH if(localK>.0001)
+{
+    float artAngle=.369*smoothstep(.008,.144,angle)+.094*smoothstep(.145,.5,angle)
+                   +.421*smoothstep(.50,1.,angle);
+    angle=lerp(angle,artAngle,localK);
+    // Interpolate across the nasal island in the distance field, not in colour.
+    // Keep the tiny painted nose mark; a second triangular shadow reads as dirt.
+    float bridgeWeight=1.-smoothstep(.71,1.,length((UV0-float2(.5,.638))/float2(.114,.051)));
+    BRANCH if(bridgeWeight>0.)
+    {
+        float aK=Texture2DSampleLevel(SdfTex,SdfTexSampler,float2(lookup.x,.590),0.).r;
+        float bK=Texture2DSampleLevel(SdfTex,SdfTexSampler,float2(lookup.x,.687),0.).r;
+        float lineK=lerp(aK,bK,saturate((UV0.y-.590)/.097));
+        field=lerp(field,lineK,bridgeWeight*localK);
+    }
+}
 float aa = min(.036,fwidth(field)*.6);
-float halfw = max(.006,Feather+aa);
+float halfw = max(.006,Feather+aa)*(1.-.16*localK);
 float litS = smoothstep(-halfw,halfw,field-angle+LightBias-AOControl.y);
 float u = abs(UV0.x-.5);
 float v = UV0.y;
@@ -20,10 +42,10 @@ float skin = saturate(SkinArea.r);
 // Remove the isolated triangular island in oblique light; retain the larger side plane.
 float2 noseCoord=float2(UV0.x-.5, v-.644);
 float bridge=(1.-smoothstep(.83,1.18,length(noseCoord/float2(.064,.028))))*(1.-smoothstep(.34,.461,angle));
-litS=lerp(litS,1.,bridge);
+litS=lerp(litS,1.,bridge*(1.-localK));
 float2 paintedWing=float2(UV0.x-.5+sun.x*.009,(v-.6365)-.14*sun.x*(UV0.x-.5));
 float wing=1.-smoothstep(.46,1.24,length(paintedWing/float2(.0105,.0054)));
-wing*=smoothstep(.04,.28,angle)*(1.-smoothstep(.348,.465,angle));
+wing*=(1.-.67*localK)*smoothstep(.04,.28,angle)*(1.-smoothstep(.348,.465,angle));
 float normalLight=smoothstep(-.085,.085,dot(NormalWS,L0)-AOControl.y*4.);
 float tilt=1-smoothstep(.07,.51,span);
 float topLit=1-.49*smoothstep(.736,.82,v)-.22*(1-smoothstep(.44,.535,v));

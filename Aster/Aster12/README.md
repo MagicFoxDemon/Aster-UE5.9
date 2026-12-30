@@ -1,5 +1,7 @@
 # Aster 0.12　海岸余晖
 
+**Aster Lantern**　[局部主灯实拍](Review/Lantern/index.html) · [原暖灯镜头](Review/Lantern/Warm.jpg) · [技术说明](Docs/Lantern.md)。47-LanternPlay.cmd 可现场切换，J 比较前后，H 开关双灯交接。
+
 **Silk 太阳逆光**　[实机对比](Review/Backlight/README.md) · [各部位颜色与强度](Docs/Silk.md) · [环绕镜头](Review/Backlight/Turn.mp4)。运行 46-BacklightCheck.cmd 复测日照遮挡、室内灯和开关。
 
 **Aster Liquid 瓶中水**　运行 `42-LiquidPlay.cmd`，按空格触发横移急停，A / D 翻转，W / S 调整水量。 [实机对照](Review/Liquid/Response.mp4) · [15 秒主片](Review/Liquid/Aster-Liquid.mp4) · [八组静帧](Review/Liquid/README.md) · [使用说明](Docs/Liquid.md)
