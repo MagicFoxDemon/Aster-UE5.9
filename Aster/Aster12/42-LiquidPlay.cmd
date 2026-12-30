@@ -1,0 +1,12 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+if not defined ASTER_UE59 set "ASTER_UE59=%~dp0..\..\..\UE_5.9"
+set "AsterUE=%ASTER_UE59%\Engine"
+if not exist "%~dp0Logs" mkdir "%~dp0Logs"
+if not exist "%~dp0Aster\Binaries\Win64\UnrealEditor-Aster.dll" (
+    call ".\00-Build.cmd"
+    if errorlevel 1 exit /b 3
+)
+"%AsterUE%\Binaries\Win64\UnrealEditor.exe" "%~dp0Aster\Aster.uproject" /Game/Maps/Terrace -d3d12 -sm6 -NoP4 -NoSplash -NoLiveCoding -NoSteam -game -windowed -ResX=1600 -ResY=900 -NoScreenMessages -LiquidLab "-abslog=%~dp0Logs\liquid-play.log" %*
+exit /b %errorlevel%
