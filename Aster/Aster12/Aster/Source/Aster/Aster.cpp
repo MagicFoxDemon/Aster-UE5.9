@@ -138,6 +138,7 @@ constexpr int32 Rig[]={0,0,0,0,0,0,2,6,7,9,10};
 const FVector Port(-23000.,0.,-1500.);
 const FName Head(TEXT("J_Bip_C_Head"));
 }
+#include "LiquidLab.inl"
 AAsterMode::AAsterMode()
 {
     DefaultPawnClass=nullptr;
@@ -176,6 +177,8 @@ void AAsterMode::BeginPlay()
         for(int32 Slot=0;Slot<Hero->GetNumMaterials();++Slot)
             UE_LOG(LogTemp,Display,TEXT("ASTER slot[%d] %s"),Slot,*GetNameSafe(Hero->GetMaterial(Slot)));
     }
+    bLiquidLab=FParse::Param(FCommandLine::Get(),TEXT("LiquidLab"));
+    if(bLiquidLab){StartLiquid();return;}
     bReel=FParse::Param(FCommandLine::Get(),TEXT("AsterReel"));
     bEyeMovie=FParse::Param(FCommandLine::Get(),TEXT("AsterEyeMovie"));
     bEyeStill=FParse::Param(FCommandLine::Get(),TEXT("AsterEyeStill"));
@@ -821,6 +824,7 @@ void AAsterMode::EndTest()
 void AAsterMode::Tick(float DT)
 {
     Super::Tick(DT);
+    if(bLiquidLab){UpdateLiquid(DT);return;}
     if(Hero.IsValid())
     {
         const FQuat R=Hero->GetSocketQuaternion(Head) * StartHead.Inverse();
