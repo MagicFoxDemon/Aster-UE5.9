@@ -153,6 +153,15 @@
       0.0,
       0.0,
       0.0
-    ]
+    ],
+    "AzureMasks": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "NeonArc": 1.0,
+    "NeonVeil": 1.0,
+    "MoonVeil": 1.0,
+    "AzureSeam": 1.0
   }
 }

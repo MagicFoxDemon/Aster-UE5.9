@@ -76,6 +76,9 @@ private:
     void SilkCapture();
     void AuditBacklight();
     void AuditLamps(float Dt);
+    void AuditAzure(float Dt);
+    bool bAzureAudit=false,bAzureEnabled=true;
+    FQuat AzureRest=FQuat::Identity;
     int32 LampChoice=0;
     bool bLampCycle=false;
     float LampTime=0.f;
@@ -153,6 +156,7 @@ private:
     TArray<TWeakObjectPtr<class UPointLightComponent>> MeterLights;
     struct FPortraitLight {
         float Irradiance=0.f, Current=0.f, Target=0.f, Sky=0.f, Beam=0.f, Lamp=0.f, GPU=-1.f, GPUAge=1.f;
+        float NeonShare=0.f, MoonShare=0.f;
         float HeadSun=0.f;
         FVector3f PartSun=FVector3f::ZeroVector;
         bool SunReady=false;

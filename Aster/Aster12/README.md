@@ -1,5 +1,7 @@
 # Aster 0.12　海岸余晖
 
+**Aster Azure**　[霓虹与月光的 16 组实拍](Review/Azure/index.html) · [转头对照](Review/Azure/Turn.mp4) · [分界特写](Review/Azure/Edge.jpg) · [参数与复测](Docs/Azure.md)。50-AzurePlay.cmd 中用左右键换机位，J 切换本次调整，空格启停转头。
+
 **Aster Lantern**　[局部主灯实拍](Review/Lantern/index.html) · [原暖灯镜头](Review/Lantern/Warm.jpg) · [技术说明](Docs/Lantern.md)。47-LanternPlay.cmd 可现场切换，J 比较前后，H 开关双灯交接。
 
 **Silk 太阳逆光**　[实机对比](Review/Backlight/README.md) · [各部位颜色与强度](Docs/Silk.md) · [环绕镜头](Review/Backlight/Turn.mp4)。运行 46-BacklightCheck.cmd 复测日照遮挡、室内灯和开关。

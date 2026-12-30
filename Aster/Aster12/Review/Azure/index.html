@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>夜色里的肤色 · Aster Azure</title>
+<style>
+:root{--sea:#94e7de;--rose:#fac0c6;--sub:#a3b3cc;--line:#2c384d;background:#0c1320;color:#ecf1fa;font:15px/1.6 'Microsoft YaHei UI',sans-serif}
+*{box-sizing:border-box}body{max-width:1480px;margin:0 auto;padding:24px 3vw 44px}
+header,section,nav,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,section,footer{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+b{font:600 14px/1.6 Segoe UI,sans-serif;letter-spacing:.18em;color:var(--sea)}
+h1{font-size:clamp(20px,2vw,27px);font-weight:600;margin:2px 0 0;letter-spacing:.055em}
+i,small,footer{font-size:13px;font-style:normal;color:var(--sub)}i{font:14px Consolas,monospace}
+a,button{color:#c9d7ed;text-decoration:none}a:hover,button:hover{color:white;background:#233047}
+button,header a{font:inherit;padding:6px 13px;border:1px solid var(--line);background:none;border-radius:6px;cursor:pointer}
+#next{margin-right:auto}button[aria-pressed=true]{background:var(--sea);color:#0a1821;border-color:var(--sea)}
+nav{padding:16px 0;gap:8px}nav select{margin-right:0;border:1px solid #485873;background:#162339;color:white;border-radius:6px;padding:8px 12px;font:inherit;max-width:64%}
+#stage{display:grid;position:relative;gap:3px;overflow:hidden;--p:50%;background:#283447;border-radius:8px}
+#stage.pair{grid-template-columns:1fr 1fr}figure{position:relative;overflow:hidden;aspect-ratio:1.12;margin:0;background:#030508}
+figure img{position:absolute;width:178.5%;height:auto;top:0;left:50%;transform:translateX(-50%);display:block;user-select:none;pointer-events:none}
+.full figure{aspect-ratio:16/9}.full img{width:100%}.detail figure{aspect-ratio:1.27}.detail img{width:360%;top:-96%;left:54%}
+.detail.distant img{top:-14%;width:355%;left:50%}.detail.distant figure{aspect-ratio:1.2}figcaption{position:absolute;top:14px;left:14px;background:#0c101cde;color:var(--rose);font-weight:600;font-size:14px;letter-spacing:.055em;padding:5px 13px;border-radius:4px}
+figure+figure figcaption{color:var(--sea)}
+.wipe{max-width:1130px;margin:auto}.wipe figure+figure{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.wipe figure+figure figcaption{left:auto;right:14px}
+.wipe:after{position:absolute;content:"";top:0;bottom:0;left:var(--p);width:2px;background:white;box-shadow:0 0 5px #0008;pointer-events:none}
+input{display:none}.wipe input{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;margin:0}
+.wipe:focus-within{outline:2px solid var(--sea)}
+#stage[hidden],video[hidden]{display:none}video{display:block;width:100%;max-height:72vh;background:#090e19}
+section{padding:15px 0 20px}p{margin:0;color:#dae3f3}section a,footer a{border-bottom:1px solid #64738e}
+footer{padding-top:12px;border-top:1px solid var(--line)}footer a{margin-right:14px}
+@media(max-width:780px){body{padding:16px 12px}#stage.pair{grid-template-columns:1fr}nav select{max-width:100%}figcaption{font-size:12px;padding:4px 7px;left:7px;top:7px}button,header a{padding:5px 9px}nav{gap:7px}small{display:none}.actions{gap:8px}}
+</style>
+<header><div><b>ASTER &nbsp; / &nbsp; AZURE</b><h1>霓虹与月光下的肤色</h1></div>
+<div class="actions"><small>拉塞塔　·　UE 5.9　/　DX12　·　1920 × 1080</small><a href="Edge.jpg">交界特写</a><a href="Turn.mp4">转头短片 ↗</a></div></header>
+<nav aria-label="实拍镜头">
+<button id="prev" aria-label="上一张">←</button>
+<select aria-label="灯光与角度" id="shots"></select>
+<button id="next" aria-label="下一张">→</button>
+<button id="pair">并排</button><button id="wipe">滑动对照</button><button id="zoom">放大面部</button><button id="movie">转头</button>
+</nav>
+<main>
+<div id="stage" class="pair">
+<figure><img id="before" alt="Lantern 原版"><figcaption>Lantern　原版</figcaption></figure>
+<figure><img id="after" alt="Azure 精修"><figcaption>Azure　精修</figcaption></figure>
+<input id="split" type="range" aria-label="左右拖动分割线" min="0" max="1000" value="500">
+</div>
+<video hidden id="clip" src="Turn.mp4" controls playsinline muted loop preload="metadata"></video>
+<section><p id="hint" aria-live="polite"></p><div class="actions"><i id="count"></i><a id="raw1" target="_blank">原版 PNG</a><a id="raw2" target="_blank">精修 PNG</a></div></section>
+</main>
+<footer><div><a href="Portrait.jpg">主镜头</a><a href="Neon.jpg">霓虹角度</a><a href="Moon.jpg">月光角度</a><a href="Wide.jpg">远景</a><a href="Daylight.jpg">日照复核</a><a href="metrics.json">测量记录</a></div>
+<span>← → 切换机位　·　并排与滑动使用同一组实拍原图</span></footer>
+<script>
+const shots=[
+['Neon','蓝光主导 · 霓虹近景','看鼻侧到唇角的转折，以及亮侧细窄的桃粉色。'],
+['Night','海岸月光 · 近景','留意颊侧的暖色与下颌的淡紫反光。'],
+['NeonLeft','霓虹 · 左侧 39°','观察眼下到下颌的弧线。'],
+['NeonRight','霓虹 · 右侧 36°','从光源一侧看颊部底色。'],
+['NeonProfile','霓虹 · 侧面 62°','检查鼻尖和脸颊轮廓。'],
+['NeonWide','霓虹 · 远景','保留双灯的色彩差异，观察脸与手臂的肤色。'],
+['NeonReverse','玫红主导 · 霓虹近景','与第一组同机位，交换两盏灯的主次。'],
+['MoonLeft','月光 · 左侧 41°','观察暗侧脸颊和下颌边缘。'],
+['MoonRight','月光 · 右侧 40°','亮侧需要保留夜色，检查眼下和鼻梁。'],
+['MoonHigh','月光 · 俯视 17°','检查额前阴影与颈部的色阶。'],
+['MoonWide','月光 · 远景','拉远检查人物亮度和海面的关系。'],
+['MoonShade','月光 · 局部遮挡','固定第二组机位，增加上方遮挡。'],
+['Noon','日照复核 · 正午','霓虹与月光权重均为零。'],
+['Canopy','日照复核 · 树影','树冠投影下也应保留原有光影。'],
+['Halo','日照复核 · 落日','检查强逆光下的发色和肤色。'],
+['Black','零照度复核 · 全黑','刻意关闭光源。左右画面均为全黑，检验有无额外自发光。']
+]
+const el=id=>document.getElementById(id), stage=el('stage'), select=el('shots'), clip=el('clip')
+const fmt=n=>String(n).padStart(2,'0')
+let n=Math.max(0,shots.findIndex(r=>r[0]===location.hash.slice(1))), mode='pair', zoom=false
+shots.forEach(([key,label],idx)=>select.add(new Option(fmt(idx+1)+'　'+label,key)))
+function update(){
+ const [key,title,caption]=shots[n], film=mode==='movie', full=key.includes('Wide')||n>=12
+ select.selectedIndex=n
+ stage.className=(mode==='wipe'?'wipe':'pair')+(zoom?(key.includes('Wide')?' detail distant':' detail'):full?' full':'')
+ stage.hidden=film; clip.hidden=!film
+ if(film){clip.play().catch(()=>{})}else{clip.pause()}
+ for(const id of ['pair','wipe','movie','zoom']) el(id).setAttribute('aria-pressed',id==='zoom'?zoom:mode===id)
+ el('before').src=el('raw1').href='Before/'+key+'.png'
+ el('after').src=el('raw2').href='After/'+key+'.png'
+ el('raw1').hidden=el('raw2').hidden=film
+ el('count').textContent=film?'90 F  /  30 FPS':fmt(n+1)+' / '+shots.length
+ el('hint').textContent=film?'前半段为双色霓虹，后半段为弱月光。留意转头时补光来自哪一侧。':caption+(mode==='wipe'?'　拖动画面比较前后。':'')
+}
+function go(index){n=(index+shots.length)%shots.length;if(mode==='movie')mode='pair';zoom=false;update()}
+select.onchange=()=>go(select.selectedIndex)
+el('prev').onclick=()=>go(n-1);el('next').onclick=()=>go(n+1)
+for(const id of ['pair','wipe','movie'])el(id).onclick=()=>{mode=id;if(mode==='movie')zoom=false;update()}
+el('zoom').onclick=()=>{if(mode==='movie') mode='pair'; zoom=!zoom;update()}
+el('split').oninput=e=>stage.style.setProperty('--p',e.target.value/10+'%')
+window.onkeydown=e=>{if(['SELECT','INPUT','VIDEO'].includes(e.target.tagName))return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(n+(e.key==='ArrowRight'?1:-1))}}
+update()
+</script>
+</html>

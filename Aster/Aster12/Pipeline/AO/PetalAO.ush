@@ -33,8 +33,22 @@ BRANCH if(localK>.0001)
         field=lerp(field,lineK,bridgeWeight*localK);
     }
 }
+// Preserve the signed field. Pull the centre line onto the shadow-side cheek
+// under complementary practicals; taper the turn back near brow and chin.
+float arcA=saturate(GetPrimitiveData(Parameters).CustomPrimitiveData[3].w);
+BRANCH if(arcA>.0001 && localK>.0001)
+{
+    float vA=UV0.y;
+    float cheekA=exp2(-pow(abs((vA-.633)/.094),2.)*1.1);
+    float lipA=exp2(-pow(abs((vA-.722)/.056),2.)*1.36);
+    float jawA=smoothstep(.708,.87,vA);
+    float sideA=smoothstep(.12,.41,angle)*(1.-smoothstep(.53,.77,angle));
+    float bendA=arcA*sideA*smoothstep(.32,.79,span);
+    angle-=bendA*(.029+.018*cheekA+.018*lipA-.008*jawA);
+}
+
 float aa = min(.036,fwidth(field)*.6);
-float halfw = max(.006,Feather+aa)*(1.-.16*localK);
+float halfw = max(.006,Feather+aa)*(1.-.16*localK)*(1.+.16*arcA);
 float litS = smoothstep(-halfw,halfw,field-angle+LightBias-AOControl.y);
 float u = abs(UV0.x-.5);
 float v = UV0.y;

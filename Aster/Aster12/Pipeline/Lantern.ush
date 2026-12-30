@@ -69,8 +69,52 @@ BRANCH if(LocalShare>.0001 && KeyLux>.00001 && LanternStrength>.0001 && (flags&(
             shadeK.gb+=shadeK.r*float2(.134,.10)*tint15*(1.-.62*coreK);
             shadeK+=paintK*energyK*cyanK*float3(.00,.060,.079)*coreK;
         }
-        shadeK*=lerp(1.xxx,float3(1.042,.871,.817),borderK*.76);
+        float keepK=1.-saturate(max(AzureMasks.r*NeonVeil,AzureMasks.g*MoonVeil));
+        shadeK*=lerp(1.xxx,float3(1.042,.871,.817),borderK*.76*keepK);
         shadeK+=paintK*energyK*(brightK*rimLocal*.21+fillK*(otherK*.31+poolK*.135)*shareK);
+        // Azure. Preserve a single SDF decision while steering the two tonal planes.
+        // Cool light keeps a warm pigment return, with a narrow pink accent at the edge.
+        float neonA=saturate(AzureMasks.r*NeonVeil);
+        float moonA=saturate(AzureMasks.g*MoonVeil);
+        float skinA=max(neonA,moonA);
+        BRANCH if(skinA>.0001)
+        {
+            float partA=face?1.:.81;
+            float ndA=smoothstep(-.70,.96,tiltK);
+            float grazingA=smoothstep(.32,.89,grazeK);
+            float3 peachA=float3(1.039,.986,1.026);
+            float3 blueA=float3(.952,1.018,1.080);
+            float3 hueA=lerp(peachA,blueA,cyanK);
+            // Divide out a little of the inherited colour cast. Use colour ratios,
+            // never a constant ambient floor. No measured illumination means no lift.
+            float3 warmA=lerp(float3(1.155,1.12,1.31),float3(1.41,1.078,1.087),coreK);
+            float3 iceA=lerp(float3(1.265,1.26,1.58),float3(1.59,1.266,1.49),coreK);
+            float3 roseA=lerp(1.xxx,warmA*lerp(peachA,hueA,.5),neonA*partA);
+            float3 tintA=lerp(roseA,iceA,moonA*partA);
+            float3 newK=shadeK*tintA;
+            float3 returnA=lerp(float3(.091,.047,.115),float3(.033,.069,.137),moonA);
+            newK+=energyK*paintK*returnA*(1.-coreK)*(.48+.39*ndA+.36*grazingA)*partA*skinA;
+            // Subtle skylight on the turn of the jaw, restricted to visible side light.
+            newK+=energyK*paintK*float3(.054,.088,.16)*moonA*(.28+.72*rimLocal)*partA;
+            float desatA=face?saturate((paintK.r-paintK.g)*1.68):0.;
+            newK.gb+=newK.r*desatA*float2(.020,.024)*skinA;
+            // Bounce into the far cheek. Keep the side away from lit air a little
+            // warmer than the jaw silhouette without making another highlight.
+            float pearlyA=moonA*(.46+.54*coreK)*partA;
+            float3 glintA=lerp(float3(.084,.042,.039),float3(.014,.062,.130),ndA);
+            newK+=energyK*paintK*(glintA*pearlyA+neonA*float3(.042,.013,.022)*coreK*partA);
+            float returnEdgeA=grazingA*partA*(.34+.66*otherK);
+            newK+=energyK*returnEdgeA*lerp(float3(.11,.135,.20),float3(.205,.16,.275),moonA)*skinA;
+            // The complementary transition is deliberately not another dark shadow.
+            // The bright shoulder runs a little farther than the warm pigment core.
+            float distA=mK-.5;
+            float warmCoreA=exp2(-26.*(distA-.053)*(distA-.053));
+            float emberA=exp2(-9.*(distA+.085)*(distA+.085));
+            float3 lineA=lerp(float3(.198,-.043,-.062),float3(.186,-.032,-.050),moonA);
+            float seamA=saturate(AzureSeam)*skinA*(face?1.:.45)*smoothstep(.055,.32,mK)*(1.-smoothstep(.78,.95,mK));
+            newK+=energyK*seamA*(lineA*warmCoreA+float3(.056,.001,.046)*emberA);
+            shadeK=newK;
+        }
         finishK=lerp(shadeK,scene,directK);
     }
     else if(hair)

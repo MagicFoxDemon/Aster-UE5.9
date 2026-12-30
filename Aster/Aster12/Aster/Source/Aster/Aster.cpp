@@ -172,6 +172,7 @@ void AAsterMode::BeginPlay()
         Veil(false);
         UE_LOG(LogTemp,Display,TEXT("ASTER_12 slot=%d overlay=%s"),InkIndex,*GetNameSafe(Hero->GetOverlayMaterial(true,InkIndex)));
         StartHead=Hero->GetSocketQuaternion(Head);
+        AzureRest=Hero->GetOwner()->GetActorQuat();
         const auto* Sk=Hero->GetSkeletalMeshAsset();
         UE_LOG(LogTemp,Display,TEXT("ASTER mesh=%s slots=%d bones=%d head=%d morphs=%d pos=%s"),*GetNameSafe(Sk),Hero->GetNumMaterials(),Hero->GetNumBones(),Hero->GetBoneIndex(Head),Sk ? Sk->GetMorphTargets().Num() : 0,*Hero->GetSocketLocation(Head).ToString());
         for(int32 Slot=0;Slot<Hero->GetNumMaterials();++Slot)
@@ -196,6 +197,8 @@ void AAsterMode::BeginPlay()
     // Normal play uses the serialized Pearl + SilkInk pair. Archival studies
     // explicitly restore the pre-Silk pair to keep the control frames comparable.
     const bool Stock=FParse::Param(FCommandLine::Get(),TEXT("AsterVanilla"));
+    bAzureEnabled=!FParse::Param(FCommandLine::Get(),TEXT("AzureOff"));
+    bAzureAudit=FParse::Param(FCommandLine::Get(),TEXT("AzureAudit"));
     bLampLab=FParse::Param(FCommandLine::Get(),TEXT("LampLab"));
     bLocalKey=!FParse::Param(FCommandLine::Get(),TEXT("LampOff"));
     bAudit15=FParse::Param(FCommandLine::Get(),TEXT("Audit15"));
@@ -845,6 +848,7 @@ void AAsterMode::Tick(float DT)
         for(const auto& Vowel:Vowels) Opening=FMath::Max(Opening,Hero->GetMorphTarget(Vowel));
         Hero->SetCustomPrimitiveDataFloat(28,1.f-FMath::SmoothStep(.01f,.11f,Opening));
     }
+    if(bAzureAudit){AuditAzure(DT);return;}
     if(bLampLab){AuditLamps(DT);return;}
     if(bAudit15){AuditBacklight();return;}
     if(bSilk && SilkMode==2)MeterHero(DT);
@@ -901,3 +905,4 @@ void AAsterMode::Tick(float DT)
 #include "Nocturne.inl"
 #include "SilkAudit15.inl"
 #include "LampAudit.inl"
+#include "AzureAudit.inl"

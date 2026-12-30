@@ -10,10 +10,13 @@ PARAMS=dict(HoneyScatter=1.,ReflectedHue=1.,NightComplexion=1.,NightSilk=1.,
             TintWing=(1.,.405,.255),TintTail=(1.,.495,.234),
             SunAccess=0.,PartAccess=(0.,0.,0.),LanternStrength=1.,
             LocalShare=0.,KeyLux=0.,FillLux=0.,KeyRGB=(1.,1.,1.),
-            FillRGB=(1.,1.,1.),FormAxis=(1.,0.,0.),FillAxis=(0.,0.,0.))
+            FillRGB=(1.,1.,1.),FormAxis=(1.,0.,0.),FillAxis=(0.,0.,0.),
+            AzureMasks=(0.,0.,0.),NeonArc=1.,NeonVeil=1.,MoonVeil=1.,AzureSeam=1.)
 
 def make_control(m,name,default,x,y):
-    if name in ('LocalShare','KeyLux','FillLux','FormAxis','FillAxis','KeyRGB','FillRGB'):
+    if name in ('NeonArc','NeonVeil','MoonVeil','AzureSeam'):
+        group='Lantern | Night portrait'
+    elif name in ('AzureMasks','LocalShare','KeyLux','FillLux','FormAxis','FillAxis','KeyRGB','FillRGB'):
         group='Runtime | Local key'
     elif name=='LanternStrength':
         group='Lantern | Local colour'
@@ -25,7 +28,7 @@ def make_control(m,name,default,x,y):
         return m.scalar(name,default,x,y)
     if isinstance(default,tuple):
         return m.vec(name,default,x,y,group=group)
-    ceiling=1. if name in ('SunAccess','RimSunResponse') else 2.
+    ceiling=1. if name in ('SunAccess','RimSunResponse','NeonArc','NeonVeil','MoonVeil','AzureSeam') else 2.
     return m.scalar(name,default,x,y,group=group,slider_min=0.,slider_max=ceiling)
 
 def verify(M,instance):

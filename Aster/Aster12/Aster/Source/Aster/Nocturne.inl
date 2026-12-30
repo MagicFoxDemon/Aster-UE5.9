@@ -117,6 +117,7 @@ void AAsterMode::MeterHero(float Dt)
             S.Sky*=Dome->GetVisibleFlag()?Dome->Intensity*Value(Dome->GetLightColor())/16.f:0.f;
         }
         S.Lamp=0.f;
+        float BluePool=0.f, RosePool=0.f;
         // Select one form light before measuring the adaptation weight. A
         // strong nearby practical can drive the dark adaptation weight to zero.
         TWeakObjectPtr<ULightComponent> Winner;
@@ -156,6 +157,12 @@ void AAsterMode::MeterHero(float Dt)
                 const FLinearColor Hue=Colour/FMath::Max(.00001f,Peak);
                 const float Rank=Energy*(.36f+.64f*FMath::SmoothStep(-.60f,.80f,Facing))
                     *(S.LocalOwner.Get()==Lamp?1.23f:1.f);
+                // Classify complementary coloured practicals by visible irradiance.
+                // Neutral/warm keys and a lone blue screen cannot trigger this pair.
+                BluePool+=Energy*FMath::SmoothStep(.24f,.72f,Hue.B-Hue.R);
+                // Leave a gap between the lobes so one violet emitter can never count twice.
+                RosePool+=Energy*FMath::SmoothStep(.33f,.78f,Hue.R-Hue.G)
+                    *FMath::SmoothStep(.005f,.114f,Hue.B-Hue.G)*(1.f-FMath::SmoothStep(0.f,.23f,Hue.B-Hue.R));
                 SumTint+=Hue*Energy;
                 DirectionSum+=Delta.GetSafeNormal()*Energy;
                 SumPower+=Energy;
@@ -185,8 +192,11 @@ void AAsterMode::MeterHero(float Dt)
                 WinnerTint=MoonHue;
                 // Borrow night-form's three-quarter treatment only for
                 // back-facing moonlight, keeping the actual key on all lamps.
-                const FVector Front=R.RotateVector(FVector::ForwardVector);
-                const FVector Right=R.RotateVector(FVector::RightVector);
+                // Keep the bounced moon direction in the torso frame. Head yaw
+                // changes the sampled SDF, never the side from which light comes.
+                const FQuat Basis=bAzureEnabled?(Hero->GetOwner()->GetActorQuat()*AzureRest.Inverse()):R;
+                const FVector Front=Basis.RotateVector(FVector::ForwardVector);
+                const FVector Right=Basis.RotateVector(FVector::RightVector);
                 const float Back=FMath::SmoothStep(.04f,.66f,float(-FVector::DotProduct(BeamDir,Front)));
                 const float Side=float(FVector::DotProduct(BeamDir,Right));
                 const float SideBias=FMath::Clamp(Side/.20f,-1.f,1.f);
@@ -246,10 +256,20 @@ void AAsterMode::MeterHero(float Dt)
             S.LocalOwner=Winner;
         }
 
+        // Two continuous masks. The moon is the actual winning directional key,
+        // not a blue lamp. Keep both at zero for daylight and zero radiance.
+        const float Pair=FMath::Min(BluePool,RosePool);
+        const float Mixed=FMath::SmoothStep(.025f,.21f,Pair)
+            *FMath::SmoothStep(.024f,.155f,Pair/FMath::Max(.001f,SumPower));
+        const bool IsMoon=Eligible && Winner.Get()==Key;
+        const float WeakMoon=IsMoon?(1.f-FMath::SmoothStep(.78f,1.32f,WinnerPower)):0.f;
+        const float Smooth=S.Ready?1.f-FMath::Exp(-Dt/.092f):1.f;
+        S.NeonShare=Eligible?FMath::Lerp(S.NeonShare,IsMoon?0.f:Mixed,Smooth):0.f;
+        S.MoonShare=Eligible?FMath::Lerp(S.MoonShare,WeakMoon,Smooth):0.f;
         // Store a single, visible form direction on this mesh. Keep the light
         // classifier independent of the low-light compensation on CPD12.
         Hero->SetCustomPrimitiveDataVector3(9,S.LocalDir);
-        float FormWeight=0.f;
+        float FormWeight=0.f, ArcWeight=0.f;
         if(InkVolume.IsValid() && InkVolume->Settings.WeightedBlendables.Array.Num()==1)
         {
             auto* Mid=Cast<UMaterialInstanceDynamic>(InkVolume->Settings.WeightedBlendables.Array[0].Object.Get());
@@ -257,6 +277,11 @@ void AAsterMode::MeterHero(float Dt)
             {
                 if(S.LocalMix>0.f)
                     FormWeight=S.LocalMix*FMath::Clamp(Mid->K2_GetScalarParameterValue(TEXT("LanternStrength")),0.f,1.f);
+                const float Neon=bAzureEnabled?S.NeonShare:0.f;
+                const float Moon=bAzureEnabled?S.MoonShare:0.f;
+                Mid->SetVectorParameterValue(TEXT("AzureMasks"),FLinearColor(Neon,Moon,0.f));
+                if(Neon>.0001f && FormWeight>.0001f)
+                    ArcWeight=FormWeight*Neon*FMath::Clamp(Mid->K2_GetScalarParameterValue(TEXT("NeonArc")),0.f,1.f);
                 Mid->SetScalarParameterValue(TEXT("LocalShare"),S.LocalMix);
                 Mid->SetScalarParameterValue(TEXT("KeyLux"),S.LocalPower);
                 Mid->SetScalarParameterValue(TEXT("FillLux"),S.FillPower);
@@ -267,6 +292,7 @@ void AAsterMode::MeterHero(float Dt)
             }
         }
         Hero->SetCustomPrimitiveDataFloat(14,FormWeight);
+        Hero->SetCustomPrimitiveDataFloat(15,ArcWeight);
         // Scene-relative illumination. A clipped surface estimate includes real GI,
         // normal response and shadows. Bound it to keep the lighting feedback stable.
         const float Probe=S.Beam+.92f*S.Sky+FMath::Min(5.f,S.Lamp);
