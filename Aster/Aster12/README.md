@@ -2,6 +2,8 @@
 
 **[Aster Weave 默认规范](Docs/Weave.md)**　拉塞塔沿用象牙色原裙，夕阳下以褶面和粗糙度控制织物反光，强彩灯下保留脸与身体的固有色。另有同色靛蓝裙逆光测试。[实机对照](Review/Weave/README.md) · [全画幅](Review/Weave/Laseta.mp4) · [同步对照](Review/Weave/Compare.mp4) · [复测脚本](65-WeaveRegression.cmd)
 
+**[Aster Veil 薄布与湿布贴肤](Docs/VeilSpec.md)**　独立实验模块（不影响默认启动）。提供 `UAsterVeilComponent`、14 个着色器、烘焙/材质生成脚本、通用后期材质 `/Game/Veil/Post/MI_BloomInk` 与完整制作规范（不含测试 VRM 派生模型、贴图与视频）。
+
 **[Aster Balance](Docs/Balance.md) 已纳入默认规范。** Weave 延续了原有的 Balance 调整。低角度逆光金属、室内暖灯皮肤、双色灯肤色协调三项默认值均为 1。传入 -BalanceOff 可保留重绘贴图并回到 Layers 后期。 [实拍与结果](Review/MotionLight/README.md) · [基准录像](Review/MotionLab/README.md)
 
 **[Aster Motion 默认回归](Docs/Motion.md)**　角色着色和受光调整须跑 22 秒动作与五种光照，保留日光检查、多人和全黑验证。[播放前后对照](Review/MotionLight/index.html) · [结果](Review/MotionLight/README.md) · [64 号历史对照](64-MotionRegression.cmd)

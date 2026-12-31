@@ -10,6 +10,8 @@ Aster 将日系角色的脸部距离场、分层头发、合并受影、衣装�
 
 **[Aster Weave 默认规范](Aster/Aster12/Docs/Weave.md)**　拉塞塔沿用象牙色原裙，夕阳下以褶面和粗糙度控制织物反光，强彩灯下保留脸与身体的固有色。另有同色靛蓝裙逆光测试。[实机对照](Aster/Aster12/Review/Weave/README.md) · [全画幅](Aster/Aster12/Review/Weave/Laseta.mp4) · [同步对照](Aster/Aster12/Review/Weave/Compare.mp4) · [复测脚本](Aster/Aster12/65-WeaveRegression.cmd)
 
+**[Aster Veil 薄布与湿布贴肤](Aster/Aster12/Docs/VeilSpec.md)**　独立实验模块，包含干态轮廓透光、湿态贴肤/内衣/裙布透色、安全内收形变、动态流痕与任意宽高比双层实时捕获对齐（仓库仅发布代码、着色器、管线脚本、通用后期材质与规范文档，不含测试 VRM 派生资产与视频）。
+
 ![拉塞塔同色逆光与霓虹实拍](Aster/Aster12/Review/Weave/Keyframes.jpg)
 
 ### Bloom Skin · 拉塞塔皮肤重绘

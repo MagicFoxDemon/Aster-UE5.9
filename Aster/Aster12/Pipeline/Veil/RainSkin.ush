@@ -1,0 +1,79 @@
+// RestXZ / RestY are auxiliary UVs in the Elodie FBX, in bind-space cm.
+// Independent hand tilt integrals let gravity reverse with the wave.
+// Extends subtle wet sheen to visible neck/collarbone and forearms while preserving eyes/mouth.
+float3 p=float3((RestXZ.x-.5)*200.,(1.-RestXZ.y)*200.,(.5-RestY.x)*200.);
+bool face=Part<.5;
+float signX=sign(p.x);
+float handStr=signX>0.?SkinWater.y:SkinWater.z;
+float strength=face?SkinWater.x:max(handStr,max(SkinWater.x*.65,max(SkinWater.y,SkinWater.z)*.55));
+float3 normal=normalize(Ns+.00001),view=normalize(Ray+.00001);
+float3 light=normalize(L+.00001);
+float fresnel=1.-saturate(dot(normal,view));
+float reflected=saturate(dot(normal,normalize(view+light+.00001)));
+float sun=saturate(dot(View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb,float3(.2126,.7152,.0722)));
+float2 xy=face?p.xy:float2(p.z,60.-abs(p.x));
+float aa=clamp(.41*length(fwidth(xy)),.014,.22);
+float front=smoothstep(3.4,5.8,p.z);
+float faceZone=front*smoothstep(131.,133.,p.y)*(1.-smoothstep(143.,146.,p.y));
+float handZone=smoothstep(54.,58.25,abs(p.x))*smoothstep(117.,121.,p.y);
+// Neck / collarbone & forearm sheen regions (no sliding drops inside shirt)
+float neckZone=(1.-step(.5,face?1.:0.))*front*smoothstep(121.,124.,p.y)*(1.-smoothstep(131.,134.,p.y))*(1.-smoothstep(8.,12.,abs(p.x)));
+float forearmZone=(1.-step(.5,face?1.:0.))*smoothstep(46.,50.,abs(p.x))*(1.-smoothstep(58.,61.,abs(p.x)))*smoothstep(114.,117.,p.y)*(1.-smoothstep(126.,129.,p.y));
+float dropZone=face?faceZone:handZone;
+float sheenOnly=saturate(neckZone+forearmZone);
+float w=dropZone*(face?SkinWater.x:handStr);
+float wSheen=max(w,sheenOnly*strength*.75);
+float timeFlow=face?RainTime.x:(signX>0.?RainTime.y:RainTime.z);
+float shape=0.,glow=0.,bounce=0.,wake=0.;
+BRANCH if(wSheen>.0001){
+    float shine=.34+.66*sun*smoothstep(.11,.89,reflected);
+    if(sheenOnly>.001 && dropZone<.01){
+        float sBand=smoothstep(.32,.92,fresnel)*smoothstep(.25,.92,.55+.45*sin(p.y*2.2+p.x*1.4));
+        bounce=SkinGloss*(.28*sBand*shine+.18*smoothstep(.95,1.,reflected)*sun);
+        wake=SkinGloss*sBand*shine*.45;
+    }
+}
+BRANCH if(w>.0001){
+    // Broken specular shape on cheek & fingers only. No lighting in the iris/liner slots.
+    float lateral=smoothstep(3.2,5.6,abs(p.x))*(1.-smoothstep(6.4,7.9,abs(p.x)));
+    float stripe=face?lateral*(1.-smoothstep(.065,.31,abs(p.y-138.45+.19*(abs(p.x)-4.))))*
+        smoothstep(.02,.72,.58+.42*sin(p.x*7.52)):
+        smoothstep(.27,.90,fresnel)*smoothstep(.4,.99,.5+.5*sin(p.x*5.+p.z*2.));
+    float shine=.34+.66*sun*smoothstep(.11,.89,reflected);
+    float soft=SkinGloss*(stripe*.81*shine+.16*smoothstep(.47,.93,fresnel)+.24*smoothstep(.968,1.,reflected)*sun);
+    bounce=max(bounce,soft);
+    [unroll]for(int i=0;i<5;++i)
+    {
+        // Avoid the eye and mouth. Marks start at the temple, cheek or outer jaw.
+        float side=i==0||i==3?1.:-1.;
+        float start=i==0?139.2:i==1?138.65:i==2?137.8:i==3?137.05:135.65;
+        float across=i==0?5.70:i==1?-5.97:i==2?-3.98:i==3?4.37:-2.83;
+        float seed=face?(i==0?.023:i==1?.51:i==2?.87:i==3?.71:.19):.18*i+.04;
+        float phase=frac(timeFlow*(.251+.033*i)+seed);
+        float slide=phase*phase*(1.08-.08*phase)+.022*sin(phase*12.);
+        float len=face?(i==0?5.61:i==1?5.02:i==2?3.33:i==3?3.8:2.78):7.4;
+        float y=face?start-len*slide:2.9-len*phase;
+        float x=face?across-side*slide*slide*1.36+.075*sin(phase*10.+i*6.):
+            -3.5+1.38*i+.14*sin(phase*9.+i*2.);
+        float rad=(i<2?.32:(i==2?.16:.194))*(face?1.:1.27);
+        float phaseGain=smoothstep(.016,.181,phase)*(1.-smoothstep(.83,.996,phase));
+        float2 delta=xy-float2(x,y);
+        float elongation=1.+.58*phase;
+        float r=length(delta*float2(1.+.49*saturate(delta.y/rad),1./elongation));
+        float body=1.-smoothstep(rad-aa,rad+aa,r);
+        float gleam=1.-smoothstep(rad*.23-aa*.42,rad*.54+aa*.68,length(delta-float2(-.24,.34)*rad));
+        float arc=(1.-smoothstep(rad*.08,rad*.32+aa*.6,abs(r-rad*.71)))*smoothstep(.07,.57,-delta.y/rad);
+        float tail=(1.-smoothstep(.018,.108+aa,abs(delta.x+.043*sin(4.*delta.y))))*smoothstep(.16,.46,delta.y)*(1.-smoothstep(.58,1.71,delta.y));
+        float gain=phaseGain*SkinDrops*(1.-smoothstep(.119,.255,aa));
+        shape=max(shape,gain*body*(1.-.46*gleam));
+        glow=max(glow,gain*gleam*1.72);
+        bounce=max(bounce,gain*arc*.97);
+        wake=max(wake,tail*gain*phase);
+    }
+    // Catch a few broken highlights from the sky along turned wet surfaces.
+    float fringe=face?lateral*smoothstep(136.3,138.1,p.y)*(1.-smoothstep(138.,139.4,p.y)):
+        smoothstep(.38,.97,fresnel);
+    wake=max(wake,SkinGloss*stripe*shine*.52);
+    glow+=fringe*.08*SkinGloss;
+}
+return float4(wSheen*(SkinGloss*.89+wake*.31),shape*sqrt(max(w,0.)),(glow+.232*wake)*sqrt(max(wSheen,0.)),bounce*wSheen);

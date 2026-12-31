@@ -1,0 +1,24 @@
+float3 f=normalize(Fwd+.00001), side=normalize(Rgt+.00001);
+float3 up=normalize(cross(side,f));
+float3 vec=PositionWS-Center;
+float3 dir=normalize(L+.00001);
+float localMix=saturate(GetPrimitiveData(Parameters).CustomPrimitiveData[3].z);
+if(localMix>.001)dir=normalize(lerp(dir,GetPrimitiveData(Parameters).CustomPrimitiveData[2].yzw,localMix)+.00001);
+float3 tag=float3(226.,Part==5.?95.:122.,248.);
+if(Part==0.) {
+    float h=dot(vec,up), x=dot(vec,side);
+    float2 sunPlane=float2(dot(dir,side),dot(dir,f));
+    float ang=acos(clamp(sunPlane.y/max(.001,length(sunPlane)),-1.,1.))*.31830989;
+    float cut=.613+.304*clamp(x*.124,-1.,1.)*sign(sunPlane.x)-.009*abs(h+2.2);
+    float lit=smoothstep(-.033,.033,cut-ang);
+    float fringe=1.-smoothstep(-.62,1.0,h-1.64+.62*cos(1.34*x+.45))*.53;
+    tag=float3(185.,19.,255.*min(lit,fringe));
+}
+if(Part==1.)tag=float3(185.,143.,255.*lerp(.29,.73,smoothstep(-.53,.71,dot(f,dir))));
+if(Part==2.){
+    float3 h=normalize(vec-.22*up*dot(up,vec)+.00001);
+    float q=dot(normalize(lerp(Ns,h,.71)+.00001),dir);
+    tag=float3(197.,32.+191.*(.31*smoothstep(-.5,.14,q)+.69*smoothstep(-.04,.167,q)),0.);
+}
+if(Part==3.)tag=float3(209.,39.+16.*round(5.*(1.-smoothstep(-19.,-9.,dot(vec,up)))),57.);
+return (tag/255.)*(tag/255.);

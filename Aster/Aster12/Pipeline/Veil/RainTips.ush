@@ -1,0 +1,27 @@
+// Sub-texel front positions come from the downhill solver. Display max six glints.
+float2 px=fwidth(UV0);
+float aa=clamp(max(px.x,px.y)*182.,.055,.88);
+float strength=saturate(DropSpark*Droplet*1.42*FilmLevel*WetMix.b)*step(DebugVeil,.49);
+float4 result=0.;
+BRANCH if(FieldReady>.5 && strength>.001){
+    float3 heads[6]={Tip0,Tip1,Tip2,Tip3,Tip4,Tip5};
+    [unroll]for(int i=0;i<6;++i){
+        float3 t=heads[i];
+        float2 d=(UV0-t.xy)*float2(268.,294.);
+        BRANCH if(t.z>.001 && dot(d,d)<9.0){
+            d/=max(.36,.63+.42*t.z);
+            // Sleeve charts run in opposite U directions. On panels V grows downwards.
+            float2 b=t.y<.206?float2(d.y,d.x*sign(t.x-.5)):d;
+            b.x*=1.+.37*saturate(-b.y);
+            b.y*=.84;
+            float dist=length(b);
+            float halo=1.-smoothstep(.74-aa,1.03+aa,dist);
+            float cap=1.-smoothstep(.19-.43*aa,.38+.51*aa,length(b-float2(-.25,-.36)));
+            float toe=(1.-smoothstep(.08,.253+aa*.49,abs(dist-.65)))*smoothstep(.055,.62,b.y);
+            float core=1.-smoothstep(.31,.85+aa,dist);
+            float dark=max(0.,halo-.67*core);
+            result=max(result,float4(core,dark,cap,toe)*smoothstep(.015,.61,t.z));
+        }
+    }
+}
+return result*strength;

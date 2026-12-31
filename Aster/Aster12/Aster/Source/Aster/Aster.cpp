@@ -209,6 +209,7 @@ void AAsterMode::BeginPlay()
     RestoreLocalLighting();
     // Resolve the preset once, before registering Laseta and any Crowd copies.
     const TCHAR* BloomArgs=FCommandLine::Get();
+    bVeilLab=FParse::Param(BloomArgs,TEXT("VeilLab"));
     bMotionLab=FParse::Param(BloomArgs,TEXT("MotionLab"));
     bBloomAudit=FParse::Param(FCommandLine::Get(),TEXT("BloomAudit"));
     bAzureAudit=FParse::Param(FCommandLine::Get(),TEXT("AzureAudit"));
@@ -866,6 +867,7 @@ void AAsterMode::EndTest()
 void AAsterMode::Tick(float DT)
 {
     Super::Tick(DT);
+    if(bVeilLab){TickVeil(DT);return;}
     if(bLiquidLab){UpdateLiquid(DT);return;}
     if(Hero.IsValid())
     {
@@ -949,3 +951,4 @@ void AAsterMode::Tick(float DT)
 #include "LasetaWalk.inl"
 #include "CrowdPreview.inl"
 #include "MotionLab.inl"
+#include "VeilLab.inl"

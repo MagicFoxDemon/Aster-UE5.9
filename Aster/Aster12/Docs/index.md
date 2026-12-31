@@ -2,6 +2,8 @@
 
 **[Aster Weave](Weave.md) 已纳入默认规范。** 原色五场和同色靛蓝逆光使用同一条动作。用 -WeaveOff 单独回退至 Balance。[实机与采样](../Review/Weave/README.md) · [65 号回归](../65-WeaveRegression.cmd)
 
+**[Aster Veil 薄布与湿布贴肤](VeilSpec.md)（独立实验模块）。** 支持干态薄布轮廓透光、湿态贴肤/内衣/裙布透色、安全内收形变、动态重力流痕与任意宽高比双层实时捕获对齐。公开仓库仅提供代码、着色器、脚本、通用后期材质与规范文档（不含源自测试 VRM 的角色模型、贴图与录屏视频）。
+
 **[Aster Balance](Balance.md) 已纳入默认规范。** Weave 延续了原有的 Balance 调整。低角度逆光金属、室内暖灯皮肤、双色灯肤色协调三项默认值均为 1。传入 -BalanceOff 可保留重绘贴图并回到 Layers 后期。 [实拍与结果](../Review/MotionLight/README.md) · [基准录像](../Review/MotionLab/README.md)
 
 **[Aster Motion 默认回归](Motion.md)**　角色着色和受光调整须跑 22 秒动作与五种光照，保留日光检查、多人和全黑验证。[播放前后对照](../Review/MotionLight/index.html) · [结果](../Review/MotionLight/README.md) · [64 号历史对照](../64-MotionRegression.cmd)

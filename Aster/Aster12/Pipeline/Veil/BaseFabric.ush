@@ -1,0 +1,6 @@
+// Dry light weave, shared by all three permutations. Coverage stays in the alpha socket.
+float2 pixelV=fwidth(UV0);
+float grainFade=1.-smoothstep(.00028,.0012,max(pixelV.x,pixelV.y));
+float threadV=sin(1840.*UV0.x)*sin(1716.*UV0.y)*grainFade;
+float roughV=.775+.031*threadV;
+float3 dryBase=BaseTex.rgb*float3(.827,.828,.898)*(1.+.012*threadV);

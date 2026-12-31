@@ -18,7 +18,8 @@ void AAsterMode::ApplyBloom(USkeletalMeshComponent* Body)
     const bool Weave=Balance && !FParse::Param(FCommandLine::Get(),TEXT("WeaveOff"));
     // Optional indigo test. Use the same dye for both takes, including the control.
     const bool Indigo=Balance && FParse::Param(FCommandLine::Get(),TEXT("InkSkirt"));
-    auto* BloomPost=LoadObject<UMaterialInterface>(nullptr,Weave?
+    auto* BloomPost=LoadObject<UMaterialInterface>(nullptr,(Weave && bVeilLab)?
+        TEXT("/Game/Veil/Post/MI_BloomInk.MI_BloomInk"):Weave?
         TEXT("/Game/Bloom/Weave/MI_BloomInk.MI_BloomInk"):Balance?
         TEXT("/Game/Bloom/Balance/MI_BloomInk.MI_BloomInk"):UseLayers?TEXT("/Game/Bloom/Layers/MI_BloomInk.MI_BloomInk"):TEXT("/Game/Bloom/MI_BloomInk.MI_BloomInk"));
     if(!Material || !BloomPost || !Petal || FaceSlot<0 || Slot<0 || !InkVolume.IsValid() || InkVolume->Settings.WeightedBlendables.Array.Num()!=1)
