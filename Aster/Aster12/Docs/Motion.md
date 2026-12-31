@@ -1,5 +1,7 @@
 # Aster Motion　角色渲染默认回归规范
 
+**[Aster Weave](Weave.md) 已纳入默认规范。** 原色五场和同色靛蓝逆光使用同一条动作。用 -WeaveOff 单独回退至 Balance。[实机与采样](../Review/Weave/README.md) · [65 号回归](../65-WeaveRegression.cmd)
+
 **角色着色、受影、后期或测光调整交付前，统一跑拉塞塔的 22 秒动作。** 保留同机位的正午、树影作为日光对照。静态特写、多人、黑场和开关回退继续单独验证。
 
 [五种灯光前后对照](../Review/MotionLight/index.html) · [关键帧](../Review/MotionLight/Keyframes.jpg) · [测试结果](../Review/MotionLight/README.md) · [动作说明](../Pipeline/Motion/README.md)
@@ -8,7 +10,7 @@
 
 1. 使用 UE 5.9.0 Windows DX12、SM6、经典延迟渲染、Lumen、VSM。拉塞塔穿原套甲，保持 Bloom Skin 重绘贴图、刘海深度 1.15、Silk 珍珠、Aster Eye、Crowd 和描边。固定相机、光源、场景曝光和渲染分辨率。禁止用后期剪辑单独改变任何一侧的明度或速度。
 2. 修改 C++ 后先运行 [00-Build.cmd](../00-Build.cmd)。用 [62-MotionLab.cmd](../62-MotionLab.cmd) 交互查看。左右切换光照，空格暂停，逗号和句号步进，R 回到开头。单独复拍当前版本使用 [63-MotionCapture.cmd](../63-MotionCapture.cmd)，生成到 Aster/Saved/MotionLab/Latest。
-3. 使用 [64-MotionRegression.cmd](../64-MotionRegression.cmd) 采集优化前后两遍。第一遍包含 -BalanceOff，第二遍使用常规默认。脚本区分原始截图目录 Before、After，输出 Aster/Saved/MotionLab/Comparison。每组预热 170 个步长，模拟频率 60 Hz，按 30 fps 记录，0 至 659 帧。每边 3300 张 PNG。两遍共约 17 GiB 临时文件。复拍会覆盖相同名称的临时文件，请另存要保留的旧样片。
+3. 使用 [64-MotionRegression.cmd](../64-MotionRegression.cmd) 复拍 Balance 历史对照。第一遍包含 -BalanceOff，第二遍传入 -WeaveOff。脚本区分原始截图目录 Before、After，输出 Aster/Saved/MotionLab/Comparison。每组预热 170 个步长，模拟频率 60 Hz，按 30 fps 记录，0 至 659 帧。每边 3300 张 PNG。两遍共约 17 GiB 临时文件。复拍会覆盖相同名称的临时文件，请另存要保留的旧样片。
 4. 修改 Balance 的着色代码后传入 Rebuild，会从已保存的 Layers 父材质重建 Balance 并重置三项参数。修改基础着色链时先更新 Silk、Bloom、Layers 和重绘版，再重建 Balance。原始帧和日志齐全时，传入 Report 可仅重做核验和成片。Python 环境需要 Pillow、NumPy、imageio-ffmpeg 和中文字体。
 5. 运行 [61-BloomVerify.cmd](../61-BloomVerify.cmd)，检查默认启动、回退、17 组静态机位、全黑和六组多人受光。新增角色要用其自己的骨架与材质再查一次。多人预算、物理和打包性能单测。
 
@@ -34,7 +36,7 @@
 
 ## Aster Balance 默认着色参数
 
-查看完整的 [Balance 默认规范](Balance.md)。重绘版常规启动和 Crowd 共用 /Game/Bloom/Balance/MI_BloomInk。该实例使用既有景深前通道和 Crowd 行号，不增加角色副本。-BalanceOff 保持同一套重绘图并加载 /Game/Bloom/Layers/MI_BloomInk。历史 -BloomPaint 专项录像也保留这条旧路径。三个新参数默认 1，可调范围 0 到 1。
+查看完整的 [Balance 默认规范](Balance.md)。重绘版常规启动和 Crowd 共用 /Game/Bloom/Weave/MI_BloomInk。该实例使用既有景深前通道和 Crowd 行号，不增加角色副本。-BalanceOff 保持同一套重绘图并加载 /Game/Bloom/Layers/MI_BloomInk。历史 -BloomPaint 专项录像也保留这条旧路径。三个新参数默认 1，可调范围 0 到 1。
 
 | 参数 | 调整内容 | 保护条件 |
 |---|---|---|

@@ -1,6 +1,8 @@
 # Aster Bloom Skin　身体皮肤默认规范
 
-默认后期现为 Balance。复测时请同时运行 [动作回归](Motion.md)。历史 -BloomPaint 与 -BalanceOff 使用 Layers 后期，重绘贴图保持一致。
+[Weave 默认规范](Weave.md) 保留本章的重绘贴图。调整高饱和彩灯下的肤色时，先单独比较 -WeaveOff 与默认画面。
+
+默认后期现为 Weave，包含 Balance 调整。复测时请同时运行 [动作回归](Motion.md)。历史 -BloomPaint 与 -BalanceOff 使用 Layers 后期，重绘贴图保持一致。
 
 **常规 Terrace Play 和 Crowd 中的拉塞塔默认使用重绘版。** 生效时机是进入游戏后。原始网格和关卡保留原来的绑定，编辑器里预览静态资产时可能仍显示旧材质。其他角色先按身体规范检查原画。成品贴图可直接沿用，简化底图按需补画。
 
@@ -12,7 +14,7 @@
 
 | 版本 | 启动选择 | 用途 |
 |---|---|---|
-| 重绘版 | 常规启动 | 当前默认，沿用重绘贴图并启用 Balance 后期 |
+| 重绘版 | 常规启动 | 沿用重绘贴图并启用 Weave 后期 |
 | 重绘版历史光照 | -BalanceOff 或历史 -BloomPaint | 保留重绘图，使用 Layers 后期 |
 | [结构精修版](BloomLayers.md) | -BloomLayers | 核对旧锁骨、肋弓和腰侧位置 |
 | [第一版](Bloom.md) | -BloomCompare 或 -BloomSkin | 核对初版血色、光泽与颈影 |
@@ -26,7 +28,7 @@
 |---|---|---|
 | LS_Skin 身体 | `/Game/Bloom/Paint/MI_BloomPaint` | SkinControl 指向 SkinPaint，OutfitTouch 指向 PaintAndContact。保留 BodyAO 和独立线宽图 |
 | LS_Face 面部及上颈 | `/Game/Bloom/MI_BloomPetal` | 面部使用 SDF，上颈接下颌影。JawShadow 为 0.63，FringeShadowDepth 为 1.15 |
-| AsterInk09 后期体积 | `/Game/Bloom/Balance/MI_BloomInk` | 保留唯一的景深前通道与原有 Crowd 编号和测光。第一版的同名实例位于 /Game/Bloom 下 |
+| AsterInk09 后期体积 | `/Game/Bloom/Weave/MI_BloomInk` | 保留唯一的景深前通道与原有 Crowd 编号和测光。第一版的同名实例位于 /Game/Bloom 下 |
 
 下颌影随头骨和主光方向移动，向颈缝收掉。脸部、上颈与躯干共用肤色基准。躯干用蒙皮后的法线和实际太阳可见度决定主影，衣物投影与形体阴影取更深的一次。短距自身 AO 用于限制补光和亮点、轻移分界。已有的暗面不再乘一遍投影或 AO。
 
@@ -65,7 +67,7 @@
 | MI_BloomPaint | Rose 1.065，Anatomy 1.28，Lines 0.37 | 血色与浅窝分开调，缩到全身时细节不应抢过脸 |
 | MI_BloomPaint | ShadeDetail 0.47，Sheen 0.97，GarmentWarmth 0.284 | 霓虹背光侧没有灰斑，换装后没有上一套护具的色痕 |
 | MI_BloomPaint | Details 0 | 关闭旧脐点，避免和新笔触重叠 |
-| Balance/MI_BloomInk | BloomRolloff 1，BloomLustre 0.92 | 强光保留暖色，小亮点跟随灯光和视角 |
+| Weave/MI_BloomInk | BloomRolloff 1，BloomLustre 0.92 | 强光保留暖色，小亮点跟随灯光和视角 |
 
 - [ ] 校对颈肩法线、权重和 UV 岛。颈缝的 SkinPaint 回到 (0,128,0,128)，PaintAndContact 回到 (0,255,255,255)。[源图检查记录](../Pipeline/Bloom/Layers/Paint/atlas.json) 覆盖 62 个颈缝点和 299 个跨岛顶点。压缩、远景和动画仍需在引擎里复核。
 - [ ] 看正午、树影、窗边与暖灯，检查颈缝、下颌影、上臂和腰侧。换装前后保持脸颈同色，扫光时影形与高光能移动。
@@ -76,7 +78,7 @@
 
 1. 只改图时，先在副本中编辑 Channels。进入 Pipeline/Bloom/Layers/Paint，运行 `python paint_channels.py pack`，再运行 `python paint_channels.py check` 逐字节检查。split 会覆盖分离图，只在明确从打包图恢复时使用。
 2. 要从中性网格重建时，按 [导出说明](../Pipeline/Bloom/SkinControl.md) 准备 skin_data.npz，运行 `python bake_paint.py 路径/skin_data.npz --out 新目录`。先检查输出，再替换运行图。脚本按拉塞塔的拓扑和地标编写，只复用栅格化、扩边和校验函数。采用其他角色时按 [美术技能](../Skills/aster-bloom-skin/SKILL.md) 调整。
-3. 首次从较早阶段重建时，先恢复主体、描边、眼睛和灯光。依次使用 [55-BloomBuild.cmd](../55-BloomBuild.cmd)、[58-BloomLayersCapture.cmd](../58-BloomLayersCapture.cmd) Rebuild、[60-BloomPaintCapture.cmd](../60-BloomPaintCapture.cmd) Rebuild。前两套材质均已存在时，仅重导重绘版贴图时可直接执行第 60 号脚本的 Rebuild。若更新过 Silk、Bloom 或 Layers 后期，最后还需运行 [64-MotionRegression.cmd](../64-MotionRegression.cmd) Rebuild，生成当前默认的 [Balance](Balance.md)。重建会重设脚本列出的参数，先保留自调实例。
+3. 首次从较早阶段重建时，先恢复主体、描边、眼睛和灯光。依次使用 [55-BloomBuild.cmd](../55-BloomBuild.cmd)、[58-BloomLayersCapture.cmd](../58-BloomLayersCapture.cmd) Rebuild、[60-BloomPaintCapture.cmd](../60-BloomPaintCapture.cmd) Rebuild。前两套材质均已存在时，仅重导重绘版贴图时可直接执行第 60 号脚本的 Rebuild。若更新过 Silk、Bloom 或 Layers 后期，先运行 [64-MotionRegression.cmd](../64-MotionRegression.cmd) Rebuild，生成上游的 [Balance](Balance.md)。最后运行 65-WeaveRegression.cmd Rebuild。重建会重设脚本列出的参数，先保留自调实例。
 4. 60 号脚本省略 Rebuild 时只复拍重绘版，读取 Review/BloomLayers 的两组历史原图作为基准。三版原图、网页与指标位于 Aster/Saved/BloomPaint。预览工具需 Python、Pillow 与 NumPy。保留 Review 下的发布样片，只有在重新验收后再更新。
 
 穿甲样片只能验证可见区域。盔甲下的结构还要核对中性网格和分离图。多人预算、动作、其他骨架、打包或目标设备的实际成本需要另测。

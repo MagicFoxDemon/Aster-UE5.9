@@ -41,7 +41,10 @@ void AAsterMode::SilkApply()
         if(SilkMode==2)ApplyBloom(Hero.Get());
         else
         {
-            // P restores both of the sample mesh's archived surfaces as well as the post.
+            // Restore the stock skirt with the archived surfaces. Leave custom outfits alone.
+            const int32 Pleats=Hero->GetMaterialIndex(TEXT("LA_Pleats"));
+            if(Pleats!=INDEX_NONE && GetNameSafe(Hero->GetMaterial(Pleats)).StartsWith(TEXT("MI_Weave_")))
+                Hero->SetMaterial(Pleats,Hero->GetSkeletalMeshAsset()->GetMaterials()[Pleats].MaterialInterface);
             for(const FName SlotName:{FName(TEXT("LS_Skin")),FName(TEXT("LS_Face"))})
             {
                 const int32 BodySlot=Hero->GetMaterialIndex(SlotName);

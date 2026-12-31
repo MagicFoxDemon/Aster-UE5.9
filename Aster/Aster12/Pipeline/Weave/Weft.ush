@@ -1,0 +1,77 @@
+// Dark textiles, scene-linear. Never reuse the metallic lobe. Keep a small
+// amount of the unquantised diffuse + GGX lighting already present in scene.
+float wrapPermissionT=0.;
+BRANCH if (gear && key==122. && mode<2u && FabricReturn>0.
+        && (flags&((1u<<29)|128u|64u))==(1u<<29))
+{
+    const float3 wT=float3(.2126,.7152,.0722);
+    float3 sunT=normalize(SunDir.xyz+.000001);
+    float3 sunVT=mul(float4(sunT,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float3 irrT=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+    float duskT=smoothstep(.10,.63,float(flags&63u)/63.)*(1.-smoothstep(.24,.59,sunT.z));
+    float backT=smoothstep(.06,.62,sunVT.z)*smoothstep(.065,.64,dot(irrT,wT));
+    float incidentT=duskT*backT*saturate(PartAccess.r)*(1.-saturate(LocalShare));
+    BRANCH if(incidentT>.0001)
+    {
+        float3 paintT=saturate(SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+        float refT=dot(paintT,wT);
+        float inkT=(1.-smoothstep(.115,.30,refT));
+        float priorT=dot(max(0.xxx,scene),wT);
+        float receivedT=dot(max(0.xxx,InputScene.rgb),wT);
+        float seenT=smoothstep(.000012,.00125,receivedT)*smoothstep(.0006,.018,receivedT/max(.022,refT));
+        float allowanceT=saturate(FabricReturn)*saturate(ArtistGrade)*incidentT*inkT*seenT;
+        BRANCH if(allowanceT>.0001)
+        {
+            float rawT=SceneTexturesStruct.GBufferBTexture.Load(int3(p,0)).b;
+            float rT=owner_data>0u?float(uint(round(saturate(rawT)*255.))>>2u)/63.:saturate(rawT);
+            float roughT=clamp(rT,.23,.91);
+            // Only cloth (226.122). Low-roughness binding catches a tighter lobe.
+            // 226.203 is dark hide on the public sample and must stay on its own BRDF.
+            float satinT=1.-smoothstep(.32,.53,roughT);
+            float openT=saturate(data.b/255.);
+            float3 nT=normalize(NormalPort.xyz+.00001);
+            float3 nVT=mul(float4(nT,0.),ResolvedView.TranslatedWorldToView).xyz;
+            float nvT=saturate(abs(nVT.z));
+            float nlT=dot(nT,sunT);
+            float3 threadT=sqrt(max(.0002.xxx,paintT));
+            float3 dyeT=clamp(threadT/max(.027,dot(threadT,wT)),.22,2.85);
+            float3 skyT=max(.0001.xxx,View.SkyLightColor.rgb);
+            skyT=lerp(float3(.86,.89,1.24),clamp(skyT/dot(skyT,wT),.53,1.5),.23);
+            float3 sunsetT=irrT/max(.002,max(irrT.r,max(irrT.g,irrT.b)));
+            float3 warmT=lerp(float3(1.,.55,.38),sunsetT,.48);
+            float3 coolT=lerp(dyeT,dyeT*skyT,.59);
+            // Large cool sky plane and a smaller turning plane, based on the
+            // actual deformed world normal and the azimuth of the sun.
+            float profileT=.56*nT.z+.36*nlT+.20*(1.-nvT);
+            float widthT=.014+.015*roughT+min(.033,.000059*DepthPort.r);
+            float faceT=smoothstep(-.21-widthT,-.21+widthT,profileT);
+            float planeT=smoothstep(.025-widthT,.025+widthT,profileT);
+            float baseT=smoothstep(.001,.135,refT);
+            float ribT=1.-smoothstep(.584,.754,roughT);
+            float valleyT=smoothstep(.711,.816,roughT);
+            float creaseT=lerp(.23,1.,smoothstep(.59,.978,openT))*(1.-.46*valleyT);
+            float driftT=saturate(.54+.46*nT.z);
+            float planeValueT=.004+.010*faceT+.014*planeT+.003*driftT;
+            float3 liftT=coolT*planeValueT*(.38+.62*baseT)*creaseT;
+            // Broad fibre sheen. The normal and roughness come from the
+            // filtered UV weave and relief field, not screen-space noise.
+            float grazingT=1.-nvT;
+            float halfT=saturate(dot(nVT,normalize(sunVT-float3(0,0,1)+.00001)));
+            float velvetT=pow(saturate(1.-halfT*halfT),.5/max(.16,roughT*roughT));
+            float fiberT=lerp(.40,1.,velvetT)*smoothstep(.06,.92,grazingT+.23*planeT);
+            float tailT=smoothstep(-.48,.27,nlT);
+            float glossT=lerp(.14,1.,ribT)*(.24+.76*faceT);
+            float3 yarnT=lerp(dyeT*skyT,warmT,.16+.33*tailT);
+            float brushT=smoothstep(.30,.70,glossT);
+            liftT+=yarnT*creaseT*saturate(FabricNap)*(.014*glossT+.007*brushT+.023*fiberT*(.33+.67*ribT));
+            // Narrower and warmer reflection on satin binding than on wool.
+            float rimT=smoothstep(.28,.86,grazingT)*tailT;
+            float3 accentT=warmT*(.041+.028*rimT)*rimT;
+            float3 satinColorT=.018*dyeT*(.45+.55*faceT)+.045*warmT*rimT
+                              +.037*saturate(FabricNap)*glossT*planeT*lerp(dyeT,warmT,.29);
+            float3 deltaT=lerp(liftT+accentT*creaseT,satinColorT*creaseT,satinT);
+            scene+=max(0.xxx,deltaT)*allowanceT*(1.-smoothstep(.063,.29,priorT));
+            wrapPermissionT=allowanceT*saturate(FabricWrap)*(.28+.72*tailT);
+        }
+    }
+}

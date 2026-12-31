@@ -1,0 +1,52 @@
+// Saturated local sources. Test both sides of a hand-off so a very bright
+// single blue or magenta key cannot escape as Azure's pair weight decreases.
+float peakS=max(keyK.g,max(keyK.r,keyK.b));
+float satS=(peakS-min(keyK.g,min(keyK.r,keyK.b)))/max(peakS,.001);
+float sourceS=smoothstep(.68,.90,satS)*smoothstep(.28,.72,peakS);
+// The key tint is normalized even at very low power. Gate its isolated
+// response by incident power to avoid tint drift as a single lamp fades.
+float activeS=saturate(SkinChroma)*max(neonA,sourceS*smoothstep(.01,.24,KeyLux))*(1.-saturate(moonA));
+BRANCH if(activeS>.0001)
+{
+    float3 beforeS=max(0.xxx,finishK);
+    float yS=dot(beforeS,lumK);
+    float pigmentS=max(.014,dot(paintK,lumK));
+    float3 dyeS=clamp(paintK/pigmentS,.34,2.22);
+    float3 mixS=lerp(keyK,fillK,.55*shareK);
+    float blueS=smoothstep(-.48,.74,mixS.b-mixS.r);
+    float pinkS=smoothstep(.12,.71,mixS.r-mixS.g);
+    // Protect a little of the original red/yellow pigment under cyan. Leave
+    // secondary and rim colour on the silhouette rather than whitening it.
+    float3 illuminantS=lerp(float3(1.17,.91,1.069),float3(1.021,.969,1.249),blueS);
+    float3 skinPigmentS=dyeS*lerp(1.xxx,float3(1.048,.982,.999),blueS*bloomBody);
+    float3 litS=skinPigmentS*illuminantS;
+    float3 farS=skinPigmentS*lerp(float3(1.024,.867,1.185),float3(.94,.902,1.275),blueS);
+    float3 hueS=lerp(farS,litS,coreK);
+    float3 realS=beforeS/max(.001,yS);
+    float returnS=saturate((.415+.38*blueS+.058*pinkS)*(1.-.48*rimLocal-.23*otherK));
+    hueS=lerp(realS,hueS/max(.006,dot(hueS,lumK)),returnS);
+    hueS/=max(.02,dot(hueS,lumK));
+    float lowS=0.;
+    if(ownerSpanS>5. && bloomBody>.001 && SkinFocus>0.)
+    {
+        float3 posS=SvPositionToTranslatedWorld(float4(float2(p)+.5,ConvertToDeviceZ(DepthPort.r),1.));
+        float hS=(posS.z-ResolvedView.TranslatedWorldCameraOrigin.z-ownerBaseS)/ownerSpanS;
+        lowS=bloomBody*(1.-smoothstep(.04,.79,hS));
+    }
+    // One shoulder on the bright plane; proportional toe at zero irradiance.
+    // Keep the existing shadow decision, warm boundary and paint accents.
+    float hotS=smoothstep(.46,1.44,yS);
+    float brightS=smoothstep(.30,.75,coreK);
+    float kneeS=.46*max(.36,pigmentS/.72);
+    float overS=max(0.,yS-kneeS);
+    float rollS=min(yS,kneeS)+overS/(1.+overS*1.32);
+    float levelS=lerp(yS,rollS,.56);
+    levelS*=1.-(.032+.076*blueS)*brightS-.031*hotS;
+    levelS*=1.-.162*saturate(SkinFocus)*lowS;
+    float3 lineS=float3(.082,-.023,-.019)*borderK*(.32+.68*coreK);
+    float3 outS=levelS*(hueS+lineS);
+    // Lift local contrast inside the pigment without crushing the existing dark plane.
+    float edgeHueS=smoothstep(.28,.86,grazeK)*(.45+.55*otherK);
+    outS+=levelS*edgeHueS*(float3(.08,-.016,.004)+.093*blueS*float3(-.42,.29,1.));
+    finishK=lerp(beforeS,max(0.xxx,outS),activeS);
+}

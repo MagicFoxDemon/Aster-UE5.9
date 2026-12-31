@@ -1,8 +1,10 @@
 # Aster 0.12 · 海岸余晖
 
-**[Aster Balance](Aster12/Docs/Balance.md) 已纳入默认规范。** 常规 Play、Crowd 和 Motion 使用重绘版 Bloom Skin 与 Balance 后期。低角度逆光金属、室内暖灯皮肤、双色灯肤色协调三项默认值均为 1。传入 -BalanceOff 可保留重绘贴图并回到 Layers 后期。 [实拍与结果](Aster12/Review/MotionLight/README.md) · [基准录像](Aster12/Review/MotionLab/README.md)
+**[Aster Weave 默认规范](Aster12/Docs/Weave.md)**　拉塞塔沿用象牙色原裙，夕阳下以褶面和粗糙度控制织物反光，强彩灯下保留脸与身体的固有色。另有同色靛蓝裙逆光测试。[实机对照](Aster12/Review/Weave/README.md) · [全画幅](Aster12/Review/Weave/Laseta.mp4) · [同步对照](Aster12/Review/Weave/Compare.mp4) · [复测脚本](Aster12/65-WeaveRegression.cmd)
 
-**[Aster Motion 默认回归](Aster12/Docs/Motion.md)**　角色着色和受光调整须跑 22 秒动作与五种光照，保留日光检查、多人和全黑验证。[播放前后对照](Aster12/Review/MotionLight/index.html) · [结果](Aster12/Review/MotionLight/README.md) · [64 号复测入口](Aster12/64-MotionRegression.cmd)
+**[Aster Balance](Aster12/Docs/Balance.md) 已纳入默认规范。** Weave 延续了原有的 Balance 调整。低角度逆光金属、室内暖灯皮肤、双色灯肤色协调三项默认值均为 1。传入 -BalanceOff 可保留重绘贴图并回到 Layers 后期。 [实拍与结果](Aster12/Review/MotionLight/README.md) · [基准录像](Aster12/Review/MotionLab/README.md)
+
+**[Aster Motion 默认回归](Aster12/Docs/Motion.md)**　角色着色和受光调整须跑 22 秒动作与五种光照，保留日光检查、多人和全黑验证。[播放前后对照](Aster12/Review/MotionLight/index.html) · [结果](Aster12/Review/MotionLight/README.md) · [64 号历史对照](Aster12/64-MotionRegression.cmd)
 
 ### Bloom Skin · 拉塞塔皮肤重绘
 

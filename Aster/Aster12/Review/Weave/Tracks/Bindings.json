@@ -1,0 +1,42 @@
+{
+  "base": {
+    "scenes": [
+      "Noon",
+      "Canopy",
+      "Sunset",
+      "Warm",
+      "Neon"
+    ],
+    "frames_per_scene": 660,
+    "skirt": "MI_W06_LA_Pleats",
+    "post": "/Game/Bloom/Balance/MI_BloomInk.MI_BloomInk"
+  },
+  "base-ink": {
+    "scenes": [
+      "Ink"
+    ],
+    "frames_per_scene": 660,
+    "skirt": "MI_Weave_InkBase",
+    "post": "/Game/Bloom/Balance/MI_BloomInk.MI_BloomInk"
+  },
+  "current": {
+    "scenes": [
+      "Noon",
+      "Canopy",
+      "Sunset",
+      "Warm",
+      "Neon"
+    ],
+    "frames_per_scene": 660,
+    "skirt": "MI_Weave_Pleats",
+    "post": "/Game/Bloom/Weave/MI_BloomInk.MI_BloomInk"
+  },
+  "current-ink": {
+    "scenes": [
+      "Ink"
+    ],
+    "frames_per_scene": 660,
+    "skirt": "MI_Weave_Ink",
+    "post": "/Game/Bloom/Weave/MI_BloomInk.MI_BloomInk"
+  }
+}

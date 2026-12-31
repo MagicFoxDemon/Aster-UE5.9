@@ -24,7 +24,7 @@ if /i "%~1"=="Rebuild" (
 if not exist "%tools%\Laseta.mot" exit /b 4
 call :take Before baseline -BalanceOff
 if errorlevel 1 exit /b 5
-call :take After upgrade
+call :take After upgrade -WeaveOff
 if errorlevel 1 exit /b 6
 :report
 "%ASTER_PYTHON%" "%tools%\regression.py" "%folder%" "%folder%\Comparison" "%logs%" --media

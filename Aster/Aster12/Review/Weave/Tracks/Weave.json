@@ -1,0 +1,2234 @@
+{
+  "partial": false,
+  "scenes": {
+    "Noon": {
+      "sync": {
+        "frames": 660,
+        "pose_max": 0.0,
+        "light_max": 0.0,
+        "meter_max": 0.0,
+        "meter_mean": 0.0
+      },
+      "poses": 118,
+      "parts": {
+        "face": {
+          "frames": 104,
+          "rgb_mae": 0.2491,
+          "y15": {
+            "Before": 197.9319,
+            "After": 198.0522
+          },
+          "y50": {
+            "Before": 228.6433,
+            "After": 228.5872
+          },
+          "y85": {
+            "Before": 230.5901,
+            "After": 230.5148
+          },
+          "span": {
+            "Before": 30.7324,
+            "After": 30.8665
+          },
+          "rg": {
+            "Before": 22.0,
+            "After": 22.0
+          },
+          "bg": {
+            "Before": -17.0,
+            "After": -17.0
+          },
+          "chroma": {
+            "Before": 40.0,
+            "After": 40.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "white_pct": {
+            "Before": 0.0454,
+            "After": 0.0454
+          },
+          "high_pct": {
+            "Before": 14.6623,
+            "After": 14.6775
+          }
+        },
+        "upper": {
+          "frames": 118,
+          "rgb_mae": 0.2598,
+          "y15": {
+            "Before": 189.9578,
+            "After": 189.925
+          },
+          "y50": {
+            "Before": 198.4818,
+            "After": 198.6167
+          },
+          "y85": {
+            "Before": 226.3002,
+            "After": 226.3002
+          },
+          "span": {
+            "Before": 35.2761,
+            "After": 35.2029
+          },
+          "rg": {
+            "Before": 43.0,
+            "After": 43.0
+          },
+          "bg": {
+            "Before": -6.0,
+            "After": -5.5
+          },
+          "chroma": {
+            "Before": 47.0,
+            "After": 47.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0205,
+            "After": 0.0205
+          },
+          "white_pct": {
+            "Before": 0.1502,
+            "After": 0.1507
+          },
+          "high_pct": {
+            "Before": 12.6151,
+            "After": 12.6076
+          }
+        },
+        "legs": {
+          "frames": 118,
+          "rgb_mae": 0.283,
+          "y15": {
+            "Before": 193.7211,
+            "After": 193.7365
+          },
+          "y50": {
+            "Before": 198.996,
+            "After": 199.0196
+          },
+          "y85": {
+            "Before": 220.1055,
+            "After": 220.1275
+          },
+          "span": {
+            "Before": 26.2393,
+            "After": 26.2583
+          },
+          "rg": {
+            "Before": 42.0,
+            "After": 42.0
+          },
+          "bg": {
+            "Before": -5.0,
+            "After": -5.0
+          },
+          "chroma": {
+            "Before": 48.0,
+            "After": 48.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0216,
+            "After": 0.0216
+          },
+          "white_pct": {
+            "Before": 0.2338,
+            "After": 0.228
+          },
+          "high_pct": {
+            "Before": 7.5972,
+            "After": 7.6284
+          }
+        },
+        "skin": {
+          "frames": 118,
+          "rgb_mae": 0.2654,
+          "y15": {
+            "Before": 191.1266,
+            "After": 190.9967
+          },
+          "y50": {
+            "Before": 198.8103,
+            "After": 198.8182
+          },
+          "y85": {
+            "Before": 225.5128,
+            "After": 225.5128
+          },
+          "span": {
+            "Before": 33.6288,
+            "After": 33.61
+          },
+          "rg": {
+            "Before": 43.0,
+            "After": 43.0
+          },
+          "bg": {
+            "Before": -5.0,
+            "After": -5.0
+          },
+          "chroma": {
+            "Before": 48.0,
+            "After": 48.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0207,
+            "After": 0.0207
+          },
+          "white_pct": {
+            "Before": 0.1951,
+            "After": 0.1924
+          },
+          "high_pct": {
+            "Before": 11.0849,
+            "After": 11.1008
+          }
+        },
+        "skirt": {
+          "frames": 118,
+          "rgb_mae": 0.2458,
+          "y15": {
+            "Before": 186.9276,
+            "After": 186.9115
+          },
+          "y50": {
+            "Before": 236.397,
+            "After": 236.3799
+          },
+          "y85": {
+            "Before": 238.9748,
+            "After": 238.9569
+          },
+          "span": {
+            "Before": 51.7034,
+            "After": 51.769
+          },
+          "rg": {
+            "Before": 10.0,
+            "After": 10.0
+          },
+          "bg": {
+            "Before": -14.0,
+            "After": -14.0
+          },
+          "chroma": {
+            "Before": 24.0,
+            "After": 24.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0137,
+            "After": 0.0137
+          },
+          "white_pct": {
+            "Before": 34.9022,
+            "After": 34.7852
+          },
+          "high_pct": {
+            "Before": 0.0631,
+            "After": 0.0685
+          }
+        },
+        "belt_armor": {
+          "frames": 112,
+          "rgb_mae": 0.345,
+          "y15": {
+            "Before": 74.6294,
+            "After": 74.9692
+          },
+          "y50": {
+            "Before": 136.1044,
+            "After": 136.0525
+          },
+          "y85": {
+            "Before": 185.1022,
+            "After": 185.1163
+          },
+          "span": {
+            "Before": 107.2743,
+            "After": 107.486
+          },
+          "rg": {
+            "Before": 9.5,
+            "After": 9.0
+          },
+          "bg": {
+            "Before": 31.0,
+            "After": 31.0
+          },
+          "chroma": {
+            "Before": 38.0,
+            "After": 38.0
+          },
+          "nearblack_pct": {
+            "Before": 1.2456,
+            "After": 1.2316
+          },
+          "white_pct": {
+            "Before": 4.433,
+            "After": 4.419
+          },
+          "high_pct": {
+            "Before": 0.0072,
+            "After": 0.0072
+          }
+        },
+        "armor": {
+          "frames": 118,
+          "rgb_mae": 0.3649,
+          "y15": {
+            "Before": 98.5664,
+            "After": 98.8423
+          },
+          "y50": {
+            "Before": 156.4531,
+            "After": 156.6427
+          },
+          "y85": {
+            "Before": 213.4114,
+            "After": 213.1848
+          },
+          "span": {
+            "Before": 111.3012,
+            "After": 111.2581
+          },
+          "rg": {
+            "Before": 2.5,
+            "After": 2.75
+          },
+          "bg": {
+            "Before": 25.0,
+            "After": 26.0
+          },
+          "chroma": {
+            "Before": 24.0,
+            "After": 24.0
+          },
+          "nearblack_pct": {
+            "Before": 0.3753,
+            "After": 0.3733
+          },
+          "white_pct": {
+            "Before": 16.4844,
+            "After": 16.4624
+          },
+          "high_pct": {
+            "Before": 0.3477,
+            "After": 0.3454
+          }
+        }
+      },
+      "gaps": {
+        "face_upper": {
+          "frames": 104,
+          "mid": {
+            "Before": 16.6538,
+            "After": 16.7217
+          },
+          "lit": {
+            "Before": 4.7571,
+            "After": 4.7769
+          },
+          "tint": {
+            "Before": 10.375,
+            "After": 10.25
+          }
+        },
+        "face_skin": {
+          "frames": 104,
+          "mid": {
+            "Before": 27.5929,
+            "After": 27.586
+          },
+          "lit": {
+            "Before": 5.7531,
+            "After": 5.6379
+          },
+          "tint": {
+            "Before": 16.0,
+            "After": 16.25
+          }
+        },
+        "face_legs": {
+          "frames": 104,
+          "mid": {
+            "Before": 29.4732,
+            "After": 29.4879
+          },
+          "lit": {
+            "Before": 11.9341,
+            "After": 11.6825
+          },
+          "tint": {
+            "Before": 16.0,
+            "After": 16.5
+          }
+        }
+      },
+      "day": {
+        "mean": 0.23346747433379372,
+        "p95": 0.25470581077872745,
+        "maximum": 0.26750534188034186,
+        "peak_frame": 251
+      }
+    },
+    "Canopy": {
+      "sync": {
+        "frames": 660,
+        "pose_max": 0.0,
+        "light_max": 0.0,
+        "meter_max": 0.0,
+        "meter_mean": 0.0
+      },
+      "poses": 118,
+      "parts": {
+        "face": {
+          "frames": 104,
+          "rgb_mae": 0.2543,
+          "y15": {
+            "Before": 203.0147,
+            "After": 203.2145
+          },
+          "y50": {
+            "Before": 230.2263,
+            "After": 230.2092
+          },
+          "y85": {
+            "Before": 232.2318,
+            "After": 232.2477
+          },
+          "span": {
+            "Before": 26.0763,
+            "After": 26.176
+          },
+          "rg": {
+            "Before": 23.0,
+            "After": 23.0
+          },
+          "bg": {
+            "Before": -19.0,
+            "After": -19.5
+          },
+          "chroma": {
+            "Before": 43.0,
+            "After": 43.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "white_pct": {
+            "Before": 0.0122,
+            "After": 0.0122
+          },
+          "high_pct": {
+            "Before": 40.0928,
+            "After": 40.1693
+          }
+        },
+        "upper": {
+          "frames": 118,
+          "rgb_mae": 0.2881,
+          "y15": {
+            "Before": 192.3655,
+            "After": 192.3822
+          },
+          "y50": {
+            "Before": 197.4179,
+            "After": 197.438
+          },
+          "y85": {
+            "Before": 215.031,
+            "After": 214.9317
+          },
+          "span": {
+            "Before": 21.9037,
+            "After": 22.1164
+          },
+          "rg": {
+            "Before": 46.0,
+            "After": 46.0
+          },
+          "bg": {
+            "Before": -6.0,
+            "After": -6.5
+          },
+          "chroma": {
+            "Before": 51.0,
+            "After": 51.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0255,
+            "After": 0.0255
+          },
+          "white_pct": {
+            "Before": 0.234,
+            "After": 0.228
+          },
+          "high_pct": {
+            "Before": 12.4965,
+            "After": 12.4847
+          }
+        },
+        "legs": {
+          "frames": 118,
+          "rgb_mae": 0.3077,
+          "y15": {
+            "Before": 193.8418,
+            "After": 193.8679
+          },
+          "y50": {
+            "Before": 199.1298,
+            "After": 199.1242
+          },
+          "y85": {
+            "Before": 202.2002,
+            "After": 202.139
+          },
+          "span": {
+            "Before": 7.0211,
+            "After": 6.9472
+          },
+          "rg": {
+            "Before": 45.0,
+            "After": 45.0
+          },
+          "bg": {
+            "Before": -8.0,
+            "After": -8.0
+          },
+          "chroma": {
+            "Before": 54.0,
+            "After": 54.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0172,
+            "After": 0.0208
+          },
+          "white_pct": {
+            "Before": 0.0106,
+            "After": 0.0106
+          },
+          "high_pct": {
+            "Before": 1.5036,
+            "After": 1.4977
+          }
+        },
+        "skin": {
+          "frames": 118,
+          "rgb_mae": 0.2955,
+          "y15": {
+            "Before": 192.758,
+            "After": 192.8593
+          },
+          "y50": {
+            "Before": 197.849,
+            "After": 197.8841
+          },
+          "y85": {
+            "Before": 202.6252,
+            "After": 202.7087
+          },
+          "span": {
+            "Before": 12.1893,
+            "After": 12.2268
+          },
+          "rg": {
+            "Before": 46.0,
+            "After": 46.0
+          },
+          "bg": {
+            "Before": -7.0,
+            "After": -7.0
+          },
+          "chroma": {
+            "Before": 52.25,
+            "After": 52.25
+          },
+          "nearblack_pct": {
+            "Before": 0.0205,
+            "After": 0.022
+          },
+          "white_pct": {
+            "Before": 0.1441,
+            "After": 0.1408
+          },
+          "high_pct": {
+            "Before": 8.0717,
+            "After": 8.063
+          }
+        },
+        "skirt": {
+          "frames": 118,
+          "rgb_mae": 0.3899,
+          "y15": {
+            "Before": 144.251,
+            "After": 144.0128
+          },
+          "y50": {
+            "Before": 192.7064,
+            "After": 192.7038
+          },
+          "y85": {
+            "Before": 195.0253,
+            "After": 195.06
+          },
+          "span": {
+            "Before": 57.6583,
+            "After": 57.6687
+          },
+          "rg": {
+            "Before": 13.0,
+            "After": 13.0
+          },
+          "bg": {
+            "Before": 14.0,
+            "After": 14.0
+          },
+          "chroma": {
+            "Before": 18.0,
+            "After": 18.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0172,
+            "After": 0.0172
+          },
+          "white_pct": {
+            "Before": 0.4703,
+            "After": 0.4741
+          },
+          "high_pct": {
+            "Before": 5.4964,
+            "After": 5.4747
+          }
+        },
+        "belt_armor": {
+          "frames": 112,
+          "rgb_mae": 0.3787,
+          "y15": {
+            "Before": 48.6618,
+            "After": 48.8802
+          },
+          "y50": {
+            "Before": 105.1645,
+            "After": 104.9885
+          },
+          "y85": {
+            "Before": 145.2067,
+            "After": 145.0417
+          },
+          "span": {
+            "Before": 97.0766,
+            "After": 97.1436
+          },
+          "rg": {
+            "Before": 4.0,
+            "After": 4.0
+          },
+          "bg": {
+            "Before": 41.5,
+            "After": 41.25
+          },
+          "chroma": {
+            "Before": 43.0,
+            "After": 43.0
+          },
+          "nearblack_pct": {
+            "Before": 1.7478,
+            "After": 1.7651
+          },
+          "white_pct": {
+            "Before": 1.3801,
+            "After": 1.3903
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        },
+        "armor": {
+          "frames": 118,
+          "rgb_mae": 0.3989,
+          "y15": {
+            "Before": 99.1969,
+            "After": 99.1143
+          },
+          "y50": {
+            "Before": 144.6331,
+            "After": 144.5202
+          },
+          "y85": {
+            "Before": 209.8015,
+            "After": 209.8011
+          },
+          "span": {
+            "Before": 106.0634,
+            "After": 106.0163
+          },
+          "rg": {
+            "Before": 7.0,
+            "After": 7.0
+          },
+          "bg": {
+            "Before": 28.0,
+            "After": 27.75
+          },
+          "chroma": {
+            "Before": 21.0,
+            "After": 21.0
+          },
+          "nearblack_pct": {
+            "Before": 0.408,
+            "After": 0.4064
+          },
+          "white_pct": {
+            "Before": 15.5738,
+            "After": 15.5784
+          },
+          "high_pct": {
+            "Before": 0.7718,
+            "After": 0.7661
+          }
+        }
+      },
+      "gaps": {
+        "face_upper": {
+          "frames": 104,
+          "mid": {
+            "Before": 28.425,
+            "After": 27.8399
+          },
+          "lit": {
+            "Before": 16.5646,
+            "After": 16.5275
+          },
+          "tint": {
+            "Before": 17.0,
+            "After": 17.0
+          }
+        },
+        "face_skin": {
+          "frames": 104,
+          "mid": {
+            "Before": 30.8088,
+            "After": 30.8101
+          },
+          "lit": {
+            "Before": 18.1166,
+            "After": 18.3488
+          },
+          "tint": {
+            "Before": 17.0,
+            "After": 17.5
+          }
+        },
+        "face_legs": {
+          "frames": 104,
+          "mid": {
+            "Before": 29.5955,
+            "After": 29.6008
+          },
+          "lit": {
+            "Before": 29.9807,
+            "After": 30.0179
+          },
+          "tint": {
+            "Before": 16.0,
+            "After": 16.0
+          }
+        }
+      },
+      "day": {
+        "mean": 0.3145148641867392,
+        "p95": 0.3519405567426401,
+        "maximum": 0.3660980531813865,
+        "peak_frame": 427
+      }
+    },
+    "Sunset": {
+      "sync": {
+        "frames": 660,
+        "pose_max": 0.0,
+        "light_max": 0.0,
+        "meter_max": 0.01366999999999996,
+        "meter_mean": 0.00796015151515155
+      },
+      "poses": 118,
+      "parts": {
+        "face": {
+          "frames": 104,
+          "rgb_mae": 0.4555,
+          "y15": {
+            "Before": 176.3971,
+            "After": 176.4994
+          },
+          "y50": {
+            "Before": 196.9869,
+            "After": 197.0381
+          },
+          "y85": {
+            "Before": 200.4817,
+            "After": 200.4587
+          },
+          "span": {
+            "Before": 24.0856,
+            "After": 23.892
+          },
+          "rg": {
+            "Before": 41.0,
+            "After": 41.0
+          },
+          "bg": {
+            "Before": -1.5,
+            "After": -1.5
+          },
+          "chroma": {
+            "Before": 43.0,
+            "After": 43.0
+          },
+          "nearblack_pct": {
+            "Before": 0.1835,
+            "After": 0.1835
+          },
+          "white_pct": {
+            "Before": 0.0122,
+            "After": 0.0063
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        },
+        "upper": {
+          "frames": 118,
+          "rgb_mae": 0.5556,
+          "y15": {
+            "Before": 157.3619,
+            "After": 157.2342
+          },
+          "y50": {
+            "Before": 161.1355,
+            "After": 161.1014
+          },
+          "y85": {
+            "Before": 166.8896,
+            "After": 166.9656
+          },
+          "span": {
+            "Before": 9.4804,
+            "After": 9.3909
+          },
+          "rg": {
+            "Before": 73.0,
+            "After": 73.0
+          },
+          "bg": {
+            "Before": 10.0,
+            "After": 10.0
+          },
+          "chroma": {
+            "Before": 73.0,
+            "After": 73.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0629,
+            "After": 0.0574
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.1327,
+            "After": 0.1309
+          }
+        },
+        "legs": {
+          "frames": 118,
+          "rgb_mae": 0.7104,
+          "y15": {
+            "Before": 153.2647,
+            "After": 153.4859
+          },
+          "y50": {
+            "Before": 160.1746,
+            "After": 160.3822
+          },
+          "y85": {
+            "Before": 165.6323,
+            "After": 166.1302
+          },
+          "span": {
+            "Before": 13.5429,
+            "After": 13.4419
+          },
+          "rg": {
+            "Before": 74.0,
+            "After": 74.0
+          },
+          "bg": {
+            "Before": 9.0,
+            "After": 9.0
+          },
+          "chroma": {
+            "Before": 74.0,
+            "After": 74.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0908,
+            "After": 0.0959
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0071,
+            "After": 0.0033
+          }
+        },
+        "skin": {
+          "frames": 118,
+          "rgb_mae": 0.617,
+          "y15": {
+            "Before": 154.4733,
+            "After": 154.6209
+          },
+          "y50": {
+            "Before": 161.0259,
+            "After": 160.959
+          },
+          "y85": {
+            "Before": 166.4426,
+            "After": 166.4315
+          },
+          "span": {
+            "Before": 11.5123,
+            "After": 11.5981
+          },
+          "rg": {
+            "Before": 73.0,
+            "After": 73.0
+          },
+          "bg": {
+            "Before": 10.0,
+            "After": 9.0
+          },
+          "chroma": {
+            "Before": 73.0,
+            "After": 73.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0757,
+            "After": 0.0753
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0713,
+            "After": 0.0698
+          }
+        },
+        "skirt": {
+          "frames": 118,
+          "rgb_mae": 1.5806,
+          "y15": {
+            "Before": 94.4335,
+            "After": 96.3788
+          },
+          "y50": {
+            "Before": 144.4601,
+            "After": 145.8243
+          },
+          "y85": {
+            "Before": 149.8466,
+            "After": 150.3442
+          },
+          "span": {
+            "Before": 54.6838,
+            "After": 53.0592
+          },
+          "rg": {
+            "Before": 64.0,
+            "After": 64.0
+          },
+          "bg": {
+            "Before": 29.0,
+            "After": 29.0
+          },
+          "chroma": {
+            "Before": 63.0,
+            "After": 63.0
+          },
+          "nearblack_pct": {
+            "Before": 0.2664,
+            "After": 0.0727
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        },
+        "belt_armor": {
+          "frames": 112,
+          "rgb_mae": 0.4827,
+          "y15": {
+            "Before": 27.0904,
+            "After": 27.2402
+          },
+          "y50": {
+            "Before": 59.4911,
+            "After": 59.6133
+          },
+          "y85": {
+            "Before": 118.7615,
+            "After": 118.9861
+          },
+          "span": {
+            "Before": 91.0659,
+            "After": 90.8144
+          },
+          "rg": {
+            "Before": 34.5,
+            "After": 34.75
+          },
+          "bg": {
+            "Before": 32.0,
+            "After": 32.0
+          },
+          "chroma": {
+            "Before": 36.0,
+            "After": 36.0
+          },
+          "nearblack_pct": {
+            "Before": 5.5504,
+            "After": 5.5094
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        },
+        "armor": {
+          "frames": 118,
+          "rgb_mae": 0.499,
+          "y15": {
+            "Before": 31.2673,
+            "After": 31.2979
+          },
+          "y50": {
+            "Before": 76.7259,
+            "After": 76.7969
+          },
+          "y85": {
+            "Before": 117.7768,
+            "After": 118.0393
+          },
+          "span": {
+            "Before": 84.7331,
+            "After": 85.1277
+          },
+          "rg": {
+            "Before": 32.0,
+            "After": 32.0
+          },
+          "bg": {
+            "Before": 37.5,
+            "After": 37.5
+          },
+          "chroma": {
+            "Before": 39.0,
+            "After": 39.0
+          },
+          "nearblack_pct": {
+            "Before": 2.7534,
+            "After": 2.7845
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.002,
+            "After": 0.002
+          }
+        }
+      },
+      "gaps": {
+        "face_upper": {
+          "frames": 104,
+          "mid": {
+            "Before": 35.6332,
+            "After": 35.545
+          },
+          "lit": {
+            "Before": 33.7119,
+            "After": 33.8914
+          },
+          "tint": {
+            "Before": 21.5,
+            "After": 21.5
+          }
+        },
+        "face_skin": {
+          "frames": 104,
+          "mid": {
+            "Before": 36.0054,
+            "After": 36.1506
+          },
+          "lit": {
+            "Before": 33.8034,
+            "After": 33.9716
+          },
+          "tint": {
+            "Before": 21.5,
+            "After": 21.5
+          }
+        },
+        "face_legs": {
+          "frames": 104,
+          "mid": {
+            "Before": 36.0972,
+            "After": 36.0791
+          },
+          "lit": {
+            "Before": 34.6677,
+            "After": 34.4129
+          },
+          "tint": {
+            "Before": 21.625,
+            "After": 21.625
+          }
+        }
+      }
+    },
+    "Warm": {
+      "sync": {
+        "frames": 660,
+        "pose_max": 0.0,
+        "light_max": 0.0,
+        "meter_max": 0.0,
+        "meter_mean": 0.0
+      },
+      "poses": 118,
+      "parts": {
+        "face": {
+          "frames": 104,
+          "rgb_mae": 0.2184,
+          "y15": {
+            "Before": 192.8529,
+            "After": 192.8529
+          },
+          "y50": {
+            "Before": 218.3279,
+            "After": 218.2577
+          },
+          "y85": {
+            "Before": 221.1151,
+            "After": 221.0749
+          },
+          "span": {
+            "Before": 28.1797,
+            "After": 28.1797
+          },
+          "rg": {
+            "Before": 22.0,
+            "After": 21.75
+          },
+          "bg": {
+            "Before": -12.5,
+            "After": -12.75
+          },
+          "chroma": {
+            "Before": 35.0,
+            "After": 35.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "white_pct": {
+            "Before": 0.149,
+            "After": 0.1281
+          },
+          "high_pct": {
+            "Before": 0.018,
+            "After": 0.0042
+          }
+        },
+        "upper": {
+          "frames": 118,
+          "rgb_mae": 0.2156,
+          "y15": {
+            "Before": 185.462,
+            "After": 185.4936
+          },
+          "y50": {
+            "Before": 211.6099,
+            "After": 211.5939
+          },
+          "y85": {
+            "Before": 215.7254,
+            "After": 215.7254
+          },
+          "span": {
+            "Before": 30.4651,
+            "After": 30.4826
+          },
+          "rg": {
+            "Before": 33.0,
+            "After": 33.0
+          },
+          "bg": {
+            "Before": -17.0,
+            "After": -17.0
+          },
+          "chroma": {
+            "Before": 48.0,
+            "After": 48.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0284,
+            "After": 0.0284
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0834,
+            "After": 0.0834
+          }
+        },
+        "legs": {
+          "frames": 118,
+          "rgb_mae": 0.2333,
+          "y15": {
+            "Before": 178.0293,
+            "After": 178.1575
+          },
+          "y50": {
+            "Before": 206.7136,
+            "After": 206.7474
+          },
+          "y85": {
+            "Before": 212.8732,
+            "After": 212.8878
+          },
+          "span": {
+            "Before": 34.4528,
+            "After": 34.4976
+          },
+          "rg": {
+            "Before": 35.0,
+            "After": 35.0
+          },
+          "bg": {
+            "Before": -17.0,
+            "After": -17.0
+          },
+          "chroma": {
+            "Before": 50.0,
+            "After": 50.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0028,
+            "After": 0.0028
+          }
+        },
+        "skin": {
+          "frames": 118,
+          "rgb_mae": 0.2205,
+          "y15": {
+            "Before": 182.6811,
+            "After": 182.6244
+          },
+          "y50": {
+            "Before": 209.4944,
+            "After": 209.4796
+          },
+          "y85": {
+            "Before": 215.0102,
+            "After": 215.0102
+          },
+          "span": {
+            "Before": 31.9274,
+            "After": 31.948
+          },
+          "rg": {
+            "Before": 34.0,
+            "After": 34.0
+          },
+          "bg": {
+            "Before": -17.0,
+            "After": -17.0
+          },
+          "chroma": {
+            "Before": 48.0,
+            "After": 48.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0142,
+            "After": 0.0142
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.035,
+            "After": 0.035
+          }
+        },
+        "skirt": {
+          "frames": 118,
+          "rgb_mae": 0.2785,
+          "y15": {
+            "Before": 199.7976,
+            "After": 199.7286
+          },
+          "y50": {
+            "Before": 228.879,
+            "After": 228.8108
+          },
+          "y85": {
+            "Before": 231.3134,
+            "After": 231.3134
+          },
+          "span": {
+            "Before": 31.5547,
+            "After": 31.4859
+          },
+          "rg": {
+            "Before": 22.0,
+            "After": 22.0
+          },
+          "bg": {
+            "Before": -14.0,
+            "After": -14.0
+          },
+          "chroma": {
+            "Before": 36.0,
+            "After": 36.0
+          },
+          "nearblack_pct": {
+            "Before": 0.003,
+            "After": 0.003
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 2.5156,
+            "After": 2.4803
+          }
+        },
+        "belt_armor": {
+          "frames": 112,
+          "rgb_mae": 0.3394,
+          "y15": {
+            "Before": 98.4911,
+            "After": 98.4855
+          },
+          "y50": {
+            "Before": 137.5344,
+            "After": 137.4491
+          },
+          "y85": {
+            "Before": 176.7153,
+            "After": 176.8363
+          },
+          "span": {
+            "Before": 81.8402,
+            "After": 81.5929
+          },
+          "rg": {
+            "Before": 49.5,
+            "After": 49.5
+          },
+          "bg": {
+            "Before": -3.0,
+            "After": -3.0
+          },
+          "chroma": {
+            "Before": 32.0,
+            "After": 32.0
+          },
+          "nearblack_pct": {
+            "Before": 0.3129,
+            "After": 0.3129
+          },
+          "white_pct": {
+            "Before": 0.9196,
+            "After": 0.8972
+          },
+          "high_pct": {
+            "Before": 0.0307,
+            "After": 0.0368
+          }
+        },
+        "armor": {
+          "frames": 118,
+          "rgb_mae": 0.3572,
+          "y15": {
+            "Before": 104.9777,
+            "After": 104.9379
+          },
+          "y50": {
+            "Before": 158.3887,
+            "After": 158.2991
+          },
+          "y85": {
+            "Before": 192.1286,
+            "After": 192.0972
+          },
+          "span": {
+            "Before": 87.0486,
+            "After": 86.8164
+          },
+          "rg": {
+            "Before": 32.0,
+            "After": 32.0
+          },
+          "bg": {
+            "Before": 1.0,
+            "After": 1.0
+          },
+          "chroma": {
+            "Before": 29.0,
+            "After": 29.0
+          },
+          "nearblack_pct": {
+            "Before": 0.2576,
+            "After": 0.2558
+          },
+          "white_pct": {
+            "Before": 0.6729,
+            "After": 0.6469
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        }
+      },
+      "gaps": {
+        "face_upper": {
+          "frames": 104,
+          "mid": {
+            "Before": 6.884,
+            "After": 6.9502
+          },
+          "lit": {
+            "Before": 5.3934,
+            "After": 5.3754
+          },
+          "tint": {
+            "Before": 8.0,
+            "After": 8.0
+          }
+        },
+        "face_skin": {
+          "frames": 104,
+          "mid": {
+            "Before": 8.6875,
+            "After": 8.7757
+          },
+          "lit": {
+            "Before": 6.1668,
+            "After": 6.1668
+          },
+          "tint": {
+            "Before": 8.5,
+            "After": 8.375
+          }
+        },
+        "face_legs": {
+          "frames": 104,
+          "mid": {
+            "Before": 11.0759,
+            "After": 11.0283
+          },
+          "lit": {
+            "Before": 8.4592,
+            "After": 8.462
+          },
+          "tint": {
+            "Before": 8.75,
+            "After": 8.5
+          }
+        }
+      }
+    },
+    "Neon": {
+      "sync": {
+        "frames": 660,
+        "pose_max": 0.0,
+        "light_max": 0.0,
+        "meter_max": 0.0,
+        "meter_mean": 0.0
+      },
+      "poses": 118,
+      "parts": {
+        "face": {
+          "frames": 104,
+          "rgb_mae": 7.2546,
+          "y15": {
+            "Before": 181.3229,
+            "After": 181.2654
+          },
+          "y50": {
+            "Before": 207.934,
+            "After": 202.8316
+          },
+          "y85": {
+            "Before": 214.0716,
+            "After": 208.9162
+          },
+          "span": {
+            "Before": 32.9937,
+            "After": 27.3297
+          },
+          "rg": {
+            "Before": 14.0,
+            "After": 19.0
+          },
+          "bg": {
+            "Before": 13.5,
+            "After": 9.25
+          },
+          "chroma": {
+            "Before": 15.0,
+            "After": 19.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0997,
+            "After": 0.0997
+          },
+          "white_pct": {
+            "Before": 41.3458,
+            "After": 10.2698
+          },
+          "high_pct": {
+            "Before": 5.79,
+            "After": 0.2322
+          }
+        },
+        "upper": {
+          "frames": 118,
+          "rgb_mae": 7.1033,
+          "y15": {
+            "Before": 179.8052,
+            "After": 179.9624
+          },
+          "y50": {
+            "Before": 204.0054,
+            "After": 198.1144
+          },
+          "y85": {
+            "Before": 210.4174,
+            "After": 203.8043
+          },
+          "span": {
+            "Before": 30.5771,
+            "After": 23.6828
+          },
+          "rg": {
+            "Before": 16.0,
+            "After": 23.0
+          },
+          "bg": {
+            "Before": 10.25,
+            "After": 8.0
+          },
+          "chroma": {
+            "Before": 18.0,
+            "After": 23.5
+          },
+          "nearblack_pct": {
+            "Before": 0.0529,
+            "After": 0.0501
+          },
+          "white_pct": {
+            "Before": 20.5865,
+            "After": 2.4014
+          },
+          "high_pct": {
+            "Before": 4.9767,
+            "After": 0.0
+          }
+        },
+        "legs": {
+          "frames": 118,
+          "rgb_mae": 9.0504,
+          "y15": {
+            "Before": 173.8742,
+            "After": 169.4196
+          },
+          "y50": {
+            "Before": 196.0161,
+            "After": 185.4596
+          },
+          "y85": {
+            "Before": 208.5112,
+            "After": 198.1423
+          },
+          "span": {
+            "Before": 34.7414,
+            "After": 28.9358
+          },
+          "rg": {
+            "Before": 36.5,
+            "After": 31.0
+          },
+          "bg": {
+            "Before": 13.0,
+            "After": 12.0
+          },
+          "chroma": {
+            "Before": 35.5,
+            "After": 30.0
+          },
+          "nearblack_pct": {
+            "Before": 0.1921,
+            "After": 0.1978
+          },
+          "white_pct": {
+            "Before": 8.7001,
+            "After": 0.0737
+          },
+          "high_pct": {
+            "Before": 0.4344,
+            "After": 0.0028
+          }
+        },
+        "skin": {
+          "frames": 118,
+          "rgb_mae": 7.8945,
+          "y15": {
+            "Before": 176.9135,
+            "After": 174.1068
+          },
+          "y50": {
+            "Before": 200.6281,
+            "After": 193.4454
+          },
+          "y85": {
+            "Before": 209.9441,
+            "After": 202.6892
+          },
+          "span": {
+            "Before": 32.6388,
+            "After": 27.3205
+          },
+          "rg": {
+            "Before": 18.0,
+            "After": 26.0
+          },
+          "bg": {
+            "Before": 12.0,
+            "After": 11.0
+          },
+          "chroma": {
+            "Before": 20.5,
+            "After": 27.0
+          },
+          "nearblack_pct": {
+            "Before": 0.1319,
+            "After": 0.1335
+          },
+          "white_pct": {
+            "Before": 15.729,
+            "After": 1.2476
+          },
+          "high_pct": {
+            "Before": 2.8022,
+            "After": 0.0016
+          }
+        },
+        "skirt": {
+          "frames": 118,
+          "rgb_mae": 0.3371,
+          "y15": {
+            "Before": 143.0134,
+            "After": 143.3684
+          },
+          "y50": {
+            "Before": 202.5072,
+            "After": 202.6264
+          },
+          "y85": {
+            "Before": 214.2055,
+            "After": 214.2015
+          },
+          "span": {
+            "Before": 69.2948,
+            "After": 69.4497
+          },
+          "rg": {
+            "Before": 27.0,
+            "After": 27.0
+          },
+          "bg": {
+            "Before": 32.0,
+            "After": 32.0
+          },
+          "chroma": {
+            "Before": 37.0,
+            "After": 37.0
+          },
+          "nearblack_pct": {
+            "Before": 0.045,
+            "After": 0.045
+          },
+          "white_pct": {
+            "Before": 8.1643,
+            "After": 8.0466
+          },
+          "high_pct": {
+            "Before": 2.5439,
+            "After": 2.5568
+          }
+        },
+        "belt_armor": {
+          "frames": 112,
+          "rgb_mae": 0.3283,
+          "y15": {
+            "Before": 52.9562,
+            "After": 53.075
+          },
+          "y50": {
+            "Before": 83.6715,
+            "After": 83.5979
+          },
+          "y85": {
+            "Before": 132.8025,
+            "After": 132.6834
+          },
+          "span": {
+            "Before": 81.8001,
+            "After": 81.6251
+          },
+          "rg": {
+            "Before": 29.75,
+            "After": 29.75
+          },
+          "bg": {
+            "Before": 59.0,
+            "After": 58.75
+          },
+          "chroma": {
+            "Before": 81.0,
+            "After": 81.25
+          },
+          "nearblack_pct": {
+            "Before": 1.0694,
+            "After": 1.077
+          },
+          "white_pct": {
+            "Before": 0.0072,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.2663,
+            "After": 0.2603
+          }
+        },
+        "armor": {
+          "frames": 118,
+          "rgb_mae": 0.3987,
+          "y15": {
+            "Before": 49.3637,
+            "After": 49.3257
+          },
+          "y50": {
+            "Before": 90.917,
+            "After": 90.9135
+          },
+          "y85": {
+            "Before": 139.92,
+            "After": 140.0719
+          },
+          "span": {
+            "Before": 90.8674,
+            "After": 90.6658
+          },
+          "rg": {
+            "Before": 13.25,
+            "After": 13.0
+          },
+          "bg": {
+            "Before": 65.0,
+            "After": 65.0
+          },
+          "chroma": {
+            "Before": 74.5,
+            "After": 74.5
+          },
+          "nearblack_pct": {
+            "Before": 0.9903,
+            "After": 0.9834
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.2139,
+            "After": 0.2143
+          }
+        }
+      },
+      "gaps": {
+        "face_upper": {
+          "frames": 104,
+          "mid": {
+            "Before": 4.9049,
+            "After": 5.5748
+          },
+          "lit": {
+            "Before": 3.6867,
+            "After": 4.8324
+          },
+          "tint": {
+            "Before": 3.125,
+            "After": 3.0
+          }
+        },
+        "face_skin": {
+          "frames": 104,
+          "mid": {
+            "Before": 7.3842,
+            "After": 9.6698
+          },
+          "lit": {
+            "Before": 4.2214,
+            "After": 6.0571
+          },
+          "tint": {
+            "Before": 3.5,
+            "After": 4.5
+          }
+        },
+        "face_legs": {
+          "frames": 104,
+          "mid": {
+            "Before": 12.0457,
+            "After": 16.977
+          },
+          "lit": {
+            "Before": 5.6589,
+            "After": 10.5473
+          },
+          "tint": {
+            "Before": 5.625,
+            "After": 6.875
+          }
+        }
+      }
+    },
+    "Ink": {
+      "sync": {
+        "frames": 660,
+        "pose_max": 0.0,
+        "light_max": 0.0,
+        "meter_max": 0.01313999999999993,
+        "meter_mean": 0.005966257575757551,
+        "palette_Before": {
+          "frames": 660,
+          "pose_max": 0.0,
+          "light_max": 0.0,
+          "meter_max": 0.03161000000000003,
+          "meter_mean": 0.007578212121212111
+        },
+        "palette_After": {
+          "frames": 660,
+          "pose_max": 0.0,
+          "light_max": 0.0,
+          "meter_max": 0.031140000000000057,
+          "meter_mean": 0.008812803030303074
+        }
+      },
+      "poses": 118,
+      "parts": {
+        "face": {
+          "frames": 104,
+          "rgb_mae": 0.3983,
+          "y15": {
+            "Before": 176.4064,
+            "After": 176.4844
+          },
+          "y50": {
+            "Before": 197.0935,
+            "After": 197.1581
+          },
+          "y85": {
+            "Before": 200.5814,
+            "After": 200.5725
+          },
+          "span": {
+            "Before": 24.2111,
+            "After": 23.9942
+          },
+          "rg": {
+            "Before": 41.0,
+            "After": 41.0
+          },
+          "bg": {
+            "Before": -1.5,
+            "After": -1.5
+          },
+          "chroma": {
+            "Before": 43.0,
+            "After": 43.0
+          },
+          "nearblack_pct": {
+            "Before": 0.1835,
+            "After": 0.1835
+          },
+          "white_pct": {
+            "Before": 0.0122,
+            "After": 0.0097
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        },
+        "upper": {
+          "frames": 118,
+          "rgb_mae": 0.4907,
+          "y15": {
+            "Before": 156.2234,
+            "After": 156.1814
+          },
+          "y50": {
+            "Before": 160.0292,
+            "After": 160.2759
+          },
+          "y85": {
+            "Before": 166.9604,
+            "After": 167.0214
+          },
+          "span": {
+            "Before": 10.4562,
+            "After": 10.2602
+          },
+          "rg": {
+            "Before": 74.0,
+            "After": 73.0
+          },
+          "bg": {
+            "Before": 10.0,
+            "After": 10.0
+          },
+          "chroma": {
+            "Before": 73.0,
+            "After": 73.0
+          },
+          "nearblack_pct": {
+            "Before": 0.0667,
+            "After": 0.0667
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.1327,
+            "After": 0.1337
+          }
+        },
+        "legs": {
+          "frames": 118,
+          "rgb_mae": 0.599,
+          "y15": {
+            "Before": 150.1295,
+            "After": 150.1331
+          },
+          "y50": {
+            "Before": 155.9183,
+            "After": 155.773
+          },
+          "y85": {
+            "Before": 160.5758,
+            "After": 160.4813
+          },
+          "span": {
+            "Before": 10.8966,
+            "After": 10.3231
+          },
+          "rg": {
+            "Before": 76.0,
+            "After": 76.0
+          },
+          "bg": {
+            "Before": 10.0,
+            "After": 10.0
+          },
+          "chroma": {
+            "Before": 76.0,
+            "After": 76.0
+          },
+          "nearblack_pct": {
+            "Before": 0.1451,
+            "After": 0.1155
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0076,
+            "After": 0.0033
+          }
+        },
+        "skin": {
+          "frames": 118,
+          "rgb_mae": 0.5345,
+          "y15": {
+            "Before": 152.3441,
+            "After": 152.5116
+          },
+          "y50": {
+            "Before": 159.1706,
+            "After": 159.1998
+          },
+          "y85": {
+            "Before": 164.9179,
+            "After": 165.0227
+          },
+          "span": {
+            "Before": 12.0799,
+            "After": 11.8214
+          },
+          "rg": {
+            "Before": 74.0,
+            "After": 74.0
+          },
+          "bg": {
+            "Before": 10.0,
+            "After": 10.0
+          },
+          "chroma": {
+            "Before": 74.0,
+            "After": 74.0
+          },
+          "nearblack_pct": {
+            "Before": 0.1038,
+            "After": 0.0885
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0713,
+            "After": 0.0714
+          }
+        },
+        "skirt": {
+          "frames": 118,
+          "rgb_mae": 16.02,
+          "y15": {
+            "Before": 9.0444,
+            "After": 22.6962
+          },
+          "y50": {
+            "Before": 16.7934,
+            "After": 31.7409
+          },
+          "y85": {
+            "Before": 23.2786,
+            "After": 46.5132
+          },
+          "span": {
+            "Before": 13.3093,
+            "After": 22.9984
+          },
+          "rg": {
+            "Before": 12.0,
+            "After": 11.0
+          },
+          "bg": {
+            "Before": 33.0,
+            "After": 36.75
+          },
+          "chroma": {
+            "Before": 33.0,
+            "After": 38.0
+          },
+          "nearblack_pct": {
+            "Before": 58.543,
+            "After": 10.2826
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        },
+        "belt_armor": {
+          "frames": 112,
+          "rgb_mae": 0.4228,
+          "y15": {
+            "Before": 26.4806,
+            "After": 26.4197
+          },
+          "y50": {
+            "Before": 56.5264,
+            "After": 56.3489
+          },
+          "y85": {
+            "Before": 116.6665,
+            "After": 116.6606
+          },
+          "span": {
+            "Before": 89.1145,
+            "After": 89.5992
+          },
+          "rg": {
+            "Before": 34.5,
+            "After": 34.5
+          },
+          "bg": {
+            "Before": 31.75,
+            "After": 31.25
+          },
+          "chroma": {
+            "Before": 35.5,
+            "After": 35.5
+          },
+          "nearblack_pct": {
+            "Before": 6.0509,
+            "After": 5.8757
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          }
+        },
+        "armor": {
+          "frames": 118,
+          "rgb_mae": 0.4327,
+          "y15": {
+            "Before": 30.3675,
+            "After": 30.4153
+          },
+          "y50": {
+            "Before": 75.9165,
+            "After": 75.9877
+          },
+          "y85": {
+            "Before": 117.8272,
+            "After": 117.8223
+          },
+          "span": {
+            "Before": 85.8126,
+            "After": 85.8478
+          },
+          "rg": {
+            "Before": 32.0,
+            "After": 32.0
+          },
+          "bg": {
+            "Before": 36.25,
+            "After": 36.75
+          },
+          "chroma": {
+            "Before": 38.0,
+            "After": 38.0
+          },
+          "nearblack_pct": {
+            "Before": 2.9389,
+            "After": 2.9264
+          },
+          "white_pct": {
+            "Before": 0.0,
+            "After": 0.0
+          },
+          "high_pct": {
+            "Before": 0.002,
+            "After": 0.002
+          }
+        }
+      },
+      "gaps": {
+        "face_upper": {
+          "frames": 104,
+          "mid": {
+            "Before": 36.5069,
+            "After": 36.3258
+          },
+          "lit": {
+            "Before": 33.5419,
+            "After": 33.4632
+          },
+          "tint": {
+            "Before": 21.75,
+            "After": 21.75
+          }
+        },
+        "face_skin": {
+          "frames": 104,
+          "mid": {
+            "Before": 37.7032,
+            "After": 37.5686
+          },
+          "lit": {
+            "Before": 35.3336,
+            "After": 35.1568
+          },
+          "tint": {
+            "Before": 22.0,
+            "After": 22.0
+          }
+        },
+        "face_legs": {
+          "frames": 104,
+          "mid": {
+            "Before": 40.8541,
+            "After": 40.5161
+          },
+          "lit": {
+            "Before": 39.6158,
+            "After": 39.5973
+          },
+          "tint": {
+            "Before": 23.0,
+            "After": 23.0
+          }
+        }
+      }
+    }
+  },
+  "issues": []
+}

@@ -162,6 +162,7 @@ bool AAsterMode::MeterCrowd(float Dt)
     // Full Laseta probes: 8 head + 3 body + 4 wing + 3 tail + 16 sky + up to 8 lights.
     // Coarse probes: 2 head + 1 body + 2 wings + 1 tail + 3 sky + up to 8 lights.
     // Timestamped screen samples, light filtering and GPU table publishing still run every frame.
+    const double CameraZ=Cam->GetCameraComponent()->GetComponentLocation().Z;
     const bool Fine=bFull || LiveCount<=5;
     const int32 PerRecipient=Fine?42:17;
     const int32 MaxProbes=bFull?N:FMath::Max(1,224/PerRecipient);
@@ -307,8 +308,12 @@ const float HeadVisibility=S.Cover;
         Row[0]=FVector4f(S.LocalTint.R,S.LocalTint.G,S.LocalTint.B,S.LocalPower);
         Row[1]=FVector4f(S.FillTint.R,S.FillTint.G,S.FillTint.B,S.FillPower);
         Row[2]=FVector4f(FVector3f(S.LocalDir),S.LocalMix);
-        Row[3]=FVector4f(FVector3f(S.FillDir),0.f);
-        Row[4]=FVector4f(Neon,Moon,0.f,MeterOn?float(S.Step)/39.f:-1.f);
+        // Weave uses two spare scalars in the existing six-texel receiver record.
+        // Relative height follows this actor through crouches and world-origin changes.
+        const double BaseZ=Mesh->GetComponentLocation().Z;
+        Row[3]=FVector4f(FVector3f(S.FillDir),float(Point.Z-BaseZ));
+        Row[4]=FVector4f(Neon,Moon,float(BaseZ-CameraZ),
+            MeterOn?float(S.Step)/39.f:-1.f);
         Row[5]=FVector4f(S.HeadSun,S.PartSun.X,S.PartSun.Y,S.PartSun.Z);
     }
     Cursor=Next;

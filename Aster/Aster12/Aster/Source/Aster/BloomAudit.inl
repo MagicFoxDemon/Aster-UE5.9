@@ -15,7 +15,11 @@ void AAsterMode::ApplyBloom(USkeletalMeshComponent* Body)
     // the same painted skin, SDF face, Crowd layout and single blendable.
     const bool Balance=Repaint && !FParse::Param(FCommandLine::Get(),TEXT("BalanceOff"))
         && !FParse::Param(FCommandLine::Get(),TEXT("BloomPaint"));
-    auto* BloomPost=LoadObject<UMaterialInterface>(nullptr,Balance?
+    const bool Weave=Balance && !FParse::Param(FCommandLine::Get(),TEXT("WeaveOff"));
+    // Optional indigo test. Use the same dye for both takes, including the control.
+    const bool Indigo=Balance && FParse::Param(FCommandLine::Get(),TEXT("InkSkirt"));
+    auto* BloomPost=LoadObject<UMaterialInterface>(nullptr,Weave?
+        TEXT("/Game/Bloom/Weave/MI_BloomInk.MI_BloomInk"):Balance?
         TEXT("/Game/Bloom/Balance/MI_BloomInk.MI_BloomInk"):UseLayers?TEXT("/Game/Bloom/Layers/MI_BloomInk.MI_BloomInk"):TEXT("/Game/Bloom/MI_BloomInk.MI_BloomInk"));
     if(!Material || !BloomPost || !Petal || FaceSlot<0 || Slot<0 || !InkVolume.IsValid() || InkVolume->Settings.WeightedBlendables.Array.Num()!=1)
     {
@@ -36,6 +40,31 @@ void AAsterMode::ApplyBloom(USkeletalMeshComponent* Body)
             return;
         }
     }
+    // Only replace Laseta's stock atlas. Respect user-supplied overrides on the same mesh.
+    const int32 Pleat=Body->GetMaterialIndex(TEXT("LA_Pleats"));
+    if((Weave || Indigo) && Pleat>=0)
+    {
+        auto* Existing=Body->GetMaterial(Pleat);
+        const FString Name=GetNameSafe(Existing);
+        if(Name==TEXT("MI_W06_LA_Pleats") || Name==TEXT("MI_Weave_Pleats") ||
+           Name==TEXT("MI_Weave_Ink") || Name==TEXT("MI_Weave_InkBase"))
+        {
+            const TCHAR* Asset=Indigo?(Weave?
+                TEXT("/Game/Bloom/Weave/MI_Weave_Ink.MI_Weave_Ink"):
+                TEXT("/Game/Bloom/Weave/MI_Weave_InkBase.MI_Weave_InkBase")):
+                TEXT("/Game/Bloom/Weave/MI_Weave_Pleats.MI_Weave_Pleats");
+            auto* Skirt=LoadObject<UMaterialInterface>(nullptr,Asset);
+            if(!Skirt)
+            {
+                UE_LOG(LogTemp,Error,TEXT("BLOOM_FAILED missing Weave skirt %s"),Asset);
+                if(bMotionLab || bBloomAudit || bCrowdDemo)FPlatformMisc::RequestExitWithStatus(false,8);
+                return;
+            }
+            Body->SetMaterial(Pleat,Skirt);
+        }
+    }
+    UE_LOG(LogTemp,Display,TEXT("WEAVE_BIND hero=%d enabled=%d indigo=%d skirt=%s"),int(Body==Hero.Get()),
+        int(Weave),int(Indigo),Pleat>=0?*GetNameSafe(Body->GetMaterial(Pleat)):TEXT("None"));
     Body->SetMaterial(Slot,Material);
     Body->SetMaterial(FaceSlot,Petal);
     if(Body==Hero.Get())InkVolume->Settings.WeightedBlendables.Array[0].Object=BloomPost;

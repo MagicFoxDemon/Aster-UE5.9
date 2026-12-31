@@ -213,8 +213,9 @@ void AAsterMode::TickMotion(float Dt)
         MotionClip->Single=FParse::Value(Args,TEXT("MotionScene="),MotionClip->Rig);
         MotionClip->Rig=FMath::Clamp(MotionClip->Rig,0,4);
         FString Take;
-        if(FParse::Value(Args,TEXT("MotionTake="),Take) && Take!=TEXT("Before") && Take!=TEXT("After"))
-        { Fatal(TEXT("MotionTake must be Before or After")); return; }
+        if(FParse::Value(Args,TEXT("MotionTake="),Take) && Take!=TEXT("Before") && Take!=TEXT("After")
+            && Take!=TEXT("WeaveOld") && Take!=TEXT("WeaveNew"))
+        { Fatal(TEXT("Invalid MotionTake")); return; }
         MotionClip->OutputGroup=Take.IsEmpty()?FString(MotionClip->Probe?TEXT("Probe"):TEXT("Frames")):
             Take+(MotionClip->Probe?TEXT("Probe"):TEXT(""));
         if((MotionClip->Probe || MotionClip->Film) && FParse::Param(Args,TEXT("MotionFast")))
@@ -243,7 +244,8 @@ void AAsterMode::TickMotion(float Dt)
         }
     }
     const int32 Id=Clip.Rig;
-    const TCHAR* Title=FAsterMotionClip::Label(Id);
+    const bool InkTake=Id==2 && Clip.Single && FParse::Param(FCommandLine::Get(),TEXT("InkSkirt"));
+    const TCHAR* Title=InkTake?TEXT("Ink"):FAsterMotionClip::Label(Id);
     if(!Frame)
     {
         bChromaStudio=true;bLegacy=false;SilkMode=2;SilkRecipe=0;Orbit=0;Elev=0;

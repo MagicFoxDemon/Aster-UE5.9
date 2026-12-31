@@ -1,6 +1,8 @@
 # 拉塞塔的动作与受光测试
 
-[默认回归标准](../../Docs/Motion.md) · [64 号双版本采集](../../64-MotionRegression.cmd) · [最新对照](../../Review/MotionLight/index.html)。下方播放器保留最初的基准片。
+[65 号默认回归](../../65-WeaveRegression.cmd) 采集原色五场和靛蓝裙逆光。[Weave 参数](../../Docs/Weave.md) · [实机视频](../../Review/Weave/Compare.mp4) · [分区采样](../Weave/WeaveQA.md)
+
+[默认回归标准](../../Docs/Motion.md) · [64 号双版本采集](../../64-MotionRegression.cmd) · [Balance 对照](../../Review/MotionLight/index.html)。下方播放器保留最初的基准片。
 
 [可编辑动作工程](Laseta-Motion.blend) · [拉塞塔实拍](../../Review/MotionLab/README.md) · [观察记录](../../Review/MotionLab/Observations.md)
 

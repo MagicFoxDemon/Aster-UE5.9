@@ -1,5 +1,7 @@
 # Aster 0.12　海岸余晖
 
+[Weave 默认受光](Weave.md) 与现有后期共用唯一的 AsterInk09 通道。日常审片用 [65 号回归](../65-WeaveRegression.cmd) 同时核对逆光织物、彩光肤色和日照。
+
 **[Lantern](Lantern.md) 与 [Azure](Azure.md) 默认规范**　在单个景深前通道中使用 [Bloom Skin](BloomPaint.md) 后期，在描边前完成局部光分色。核对室内亮灯、双灯交接与日照回退。
 
 **默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
@@ -29,7 +31,7 @@
 
 ## 调参入口
 
-在 /Game/Bloom/Balance/MI_BloomInk 调整以下标量。旧后期对照使用 /Game/Silk/MI_SilkInk。后期与线条共用该实例。若进行效果拆分，请用运行时开关，避免关闭整个后处理体积。
+在 /Game/Bloom/Weave/MI_BloomInk 调整以下标量。旧后期对照使用 /Game/Silk/MI_SilkInk。后期与线条共用该实例。若进行效果拆分，请用运行时开关，避免关闭整个后处理体积。
 
 | 参数 | 当前值 | 调整建议 |
 |---|---|---|

@@ -1,5 +1,7 @@
 # Aster 身体皮肤制作规范
 
+**[Weave 彩灯肤色](Weave.md)**　强彩灯下先核对主灯、实际受光和皮肤底色，再调 SkinChroma 与 SkinFocus。正午底图保留原色，避免把特定灯光的补色画进皮肤。
+
 **[Bloom Skin 重绘版](BloomPaint.md) 是拉塞塔的默认方案。** 常规 Terrace Play 和 Crowd 中的拉塞塔使用同一版贴图。其他角色先检查原有底图，按需补画。
 
 [制作手册](index.html) · [三版实机](../Review/BloomPaint/README.md) · [面部规范](FaceSpec.md) · [主光与自身 AO](ShadowStandard.md) · [默认复测](../Review/BloomDefault/README.md)
@@ -10,7 +12,7 @@
 
 判断依据是贴图里已经画了什么。同一角色也可以按部位分别处理。先检查材质是否实际采样原底图，拉塞塔的 Tint 与专用 UV 分区不能直接替代其他角色的彩绘底图。
 
-- **成品彩绘贴图。** 巧克力这类角色先保留原图和已能读取原图的身体材质。血色、结构和光泽都已足够时，可沿用现有皮肤效果，跳过 Bloom Skin 和新控制图。
+- **成品彩绘贴图。** 底图已经完整绘制的角色先保留原图和已能读取原图的身体材质。血色、结构和光泽都已足够时，可沿用现有皮肤效果，跳过 Bloom Skin 和新控制图。
 - **已有部分绘制。** 需要补光泽或柔度时，只画缺少的效果。已有红润的部位把 Warmth（SkinPaint.R）调低，足够时置 0。例如只缺肩部光泽，就只补肩部的 Lustre。
 - **自制简化底图。** 先看中性光下的素体，再按需要补肩肘、膝部等区域的血色、结构或光泽。未用的通道保持中性。允许直接复用验收过的素体图。
 
@@ -31,7 +33,7 @@
 |---|---|---|
 | 面部和上颈 | `/Game/Bloom/MI_BloomPetal` | 面部 SDF、下颌影、刘海影深度 1.15 |
 | 身体 | `/Game/Bloom/Paint/MI_BloomPaint` | SkinControl 读 SkinPaint，OutfitTouch 读 PaintAndContact |
-| 后期 | `/Game/Bloom/Balance/MI_BloomInk` | 复用原有景深前通道，在描边前处理角色明暗与色彩 |
+| 后期 | `/Game/Bloom/Weave/MI_BloomInk` | 复用原有景深前通道，在描边前处理角色明暗与色彩 |
 
 - 颈缝的 62 个共享顶点用中性通道值。基础色参考为 sRGB 254、230、219，在线性空间约为 0.991、0.791、0.708。检查 UV 岛两侧的蒙皮权重和法线。躯干颈缝沿 V=0.010–0.056 过渡。新网格需重新标定 [身体分区](../Pipeline/Bloom/Layers/LayerPigment.ush)、[下颌影承接区](../Pipeline/Bloom/BloomJaw.ush) 与 [分界编码](../Pipeline/AOLab.py)。
 - GBuffer 的 Cloth 自定义通道解码后，身体常规标记为 209，G8 为 32–223，记录分界偏移和宽度，B8 记录光泽许可。仅乘法限深对照在需要约束亮度时使用 210，以 5 位编码 AO、3 位编码高光。按 [Crowd](Crowd.md) 保留角色编号与独立测光，勿占用其数据位。

@@ -1,0 +1,13 @@
+// A single conditional background tap. Reuse a point already classified
+// as non-character, well behind the nearest visible textile, by the ink pass.
+BRANCH if(wrapWeightT>0. && wrapPermissionT>.0001 && mode==0u)
+{
+    float2 beyondT=(float2(wrapCoordT)+.5)*View.BufferSizeAndInvSize.zw;
+    float3 farLightT=max(0.xxx,SceneTextureLookup(Parameters,beyondT,PPI_PostProcessInput0,false).rgb);
+    float luminanceT=dot(farLightT,float3(.2126,.7152,.0722));
+    float spillT=wrapWeightT*wrapPermissionT*smoothstep(.12,.92,luminanceT-2.*luma);
+    float3 scatterT=farLightT/(1.+luminanceT)*float3(.11,.077,.067);
+    scene+=spillT*scatterT;
+    pen+=scatterT*spillT*.43;
+    gain*=1.-.60*spillT;
+}

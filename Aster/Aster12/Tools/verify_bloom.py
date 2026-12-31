@@ -9,13 +9,15 @@ from bloom_layers_check import read
 root=Path(__file__).resolve().parents[1]
 dest=root/'Aster/Saved/BloomDefault'
 ref=root/'Review/BloomPaint/After'
-expected='skin=MI_BloomPaint face=MI_BloomPetal control=SkinPaint paint=PaintAndContact post=/Game/Bloom/Balance/MI_BloomInk.MI_BloomInk'
+expected='skin=MI_BloomPaint face=MI_BloomPetal control=SkinPaint paint=PaintAndContact post=/Game/Bloom/Weave/MI_BloomInk.MI_BloomInk'
 def verify_log(label,done):
     s=(root/'Logs'/('bloom-default-'+label+'.log')).read_text(encoding='utf-8-sig',errors='replace')
     assert done in s and not any(err in s for err in ('BLOOM_FAILED','Failed to compile Material','LogShaderCompilers: Error','Fatal error:')),label
     if label!='off':
         rows=[line for line in s.splitlines() if 'BLOOM_BOUND' in line]
         assert rows and all(expected in r for r in rows),label
+        weave=[line for line in s.splitlines() if 'WEAVE_BIND' in line]
+        assert len(rows)==len(weave) and all('enabled=1 indigo=0 skirt=MI_Weave_Pleats' in line for line in weave),label
         assert any('hero=1' in r for r in rows),label
         if label=='crowd':assert sum('hero=0' in r for r in rows)>=11
     else:
