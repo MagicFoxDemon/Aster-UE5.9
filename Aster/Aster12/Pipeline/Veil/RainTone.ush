@@ -1,0 +1,8 @@
+c*=1.-Mist.x*float3(.027,.129,.128);
+c*=1.-Mist.y*float3(.51,.525,.4);
+c=lerp(c,float3(.97,.989,1.),saturate(.76*Mist.z+.46*Mist.w));
+r=lerp(r,.47,saturate(Mist.x*.86+Mist.w+Mist.z));
+// Only the tiny wet caps have a sharp reflection. The cel pass reads the same lobe.
+float lobe=saturate(Mist.z*1.92+Mist.w*.76);
+r=lerp(r,.112,smoothstep(.03,.68,lobe));
+return float4(saturate(c),r);

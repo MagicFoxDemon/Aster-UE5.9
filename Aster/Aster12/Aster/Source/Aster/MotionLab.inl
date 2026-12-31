@@ -73,7 +73,7 @@ struct FAsterPngQueue
     }
     void OnPixels(int32 W,int32 H,const TArray<FColor>& Data)
     {
-        if(Expected.IsEmpty() || W!=1920 || H!=1080 || Data.Num()!=W*H){Error=true;return;}
+        if(Expected.IsEmpty() || W<=0 || H<=0 || Data.Num()!=W*H){Error=true;return;}
         if(Jobs.Num()>=10)Collect();
         if(Error)return;
         Jobs.Add(Async(EAsyncExecution::ThreadPool,[W,H,Path=Expected,Pixels=TArray<FColor>(Data)]()

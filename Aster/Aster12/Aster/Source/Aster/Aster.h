@@ -230,6 +230,9 @@ private:
     void MoveCrossing(float Time);
     void TickCrossing(float Dt);
     void CaptureNight();
+    TSharedPtr<struct FVeilRun> VeilRun;
+    bool bVeilLab=false;
+    void TickVeil(float Dt);
     void ApplyNocturne();
     void MeterHero(float Dt);
     void SelectNightMode(int32 Mode);

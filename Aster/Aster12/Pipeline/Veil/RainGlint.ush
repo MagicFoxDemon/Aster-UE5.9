@@ -1,0 +1,5 @@
+// Small high-value tips only. Attenuate local light / moonlight in the absence of sun.
+float sun=saturate(dot(View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb,float3(.2126,.7152,.0722)));
+float local=saturate(GetPrimitiveData(Parameters).CustomPrimitiveData[3].z);
+float brightness=.29+3.10*sun+.45*local;
+return brightness*float3(.86,.968,1.)*(Mist.z+.226*Mist.w);

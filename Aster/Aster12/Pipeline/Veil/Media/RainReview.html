@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Aster Veil · 吸水与流珠</title>
+<style>
+:root{color-scheme:dark;background:#0b1420;color:#e7eff8;font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;--mint:#7ce5d7;--gray:#b7c9dc}
+*{box-sizing:border-box}body{margin:0}main{max-width:1730px;margin:auto;padding:18px 3vw}
+header,nav,footer,section,.rail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,section{justify-content:space-between}
+h1{margin:0;font-size:21px;letter-spacing:.04em}strong{color:var(--mint);letter-spacing:.105em}
+small,a,p{color:var(--gray)} small{font-size:13px}a{text-decoration:none;color:var(--mint)}
+nav{gap:5px}section{padding:13px 0}button,select{cursor:pointer;color:inherit;background:#142438;border:1px solid #26384d;font:inherit;padding:6px 13px;border-radius:7px}
+button[aria-pressed=true]{color:var(--mint);background:#173c40;border-color:#3f766f}button:hover,a:hover{color:white}
+#screen{position:relative;margin:auto;overflow:hidden;background:#07131f;border:1px solid #2b3e52;width:min(100%,max(300px,calc((100dvh - 306px)*var(--r,2.71186))));aspect-ratio:var(--r,2.71186);border-radius:10px}
+video{position:absolute;left:0;top:0;width:100%;cursor:pointer;max-width:none}#screen[data-layout="1"] video,#screen[data-layout="2"] video{width:200%}#screen[data-layout="2"] video{left:-100%}
+.rail{padding-top:13px}#t{flex:1;min-width:120px;accent-color:var(--mint)}#play{min-width:74px;background:var(--mint);color:#082427;font-weight:700}
+output{font:16px Consolas,monospace;font-variant-numeric:tabular-nums}
+#jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}#jump button{font-size:14px}
+p{margin:11px 0 0}footer{border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px;font-size:14px}
+main:fullscreen{background:#0b1420;max-width:none;padding:9px;overflow:auto}main:fullscreen header,main:fullscreen footer{display:none}main:fullscreen #screen{width:min(100%,calc((100dvh - 217px)*var(--r,2.71186)))}
+@media(max-width:790px){#screen{width:100%}button,select{padding:6px 8px;font-size:13px}#jump{grid-template-columns:1fr 1fr}#t{order:-1;flex-basis:100%}small{font-size:12px}}
+</style></head><body><main id="app">
+<header><h1><strong>ASTER VEIL</strong>　薄布透光与湿衣贴合</h1><small>UE 5.9　/　初版单层 vs 精修真实双层　/　5 组 × 8 秒　/　30 fps</small></header>
+<section>
+<nav id="angles"><button>正午正面</button><button>夕阳近景</button><button>日照侧转</button><button>日照背面</button><button>双色霓虹</button></nav>
+<nav id="modes"><button>并排对照</button><button>A 初版单层</button><button>B 精修双层</button><button id="fs">全屏</button></nav>
+</section>
+<div id="screen"><video id="movie" muted playsinline preload="auto" poster="Sunset.jpg" aria-label="同动作初版单层与精修真实双层实拍"></video></div>
+<div class="rail"><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button>
+<input id="t" aria-label="时间轴" type=range min=0 max=239 step=1 value=0>
+<output id="time"></output><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select>
+<button id="loop">循环</button></div>
+<nav id="jump"><button>0.00 s　干态薄布</button><button>1.20 s　胸袖受湿</button><button>3.83 s　裙摆浸水</button><button>6.33 s　干燥 × 5.3</button></nav>
+<p id="tip"></p>
+<footer><small>切换镜头保留时间　·　空格播放或暂停　·　方向键逐帧　·　数字 1 至 5 切换机位</small>
+<a id="still" href="Sunset.jpg">当前对照图 ↗</a><a id="clip" href="Sunset.mp4">当前片段 ↗</a><a href="Details.mp4">局部慢放 ↗</a><a href="VeilRain.mp4">连续播放 40 秒 ↗</a></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),v=$('movie'),stage=$('screen'),seekbar=$('t');
+const scenes=['Noon','Sunset','Side','Back','Neon'];
+const notes=['正午下观察袖面水迹。水位升起时，留意下摆的褶线、门襟的厚边和水面上方的吸水带。','留意挥手时手心的水珠和面颊上的反光。选 B 精修版并切到 0.5 倍速，可单独看水珠的位置变化。','对比近侧袖片的轮廓和肘部褶线，观察抬手、放手时流痕与衣料的关系。','观察背片下摆吸水后出现的斜褶，以及退水时亮点和湿色消退的先后顺序。','青色和粉色光下，观察水珠亮点与折面的光泽是否保持分离。'];
+let pending=0,anim=0;
+const clamp=x=>Math.min(239,Math.max(0,Math.round(x))),now=()=>pending??clamp(Math.floor(v.currentTime*30+.001));
+const btn=(k,i)=>Array.from($(k).children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+function show(n){seekbar.value=n;$('time').textContent=(n/30).toFixed(2)+' s　F '+String(n).padStart(3,'0');btn('jump',n<35?0:n<115?1:n<190?2:3)}
+function seek(n){n=clamp(n);if(v.readyState){pending=null;v.currentTime=(n+.05)/30}else pending=n;show(n)}
+function play(){if(v.ended)seek(0);v.play().catch(()=>{})}
+function scene(i){const n=now(),resume=!v.paused;v.pause();pending=n;const s=scenes[i];$('clip').href=v.src=s+'.mp4';$('still').href=v.poster=s+'.jpg';v.load();v.playbackRate=Number($('speed').value);btn('angles',i);$('tip').textContent=notes[i];show(n);if(resume)play()}
+function mode(j){stage.dataset.layout=j;stage.style.setProperty('--r',j?'1.4578588':'2.7118644');btn('modes',j)}
+v.onloadedmetadata=()=>{if(pending!==null)seek(pending)};
+v.onseeked=()=>show(now());v.onplay=()=>{$('play').textContent='暂停';cancelAnimationFrame(anim);anim=requestAnimationFrame(tick)};
+function tick(){show(now());if(!v.paused)anim=requestAnimationFrame(tick)}
+v.onpause=()=>{$('play').textContent='播放';cancelAnimationFrame(anim);show(now())};v.onerror=()=>{$('tip').textContent='浏览器无法解码时，请使用下方的当前片段链接直接播放。'};
+const toggle=()=>v.paused?play():v.pause(),step=d=>{v.pause();seek(now()+d)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);v.onclick=$('play').onclick=toggle;
+$('loop').onclick=()=>{v.loop=!v.loop;$('loop').setAttribute('aria-pressed',v.loop)};
+$('speed').onchange=e=>{v.playbackRate=+e.target.value};seekbar.oninput=e=>seek(+e.target.value);
+scenes.forEach((s,i)=>$('angles').children[i].onclick=()=>scene(i));
+[0,1,2].forEach(i=>$('modes').children[i].onclick=()=>mode(i));
+[0,36,115,190].forEach((n,i)=>$('jump').children[i].onclick=()=>seek(n));
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('app').requestFullscreen();
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(/^[1-5]$/.test(e.key))scene(+e.key-1);else return;e.preventDefault()};
+mode(0);scene(1);$('loop').click()
+</script></body></html>

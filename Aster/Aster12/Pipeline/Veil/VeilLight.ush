@@ -1,0 +1,58 @@
+// Keep the exact Weave cloth tag. Veil shirt materials encode B = 239..247:
+//   239       : thick structure (collar, cuffs, placket, pocket)
+//   240..243  : body-backed thin cloth (soft body silhouette + warm edge rim)
+//   244..247  : free-hanging air-gap thin cloth (luminous backlit translucency!)
+BRANCH if(gear && key==122. && data.b>=239. && data.b<248. && mode==0u && (flags&((1u<<29)|128u|64u))==(1u<<29))
+{
+    const float3 vY=float3(.2126,.7152,.0722);
+    float3 vLamp=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+    float3 vDir=normalize(SunDir.xyz+.00001);
+    float3 vRay=mul(float4(vDir,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float vLampY=dot(vLamp,vY);
+    float vSun=smoothstep(.035,.55,vLampY)*saturate(PartAccess.r)*(1.-saturate(LocalShare));
+    float vBack=vSun*smoothstep(-.22,.65,vRay.z);
+    // Subtle high-sun ambient translucency so Noon/Side retain airy loose fabric edges
+    float vAmbSun=vSun*smoothstep(.25,.90,vLampY)*.28;
+    float vEnergy=dot(max(0.xxx,InputScene.rgb),vY);
+    float vSeen=smoothstep(.0001,.008,vEnergy);
+
+    float vThin=saturate((data.b-239.)/8.);
+    float vAir=smoothstep(.45,.95,vThin);
+    float vBody=smoothstep(.05,.45,vThin)*(1.-vAir);
+
+    float3 n=normalize(NormalPort.xyz+.00001);
+    float3 nv=mul(float4(n,0.),ResolvedView.TranslatedWorldToView).xyz;
+    float vTurn=1.-saturate(abs(nv.z));
+    float vArc=pow(saturate(vTurn),.78);
+    float vEdge=smoothstep(.18,.74,vTurn);
+    float vWash=smoothstep(.05,.85,saturate(-dot(n,vDir)));
+    float sideKey=smoothstep(-.55,.55,dot(n,vDir));
+
+    float3 vCloth=max(0.xxx,SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
+    float vWhite=smoothstep(.16,.86,dot(vCloth,vY));
+    float vLampMax=max(.002,max(vLamp.r,max(vLamp.g,vLamp.b)));
+    float3 vLampNorm=vLamp/vLampMax;
+
+    // Directional solar backlight & air-gap cream-gold glow
+    float vThrough=max(vBack,vAmbSun)*vSeen;
+    BRANCH if(vThrough>.0001 && (vAir>.001 || vBody>.001))
+    {
+        float3 vCream=lerp(float3(1.,.89,.72),vLampNorm,.35);
+        float3 vPeach=lerp(float3(1.,.58,.40),vLampNorm,.36);
+        // Free-hanging air-gap cloth glows luminous cream/gold against the darker body silhouette
+        float3 vAirGain=vCream*(.24+.32*vWash+.28*vArc+.16*sideKey)*vAir;
+        // Body-backed cloth stays solid inside with only a delicate warm peach subsurface rim
+        float3 vBodyGain=vPeach*(.035*vWash+.34*vEdge*smoothstep(-.45,.50,dot(n,vDir)))*vBody;
+        scene+=(vAirGain+vBodyGain)*vThrough*(.45+.55*vWhite)*(1.-smoothstep(.52,1.25,dot(scene,vY)));
+    }
+
+    // Local-light / Neon / rainy low-key cool translucent rim (strictly gated by received energy!)
+    float vLocal=saturate(LocalShare)*vSeen;
+    BRANCH if(vLocal>.05 && (vAir>.001 || vBody>.001))
+    {
+        float3 vSceneTint=clamp(InputScene.rgb/max(.003,vEnergy),float3(.45,.55,.75),float3(1.5,1.5,1.7));
+        float3 vCoolRim=lerp(float3(.76,.88,1.0),vSceneTint,.45);
+        float vRimMask=vAir*(.16+.36*vArc)+vBody*(.18*vEdge);
+        scene+=vCoolRim*vRimMask*vLocal*(.22+.32*vWhite)*(1.-smoothstep(.35,.95,dot(scene,vY)));
+    }
+}

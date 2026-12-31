@@ -1,0 +1,19 @@
+// Only Veil's two wet skin instances create low roughness on the drop caps.
+// Preserve Aster's normal cel diffuse and original eye / eyelid cutouts.
+BRANCH if(tagged && (face||id==209.) && mode==0u && (flags&((1u<<29)|128u|64u))==(1u<<29))
+{
+    float wetR=SceneTexturesStruct.GBufferBTexture.Load(int3(p,0)).b;
+    BRANCH if(wetR<.455)
+    {
+        float tip=1.-smoothstep(.094,.455,wetR);
+        float3 energy=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+        const float3 rainY=float3(.2126,.7152,.0722);
+        float day=saturate(dot(energy,rainY))*saturate(PartAccess.r);
+        float localWet=saturate(LocalShare)*smoothstep(.0001,.02,KeyLux);
+        float keyWet=max(day,localWet);
+        float lumWet=dot(scene,rainY);
+        float guardWet=smoothstep(.001,.03,lumWet);
+        float3 targetWet=lerp(float3(.85,.936,1.),float3(1.,.965,.89),day);
+        scene+=targetWet*tip*(.46+.94*keyWet)*guardWet;
+    }
+}

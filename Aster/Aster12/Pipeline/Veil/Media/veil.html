@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Aster Veil · 白衬衫材质试验</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1420;--card:#142334;--line:#293c52;--text:#eff6fd;--muted:#afc1d2;--a:#c5d2e6;--b:#f7c499;--c:#76e4d9;--accent:#78e2d9;--ratio:2.92}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:1690px;padding:0 clamp(12px,3vw,48px) 25px}
+header,.line,nav,.buttons,.meta,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header{padding:17px 0;gap:14px}h1{font:600 19px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif;margin:0}h1 strong{color:var(--accent);letter-spacing:.13em;text-transform:uppercase;font-weight:700}h1 span{margin:auto 10px;color:var(--muted)}
+.line{justify-content:space-between;padding-bottom:12px;gap:12px}
+.mode{margin-left:auto;font-weight:600;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+button,select,a{color:var(--text);font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;text-decoration:none;padding:6px 11px;min-height:36px;white-space:nowrap;border-radius:8px}
+button:hover,select:hover,a:hover{background:#223b50}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav,.buttons{padding:3px;background:var(--card);border:1px solid var(--line);border-radius:11px;gap:3px}
+button[aria-pressed=true]{background:#23504f;color:#a1fff2;border-color:#396e6a;font-weight:600}
+#switchFilm{color:var(--b)}#switchFilm[aria-pressed=true]{color:#ffd9b7;background:#503932;border-color:#765342}
+.buttons button{color:#cadae9;font-size:14px}#b,#b[aria-pressed=true]{color:var(--b)}#c,#c[aria-pressed=true]{color:var(--c)}
+#b[aria-pressed=true]{background:#503932;border-color:#765342}
+#stage{position:relative;overflow:hidden;margin:auto;width:min(100%,max(355px,calc((100dvh - var(--reserve,275px))*var(--ratio))));aspect-ratio:var(--ratio);background:#102033;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+#still,#film{display:block;position:absolute;top:0;height:auto;max-width:none;user-select:none}
+#film{cursor:pointer}
+.meta{padding-top:11px;color:var(--muted);font-size:14px}
+#tip{flex:1 1 430px;margin:0}#asset{color:var(--accent)}.meta a,.meta button{font-size:13px}
+#player{display:grid;gap:9px;margin-top:13px}
+#play{font-weight:600;color:var(--bg);background:var(--accent);min-width:76px}
+#play:hover{background:#9ef7e7}
+#player .line{justify-content:initial;padding:0;gap:6px}
+#player .line button:not(#play),select{background:var(--card);font-size:14px}
+#player .line button[aria-pressed=true]{color:var(--accent);background:#214343}
+#progress{accent-color:var(--accent);height:22px;cursor:pointer;min-width:125px;flex:1 1 auto}
+output{font:500 15px/1.35 Consolas,ui-monospace,monospace;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+#steps{display:grid;grid-template-columns:60fr 90fr 60fr 90fr 60fr;gap:7px}
+#steps button{display:flex;flex-wrap:wrap;gap:4px 9px;color:var(--muted);background:var(--card);font-size:14px}
+#steps span{font:13px/1.5 Consolas,monospace;opacity:.95}
+#steps button[aria-current=true]{color:var(--accent);background:#183c41;border-color:#386564}
+footer{padding-top:9px;margin-top:11px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);gap:3px}
+footer .end{margin-left:auto}footer a{color:var(--muted)}
+[hidden]{display:none!important}
+main:fullscreen{background:var(--bg);overflow:auto;max-width:100%;height:100%;width:100%;padding:10px 20px 12px}
+main:fullscreen header,main:fullscreen footer{display:none}
+main:fullscreen #stage{--reserve:158px}main.wet:fullscreen #stage{--reserve:244px}
+@media(max-width:1050px){
+header{padding:12px 0}.mode{font-size:12px}
+.line,nav,.buttons{gap:5px}.line{padding-bottom:8px}nav,.buttons{gap:3px}button,select,a{font-size:14px;padding:6px 8px}
+#player .line{gap:4px}#stage{width:100%}.buttons button{font-size:13px}
+}
+@media(max-width:780px){
+main{padding:0 10px 16px}h1{font-size:16px}h1 span{margin:auto 6px}.mode{display:none}
+main:fullscreen{padding:8px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+nav button{padding:5px 2px}.buttons{flex:1 1 auto;flex-wrap:wrap}.buttons button{flex:1 0 auto;min-width:0;min-height:35px;padding:6px 4px}
+#asset{margin-left:auto}.meta{font-size:13px;gap:3px;padding-top:6px}
+#progress{order:-1;flex-basis:100%}
+#steps{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:5px}
+#steps button{font-size:13px;padding:4px}
+#steps span{font-size:12px}
+footer .end{margin-left:0}
+#player .line button:not(#play),#rate,output{font-size:12px;padding:5px}
+#play{min-width:56px}footer .keys{display:none}
+}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+<h1><strong>Aster Veil</strong><span>·</span>白衬衫材质试验</h1>
+<div class="mode">UE 5.9　 /　干态五机位　 /　局部受湿两组各 12 秒</div>
+</header>
+<div class="line">
+<nav id="rigs" aria-label="机位与动画">
+<button data-path="Dry/Noon.jpg" data-id="Noon">正午正面</button>
+<button data-path="Dry/Sunset.jpg" data-id="Sunset" aria-pressed="true">夕阳逆光</button>
+<button data-path="Dry/Side.jpg" data-id="Side">日照侧转</button>
+<button data-path="Dry/Back.jpg" data-id="Back">日照背面</button>
+<button data-path="Dry/Neon.jpg" data-id="Neon">双色霓虹</button>
+<button data-path="Compare.mp4" data-id="Film" id="switchFilm">局部受湿 ▶</button>
+</nav>
+<div class="buttons" aria-label="对照范围" id="views">
+<button data-view="all" aria-pressed="true">并排对照</button>
+<button data-view="bc" id="bc">单层和双层</button>
+<button data-view="a" id="a">A 普通</button>
+<button data-view="b" id="b">B 单层</button>
+<button data-view="c" id="c">C 双层</button>
+</div>
+</div>
+<div id="stage">
+<img id="still" src="Dry/Sunset.jpg" alt="夕阳逆光下，同机位的普通布料、单层模拟和真实双层。">
+<video id="film" hidden playsinline muted preload="metadata" src="Compare.mp4" poster="Compare.jpg" aria-label="单层模拟与真实双层的受湿同步实拍"></video>
+</div>
+<div id="player" hidden>
+<div class="line">
+<button id="play">播放</button>
+<select id="movieLight" aria-label="动态光照"><option value="Compare">正午日照</option><option value="Sunset">夕阳逆光</option></select>
+<button id="prev" aria-label="上一帧">−1 帧</button>
+<button id="next" aria-label="下一帧">+1 帧</button>
+<input id="progress" type="range" aria-label="影片帧" min="0" max="359" value="0" step="1">
+<output id="time" aria-label="时间与帧号">00.00 s　F 000</output>
+<select id="rate" aria-label="播放速度">
+<option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option>
+</select>
+<button id="loop" aria-pressed="false">循环阶段</button>
+</div>
+<div id="steps" role="group" aria-label="按阶段定位"></div>
+</div>
+<div class="meta">
+<p id="tip" aria-live="polite">对比白布背光的亮面与门襟、袖口缝边。原图保留完整垂直取景。</p>
+<a id="asset" href="Dry/Sunset.jpg" target="_blank" rel="noopener">打开对照图 ↗</a>
+<button id="fullscreen">全屏</button>
+</div>
+<footer>
+<span class="keys">1 至 5 切换机位　·　6 打开动画　·　空格播放或暂停　·　← → 逐帧　·　L 循环</span>
+<a class="end" href="Isolation.jpg" target="_blank" rel="noopener">分别关闭透射与衬色 ↗</a>
+<a href="Keyframes.jpg" target="_blank" rel="noopener">水痕关键帧 ↗</a>
+<a href="Compare.mp4" target="_blank" rel="noopener">正午动态 ↗</a>
+<a href="Sunset.mp4" target="_blank" rel="noopener">夕阳动态 ↗</a>
+</footer>
+</main>
+<script>
+'use strict';
+const config=/*VEIL_CONFIG*/;
+const el=k=>document.getElementById(k);
+const vid=el('film'),stage=el('stage'),still=el('still'),time=el('time'),seekbar=el('progress');
+const rigs=Array.from(document.querySelectorAll('#rigs button'));
+const views=Array.from(document.querySelectorAll('#views button'));
+const {frames:N,fps:rate,phases,times}=config;
+const notes={
+ Noon:'先比较干态白布的底色，再核对领口、扣子、缝边与袖口的明暗。',
+ Sunset:'观察逆光下布面的暖亮区和门襟、袖口的厚边，比较下摆与衬布的叠色。',
+ Side:'从斜角检查袖片转面和下摆的轮廓，比较两种透色方法在斜视时的差异。',
+ Back:'检查背面的褶皱和领口厚度。下摆处的重叠关系随前后视角变化。',
+ Neon:'注意冷暖光交接处的白布底色、缝线与领结，检查灯色是否淹没织纹。'
+};
+const wetNotes=['干态起点。先核对两版在相同光照和动作中的布色。','首次命中。留意袖片上局部湿斑的边缘和向下延伸的水痕。','另一侧受击。比较两处湿斑的出现时间与覆盖范围。','虚拟水位升降。观察衣摆的吸水范围及退水后的湿色。','末段干燥速率调至 4.6 倍。观察表面亮点与布面湿色淡去的速度。'];
+let rig='Sunset',view='all',loop=-1,pending=null,anim=0,reported=-1;
+const wet=()=>rig==='Film';
+const bound=x=>Math.max(0,Math.min(N-1,Math.round(x)));
+const frame=()=>pending===null?bound(Math.floor(vid.currentTime*rate+.001)):pending;
+function phase(f){return phases.findIndex((p,i)=>f>=times[i]&&f<times[i+1]);}
+const jumps=phases.map((s,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span>'+(times[i]/rate).toFixed(1)+' s</span>'+s;
+ b.onclick=()=>{seek(times[i]);};
+ el('steps').append(b);return b;
+});
+function show(f){
+ const n=phase(f);seekbar.value=f;
+ time.textContent=(f/rate).toFixed(2).padStart(5,'0')+' s　F '+String(f).padStart(3,'0');
+ if(n!==reported){
+  reported=n;
+  jumps.forEach((b,i)=>b.setAttribute('aria-current',i===n));
+  if(wet())el('tip').textContent=wetNotes[n];
+ }
+}
+function seek(f){
+ f=bound(f);
+ if(loop!==-1)loop=phase(f);
+ if(vid.readyState===0)pending=f;
+ else{pending=null;vid.currentTime=(f+.1)/rate;}
+ show(f);
+}
+function layout(){
+ const movie=wet(),total=movie?2:3,strip=movie?config.film:config.dry;
+ if(movie&&['a','bc'].includes(view))view='all';
+ const first=view==='bc'?1:view==='all'?0:'abc'.indexOf(view)-(movie?1:0);
+ const count=view==='all'?total:view==='bc'?2:1;
+ const height=config.height+config.top+(movie&&count===2?config.foot:0);
+ const target=movie?vid:still;
+ target.style.width=(100*total/count)+'%';
+ target.style.left=(-100*first/count)+'%';
+ stage.style.setProperty('--ratio',(strip*count/height).toFixed(8));
+ stage.style.setProperty('--reserve',movie?'305px':'213px');
+ views.forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ el('a').hidden=el('bc').hidden=movie;
+}
+function choose(b,autoplay=true){
+ let was=wet();rig=b.dataset.id;
+ if(!wet()){
+  vid.pause();
+  still.src=b.dataset.path;still.alt=b.textContent+'下普通布料、单层模拟与真实双层。';
+  el('tip').textContent=notes[rig];
+ }else if(!was){
+  reported=-1;show(frame());
+  if(autoplay)play();
+ }
+ el('app').classList.toggle('wet',wet());
+ vid.hidden=el('player').hidden=!wet();
+ still.hidden=wet();
+ el('asset').href=b.dataset.path;el('asset').textContent=wet()?'打开原片 ↗':'打开对照图 ↗';
+ rigs.forEach(k=>k.setAttribute('aria-pressed',k===b));
+ layout();
+}
+function play(){
+ if(vid.ended)seek(loop===-1?0:times[loop]);
+ vid.play().catch(()=>{if(wet())el('tip').textContent='请检查同目录的 Compare.mp4，或选择打开原片。';});
+}
+function toggle(){
+ if(!wet())choose(el('switchFilm'),false);
+ if(vid.paused)play();else vid.pause();
+}
+function step(d){
+ if(!wet())choose(el('switchFilm'),false);
+ vid.pause();seek(frame()+d);
+}
+function tick(){
+ if(vid.paused||!wet())return;
+ const f=frame();
+ if(loop!==-1&&f>=times[loop+1])seek(times[loop]);else show(f);
+ anim=requestAnimationFrame(tick);
+}
+function setLoop(on){loop=on?phase(frame()):-1;el('loop').setAttribute('aria-pressed',on);}
+rigs.forEach(b=>b.onclick=()=>choose(b));
+views.forEach(b=>b.onclick=()=>{view=b.dataset.view;layout();});
+el('play').onclick=vid.onclick=toggle;
+el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1);
+el('rate').onchange=e=>{vid.playbackRate=+e.target.value;};
+el('movieLight').onchange=e=>{
+ const before=frame(), resume=!vid.paused, name=e.target.value;
+ vid.pause();pending=before;
+ vid.poster=name+'.jpg';vid.src=name+'.mp4';vid.load();
+ vid.playbackRate=+el('rate').value;
+ el('switchFilm').dataset.path=el('asset').href=name+'.mp4';
+ const label=document.querySelector('.vl-caption span');
+ if(label)label.textContent=name==='Sunset'?'夕阳逆光':'正午正面';
+ show(before);if(resume)play();
+};
+seekbar.oninput=e=>seek(+e.target.value);
+el('loop').onclick=()=>setLoop(loop===-1);
+vid.onloadedmetadata=()=>{if(pending!==null)seek(pending);};
+vid.onplay=()=>{el('play').textContent='暂停';cancelAnimationFrame(anim);anim=requestAnimationFrame(tick);};
+vid.onpause=()=>{el('play').textContent='播放';cancelAnimationFrame(anim);show(frame());};
+vid.onseeked=()=>show(frame());
+vid.onended=()=>{if(loop!==-1){seek(times[loop]);play();}};
+if(!el('app').requestFullscreen)el('fullscreen').hidden=true;
+el('fullscreen').onclick=async()=>{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else await el('app').requestFullscreen();
+};
+document.addEventListener('fullscreenchange',()=>{el('fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏';});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.code==='Space')toggle();
+ else if(e.key==='ArrowLeft')step(e.shiftKey?-10:-1);
+ else if(e.key==='ArrowRight')step(e.shiftKey?10:1);
+ else if(e.code==='KeyL'&&wet())setLoop(loop===-1);
+ else if(/^[1-6]$/.test(e.key))choose(rigs[Number(e.key)-1]);
+ else return;
+ e.preventDefault();
+});
+choose(rigs[1],false);
+</script>
+</body>
+</html>

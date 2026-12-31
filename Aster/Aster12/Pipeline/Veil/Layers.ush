@@ -1,0 +1,80 @@
+// Real-time camera-space body silhouette + distance-adaptive 13-tap optical filter.
+// Reads ONLY this character's private show-only InnerPass (960x600 PF_FloatRGBA).
+// RGB = true linear underlying color (skin / blue bra / dark plaid skirt), A = SceneDepth cm.
+float4 bakedMeta = Texture2DSample(UnderData, UnderDataSampler, UV0);
+float bakedGap = bakedMeta.r * 4.5;
+float3 vN = normalize(Ns + .000001);
+float3 vRay = normalize(Ray + .000001);
+float nvP = saturate(abs(dot(vRay, vN)));
+float wetA = saturate(Wetness);
+float mipBaked = lerp(4.8, 1.1, wetA * (1. - smoothstep(.6, 2.8, bakedGap)));
+float4 bakedCol = Texture2DSampleLevel(UnderColor, UnderColorSampler, UV0, mipBaked);
+float bakedCov = bakedCol.a * lerp(1., smoothstep(.08, .45, nvP), smoothstep(1.6, 3.2, bakedGap));
+float3 outRGB = bakedCol.rgb;
+float outCov = bakedCov;
+
+BRANCH if (InnerReady > .5)
+{
+    float2 uvMain = (Parameters.SvPosition.xy - View.ViewRectMin.xy) * View.ViewSizeAndInvSize.zw;
+    float2 projRatio = float2(CapProj.x / max(.001, abs(View.ViewToClip[0][0])),
+                              CapProj.y / max(.001, abs(View.ViewToClip[1][1])));
+    float2 sampleV = saturate(.5 + (uvMain - .5) * projRatio);
+    float2 resV = float2(960., 600.);
+    float2 invRes = 1. / resV;
+    float maxDist = max(6.5, DepthRange * 2.2);
+
+    // Stage 1: center + 4 cross taps (+-2 px) to estimate local surface gap
+    float estDist = maxDist;
+    float roughHit = 0.;
+    const float2 pOff[5] = {float2(0,0), float2(2,0), float2(-2,0), float2(0,2), float2(0,-2)};
+    [unroll] for (int k = 0; k < 5; ++k)
+    {
+        float4 pr = Texture2DSampleLevel(InnerPass, InnerPassSampler, saturate(sampleV + pOff[k] * projRatio * invRes), 0.);
+        float d = pr.a - OuterDepth;
+        float ok = step(.004, max(pr.r, max(pr.g, pr.b))) * step(-.35, d) * step(d, maxDist);
+        if (ok > .5) { estDist = min(estDist, max(.05, d)); roughHit += .2; }
+    }
+    float estGap = (roughHit > .01 ? estDist : max(3.5, bakedGap)) * max(.38, nvP);
+    float blurStep = lerp(3.2, 1.8, wetA * (1. - smoothstep(.6, 3.0, estGap)));
+
+    // Stage 2: 13-tap distance-adaptive bilateral Gaussian/Poisson disk
+    const float2 disk[13] = {
+        float2(0., 0.),
+        float2(1., 0.), float2(-1., 0.), float2(0., 1.), float2(0., -1.),
+        float2(1.1, 1.1), float2(-1.1, 1.1), float2(1.1, -1.1), float2(-1.1, -1.1),
+        float2(2.0, 0.), float2(-2.0, 0.), float2(0., 2.0), float2(0., -2.0)
+    };
+    const float wts[13] = {
+        1.0,
+        .82, .82, .82, .82,
+        .56, .56, .56, .56,
+        .35, .35, .35, .35
+    };
+
+    float3 sumRGB = 0.;
+    float validW = 0.;
+    float totalW = 0.;
+    [unroll] for (int i = 0; i < 13; ++i)
+    {
+        float2 uvT = saturate(sampleV + disk[i] * blurStep * projRatio * invRes);
+        float4 pr = Texture2DSampleLevel(InnerPass, InnerPassSampler, uvT, 0.);
+        float d = pr.a - OuterDepth;
+        float hasColor = step(.004, max(pr.r, max(pr.g, pr.b)));
+        float inFront = step(-.35, d) * (1. - smoothstep(maxDist * .72, maxDist, d));
+        float w = wts[i];
+        float vw = w * hasColor * inFront;
+        sumRGB += pr.rgb * vw;
+        validW += vw;
+        totalW += w;
+    }
+
+    float liveCov = smoothstep(.08, .92, saturate(validW / max(.001, totalW)));
+    // Softly attenuate at extreme grazing silhouettes only if backed weakly
+    liveCov *= smoothstep(.02, .22, nvP);
+    if (validW > .001)
+    {
+        outRGB = sumRGB / validW;
+    }
+    outCov = liveCov;
+}
+return float4(max(0.xxx, outRGB), saturate(outCov));
