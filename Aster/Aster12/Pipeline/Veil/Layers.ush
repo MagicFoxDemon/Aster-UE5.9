@@ -35,7 +35,7 @@ BRANCH if (InnerReady > .5)
         if (ok > .5) { estDist = min(estDist, max(.05, d)); roughHit += .2; }
     }
     float estGap = (roughHit > .01 ? estDist : max(3.5, bakedGap)) * max(.38, nvP);
-    float blurStep = lerp(3.2, 1.8, wetA * (1. - smoothstep(.6, 3.0, estGap)));
+    float blurStep = lerp(3.5, 2.0, wetA * (1. - smoothstep(.6, 3.0, estGap)));
 
     // Stage 2: 13-tap distance-adaptive bilateral Gaussian/Poisson disk
     const float2 disk[13] = {
@@ -68,7 +68,7 @@ BRANCH if (InnerReady > .5)
         totalW += w;
     }
 
-    float liveCov = smoothstep(.08, .92, saturate(validW / max(.001, totalW)));
+    float liveCov = smoothstep(.14, .94, saturate(validW / max(.001, totalW)));
     // Softly attenuate at extreme grazing silhouettes only if backed weakly
     liveCov *= smoothstep(.02, .22, nvP);
     if (validW > .001)

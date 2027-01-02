@@ -275,6 +275,7 @@ void UAsterVeilComponent::UpdateVeil(float Dt,UCameraComponent* Camera,float Vis
             Capture->UpdateComponentToWorld();
             Capture->FOVAngle=CapHFOV;
             Capture->CaptureSceneDeferred();
+            LastCapProj=FVector2f(CapMx,CapMy);
             Shirt->SetVectorParameterValue(TEXT("CapProj"),FLinearColor(CapMx,CapMy,0.f,0.f));
             ++Captures;
         }
@@ -295,6 +296,38 @@ void UAsterVeilComponent::UpdateVeil(float Dt,UCameraComponent* Camera,float Vis
     Shirt->SetScalarParameterValue(TEXT("DryTransfer"),Sat(DryTransfer));
     Shirt->SetScalarParameterValue(TEXT("WetTransfer"),Sat(WetTransfer));
     Shirt->SetScalarParameterValue(TEXT("AbsorbTint"),Sat(AbsorbTint));
+    Shirt->SetScalarParameterValue(TEXT("DyeFilter"),Sat(DyeFilter));
+    Shirt->SetScalarParameterValue(TEXT("Porosity"),Sat(Porosity));
+    Shirt->SetScalarParameterValue(TEXT("WetDeepen"),Sat(WetDeepen));
+    Shirt->SetScalarParameterValue(TEXT("WetMaskMode"),float(FMath::Clamp(WetMaskMode,0,5)));
+    Shirt->SetVectorParameterValue(TEXT("WetParams"),WetParams);
+    if(WetMaskTex)
+    {
+        Shirt->SetTextureParameterValue(TEXT("WetMask"),WetMaskTex);
+    }
+    else
+    {
+        if(!DefaultWhiteMask)
+        {
+            DefaultWhiteMask=UTexture2D::CreateTransient(2,2,PF_B8G8R8A8);
+            if(DefaultWhiteMask)
+            {
+                DefaultWhiteMask->SRGB=false;
+                DefaultWhiteMask->NeverStream=true;
+                DefaultWhiteMask->Filter=TF_Bilinear;
+                DefaultWhiteMask->AddressX=TA_Clamp;
+                DefaultWhiteMask->AddressY=TA_Clamp;
+                if(FTexture2DMipMap* Mip=&DefaultWhiteMask->GetPlatformData()->Mips[0])
+                {
+                    FColor* Dst=static_cast<FColor*>(Mip->BulkData.Lock(LOCK_READ_WRITE));
+                    for(int32 I=0;I<4;++I)Dst[I]=FColor::White;
+                    Mip->BulkData.Unlock();
+                    DefaultWhiteMask->UpdateResource();
+                }
+            }
+        }
+        if(DefaultWhiteMask)Shirt->SetTextureParameterValue(TEXT("WetMask"),DefaultWhiteMask);
+    }
     Shirt->SetScalarParameterValue(TEXT("FilmGloss"),Sat(FilmGloss));
     Shirt->SetScalarParameterValue(TEXT("Droplet"),Sat(Droplet));
     Shirt->SetScalarParameterValue(TEXT("FilmLevel"),Sat(FilmLevel));
@@ -345,7 +378,8 @@ void UAsterVeilComponent::UpdateRain(float Delta)
     Pulse*=FMath::Exp(-FMath::Max(0.f,SkinDrying)*Delta);
     const float A=Sat(PreviewFace()),L=Sat(FMath::Max(Pulse.Y,LeftHandWater)),R=Sat(FMath::Max(Pulse.Z,RightHandWater));
     if(FMath::Max3(A,L,R)<.005f && !Field && LeftSleeve<=0.f && RightSleeve<=0.f && Wetness<=0.f)
-        {if(WetFace || WetHands)RestoreSkin();return;}
+        {if(bManageSkinMaterials && (WetFace || WetHands))RestoreSkin();return;}
+    if(!bManageSkinMaterials)return;
     if(SkinInitFailed || !FaceBase || !HandsBase)return;
     if(!WetFace)
     {
@@ -372,6 +406,34 @@ void UAsterVeilComponent::UpdateRain(float Delta)
         MI->SetVectorParameterValue(TEXT("RainTime"),FLinearColor(SkinClock,HandDownL,HandDownR));
         MI->SetScalarParameterValue(TEXT("SkinGloss"),Sat(SkinGloss));
         MI->SetScalarParameterValue(TEXT("SkinDrops"),Sat(SkinDrops));
+        MI->SetScalarParameterValue(TEXT("ArmGuard"),bArmGuard?1.f:0.f);
+    }
+    if(WetHands && bFullBodyCov)
+    {
+        if(auto* FullT=LoadObject<UTexture>(nullptr,TEXT("/Game/Veil/Maps/T_V_BodyNew.T_V_BodyNew")))
+            WetHands->SetTextureParameterValue(TEXT("Coverage"),FullT);
+    }
+}
+void UAsterVeilComponent::SetProxySlotVisible(int32 SlotIdx,bool bVisible)
+{
+    if(Proxy && SlotIdx>=0 && SlotIdx<Proxy->GetNumMaterials())
+    {
+        Proxy->ShowMaterialSection(SlotIdx,SlotIdx,bVisible,0);
+    }
+}
+void UAsterVeilComponent::SetSkinArmGuard(bool bEnable)
+{
+    bArmGuard=bEnable;
+    if(WetHands)WetHands->SetScalarParameterValue(TEXT("ArmGuard"),bArmGuard?1.f:0.f);
+}
+void UAsterVeilComponent::SetSkinFullBody(bool bFull)
+{
+    bFullBodyCov=bFull;
+    if(WetHands)
+    {
+        const TCHAR* Path=bFull?TEXT("/Game/Veil/Maps/T_V_BodyNew.T_V_BodyNew"):TEXT("/Game/Veil/Maps/T_V_BodyOld.T_V_BodyOld");
+        if(auto* CovT=LoadObject<UTexture>(nullptr,Path))
+            WetHands->SetTextureParameterValue(TEXT("Coverage"),CovT);
     }
 }
 void UAsterVeilComponent::EndPlay(const EEndPlayReason::Type Reason)

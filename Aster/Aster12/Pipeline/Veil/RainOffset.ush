@@ -1,24 +1,115 @@
-// All distances in cm. UV0 layout for this white garment only.
-// Weighted inward motion respects the exact baked clearance map (0..10 mm). No displacement at zero water.
-float4 pull=Texture2DSampleLevel(PullMap,PullMapSampler,UV0,1.);
-float zone=round(Texture2DSampleLevel(Lining,LiningSampler,UV0,0.).a*8.);
-float w=zone==1.?ZoneWet.x:(zone==2.?ZoneWet.y:(zone==7.?ZoneWet.z:
-    (zone==3.||zone==5.?SleeveWet.x:(zone==4.||zone==6.?SleeveWet.y:0.))));
-float amount=max(w,SleeveWet.z);
-BRANCH if(FieldReady>.5){
-    // Smooth wet/dry border at the scale of the garment's coarse vertex spacing.
-    float3 p=Texture2DSampleLevel(Water,WaterSampler,UV0,0.).rgb;
-    float3 acc=0.;
-    [unroll] for(int i=0;i<4;++i)
+// All distances in cm. Inward wet cling moves only when UseBakedData > 0.5 (safety clearance baked).
+// Syncs with the unified WetMaskMode / WetParams / WetMask field so dry regions stay completely static.
+if (UseBakedData < .5) return float3(0., 0., 0.);
+
+struct FVeilOff
+{
+    float hash3(float3 p)
     {
-        float2 d=float2(i<2?(i==0?1.:-1.):0.,i>=2?(i==2?1.:-1.):0.)*.0077;
-        acc+=Texture2DSampleLevel(Water,WaterSampler,UV0+d,0.).rgb;
+        p = frac(p * 0.3183099 + float3(0.11, 0.17, 0.23));
+        p *= 17.0;
+        return frac(p.x * p.y * p.z * (p.x + p.y + p.z));
     }
-    float3 soaked=(.43*p+.1425*acc)*saturate(WetMix);
-    amount=max(amount,max(soaked.x,max(soaked.y,.46*soaked.z)));
+    float noise3(float3 x)
+    {
+        float3 i = floor(x);
+        float3 f = frac(x);
+        f = f * f * (3.0 - 2.0 * f);
+        float n000 = hash3(i + float3(0., 0., 0.));
+        float n100 = hash3(i + float3(1., 0., 0.));
+        float n010 = hash3(i + float3(0., 1., 0.));
+        float n110 = hash3(i + float3(1., 1., 0.));
+        float n001 = hash3(i + float3(0., 0., 1.));
+        float n101 = hash3(i + float3(1., 0., 1.));
+        float n011 = hash3(i + float3(0., 1., 1.));
+        float n111 = hash3(i + float3(1., 1., 1.));
+        float nx00 = lerp(n000, n100, f.x);
+        float nx10 = lerp(n010, n110, f.x);
+        float nx01 = lerp(n001, n101, f.x);
+        float nx11 = lerp(n011, n111, f.x);
+        return lerp(lerp(nx00, nx10, f.y), lerp(nx01, nx11, f.y), f.z);
+    }
+};
+FVeilOff VO;
+
+float4 pull = Texture2DSampleLevel(PullMap, PullMapSampler, UV0, 1.);
+float masterWet = saturate(max(SleeveWet.z, max(ZoneWet.x, max(ZoneWet.y, max(SleeveWet.x, SleeveWet.y)))));
+float3 refC = (dot(Center, Center) > 1.0) ? Center : (ObjPosWS + float3(0., 0., 138.));
+float3 F = dot(Fwd, Fwd) > .01 ? normalize(Fwd) : float3(1., 0., 0.);
+float3 R = dot(Rgt, Rgt) > .01 ? normalize(Rgt) : float3(0., -1., 0.);
+float3 U = normalize(cross(R, F));
+float3 relP = PosWS - refC;
+float relF = dot(relP, F), relR = dot(relP, R), relU = dot(relP, U);
+float n1 = VO.noise3(relP * .11);
+float n2 = VO.noise3(relP * .27 + 7.3);
+
+int modeI = int(round(WetMaskMode));
+float amount = masterWet;
+if (modeI == 0)
+{
+    float zone = round(Texture2DSampleLevel(Lining, LiningSampler, UV0, 0.).a * 8.);
+    float w = zone == 1. ? ZoneWet.x : (zone == 2. ? ZoneWet.y : (zone == 7. ? ZoneWet.z :
+        (zone == 3. || zone == 5. ? SleeveWet.x : (zone == 4. || zone == 6. ? SleeveWet.y : 0.))));
+    amount = max(w, SleeveWet.z);
 }
-float shift=1.0*pull.r*saturate(ClothPull)*smoothstep(.035,.80,amount);
-float wrinkle=saturate(2.*(pull.g-.50));
-float3 n=normalize(VertexN+.000001);
-float3 down=float3(0.,0.,-1.)+n*n.z;
-return shift*(-n*(.94-.48*wrinkle)+.22*down);
+else if (modeI == 1)
+{
+    float cutU = lerp(-84., -18., saturate(WetParams.x));
+    float drip = (n1 - .5) * 10. - pow(saturate(n2), 2.) * 11.;
+    amount = smoothstep(cutU + drip - 5.5, cutU + drip + 5.5, relU) * masterWet;
+}
+else if (modeI == 2)
+{
+    float cutU = lerp(-88., -18., saturate(WetParams.x));
+    float wick = (n1 - .5) * 8. + (n2 - .5) * 4.;
+    amount = (1. - smoothstep(cutU + wick - 4.5, cutU + wick + 4.5, relU)) * masterWet;
+}
+else if (modeI == 3)
+{
+    float spotR = (WetParams.x - .5) * 34.;
+    float spotU = lerp(-80., -20., saturate(WetParams.y));
+    float rad = max(6., WetParams.z);
+    float dSpot = length(float3(relR - spotR, (relU - spotU) * .92, min(0., relF + 1.5) * 1.5));
+    float warp = (n1 - .5) * rad * .58 + (n2 - .5) * rad * .26;
+    amount = (1. - smoothstep(rad * .45, rad * 1.05, dSpot + warp)) * masterWet;
+}
+else if (modeI == 4)
+{
+    float frontGate = smoothstep(-4., 2.5, relF);
+    float r0 = (WetParams.x - .5) * 28.;
+    float uEnd0 = lerp(-32., -78., saturate(WetParams.y));
+    float cx0 = r0 + sin(relU * .17 + 0.6) * 1.8 + (n1 - .5) * 3.0;
+    float w0 = 1.85 + 1.25 * exp(-pow((relU - uEnd0) / 3.4, 2.)) + (n2 - .5) * .8;
+    float v0 = smoothstep(uEnd0 - 3., uEnd0 + 1.5, relU) * (1. - smoothstep(-21., -14., relU));
+    float s0 = (1. - smoothstep(max(.5, w0 * .52), max(1.1, w0 * 1.28), abs(relR - cx0))) * v0;
+    float r1 = r0 - 8.5;
+    float uEnd1 = uEnd0 + 11.;
+    float cx1 = r1 + sin(relU * .17 + 2.9) * 1.8 + (n1 - .5) * 3.0;
+    float w1 = 1.85 + 1.25 * exp(-pow((relU - uEnd1) / 3.4, 2.)) + (n2 - .5) * .8;
+    float v1 = smoothstep(uEnd1 - 3., uEnd1 + 1.5, relU) * (1. - smoothstep(-21., -14., relU));
+    float s1 = (1. - smoothstep(max(.5, w1 * .52), max(1.1, w1 * 1.28), abs(relR - cx1))) * v1;
+    amount = max(s0, s1) * frontGate * masterWet;
+}
+else if (modeI == 5)
+{
+    amount = saturate(Texture2DSampleLevel(WetMask, WetMaskSampler, UV0, 0.).r * masterWet);
+}
+
+BRANCH if (FieldReady > .5)
+{
+    float3 p = Texture2DSampleLevel(Water, WaterSampler, UV0, 0.).rgb;
+    float3 acc = 0.;
+    [unroll] for (int i = 0; i < 4; ++i)
+    {
+        float2 d = float2(i < 2 ? (i == 0 ? 1. : -1.) : 0., i >= 2 ? (i == 2 ? 1. : -1.) : 0.) * .0077;
+        acc += Texture2DSampleLevel(Water, WaterSampler, UV0 + d, 0.).rgb;
+    }
+    float3 soaked = (.43 * p + .1425 * acc) * saturate(WetMix);
+    amount = max(amount, max(soaked.x, max(soaked.y, .46 * soaked.z)));
+}
+
+float shift = 1.0 * pull.r * saturate(ClothPull) * smoothstep(.035, .80, amount);
+float wrinkle = saturate(2. * (pull.g - .50));
+float3 n = normalize(VertexN + .000001);
+float3 down = float3(0., 0., -1.) + n * n.z;
+return shift * (-n * (.94 - .48 * wrinkle) + .22 * down);

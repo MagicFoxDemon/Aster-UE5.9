@@ -1,127 +1,161 @@
-// UV0 stores permitted transfer regions, thickness response, fold language and tension creases.
-// Underlying color comes from real Body (skin + blue bra) + Bottoms (dark plaid skirt).
-// DoubleLayer overrides underRGB/bodyCov/gapCm via the shared upstream InnerProbe node.
-float4 fabricV=Texture2DSample(Field,FieldSampler,UV0);
-float4 backingV=Texture2DSample(Lining,LiningSampler,UV0);
-float4 wetV=Texture2DSampleLevel(Water,WaterSampler,UV0,0.)*step(.5,FieldReady);
-float zoneV=round(Texture2DSampleLevel(Lining,LiningSampler,(floor(UV0*2048.)+.5)/2048.,0.).a*8.);
-float zoneGainV=zoneV==1.?ZoneWet.x:(zoneV==2.?ZoneWet.y:(zoneV==7.?ZoneWet.z:
-    (zoneV==3.||zoneV==5.?SleeveWet.x:(zoneV==4.||zoneV==6.?SleeveWet.y:0.))));
-float3 eventsV=wetV.rgb*max(0.xxx,WetMix.rgb);
-float soakedV=max(max(zoneGainV,SleeveWet.z),saturate(max(eventsV.r,max(eventsV.g,eventsV.b))));
-float filmV=saturate(FilmLevel*max(wetV.a,max(zoneGainV,SleeveWet.z)*.74));
-float noiseV=backingV.b-.5;
+// Universal colored-cloth translucent & wet shading driven by unified WetField.
+// WetField = float4(wetnessV, filmV, wetBorderV, noiseV) from WetMask.ush.
+// UseBakedData = 1 uses baked Field/UnderColor/UnderData/PullMap (e.g. VNew);
+// UseBakedData = 0 works out-of-the-box with zero extra baked textures on any garment.
+float wetnessV = WetField.x;
+float filmV = WetField.y;
+float wetBorderV = WetField.z;
+float noiseV = WetField.w;
+float fadeV = 1. - smoothstep(.002, .009, max(pixelV.x, pixelV.y));
 
-// Keep organic capillary breakup at the wet/dry boundary without noisy washes inside.
-float edgeDeltaV=fwidth(soakedV)*.00125/max(.0002,max(pixelV.x,pixelV.y));
-float wetEdgeV=smoothstep(.025,.16,soakedV)*(1.-smoothstep(.40,.92,soakedV))*smoothstep(.003,.071,edgeDeltaV);
-float wetnessV=saturate(soakedV+(.32*wetEdgeV+.12*soakedV*(1.-soakedV))*noiseV);
-wetnessV=lerp(wetnessV,smoothstep(.035,.72,wetnessV),.55);
-float fadeV=1.-smoothstep(.002,.009,max(pixelV.x,pixelV.y));
+float3 vV = normalize(Ray + .000001);
+float3 nV = normalize(Ns + .000001);
+float3 sunV = normalize(SunDir + .000001);
+float nvV = saturate(abs(dot(vV, nV)));
+float nL = dot(nV, sunV);
+float3 lumV = float3(.2126, .7152, .0722);
+float3 sunRGB = max(0.xxx, View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
+float sunPower = smoothstep(.065, 1.45, dot(sunRGB, lumV));
+float availableV = 1. - saturate(max(GetPrimitiveData(Parameters).CustomPrimitiveData[3].y, GetPrimitiveData(Parameters).CustomPrimitiveData[3].z));
+float scatterV = ThroughLight * sunPower * availableV * saturate(VisibleSun) * smoothstep(-.18, .72, -dot(sunV, vV));
+float rimV = pow(1. - nvV, 1.8);
 
-float3 vV=normalize(Ray+.000001);
-float3 nV=normalize(Ns+.000001);
-float3 sunV=normalize(SunDir+.000001);
-float nvV=saturate(abs(dot(vV,nV)));
-float nL=dot(nV,sunV);
-float3 lumV=float3(.2126,.7152,.0722);
-float3 sunRGB=max(0.xxx,View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb);
-float sunPower=smoothstep(.065,1.45,dot(sunRGB,lumV));
-float availableV=1.-saturate(max(GetPrimitiveData(Parameters).CustomPrimitiveData[3].y,GetPrimitiveData(Parameters).CustomPrimitiveData[3].z));
-float scatterV=ThroughLight*sunPower*availableV*saturate(VisibleSun)*smoothstep(-.18,.72,-dot(sunV,vV));
-float rimV=pow(1.-nvV,1.8);
-float clothV=saturate(fabricV.r);
-float thinV=saturate(fabricV.g);
-float foldV=(fabricV.b-.5)*2.;
-float crestV=fabricV.a;
+float clothV = saturate(ClothAllow);
+float thinV = saturate(ClothThinness);
+float foldV = 0.;
+float crestV = 0.;
+float gapCm = 1.65;
+float3 underRGB = float3(.86, .59, .48);
+float bodyCov = .65 * smoothstep(.08, .55, nvV);
+float underSkirtMask = 0.;
+float4 pressV = float4(0., .502, 0., 0.);
 
-// Sample baked rest-pose underlying layers (skin / blue bra / skirt)
-float4 underMetaV=Texture2DSample(UnderData,UnderDataSampler,UV0);
-float gapCm=underMetaV.r*4.5;
-float mipV=lerp(4.8,1.1,wetnessV*(1.-smoothstep(.6,2.8,gapCm)));
-float4 underSampleV=Texture2DSampleLevel(UnderColor,UnderColorSampler,UV0,mipV);
-float3 underRGB=underSampleV.rgb;
-float bodyCov=underSampleV.a*lerp(1.,smoothstep(.08,.45,nvV),smoothstep(1.6,3.2,gapCm));
+if (UseBakedData > .5)
+{
+    float4 fabricV = Texture2DSample(Field, FieldSampler, UV0);
+    clothV = saturate(fabricV.r);
+    thinV = saturate(fabricV.g);
+    foldV = (fabricV.b - .5) * 2.;
+    crestV = fabricV.a;
+
+    float4 underMetaV = Texture2DSample(UnderData, UnderDataSampler, UV0);
+    gapCm = underMetaV.r * 4.5;
+    underSkirtMask = saturate(underMetaV.a);
+    float mipV = lerp(4.8, 1.1, wetnessV * (1. - smoothstep(.6, 2.8, gapCm)));
+    float4 underSampleV = Texture2DSampleLevel(UnderColor, UnderColorSampler, UV0, mipV);
+    underRGB = underSampleV.rgb;
+    bodyCov = underSampleV.a * lerp(1., smoothstep(.08, .45, nvV), smoothstep(1.6, 3.2, gapCm));
+    pressV = Texture2DSample(PullMap, PullMapSampler, UV0);
+}
 /*TRANSFER*/
 
-// Tension fold map (R: cling limit, G: signed fold, B: bright lifted ridge, A: sheen ribbon)
-float4 pressV=Texture2DSample(PullMap,PullMapSampler,UV0);
-float tensionV=(pressV.g-.502)*2.;
-float stretchV=smoothstep(.06,.76,wetnessV)*TensionFold;
-float imprintV=stretchV*(.56+.44*fadeV);
-float squeezeV=pressV.r*ClothPull*imprintV;
-float reliefV=pressV.b*imprintV*(.58+.42*pressV.a);
+float tensionV = (pressV.g - .502) * 2.;
+float stretchV = smoothstep(.06, .76, wetnessV) * TensionFold;
+float imprintV = stretchV * (.56 + .44 * fadeV);
+float squeezeV = pressV.r * ClothPull * imprintV;
+float reliefV = pressV.b * imprintV * (.58 + .42 * pressV.a);
 
-// Effective optical gap combines rest distance, inward wet cling, and lifted air-pocket fold crests
-float foldLiftCm=1.65*reliefV*stretchV+.95*saturate(tensionV)*stretchV+.55*crestV;
-float effectiveGap=max(.05,gapCm-.65*squeezeV+foldLiftCm);
-float proximity=1.-smoothstep(.45,max(1.5,DepthRange),effectiveGap);
-float angleV=.44+.56*smoothstep(.05,.85,nvV);
+// Effective optical gap combines real/baked distance, inward wet cling, and lifted air-pocket fold crests
+float foldLiftCm = 1.65 * reliefV * stretchV + .95 * saturate(tensionV) * stretchV + .55 * crestV;
+float effectiveGap = max(.05, gapCm - .65 * squeezeV + foldLiftCm);
+float proximity = 1. - smoothstep(.45, max(1.5, DepthRange), effectiveGap);
+float angleV = .44 + .56 * smoothstep(.05, .85, nvV);
 
-// Dry thin-cloth body silhouette & air-gap cotton luminosity lift (refs F16CCB91, CC2D78AE)
-float dryTrans=DryTransfer*(.45+.55*proximity)*angleV*clothV*bodyCov*(1.-.55*crestV);
-float airOpen=thinV*(1.-bodyCov);
-float3 baseLit=dryBase*(1.+.06*airOpen*(.45+.55*sunPower*saturate(VisibleSun)));
+// Dry thin-cloth body silhouette & air-gap luminosity lift
+float lumTrans = smoothstep(.04, .68, rawLum);
+float whiteBack = smoothstep(.65, .94, rawLum) * (1. - smoothstep(.08, .28, rawSat));
+float dryLumGate = lerp(lerp(smoothstep(.14, .68, rawLum), 1., saturate(Porosity)), 1., step(.5, UseBakedData));
+float dryTrans = DryTransfer * (.45 + .55 * proximity) * angleV * clothV * bodyCov * (1. - .55 * crestV) * dryLumGate;
+float airOpen = thinV * lerp((1. - bodyCov) * whiteBack * .40, 1. - bodyCov, step(.5, UseBakedData));
+float3 baseLit = dryBase * (1. + .06 * airOpen * (.45 + .55 * sunPower * saturate(VisibleSun)));
 
-// Wet clinging transmission: skin, blue bra & dark plaid skirt!
-float wetCling=(.36+.64*proximity)*(1.-.72*reliefV*stretchV)*(1.-.42*saturate(tensionV)*stretchV);
-float wetTrans=WetTransfer*wetnessV*wetCling*angleV*clothV*bodyCov;
-float opticalV=saturate(dryTrans+wetTrans);
+// Wet clinging transmission factor
+float wetCling = (.36 + .64 * proximity) * (1. - .72 * reliefV * stretchV) * (1. - .42 * saturate(tensionV) * stretchV);
+float wetTrans = WetTransfer * wetnessV * wetCling * angleV * clothV * bodyCov;
 
-// Clean wet cotton base (NO muddy dark blue shift that ruins warm skin tones!)
-float3 wetCotton=baseLit*(1.-saturate(AbsorbTint)*wetnessV*float3(.22,.17,.08)*(.95+.10*noiseV));
-float3 transColor=underRGB*lerp(float3(1.,.99,.98),float3(.96,.97,1.),wetnessV*.30);
-float3 surfaceV=lerp(wetCotton,transColor,opticalV);
+// Physically inspired wet darkening (deepen & saturate dyed cloth instead of turning it gray!)
+float clothLum = rawLum;
+float clothSat = rawSat;
+float deepenW = saturate(WetDeepen) * wetnessV * (.94 + .12 * noiseV);
+float3 wetPow = pow(max(dryBase, .003), 1. + deepenW * (.55 + .55 * clothSat));
+float3 wetDim = baseLit * (1. - saturate(AbsorbTint) * wetnessV * float3(.22, .17, .09) * (.95 + .10 * noiseV));
+float colorAmt = saturate(smoothstep(.06, .28, clothSat) * (1. - smoothstep(.78, .96, clothLum)) + (1. - smoothstep(.18, .62, clothLum)) * .70);
+float3 wetCotton = lerp(wetDim, min(wetDim, wetPow * .96), colorAmt);
 
-// Delicate warm peach-apricot scatter edge along the body silhouette transition
-float silEdge=4.*bodyCov*(1.-bodyCov)*thinV;
-surfaceV+=silEdge*float3(.105,.052,.026)*sunPower*saturate(VisibleSun)*ThroughLight*(.45+.55*(1.-wetnessV));
+// Dye-filtered transmission (Beer-Lambert approx) + Porosity (sheer/lace/black-tights mode)
+float dyeW = saturate(DyeFilter);
+float poreW = saturate(Porosity);
+float3 dyeTint = pow(max(clothRaw, .015), lerp(.45, .85, dyeW));
+float3 clothHue = clothRaw / max(rawMax, .02);
+float3 tintedFilter = lerp(dyeTint, dyeTint * lerp(float3(1., 1., 1.), clothHue, .30), clothSat);
+float solidPass = lerp(1., lumTrans * lumTrans * .94 + .06, dyeW);
+float effPass = lerp(solidPass, 1., poreW);
+float3 solidUnder = underRGB * lerp(float3(1., 1., 1.), tintedFilter, dyeW);
+solidUnder = lerp(solidUnder, underRGB * lerp(float3(.85, .85, .88), clothHue, .45), .16 * clothSat * lumTrans * (1. - poreW));
+float3 porousUnder = underRGB * lerp(tintedFilter, float3(.76, .74, .74), .75);
+float3 transColor = lerp(solidUnder, porousUnder, poreW) * lerp(float3(1., .99, .98), float3(.96, .97, 1.), wetnessV * .24);
+// Sheer/black-tights thicken sharply toward grazing silhouettes
+float sheerAngle = lerp(angleV, pow(saturate(nvV), 1.25), poreW * .78);
+float opticalV = saturate((dryTrans + wetTrans) * effPass * (sheerAngle / max(.05, angleV)));
+float3 surfaceV = lerp(wetCotton, transColor, opticalV);
 
-// Preserve subtle center button placket structure
-float placketV=(1.-smoothstep(.0004,.0018,abs(abs(UV0.x-.503)-.0085)))*smoothstep(.276,.306,UV0.y);
-surfaceV*=1.-.15*placketV*float3(1.,.86,.68);
+// Delicate peach-apricot scatter edge along silhouette transition (attenuated on sharp live DoubleLayer edges)
+float silEdge = 4. * bodyCov * (1. - bodyCov) * thinV * lerp(.10 * whiteBack, 1., step(.5, UseBakedData));
+float3 silTint = lerp(clothHue * float3(.095, .072, .055), float3(.105, .052, .026), whiteBack);
+surfaceV += silEdge * silTint * sunPower * saturate(VisibleSun) * ThroughLight * (.45 + .55 * (1. - wetnessV));
 
-// Broad graphic anime folds
-float pleatV=saturate(PanelContrast)*(.58+.42*fadeV);
-surfaceV*=1.+pleatV*(max(0.,foldV)*float3(.15,.14,.12)+min(0.,foldV)*float3(.44,.39,.28));
-surfaceV+=pleatV*crestV*float3(.085,.080,.076);
+// Legacy VNew button placket structure (disabled for universal garments)
+if (LegacyPlacket > .5)
+{
+    float placketV = (1. - smoothstep(.0004, .0018, abs(abs(UV0.x - .503) - .0085))) * smoothstep(.276, .306, UV0.y);
+    surfaceV *= 1. - .15 * placketV * float3(1., .86, .68);
+}
 
-// Directional backlight lift on thin air-gap fabric in base color
-float mistV=smoothstep(.15,.75,-nL);
-float backV=scatterV*thinV*(.22+.42*mistV+.28*rimV)*(.38+.62*airOpen);
-surfaceV=lerp(surfaceV,float3(.996,.974,.90),saturate(backV*.34));
-surfaceV+=backV*float3(.115,.066,.028);
+// Broad graphic anime folds (zeroed when UseBakedData = 0)
+float pleatV = saturate(PanelContrast) * (.58 + .42 * fadeV);
+surfaceV *= 1. + pleatV * (max(0., foldV) * float3(.15, .14, .12) + min(0., foldV) * float3(.44, .39, .28));
+surfaceV += pleatV * crestV * float3(.085, .080, .076);
 
-// Subtle organic capillary damp border (cool lavender edge, never dark/bruised)
-surfaceV*=1.-float3(.095,.082,.052)*wetEdgeV*(.84+.40*noiseV)*saturate(AbsorbTint*1.15);
+// Directional backlight lift follows cloth hue instead of bleaching colored cloth white
+float mistV = smoothstep(.15, .75, -nL);
+float backV = scatterV * thinV * (.22 + .42 * mistV + .28 * rimV) * (.38 + .62 * airOpen);
+backV *= lerp(smoothstep(.08, .55, rawLum), 1., step(.5, UseBakedData));
+float3 backTint = lerp(clothHue * max(.35, rawMax) * 1.15 + .04, float3(.996, .974, .90), whiteBack);
+surfaceV = lerp(surfaceV, backTint, saturate(backV * lerp(.18, .34, whiteBack)));
+surfaceV += backV * lerp(clothHue * .09, float3(.115, .066, .028), whiteBack);
 
-// Graphic anime tension folds: soft cool lavender valleys & crisp lifted WHITE ridges!
-float lineShadowV=saturate(-tensionV)*imprintV;
-surfaceV*=1.-lineShadowV*.28*float3(.82,.72,.44);
-float ridgeWeightV=lerp(.52,.36,saturate(underMetaV.a));
-float ridgeLiftV=saturate(reliefV*ridgeWeightV+saturate(tensionV)*imprintV*.22);
-surfaceV=lerp(surfaceV,dryBase*float3(1.01,1.01,1.03),ridgeLiftV);
+// Capillary damp border (works on any smooth grayscale WetMask gradient, hue-safe darkening)
+surfaceV *= 1. - wetBorderV * lerp(float3(.14, .12, .09), float3(.24, .21, .18), colorAmt) * saturate(AbsorbTint * 1.1 + .35);
 
-// Clean fold-aligned water sheen (NO noisy 83x63 static speckle dots!)
-float gleamV=filmV*(.53+.47*fadeV);
-float3 reflectedV=normalize(sunV+vV+.00001);
-float lightV=.38+.62*saturate(dot(nV,reflectedV));
-float sheenV=(crestV*.76+.18*smoothstep(.32,.84,foldV)+rimV*.28)*lightV;
-float3 waterColV=lerp(float3(.78,.91,1.),float3(1.,.96,.90),sunPower*.35);
-float beadEdgeV=smoothstep(.17,.63,eventsV.b)*(1.-smoothstep(.7,1.,eventsV.b));
-float waterlineV=smoothstep(.021,.105,abs(ddy(eventsV.b))+.6*abs(ddx(eventsV.b)));
-float bandV=pressV.a*(.26+.74*lightV)*TensionFold;
-float glintV=saturate(FilmGloss)*gleamV*(.008+.48*sheenV+beadEdgeV*(.04+.09*waterlineV)+.48*bandV+.11*rimV);
-surfaceV+=waterColV*glintV;
+// Baked tension folds & lifted air-pocket ridges (active only when UseBakedData = 1)
+float lineShadowV = saturate(-tensionV) * imprintV;
+surfaceV *= 1. - lineShadowV * .28 * float3(.82, .72, .44);
+float ridgeWeightV = lerp(.52, .36, underSkirtMask);
+float ridgeLiftV = saturate(reliefV * ridgeWeightV + saturate(tensionV) * imprintV * .22);
+surfaceV = lerp(surfaceV, dryBase * float3(1.01, 1.01, 1.03), ridgeLiftV);
+
+// Restrained BaseColor water-ridge highlight (main sharp wet sheen moves to EMISSIVE RainGlint.ush!)
+float gleamV = filmV * (.53 + .47 * fadeV);
+float3 reflectedV = normalize(sunV + vV + .00001);
+float lightV = .38 + .62 * saturate(dot(nV, reflectedV));
+float sheenV = (crestV * .55 + .10 * smoothstep(.32, .84, foldV)) * lightV;
+float3 waterColV = lerp(float3(.78, .91, 1.), float3(1., .96, .90), sunPower * .35);
+float wetEvB = (UseBakedData > .5 && FieldReady > .5) ? Texture2DSampleLevel(Water, WaterSampler, UV0, 0.).b * max(0., WetMix.b) : 0.;
+float beadEdgeV = smoothstep(.17, .63, wetEvB) * (1. - smoothstep(.7, 1., wetEvB));
+float waterlineV = smoothstep(.021, .105, abs(ddy(wetEvB)) + .6 * abs(ddx(wetEvB)));
+float bandV = pressV.a * (.26 + .74 * lightV) * TensionFold;
+float baseGlintScale = lerp(.35, 1.0, smoothstep(.12, .75, clothLum));
+float glintV = saturate(FilmGloss) * gleamV * baseGlintScale * (.22 * sheenV + beadEdgeV * (.04 + .09 * waterlineV) + .26 * bandV);
+surfaceV += waterColV * glintV;
 
 // Selective tracked meniscus drip heads from RainTips.ush
-surfaceV*=1.-Beads.y*float3(.42,.33,.20);
-surfaceV+=waterColV*(Beads.x*.18+Beads.z*.74+Beads.w*.58);
+surfaceV *= 1. - Beads.y * float3(.42, .33, .20);
+surfaceV += waterColV * (Beads.x * .18 + Beads.z * .74 + Beads.w * .58);
 
-// Smooth low roughness on wet film so Aster lighting yields authentic anime wet highlights
-roughV=lerp(roughV,.23+.03*noiseV,gleamV*FilmGloss);
-roughV-=crestV*.055;
+// Drop roughness strongly in wet film areas so Aster specular catches crisp liquid highlights
+roughV = lerp(roughV, .15 + .03 * noiseV, gleamV * FilmGloss);
+roughV -= crestV * .045;
 
-if(DebugVeil>1.5)return float4(saturate(underRGB*bodyCov),.78);
-if(DebugVeil>.5)return float4(saturate(float3(eventsV.r+eventsV.b,eventsV.b+zoneGainV+.04,eventsV.g)+.035),.78);
-return float4(clamp(surfaceV,.002,.996),clamp(roughV,.16,.89));
+if (DebugVeil > 1.5) return float4(saturate(underRGB * bodyCov), .78);
+if (DebugVeil > .5) return float4(saturate(float3(wetnessV, wetBorderV, filmV)), .78);
+return float4(clamp(surfaceV, .002, .996), clamp(roughV, .12, .89));

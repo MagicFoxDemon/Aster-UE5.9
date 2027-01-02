@@ -1,0 +1,142 @@
+// Unified pixel-space wetness field driven by a single 0..1 grayscale concept.
+// Returns float4(wetnessV, filmV, wetBorderV, noiseV).
+// Modes (WetMaskMode):
+//   0 = Full garment (or baked discrete zones when UseBakedData > 0.5)
+//   1 = Upper body rain (top-down with organic drip edge)
+//   2 = Lower body wade (bottom-up with capillary wick edge)
+//   3 = Local splash spot (organic noise-warped radial stain)
+//   4 = Vertical streaks (2 meandering downward water trails with bulbous tips)
+//   5 = Custom grayscale WetMask texture (UV0.r * masterWet)
+struct FVeilNoise
+{
+    float hash3(float3 p)
+    {
+        p = frac(p * 0.3183099 + float3(0.11, 0.17, 0.23));
+        p *= 17.0;
+        return frac(p.x * p.y * p.z * (p.x + p.y + p.z));
+    }
+    float noise3(float3 x)
+    {
+        float3 i = floor(x);
+        float3 f = frac(x);
+        f = f * f * (3.0 - 2.0 * f);
+        float n000 = hash3(i + float3(0., 0., 0.));
+        float n100 = hash3(i + float3(1., 0., 0.));
+        float n010 = hash3(i + float3(0., 1., 0.));
+        float n110 = hash3(i + float3(1., 1., 0.));
+        float n001 = hash3(i + float3(0., 0., 1.));
+        float n101 = hash3(i + float3(1., 0., 1.));
+        float n011 = hash3(i + float3(0., 1., 1.));
+        float n111 = hash3(i + float3(1., 1., 1.));
+        float nx00 = lerp(n000, n100, f.x);
+        float nx10 = lerp(n010, n110, f.x);
+        float nx01 = lerp(n001, n101, f.x);
+        float nx11 = lerp(n011, n111, f.x);
+        float nxy0 = lerp(nx00, nx10, f.y);
+        float nxy1 = lerp(nx01, nx11, f.y);
+        return lerp(nxy0, nxy1, f.z);
+    }
+};
+FVeilNoise VN;
+
+float3 refC = (dot(Center, Center) > 1.0) ? Center : (ObjPosWS + float3(0., 0., 138.));
+float3 F = dot(Fwd, Fwd) > .01 ? normalize(Fwd) : float3(1., 0., 0.);
+float3 R = dot(Rgt, Rgt) > .01 ? normalize(Rgt) : float3(0., -1., 0.);
+float3 U = normalize(cross(R, F));
+float3 relP = PosWS - refC;
+float relF = dot(relP, F);
+float relR = dot(relP, R);
+float relU = dot(relP, U);
+
+float n1 = VN.noise3(relP * .11);
+float n2 = VN.noise3(relP * .27 + 7.3);
+float fiber3 = VN.noise3(relP * .45 + 19.1);
+
+float masterWet = saturate(max(SleeveWet.z, max(ZoneWet.x, max(ZoneWet.y, max(SleeveWet.x, SleeveWet.y)))));
+float4 backingV = Texture2DSample(Lining, LiningSampler, UV0);
+float4 wetV = Texture2DSampleLevel(Water, WaterSampler, UV0, 0.) * step(.5, FieldReady);
+float3 eventsV = wetV.rgb * max(0.xxx, WetMix.rgb);
+
+int modeI = int(round(WetMaskMode));
+float baseWet = masterWet;
+if (modeI == 0)
+{
+    if (UseBakedData > .5)
+    {
+        float zoneV = round(Texture2DSampleLevel(Lining, LiningSampler, (floor(UV0 * 2048.) + .5) / 2048., 0.).a * 8.);
+        float zoneGainV = zoneV == 1. ? ZoneWet.x : (zoneV == 2. ? ZoneWet.y : (zoneV == 7. ? ZoneWet.z :
+            (zoneV == 3. || zoneV == 5. ? SleeveWet.x : (zoneV == 4. || zoneV == 6. ? SleeveWet.y : 0.))));
+        baseWet = max(zoneGainV, SleeveWet.z);
+    }
+    baseWet = lerp(baseWet, saturate(baseWet + (n1 - .5) * .22 * baseWet * (1. - baseWet)), .65);
+}
+else if (modeI == 1)
+{
+    // Upper body rain: WetParams.x controls cutoff height (0..1)
+    float cutU = lerp(-84., -18., saturate(WetParams.x));
+    float drip = (n1 - .5) * 10. - pow(saturate(n2), 2.) * 11.;
+    float mask = smoothstep(cutU + drip - 5.5, cutU + drip + 5.5, relU);
+    baseWet = mask * masterWet;
+}
+else if (modeI == 2)
+{
+    // Lower body wade: WetParams.x controls waterline height (0..1)
+    float cutU = lerp(-88., -18., saturate(WetParams.x));
+    float wick = (n1 - .5) * 8. + (n2 - .5) * 4.;
+    float mask = 1. - smoothstep(cutU + wick - 4.5, cutU + wick + 4.5, relU);
+    baseWet = mask * masterWet;
+}
+else if (modeI == 3)
+{
+    // Local splash spot: x = horizontal pos (0..1), y = vertical pos (0..1), z = radius cm
+    float spotR = (WetParams.x - .5) * 34.;
+    float spotU = lerp(-76., -16., saturate(WetParams.y));
+    float rad = max(5., WetParams.z * .72);
+    float dSpot = length(float3(relR - spotR, (relU - spotU) * .92, min(0., relF + 1.5) * 1.5));
+    float warp = (n1 - .5) * rad * .58 + (n2 - .5) * rad * .26;
+    float mask = 1. - smoothstep(rad * .45, rad * 1.05, dSpot + warp);
+    baseWet = mask * masterWet;
+}
+else if (modeI == 4)
+{
+    // Vertical downward water streaks on front hemisphere
+    float frontGate = smoothstep(-4., 2.5, relF);
+    float r0 = (WetParams.x - .5) * 28.;
+    float uEnd0 = lerp(-32., -78., saturate(WetParams.y));
+    float cx0 = r0 + sin(relU * .17 + 0.6) * 1.8 + (n1 - .5) * 3.0;
+    float w0 = 1.85 + 1.25 * exp(-pow((relU - uEnd0) / 3.4, 2.)) + (n2 - .5) * .8;
+    float v0 = smoothstep(uEnd0 - 3., uEnd0 + 1.5, relU) * (1. - smoothstep(-21., -14., relU));
+    float s0 = (1. - smoothstep(max(.5, w0 * .52), max(1.1, w0 * 1.28), abs(relR - cx0))) * v0;
+
+    float r1 = r0 - 8.5;
+    float uEnd1 = uEnd0 + 11.;
+    float cx1 = r1 + sin(relU * .17 + 2.9) * 1.8 + (n1 - .5) * 3.0;
+    float w1 = 1.85 + 1.25 * exp(-pow((relU - uEnd1) / 3.4, 2.)) + (n2 - .5) * .8;
+    float v1 = smoothstep(uEnd1 - 3., uEnd1 + 1.5, relU) * (1. - smoothstep(-21., -14., relU));
+    float s1 = (1. - smoothstep(max(.5, w1 * .52), max(1.1, w1 * 1.28), abs(relR - cx1))) * v1;
+
+    baseWet = max(s0, s1) * frontGate * masterWet;
+}
+else if (modeI == 5)
+{
+    // Artist custom grayscale WetMask texture (UV0)
+    float mask = Texture2DSample(WetMask, WetMaskSampler, UV0).r;
+    baseWet = saturate(mask * masterWet);
+}
+
+float soakedV = max(baseWet, saturate(max(eventsV.r, max(eventsV.g, eventsV.b))));
+float noiseV = lerp(fiber3 - .5, backingV.b - .5, step(.5, UseBakedData));
+float wetnessV = saturate(soakedV + .20 * soakedV * (1. - soakedV) * noiseV);
+wetnessV = lerp(wetnessV, smoothstep(.03, .76, wetnessV), .45);
+
+float wetBorderV = smoothstep(.025, .20, wetnessV) * (1. - smoothstep(.34, .78, wetnessV));
+if (modeI == 0 && FieldReady > .5)
+{
+    float2 px = fwidth(UV0);
+    float edgeDeltaV = fwidth(soakedV) * .00125 / max(.0002, max(px.x, px.y));
+    float fwEdge = smoothstep(.025, .16, soakedV) * (1. - smoothstep(.40, .92, soakedV)) * smoothstep(.003, .071, edgeDeltaV);
+    wetBorderV = max(wetBorderV, fwEdge);
+}
+
+float filmV = saturate(FilmLevel * max(wetV.a, soakedV * .84));
+return float4(wetnessV, filmV, wetBorderV, noiseV);

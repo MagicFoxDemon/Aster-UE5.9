@@ -48,6 +48,12 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float PanelContrast=1.f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float WetTransfer=.76f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float AbsorbTint=.38f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float DyeFilter=.82f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float Porosity=0.f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float WetDeepen=.48f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Water") int32 WetMaskMode=0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Water") FLinearColor WetParams=FLinearColor(.52f,.72f,14.f,1.f);
+    UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Water") TObjectPtr<class UTexture2D> WetMaskTex=nullptr;
     UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float FilmGloss=.82f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float Droplet=.52f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite,Category="Veil|Look") float DepthRange=5.2f;
@@ -65,6 +71,13 @@ public:
     UFUNCTION(BlueprintCallable,Category="Veil") void ClearWater();
     UFUNCTION(BlueprintCallable,Category="Veil") void UpdateVeil(float Dt,UCameraComponent* Camera,float VisibleSun=1.f);
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Veil") bool AutoUpdate=true;
+    UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Veil") bool bArmGuard=true;
+    UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Veil|Rain") bool bManageSkinMaterials=true;
+    UFUNCTION(BlueprintCallable,Category="Veil") void SetProxySlotVisible(int32 SlotIdx,bool bVisible);
+    class UTextureRenderTarget2D* GetInnerBuffer() const { return Inner.Get(); }
+    FVector2f GetCapProj() const { return LastCapProj; }
+    void SetSkinArmGuard(bool bEnable);
+    void SetSkinFullBody(bool bFull);
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Veil") float DebugVeil=0.f;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Veil") float WaterSpeed=1.f;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Veil") float SunVisibility=1.f;
@@ -82,6 +95,7 @@ private:
     UPROPERTY(Transient) TObjectPtr<class USceneCaptureComponent2D> Capture;
     UPROPERTY(Transient) TObjectPtr<class UTextureRenderTarget2D> Inner;
     UPROPERTY(Transient) TObjectPtr<class UTexture2D> WetMap;
+    UPROPERTY(Transient) TObjectPtr<class UTexture2D> DefaultWhiteMask;
     TSharedPtr<struct FVeilWet> Field;
     int32 Slot=INDEX_NONE;
     bool Contact=false;
@@ -95,6 +109,8 @@ private:
     FVector3f Pulse=FVector3f::ZeroVector;
     float SkinClock=0.f,HandDownL=0.f,HandDownR=0.f;
     bool SkinInitFailed=false;
+    bool bFullBodyCov=false;
+    FVector2f LastCapProj=FVector2f(2.506f,4.010f);
     float Level=0.f,Elapsed=0.f;
     void RemoveProxy();
     bool CreateProxy();

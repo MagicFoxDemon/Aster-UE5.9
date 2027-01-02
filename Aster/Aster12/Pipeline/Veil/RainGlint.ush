@@ -1,5 +1,25 @@
-// Small high-value tips only. Attenuate local light / moonlight in the absence of sun.
-float sun=saturate(dot(View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb,float3(.2126,.7152,.0722)));
-float local=saturate(GetPrimitiveData(Parameters).CustomPrimitiveData[3].z);
-float brightness=.29+3.10*sun+.45*local;
-return brightness*float3(.86,.968,1.)*(Mist.z+.226*Mist.w);
+// Small high-value drip tips + crisp directional liquid-film specular sheen.
+// Strictly gated by WetField.y and active light so dry regions and dark shadow cavities never glow.
+float sun = saturate(dot(View.AtmosphereLightIlluminanceOnGroundPostTransmittance[0].rgb, float3(.2126, .7152, .0722)));
+float local = saturate(GetPrimitiveData(Parameters).CustomPrimitiveData[3].z);
+float brightness = .29 + 3.10 * sun + .45 * local;
+float3 tipGlow = brightness * float3(.86, .968, 1.) * (Mist.z + .226 * Mist.w);
+
+float film = saturate(WetField.y) * saturate(FilmGloss) * step(DebugVeil, .49);
+float3 filmGlow = 0.xxx;
+if (film > .001)
+{
+    float3 n = normalize(Ns + .000001);
+    float3 v = normalize(Ray + .000001);
+    float3 sunV = normalize(SunDir + .000001);
+    float nv = saturate(abs(dot(n, v)));
+    float3 H = normalize(sunV + v + .00001);
+    float nh = saturate(dot(n, H));
+    float specCore = pow(nh, 28.);
+    float specSoft = pow(nh, 8.) * .22;
+    float rimGlint = pow(1. - nv, 3.2) * .25;
+    float gate = sun * saturate(VisibleSun) + local * .45;
+    float3 specTint = lerp(float3(.82, .92, 1.), float3(1., .97, .92), sun * .4);
+    filmGlow = specTint * film * gate * (specCore * .78 + specSoft + rimGlint * .52);
+}
+return tipGlow + filmGlow;

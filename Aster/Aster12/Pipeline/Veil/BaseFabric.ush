@@ -1,6 +1,13 @@
 // Dry light weave, shared by all three permutations. Coverage stays in the alpha socket.
+// Preserve full color fidelity for dyed/colored fabrics; only softly roll off near-white cotton.
 float2 pixelV=fwidth(UV0);
 float grainFade=1.-smoothstep(.00028,.0012,max(pixelV.x,pixelV.y));
 float threadV=sin(1840.*UV0.x)*sin(1716.*UV0.y)*grainFade;
 float roughV=.775+.031*threadV;
-float3 dryBase=BaseTex.rgb*float3(.827,.828,.898)*(1.+.012*threadV);
+float3 clothRaw=max(BaseTex.rgb,float3(.003,.003,.003));
+float rawLum=dot(clothRaw,float3(.2126,.7152,.0722));
+float rawMax=max(clothRaw.r,max(clothRaw.g,clothRaw.b));
+float rawMin=min(clothRaw.r,min(clothRaw.g,clothRaw.b));
+float rawSat=(rawMax-rawMin)/max(rawMax,.001);
+float whiteRoll=smoothstep(.74,.96,rawLum)*(1.-smoothstep(.06,.22,rawSat));
+float3 dryBase=clothRaw*lerp(float3(1.,1.,1.),float3(.84,.845,.90),whiteRoll)*(1.+.012*threadV);

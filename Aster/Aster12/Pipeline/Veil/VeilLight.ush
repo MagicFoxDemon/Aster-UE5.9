@@ -29,20 +29,26 @@ BRANCH if(gear && key==122. && data.b>=239. && data.b<248. && mode==0u && (flags
     float sideKey=smoothstep(-.55,.55,dot(n,vDir));
 
     float3 vCloth=max(0.xxx,SceneTexturesStruct.GBufferCTexture.Load(int3(p,0)).rgb);
-    float vWhite=smoothstep(.16,.86,dot(vCloth,vY));
+    float vClothLum=dot(vCloth,vY);
+    float vClothMax=max(.002,max(vCloth.r,max(vCloth.g,vCloth.b)));
+    float vClothMin=min(vCloth.r,min(vCloth.g,vCloth.b));
+    float vChroma=saturate((vClothMax-vClothMin)/vClothMax);
+    float vWhiteMode=smoothstep(.60,.90,vClothLum)*(1.-smoothstep(.08,.30,vChroma));
+    float3 vClothNorm=clamp(vCloth/vClothMax,float3(.08,.08,.08),float3(1.,1.,1.));
+    float vWhite=lerp(smoothstep(.06,.52,vClothLum)*.72,smoothstep(.16,.86,vClothLum),vWhiteMode);
     float vLampMax=max(.002,max(vLamp.r,max(vLamp.g,vLamp.b)));
     float3 vLampNorm=vLamp/vLampMax;
 
-    // Directional solar backlight & air-gap cream-gold glow
+    // Directional solar backlight & air-gap glow (white cloth = cream/gold; colored cloth = cloth hue)
     float vThrough=max(vBack,vAmbSun)*vSeen;
     BRANCH if(vThrough>.0001 && (vAir>.001 || vBody>.001))
     {
         float3 vCream=lerp(float3(1.,.89,.72),vLampNorm,.35);
         float3 vPeach=lerp(float3(1.,.58,.40),vLampNorm,.36);
-        // Free-hanging air-gap cloth glows luminous cream/gold against the darker body silhouette
-        float3 vAirGain=vCream*(.24+.32*vWash+.28*vArc+.16*sideKey)*vAir;
-        // Body-backed cloth stays solid inside with only a delicate warm peach subsurface rim
-        float3 vBodyGain=vPeach*(.035*vWash+.34*vEdge*smoothstep(-.45,.50,dot(n,vDir)))*vBody;
+        float3 vAirHue=lerp(lerp(vClothNorm,vLampNorm,.22),vCream,vWhiteMode);
+        float3 vBodyHue=lerp(vClothNorm*1.12,vPeach,vWhiteMode);
+        float3 vAirGain=vAirHue*(.24+.32*vWash+.28*vArc+.16*sideKey)*vAir;
+        float3 vBodyGain=vBodyHue*(.035*vWash+.34*vEdge*smoothstep(-.45,.50,dot(n,vDir)))*vBody;
         scene+=(vAirGain+vBodyGain)*vThrough*(.45+.55*vWhite)*(1.-smoothstep(.52,1.25,dot(scene,vY)));
     }
 
@@ -51,7 +57,8 @@ BRANCH if(gear && key==122. && data.b>=239. && data.b<248. && mode==0u && (flags
     BRANCH if(vLocal>.05 && (vAir>.001 || vBody>.001))
     {
         float3 vSceneTint=clamp(InputScene.rgb/max(.003,vEnergy),float3(.45,.55,.75),float3(1.5,1.5,1.7));
-        float3 vCoolRim=lerp(float3(.76,.88,1.0),vSceneTint,.45);
+        float3 vCoolBase=lerp(float3(.76,.88,1.0),vSceneTint,.45);
+        float3 vCoolRim=lerp(lerp(vClothNorm,vCoolBase,.45),vCoolBase,vWhiteMode);
         float vRimMask=vAir*(.16+.36*vArc)+vBody*(.18*vEdge);
         scene+=vCoolRim*vRimMask*vLocal*(.22+.32*vWhite)*(1.-smoothstep(.35,.95,dot(scene,vY)));
     }
