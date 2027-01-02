@@ -1,0 +1,75 @@
+// Universal procedural micro-surface relief fallback for garments without normal/roughness maps.
+// Pure inline HLSL (zero helper functions) so both DXC SM6 and FXC SM5 compile cleanly.
+// Returns float4(slopeX, slopeY, roughDelta, fade).
+// MicroPreset:
+//   0 = Off
+//   1 = Uniform Twill (45-deg fine diagonal weave for sailor/blazer uniforms)
+//   2 = Cotton / Knit Weave (orthogonal fine cross-weave for shirts/ribbons/swimwear)
+//   3 = Leather Grain (fine organic pebbled hide for cuffs/gloves/belts/boots)
+//   4 = Brushed Metal (anisotropic directional hairlines for clasps/barrettes/armor)
+int preset = int(round(MicroPreset));
+if (preset <= 0 || MicroStrength <= 0.001) return float4(0., 0., 0., 0.);
+
+float scale = max(0.15, MicroScale);
+float2 p = UV0 * scale;
+if (preset == 1) p *= float2(340., 340.);
+else if (preset == 2) p *= float2(420., 420.);
+else if (preset == 3) p *= float2(240., 280.);
+else p *= float2(85., 540.);
+
+float2 fp = fwidth(p);
+float fade = (1. - smoothstep(.18, .72, max(fp.x, fp.y))) * saturate(MicroStrength);
+if (fade <= 0.001) return float4(0., 0., 0., 0.);
+
+float2 a = floor(p);
+float2 t = frac(p);
+t = t * t * (3. - 2. * t);
+float4 h = frac((a.x + float4(0., 1., 0., 1.)) * .1031 + (a.y + float4(0., 0., 1., 1.)) * .1277);
+h = frac(71.19 * h * h * (h + 19.19));
+float nVal = lerp(lerp(h.x, h.y, t.x), lerp(h.z, h.w, t.x), t.y) - .5;
+float2 nSlope = float2(lerp(h.y - h.x, h.w - h.z, t.y), lerp(h.z - h.x, h.w - h.y, t.x));
+
+float2 slope = 0.;
+float rDelta = 0.;
+if (preset == 1)
+{
+    // Uniform Twill: crisp 45-degree diagonal ridges + subtle secondary warp
+    float diag = 6.2831853 * (p.x + p.y);
+    float anti = 6.2831853 * (p.x - p.y) * .5;
+    float sD = cos(diag);
+    float sA = cos(anti) * .28;
+    slope = float2(sD + sA, sD - sA) * .020 + nSlope * .016;
+    rDelta = (sin(diag) * .048 + nVal * .048);
+}
+else if (preset == 2)
+{
+    // Cotton / Knit Weave: soft orthogonal warp & weft
+    float2 w = sin(6.2831853 * p);
+    float2 cw = cos(6.2831853 * p);
+    slope = cw * .018 + nSlope * .014;
+    rDelta = (w.x + w.y) * .032 + nVal * .036;
+}
+else if (preset == 3)
+{
+    // Leather Grain: fine organic pebbled hide
+    float2 p2 = p * 2.13 + float2(7.3, 13.7);
+    float2 a2 = floor(p2);
+    float2 t2 = frac(p2);
+    t2 = t2 * t2 * (3. - 2. * t2);
+    float4 h2 = frac((a2.x + float4(0., 1., 0., 1.)) * .1317 + (a2.y + float4(0., 0., 1., 1.)) * .1731);
+    h2 = frac(63.7 * h2 * h2 * (h2 + 17.3));
+    float n2 = lerp(lerp(h2.x, h2.y, t2.x), lerp(h2.z, h2.w, t2.x), t2.y) - .5;
+    float2 s2 = float2(lerp(h2.y - h2.x, h2.w - h2.z, t2.y), lerp(h2.z - h2.x, h2.w - h2.y, t2.x));
+    slope = (nSlope * .058 + s2 * .038);
+    rDelta = (nVal * .092 + n2 * .060);
+}
+else
+{
+    // Brushed Metal: elongated anisotropic hairlines
+    float wave = sin(6.2831853 * p.y + .28 * sin(6.2831853 * p.x));
+    float dWave = cos(6.2831853 * p.y + .28 * sin(6.2831853 * p.x));
+    slope = float2(nSlope.x * .016, nSlope.y * .048 + dWave * .042);
+    rDelta = (wave * .052 + nVal * .042);
+}
+
+return float4(slope * fade, rDelta * fade, fade);

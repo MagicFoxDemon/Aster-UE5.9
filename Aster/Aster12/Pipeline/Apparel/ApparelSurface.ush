@@ -1,0 +1,20 @@
+// Universal Stylized PBR apparel surface packing (GFL2-inspired PBR base + no-map fallback).
+// Returns float4(baseColor.rgb, finalRoughness).
+float3 albedo = max(Paint.rgb * Tint.rgb, float3(0.004, 0.004, 0.004));
+float id = round(SurfaceId);
+bool isMetal = (id == 1. || id == 2. || id == 6.);
+
+// Subtle micro-tone breakup from procedural micro relief so flat un-textured garments never read as PVC plastic
+float tonalMod = (UseNormalMap > .5) ? 0.0 : (Micro.b * (isMetal ? 0.70 : 0.95));
+// Optional gentle flatness lift keeps shadowless anime textures clean & cohesive
+float lum = dot(albedo, float3(.2126, .7152, .0722));
+float flatAmt = saturate(StylizeFlatness) * (isMetal ? 0.0 : 0.25);
+albedo = lerp(albedo, albedo * lerp(1.04, 0.98, smoothstep(.2, .85, lum)), flatAmt);
+albedo *= (1. + tonalMod);
+
+// Standard ORM roughness straight-through when available; clean scalar fallback otherwise
+float rough = (UseORMMap > .5) ? saturate(ORMSample.g * lerp(0.55, 1.35, saturate(BaseRoughness))) : saturate(BaseRoughness);
+rough += Micro.b;
+rough = clamp(rough, isMetal ? 0.14 : 0.22, 0.94);
+
+return float4(clamp(albedo, .003, .995), rough);

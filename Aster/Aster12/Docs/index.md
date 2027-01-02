@@ -4,6 +4,8 @@
 
 **[Aster Veil 薄布与湿布贴肤](VeilSpec.md)（独立实验模块）。** 支持干态薄布轮廓透光、湿态贴肤/内衣/裙布透色、安全内收形变、动态重力流痕与任意宽高比双层实时捕获对齐。公开仓库仅提供代码、着色器、脚本、通用后期材质与规范文档（不含源自测试 VRM 的角色模型、贴图与录屏视频）。
 
+**[Aster Apparel 通用风格化 PBR 服装](ApparelSpec.md)（Refs #8）。** 将碧蓝档案干净图形化阴影（`AsterClothMacroNL` 宏/微法线解耦、两级闭塞阴影、克制中性色温与暗部天光轮廓提亮）与风格化 PBR 质感融合。提供标准 `Normal + ORM` 直通及零贴图五档程序微纹母材质 `M_Aster_Apparel`，可作为常规服装基底与 `Aster Veil` 分层配合。
+
 **[Aster Balance](Balance.md) 已纳入默认规范。** Weave 延续了原有的 Balance 调整。低角度逆光金属、室内暖灯皮肤、双色灯肤色协调三项默认值均为 1。传入 -BalanceOff 可保留重绘贴图并回到 Layers 后期。 [实拍与结果](../Review/MotionLight/README.md) · [基准录像](../Review/MotionLab/README.md)
 
 **[Aster Motion 默认回归](Motion.md)**　角色着色和受光调整须跑 22 秒动作与五种光照，保留日光检查、多人和全黑验证。[播放前后对照](../Review/MotionLight/index.html) · [结果](../Review/MotionLight/README.md) · [64 号历史对照](../64-MotionRegression.cmd)
@@ -107,6 +109,7 @@
 | [21　Motion 动作回归](Motion.md) | 八段动作、五组光照、日光检查、低角度金属反光与局部光肤色 |
 | [22　Balance 受光](Balance.md) | 钢银反光、暖灯皮肤和双色灯肤色协调 |
 | [23　Weave 织物与肤色](Weave.md) | 布料褶面、绒光、轮廓暖边、彩灯下的固有色与相对高度 |
+| [24　通用风格化 PBR 服装](ApparelSpec.md) | 碧蓝档案干净影型与风格化 PBR 融合、宏微法线解耦、标准 PBR 贴图直通与五档零贴图微纹预设 |
 
 ## 0.7 · 龙翼与龙角
 
