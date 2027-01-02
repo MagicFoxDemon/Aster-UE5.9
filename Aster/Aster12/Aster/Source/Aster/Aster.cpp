@@ -505,7 +505,7 @@ void AAsterMode::SetAO(int32 Mode)
 }
 void AAsterMode::SetInk(int32 Mode)
 {
-    InkMode=FMath::Clamp(Mode,0,4);
+    InkMode=FMath::Clamp(Mode,0,5);
     if(InkVolume.IsValid()) InkVolume->bEnabled=true;
     for(TActorIterator<ACameraActor> It(GetWorld());It;++It)
     {

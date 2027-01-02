@@ -1,0 +1,253 @@
+bool lineSheet=(mode==5u);
+float3 paper=float3(1.15,1.145,1.13);
+float width=saturate((data.a-160.)/31.);
+bool gem=(gear&&key==149.) || (id==244.&&key==44.);
+if(eyes||gem) width=0.;
+if(mode==4u) return pow(width,2.2).xxx;
+BRANCH if(width<.001) return lineSheet ? paper : scene;
+
+float z=DepthPort.r;
+float4 gbufC=SceneTexturesStruct.GBufferCTexture.Load(int3(p,0));
+float3 base=saturate(gbufC.rgb);
+float aoOcc=1.-saturate(gbufC.a);
+// Material scene ports register the GBuffer and scene-depth dependencies.
+float luma=dot(scene,float3(.27,.61,.12));
+float energy=saturate(luma/(.12+dot(base,float3(.27,.61,.12))));
+float shade=smoothstep(.14,.85,energy);
+bool uniformInk=mode==2u||mode==3u;
+float runtimeScale=((flags>>25)&15u)==0u ? 1. : float((flags>>25)&15u)*.125;
+float worldPerPx=2.*z/max(View.ViewToClip[1][1]*View.ViewSizeAndInvSize.y,1.);
+float distanceScale=lerp(1.,.51,smoothstep(.101,.427,worldPerPx*View.ViewSizeAndInvSize.y/1080.));
+float roleScale=uniformInk ? 1. : (face ? .78 : (skin ? .84 : 1.));
+float w=uniformInk ? .74 : width*roleScale*lerp(1.06,.76,shade*LightTaper);
+float size=clamp(LinePixels*runtimeScale*View.ViewSizeAndInvSize.y/1080.*distanceScale*w,0.,4.);
+float wrapWeightT=0.; int2 wrapCoordT=p;
+float gain=0.;
+float guard=clamp(worldPerPx,.006,.75);
+float stepLimit=(hair?.105:(skin||face?.47:.186))+guard*(hair?1.3:1.87);
+
+// Issue #5: Fast axial sentinel precheck skips ~70-80% of flat/smooth interior character pixels when maxR >= 2.
+int maxR=clamp(int(ceil(size)),1,4);
+if(maxR>=2 && aoOcc<=.45)
+{
+    bool flatInterior=true;
+    bool nocturneBits=(flags&((1u<<19)|128u))==(1u<<19);
+    [unroll] for(int si=0;si<4;++si)
+    {
+        int2 ax=(si<2)?int2(si==0?1:-1,0):int2(0,si==2?1:-1);
+        int2 q1=clamp(p+ax,lo,hi);
+        float d1=CalcSceneDepth(uint2(q1))-z;
+        if(d1>stepLimit*.58 || -d1>stepLimit*.88){flatInterior=false;break;}
+        if(d1>.004)
+        {
+            float4 b1=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(q1,0)))*255.);
+            if((flags&(1u<<18))!=0u && b1.a>=192. && b1.a<=223.) b1.a-=32.;
+            if(nocturneBits && b1.a>=160. && b1.a<=191. && b1.r>=1. && b1.r<=160.)
+            {
+                float bk=floor((b1.r-1.)/40.);
+                b1.r=bk==0.?185.:(bk==1.?209.:(bk==2.?197.:226.));
+            }
+            if(abs(b1.r-id)>.5 || (gear && abs(b1.g-key)>.5) || abs(b1.a-data.a)>32.){flatInterior=false;break;}
+        }
+        int2 q2=clamp(p+ax*maxR,lo,hi);
+        float d2=CalcSceneDepth(uint2(q2))-z;
+        if(d2>stepLimit*.58*float(maxR) || -d2>stepLimit*.88*float(maxR)){flatInterior=false;break;}
+        if(d2>.004)
+        {
+            float4 b2=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(q2,0)))*255.);
+            if((flags&(1u<<18))!=0u && b2.a>=192. && b2.a<=223.) b2.a-=32.;
+            if(nocturneBits && b2.a>=160. && b2.a<=191. && b2.r>=1. && b2.r<=160.)
+            {
+                float bk=floor((b2.r-1.)/40.);
+                b2.r=bk==0.?185.:(bk==1.?209.:(bk==2.?197.:226.));
+            }
+            if(abs(b2.r-id)>.5 || (gear && abs(b2.g-key)>.5) || abs(b2.a-data.a)>32.){flatInterior=false;break;}
+        }
+    }
+    BRANCH if(flatInterior) return lineSheet ? paper : scene;
+}
+
+// Issue #12: 4-ring x 8-direction scan tracking outer vs inner hierarchy,
+// convex tip directions (farMask) and closer concave occluders (nearMask) for true ink pooling.
+uint farMask=0u, nearMask=0u;
+float nearStr=0.;
+bool isOuter=false;
+float nearStep=max(.010,stepLimit*.22);
+[loop] for(int ring=1;ring<=4;++ring)
+{
+    if(float(ring)>=size+1. && ring>2) break;
+    int d=ring==1?1:ring-1;
+    [unroll] for(int i=0;i<8;++i)
+    {
+        int2 axis=(i&2)!=0?int2(0,1):int2(1,0);
+        int2 ray=i<4 ? axis*ring : int2(d,(i&2)!=0?-d:d);
+        if((i&1)!=0) ray=-ray;
+        if(i>=4 && ring==2) continue;
+        float ds=sqrt((float)dot(ray,ray));
+        float weight=saturate(size+1.-ds);
+        bool needNear=(ring<=2 && !uniformInk);
+        if(weight<=0. && !needNear) continue;
+        int2 q=clamp(p+ray,lo,hi);
+        float diff=CalcSceneDepth(uint2(q))-z;
+        bool isFar=(diff>.004 && weight>0.);
+        bool isNear=(needNear && diff<-nearStep);
+        if(!isFar && !isNear) continue;
+        float4 b=round(saturate(SceneTexturesStruct.GBufferDTexture.Load(int3(q,0)))*255.);
+        uint owner_b=0u;
+        BRANCH if((flags&(1u<<31))!=0u && b.a>=64. && b.a<=127.)
+        {
+            float4 model_b=SceneTexturesStruct.GBufferBTexture.Load(int3(q,0));
+            if((uint(model_b.a*255.+.5)&15u)==SHADINGMODELID_CLOTH)
+            {
+                owner_b=decoder.AsterReadOwner(SceneTexturesStruct.GBufferATexture.Load(int3(q,0)).xyz,model_b.rgb);
+                if(owner_b>0u && owner_b<=(uint)CrowdSlots) b.a+=96.;
+                else owner_b=0u;
+            }
+        }
+        if((flags&(1u<<18))!=0u && b.a>=192. && b.a<=223.) b.a-=32.;
+        if((flags&((1u<<19)|128u))==(1u<<19) && b.a>=160. && b.a<=191. && b.r>=1. && b.r<=160.)
+        {
+            float bucket=floor((b.r-1.)/40.);
+            b.r=bucket==0.?185.:(bucket==1.?209.:(bucket==2.?197.:226.));
+        }
+        bool other=b.a>=160.&&b.a<=191.&&b.r>=173.&&b.r<=246.;
+        bool otherEye=(b.r==185.&&b.g==143.)||(b.r==173.&&b.g==50.);
+        bool otherSkin=b.r==209.||b.r==210.||(b.r==185.&&b.g==19.);
+        bool otherGem=(b.r==226.&&b.g==149.)||(b.r==244.&&b.g==44.);
+        if(isNear)
+        {
+            bool validNear=other && !otherEye && !otherGem && !(face && otherSkin);
+            if(validNear)
+            {
+                nearMask|=(1u<<uint(i));
+                nearStr=max(nearStr,smoothstep(stepLimit*.18,stepLimit*.95,-diff)*saturate(2.35-ds));
+            }
+            continue;
+        }
+        if(other && ((otherEye && !hair) || otherGem)) continue;
+        bool sameSkin=owner_b==owner_data && (face||skin)&&otherSkin;
+        bool join=other && !sameSkin && (owner_b!=owner_data || id!=b.r || (gear&&key!=b.g));
+        float threshold=stepLimit*ds;
+        float silhouette=smoothstep(threshold*.70,threshold*1.37,diff);
+        if(face && sameSkin) silhouette=smoothstep(1.20+guard*ds,2.075+guard*ds*2.,diff);
+        // Clean tight material-join inner seam (collars/ribbons/straps) with zero normal noise.
+        float inner=join ? smoothstep(.005,.072+guard*ds*.40,diff)*.82 : 0.;
+        // 4-tier weight hierarchy: outer silhouette (1.0) > cross-part join (Interior) > same-part internal (Interior*0.74).
+        float innerScale=join ? Interior : Interior*.74;
+        float opacityAtEdge=other ? max(silhouette,inner)*innerScale : silhouette;
+        if(otherEye) opacityAtEdge*=.48;
+        if(other && b.a==160. && !hair) opacityAtEdge=0.;
+        if(opacityAtEdge>.18)
+        {
+            farMask|=(1u<<uint(i));
+            if(!other) isOuter=true;
+        }
+        if(wrapPermissionT>0. && !other && owner_b==0u && diff>42. && weight>wrapWeightT)
+        {
+            wrapWeightT=weight;
+            wrapCoordT=q;
+        }
+        gain=max(gain,weight*opacityAtEdge);
+    }
+}
+
+// Directional sector statistics: distinguish sharp convex tips (taper thin) from concave crevices/T-junctions (ink pool).
+float farCount=0., nearCount=0.;
+[unroll] for(int bi=0;bi<8;++bi)
+{
+    farCount+=((farMask&(1u<<uint(bi)))!=0u)?1.:0.;
+    nearCount+=((nearMask&(1u<<uint(bi)))!=0u)?1.:0.;
+}
+uint nearAxes=(((nearMask&3u)!=0u)?1u:0u)+(((nearMask&12u)!=0u)?1u:0u)+(((nearMask&48u)!=0u)?1u:0u)+(((nearMask&192u)!=0u)?1u:0u);
+float convexTip=uniformInk ? 0. : smoothstep(4.2,6.5,farCount)*(nearCount<.5?1.:0.);
+float tJunction=uniformInk ? 0. : saturate(nearStr)*smoothstep(.05,.32,gain)*(face?.45:1.);
+float crevice=(uniformInk || face) ? 0. : smoothstep(2.5,5.0,nearCount)*(nearAxes>=2u?1.:0.)*nearStr*(.48+.52*aoOcc);
+float inkPool=saturate(max(tJunction*.85,crevice));
+
+if(!uniformInk)
+{
+    gain*=lerp(1.,.76,convexTip);
+    gain*=(1.+.34*inkPool);
+    gain=max(gain,crevice*(hair?.58:(gear?.50:.26))*saturate(width*1.55));
+}
+if(gain<.001) return lineSheet ? paper : scene;
+
+// Universal modern anime color tracing (Blue Archive clean translucent ink):
+// Chroma-preserving darkening from local linear albedo (zero hardcoded character hair hue).
+float3 dye=float3(.047,.013,.024);
+if(skin||face) dye=SkinInk;
+else if(hair) dye=HairInk;
+else if(gear && (key==41.||key==68.)) dye=SteelInk;
+else if(gear && (key==122.||key==203.)) dye=FabricInk;
+else if(gear && key==95.) dye=float3(.031,.010,.014);
+else if(wing||horn||id==245.||id==246.||(gear&&key==176.)||(id==244.&&key!=11.)) dye=AmberInk;
+else if(drake || ribbon || tail) dye=ScaleInk;
+
+float3 safeBase=max(base,float3(.008,.008,.008));
+float baseLum=dot(safeBase,float3(.2126,.7152,.0722));
+float3 vividDark=pow(safeBase,float3(1.52,1.52,1.52));
+float3 autoInk=vividDark*lerp(.34,.22,smoothstep(.04,.45,baseLum));
+if(skin||face)
+{
+    autoInk=pow(safeBase,float3(1.32,1.52,1.62))*float3(.48,.36,.34);
+}
+else if(hair)
+{
+    float paleHair=smoothstep(.42,.82,baseLum);
+    float3 hairChroma=pow(safeBase,float3(1.48,1.54,1.46))*.30;
+    float3 silverSlate=safeBase*float3(.24,.26,.33);
+    autoInk=lerp(hairChroma,silverSlate,paleHair*.65);
+}
+else if(gear && (key==41.||key==68.))
+{
+    autoInk=lerp(vividDark*.24,safeBase*float3(.16,.19,.26),.55);
+}
+else if(gear && (key==122.||key==203.||key==95.))
+{
+    float lightCloth=smoothstep(.35,.80,baseLum);
+    float3 clothDeep=pow(safeBase,float3(1.45,1.48,1.44))*.28;
+    float3 whiteSlate=safeBase*float3(.22,.24,.30);
+    autoInk=lerp(clothDeep,whiteSlate,lightCloth*.55);
+}
+else if(wing||horn||id==245.||id==246.||(gear&&key==176.)||(id==244.&&key!=11.))
+{
+    autoInk=pow(safeBase,float3(1.40,1.52,1.68))*float3(.36,.28,.20);
+}
+float3 pen=lerp(autoInk,dye,.18*(1.-AlbedoMix))*lerp(.66,1.12,shade);
+pen=min(pen,scene*(skin||face?.76:.68));
+pen*=lerp(1.,.70,inkPool);
+
+// Sunlit line break ("nuki"): strong sunlight thins, softens, and warms the lit edge,
+// while shadow sides and occluded crevices remain crisp and anchored.
+float3 nInk=normalize(NormalPort.xyz+float3(.00001,0.,0.));
+float3 lInk=normalize(SunDir.xyz+float3(.00001,0.,0.));
+float sunFacing=smoothstep(.10,.82,dot(nInk,lInk));
+float direct13=smoothstep(.32,1.15,luma);
+float nuki=saturate(sunFacing*(.45+.55*shade)*(.35+.65*direct13))*(1.-inkPool*.85);
+if((flags&(1u<<29))!=0u && !uniformInk)
+{
+    float3 warmLit=lerp(pen,min(scene*.80,safeBase*float3(.62,.52,.48)+.04),nuki*(skin||face?.58:(hair?.48:.36)));
+    pen=warmLit;
+    float maxFade=(skin||face)?.56:(hair?.48:lerp(.26,.44,smoothstep(.08,.55,baseLum)));
+    if(isOuter && baseLum>.45) maxFade*=.65;
+    gain*=(1.-maxFade*nuki);
+}
+if(mode==2u) pen=.002.xxx;
+// A single conditional background tap. Reuse a point already classified
+// as non-character, well behind the nearest visible textile, by the ink pass.
+BRANCH if(wrapWeightT>0. && wrapPermissionT>.0001 && (mode==0u || lineSheet))
+{
+    float2 beyondT=(float2(wrapCoordT)+.5)*View.BufferSizeAndInvSize.zw;
+    float3 farLightT=max(0.xxx,SceneTextureLookup(Parameters,beyondT,PPI_PostProcessInput0,false).rgb);
+    float luminanceT=dot(farLightT,float3(.2126,.7152,.0722));
+    float spillT=wrapWeightT*wrapPermissionT*smoothstep(.12,.92,luminanceT-2.*luma);
+    float3 scatterT=farLightT/(1.+luminanceT)*float3(.11,.077,.067);
+    scene+=spillT*scatterT;
+    pen+=scatterT*spillT*.43;
+    gain*=1.-.60*spillT;
+}
+gain*=1.-.42*litPlane;
+float coverage=1.-pow(saturate(1.-gain),1.38);
+float skinOpac=uniformInk ? 1. : lerp((face?.84:(skin?.90:1.)),1.,smoothstep(.15,.55,inkPool));
+float opacity=coverage*LineOpacity*skinOpac*(uniformInk?1.:lerp(1.,.84,shade*LightTaper));
+return lerp(lineSheet ? paper : scene, pen, saturate(opacity));

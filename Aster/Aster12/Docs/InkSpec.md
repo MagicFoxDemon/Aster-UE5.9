@@ -1,4 +1,6 @@
-# Aster 0.9　角色描边制作规范
+# Aster 0.9 / 0.12　角色描边制作规范
+
+**[0.12 现代清透线稿升级（#12 & #5）](#012-现代清透线稿升级12--5)**　现行 `/Game/Veil/Post/M_BloomInk` 与 `/Game/Bloom/Weave/M_BloomInk` 已升级为通用色トレス轻线稿（参考碧蓝档案风格），支持精准凹角积墨与凸尖角收细、受光断线（抜き）、四级粗细主次、内部平坦像素哨兵早退以及 `mode = 5` 纯线稿检查纸面。
 
 **默认采用 Chroma、Silk 珍珠、Aster Eye、Nocturne 自动测光、Lantern、Azure 和 [Crowd](Crowd.md)。** J 对照局部光，N 切换测光模式，P 切换整体画风，K 对照 Chroma 藏色，R 复位。　[光影规范](Chroma.md) · [发丝与珍珠预设](Silk.md) · [实拍](../Review/Silk/README.md)
 
@@ -75,3 +77,27 @@
 屏幕空间内描边会占用少量角色自身的颜色面积，极细发丝或远处亚像素轮廓可能在运动中变淡或轻微闪动。重叠而等深的面可能缺少结构线。禁画限制的是描边来源，最终画面仍会受时域抗锯齿、景深和半透明层影响。新角色、不同屏幕百分比与多角色重叠场景需要复测。
 
 参考 [lilToon 轮廓设置](https://lilxyzw.github.io/lilToon/ja_JP/advanced/outline) 的可绘制线宽与色线控制，结合[此前的美术调研](../../Aster59/ArtDirection/index.html)中《罪恶装备 Xrd》的局部断线、内外线分工，以及《鸣潮》等项目在多光照下保持读形的目标。上述屏幕空间实现为 Aster 自有方案。
+
+## 0.12 现代清透线稿升级（#12 & #5）
+
+在保留原有前景内侧落笔与 `InkWidthMap` 禁画机制的前提下，针对插画韵律（Issue #12）与采样性能（Issue #5）做了以下升级：
+
+1. **通用色トレス（Color Tracing）**：线色主要从当前像素局部线性底色提纯加深（`pow(safeBase, ~1.5)`），仅少量混合预设色板锚点，避免单角色色板串色。皮肤取柔暖浅褐，发丝随原色加深且浅发自动偏向冷灰，织物/金属分别适配白衣冷灰与冷蓝钢灰。
+2. **精准闭塞积墨（墨溜まり）与凸尖角收细**：环采同时追踪 `farMask`（更远背景/后层）与 `nearMask`（更近的遮挡部件）并结合 `GBufferC.a` AO。只在 **T 型交叠角与多方向凹槽**（发叉根、领口/袖口交叠、裙褶深缝、腋下）轻度蓄墨加粗加深；**发梢、翼尖、指尖等凸尖角**自动收细，避免形成黑疙瘩。
+3. **强受光侧断线消融（抜き）**：结合 `dot(N, L)`、`shade` 与 `luma`，在强直射高光侧自然收细并微融暖光；暗侧与闭塞角保持扎实收形。高明度白衣外轮廓保留安全底线（`maxFade *= 0.65`）防止丢形。
+4. **四级粗细主次与紧贴材质接缝**：外轮廓（`1.0`）> 跨材质交叠（`Interior`）> 同部件内线（`Interior * 0.74`）> 面部/皮肤轻线（`0.78 / 0.84`）。微放宽跨材质紧贴接缝（领口/缎带/背带）的深度差阈值，**不做**屏幕空间法线求边以避免微纹与低模噪点。
+5. **内部平坦像素哨兵早退（Issue #5）**：当 `maxR >= 2` 且 `aoOcc <= 0.45` 时，进入 4 环精细搜索前先做 4 轴近环 + 4 轴外环预判；若深度连续且材质标签一致则直接跳过，大幅降低角色平坦内部像素的深度采样开销。
+6. **`mode = 5` 纯线稿检查模式**：`SetInk(5)`（将 `PostVolumeUserFlags` 位 22–24 设为 `5`）在干净亮白纸面上单独渲染随色可变宽度线稿（测试时建议关闭 Bloom），便于脱离填色单独审查线稿韵律与收笔。
+
+### 现行脚本与源码
+
+- 独立源码：[`Pipeline/Coast/HarbourInk.ush`](../Pipeline/Coast/HarbourInk.ush)
+- `M_BloomInk` 核心尾段：[`Pipeline/Ink/InkCore.ush`](../Pipeline/Ink/InkCore.ush)
+- 幂等资产补丁脚本：[`Pipeline/Ink/UpgradeInk.py`](../Pipeline/Ink/UpgradeInk.py)（更新 `/Game/Veil/Post/M_BloomInk` 与 `/Game/Bloom/Weave/M_BloomInk` 及对应 `MI_BloomInk`）
+
+```powershell
+UnrealEditor-Cmd.exe "<Project>\Aster.uproject" `
+  -ExecutePythonScript="<PathTo>\Pipeline\Ink\UpgradeInk.py" `
+  -AllowCommandletRendering -unattended -nop4 -nosplash `
+  -abslog="<Project>\Logs\upgrade-ink.log"
+```
